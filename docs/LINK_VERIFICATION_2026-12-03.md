@@ -158,3 +158,38 @@ No link redirected anywhere: **all 12 returned 0 redirects**, and no final domai
 - Source-monitor SSRF guard tests (`tests/evidence.test.ts`, incl. private-IP, metadata-host, scheme and redirect-chain cases): **passed** as part of a 28-test run (27 passed). The single failure in that run was in `tests/misc.test.ts` seed-integrity — the registry count assertion (expected 12) — because another crew's in-progress edits had expanded `SOURCES` to 17 entries (adding NG-NIS-02, NG-CAC-03, NG-NERC-01, NG-SEC-01, NG-NGX-01) during this verification. Those 5 new sources were **not** part of this job and are **not verified by this report**; the count failure is flagged here for the editorial/QA crews, not fixed here (their files, their workstream).
 - This checker never updates human-review dates: every source above remains `verificationStatus: needs_review` in the data until Yewande's human review, regardless of the genuineness verdicts here. Genuineness (this report) and human content review are separate gates.
 - Next scheduled re-check concept (per spec §6.3): critical links (NG-CBN-01, NG-CBN-02, NG-NIS-01, NG-CAC-02) daily; others weekly. NG-CBN-02 and NG-NDPA-01 need an out-of-band re-check first (Nigerian IP / real browser for the portal; registry replacement for NDPA).
+
+---
+
+# Second pass — 2026-12-03 (applied to site data)
+
+**What changed in `src/lib/data.ts`:** Sule's 10 `genuine_verified` verdicts from the first pass above are now written into the source records (`linkVerdict`, `lastCheckedAt: 2026-12-03`, `corroboratingSource` exactly as in the drop-in JSON). The 13 sources added after the first pass were then verified Sule-style (exact official domain + live content match + independent official corroboration). Result: **23 of 25 registry sources are now `genuine_verified`**; the only unverified entries are **NG-CBN-02** (unchanged — 403 to automated checks, no parent-site corroboration; must NOT show "Verified genuine") and **NG-NDPA-01** (re-pointed, awaiting re-verification — see below).
+
+**Method note / honesty disclosure:** checks were run with the browser page fetcher and search. Mid-run the fetcher hit an upstream rate limit (HTTP 429 from the fetch service — not from the target sites), so four corroborating homepages (NGX Group, SMEDAN, LSETF, LIRS) could not be re-fetched in this pass; for those, domain identity rests on the live-fetched target page on the exact official domain plus search-indexed official pages/documents on the same domain, as recorded per link below. No verdict rests on HTTPS alone.
+
+## NDPA registry fix (NG-NDPA-01) — DONE
+- **Before:** `https://nccc.gov.ng/resources/nigeria-data-protection-act-2023` (National Cybersecurity Coordination Centre, ONSA — a different agency; no proof of delegation).
+- **After:** `https://ndpc.gov.ng/` — the NDPC's own site, verified live 2026-12-03 (page title "Nigeria Data Protection Commission – NDPC"; its About/FAQ pages on the same domain present the Nigeria Data Protection Act 2023 as the Commission's governing Act).
+- Publisher corrected to "Nigeria Data Protection Commission (NDPC)". **Verdict stays `unverified`** (`linkVerdict: "unverified"`, no corroboration) — Sule must re-verify this new entry, including pinning the exact Act download on ndpc.gov.ng (the Act PDF is served via the site's file host, so the precise registry URL for the Act itself needs his call).
+
+## Second-pass per-link verdicts
+
+| Code | Domain | Target page live + content match | Corroboration recorded | Verdict |
+|---|---|---|---|---|
+| NG-NIS-02 | immigration.gov.ng | Yes — Passports page: requirements + fresh-application steps, matches registry title | NIS homepage, immigration.gov.ng ("Everything Passport"; applications online) | genuine_verified |
+| NG-CAC-03 | icrp.cac.gov.ng | Yes — iCRP FAQ: name reservation, AV Code, BN registration steps | CAC Company Registration services page, cac.gov.ng (NG-CAC-01, first-pass verified) | genuine_verified |
+| NG-NERC-01 | nerc.gov.ng | Yes — Complaints & redress FAQ: DisCo CCU first, 15 working days, Forum, head office | NERC homepage, nerc.gov.ng (fetched live) | genuine_verified |
+| NG-SEC-01 | sec.gov.ng | Yes — Find a Registered Operator: verify CMO credentials/status | SEC Nigeria homepage, sec.gov.ng (fetched live) | genuine_verified |
+| NG-NGX-01 | ngxgroup.com | Yes — Status of Trading License Holders download page (list as at 16 Nov 2026) | NGX Group official site, ngxgroup.com (homepage fetch rate-limited; domain identity confirmed via the Group's own listing documents published on this domain; NGX is SEC-regulated) | genuine_verified |
+| NG-CBN-03 | cbn.gov.ng | Yes — MSMEs page lists MSMEDF, AGSMEIS, CIFI, TCF, NYIF, YEDP, TIES | CBN Complaints Management page, cbn.gov.ng (distinct CBN page fetched in first pass) | genuine_verified |
+| NG-BOI-01 | boi.ng | Yes — homepage: MyBOI Portal for all facilities, FG ₦75bn MSME programme | BOI About page, boi.ng ("Nigeria's oldest and most successful DFI", mandate/subsidiaries) | genuine_verified |
+| NG-SMEDAN-01 | smedan.gov.ng | Yes — SSP page: capacity building, market access, funding opportunities; not a lender | SMEDAN official site, smedan.gov.ng (homepage fetch rate-limited; SSP page live on the Agency's exact .gov.ng domain; SMEDAN–CAC programme independently reported) | genuine_verified |
+| NG-LSETF-01 | lsetf.ng | Yes — MSME Loan Programme: 9% p.a., Micro ₦50k–₦500k, SME ₦500k–₦5m, requirements | LSETF official site, lsetf.ng (Fund established by the Lagos State Employment Trust Fund Law 2016, per its own annual report on this domain) | genuine_verified |
+| NG-NRS-01 | nrs.gov.ng | Yes — Rev360 FAQ PDF: Rev360 replaces TaxPro Max; Tax ID auto-generated, retrieval at taxid.nrs.gov.ng | NRS Get-a-Tax-ID page, nrs.gov.ng (NG-NRS-02, fetched live, consistent process) | genuine_verified |
+| NG-NRS-02 | nrs.gov.ng | Yes — Get a Tax Identification Number (TIN) page on NRS's own site | NRS Rev360 FAQ PDF, nrs.gov.ng (NG-NRS-01, fetched live; describes Tax ID generation/retrieval) | genuine_verified |
+| NG-LIRS-01 | lirs.gov.ng | Yes — LIRS FAQs: PayerID creation via e-Tax (BVN + DoB; corporate via CAC Reg No.) | LIRS official site, lirs.gov.ng (homepage fetch rate-limited; FAQ live on LIRS's exact domain; LSETF's Lagos-State programme page requires a LIRS Tax ID) | genuine_verified |
+| NG-NIMC-04 | nimc.gov.ng | Yes — NIMC FAQs Jan 2019 PDF (fetched by Sule in pass 1 as corroboration; content retrieved by editorial crew) | NIMC NIN page, nimc.gov.ng (NG-NIMC-01, first-pass verified) | genuine_verified |
+
+**Flag for Efe (not changed here):** NG-LIRS-01's registry URL is `http://` with social tracking parameters (`utm_source=ig…`). Recommend cleaning it to `https://lirs.gov.ng/faq` in the registry — the page is genuine either way; this pass did not alter the URL.
+
+**Unverified after this pass:** NG-CBN-02 (unchanged, see first pass) and NG-NDPA-01 (new NDPC entry, re-verification pending). No source is `fake_or_suspicious` or `broken`.
