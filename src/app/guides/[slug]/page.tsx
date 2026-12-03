@@ -11,18 +11,21 @@ import { VerifiedSourcesStrip, WhatsAppShareCard } from "@/components/blend";
 import { ComplaintContactNote } from "@/components/complaint-contact-note";
 import { contactByInstitutionName } from "@/lib/contacts";
 import { Feedback, SaveGuideButton } from "@/components/client";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { ShareRow } from "@/components/share";
 export function generateStaticParams() { return GUIDES.map((g) => ({ slug: g.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params; const g = guideBySlug(slug); if (!g) return {};
   return { title: g.title, description: g.summary.slice(0, 155), alternates: { canonical: `/guides/${g.slug}` }, robots: g.status === "published-test" ? undefined : { index: false },
-    openGraph: g.status === "published-test" ? { title: g.title, description: g.summary.slice(0, 200), type: "article", url: `/guides/${g.slug}`, siteName: "HowDoI", locale: "en_NG" } : undefined };
+    openGraph: g.status === "published-test" ? { title: g.title, description: g.summary.slice(0, 200), type: "article", url: `/guides/${g.slug}`, siteName: "HowDoI", locale: "en_NG", images: [{ url: "/brand/og.png", width: 1200, height: 630, alt: `HowDoI — ${g.title}` }] } : undefined,
+    twitter: g.status === "published-test" ? { card: "summary_large_image", title: g.title, description: g.summary.slice(0, 200), images: ["/brand/og.png"] } : undefined };
 }
 export default async function GuidePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params; const g = guideBySlug(slug);
   if (!g) { const target = retiredGuideTarget(slug); if (target) redirect(`/guides/${target}`); notFound(); }
   const sources = [...new Set(g.claims.flatMap((c) => c.sourceCodes))].map((c) => sourceByCode(c)!).filter(Boolean);
   const claimById = new Map(g.claims.map((c) => [c.id, c]));
-  if (g.status !== "published-test") return (<div className="reading"><p><StatusLabel status={g.status} /></p>
+  if (g.status !== "published-test") return (<div className="reading"><Breadcrumbs items={[{ label: "Home", href: "/" }, { label: CATEGORIES.find((c) => c.slug === g.categorySlug)?.title ?? "Topics", href: `/topics/${g.categorySlug}` }, { label: g.title }]} /><p><StatusLabel status={g.status} /></p>
     <h1 className="mt-3 font-serif text-3xl font-bold">{g.title}</h1><p className="mt-3">{g.summary}</p>
     <p className="mt-4">This guide is not published yet, so there are no steps to follow here. For the official source, use the <Link className="underline font-semibold" href="/official-links">official links directory</Link>.</p>
     <StillStuck escalationText="Still stuck? This guide is not ready yet, so we cannot give you steps or an escalation route we have not checked. For now, go straight to the official source in the directory — and check the link carefully before you use it." /></div>);
@@ -77,6 +80,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   };
   return (<article className="reading">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+    <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: CATEGORIES.find((c) => c.slug === g.categorySlug)?.title ?? "Topics", href: `/topics/${g.categorySlug}` }, { label: g.title }]} />
     {/* Concept B folio line: where this guide sits, in mono, before the title. */}
     <p className="folio">{CATEGORIES.find((c) => c.slug === g.categorySlug)?.title ?? "Guide"} · {g.jurisdiction} · Version {g.version}{lastChecked ? ` · Checked ${lastChecked}` : ""}</p>
     <p className="mt-3 flex flex-wrap gap-2"><StatusLabel status={g.status} /><StatusLabel status="needs_review" /></p>
@@ -119,6 +123,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       <ul className="mt-2 space-y-1"><li><Link className="touch inline-flex items-center underline font-semibold" href="/tools/failed-transfer-letter">Tool: failed transfer complaint letter</Link></li>
       <li><Link className="touch inline-flex items-center underline font-semibold" href="/topics/banking-money">Topic: Banking &amp; money</Link></li>
       <li><Link className="touch inline-flex items-center underline font-semibold" href="/life-events/dealing-with-a-financial-problem">Life event: Dealing with a financial problem</Link></li></ul></section>
+    <ShareRow title={g.title} path={`/guides/${g.slug}`} text={`${g.title} — free, source-checked guide on HowDoI: what to do, step by step.`} />
     {g.slug === "failed-bank-transfer" ? <WhatsAppShareCard /> : null}
     <VerifiedSourcesStrip codes={sources.map((s) => s.registryCode)} />
     <SourcePanel sources={sources} />

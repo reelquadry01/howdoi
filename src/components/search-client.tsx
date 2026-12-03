@@ -1,45 +1,77 @@
 "use client";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { searchGuides } from "@/lib/search";
-import { CATEGORIES, STATES, SOURCES, guideSectionLabel, sectionBySlug } from "@/lib/data";
+import { searchSite } from "@/lib/search";
+import { CATEGORIES, STATES, guideSectionLabel, sectionBySlug } from "@/lib/data";
+import { getLinkVerification } from "@/lib/verification";
 import { GuideCard, EmptyState } from "@/components/ui";
 import { SectionIcon } from "@/components/icons";
+import { PopularSearchChips, SearchBox } from "@/components/search-box";
 
-// Client-side search: the guide catalogue is an in-code repository (ADR-002),
-// so search runs entirely in the browser. This keeps /search fully functional
-// on the static Cloudflare Pages test deployment, with no server required.
+// Search results page (polish round, 2026-12-04): one local index,
+// results grouped by kind — Guides / Tools / Contacts / Official links.
+// The guide group keeps the state/topic filters and the honest
+// no-result behaviour; drafts are never surfaced (searchSite delegates
+// guides to searchGuides, which is published-only).
 export function SearchClient() {
   const sp = useSearchParams();
   const q = sp.get("q") ?? "";
   const state = sp.get("state") ?? undefined;
   const category = sp.get("category") ?? undefined;
-  const results = searchGuides(q, { category, state });
-  const relevantSources = SOURCES.filter((s) => q && (s.title.toLowerCase().includes(q.toLowerCase().split(" ")[0] ?? "") || (q.toLowerCase().includes("nin") && s.registryCode.includes("NIMC")) || (q.toLowerCase().includes("bank") && s.registryCode.includes("CBN")))).slice(0, 3);
+  const r = searchSite(q, { category, state });
+  const results = r.guides;
+  const verdictWords: Record<string, string> = { genuine_verified: "Verified genuine", unverified: "Not yet verified", fake_or_suspicious: "Flagged — do not use", broken: "Link broken" };
   return (<div className="reading">
-    <h1 className="font-serif text-3xl font-bold">Search guides</h1>
-    <form action="/search" role="search" className="mt-5 space-y-3">
-      <div><label htmlFor="s-q" className="font-medium">What do you need to do?</label>
-      <div className="mt-1 flex flex-col gap-2 sm:flex-row"><input id="s-q" name="q" type="search" defaultValue={q} className="touch w-full rounded-md border border-line bg-white px-4" />
-      <button className="touch rounded-md bg-pine px-6 font-semibold text-white" type="submit">Search</button></div></div>
+    <h1 className="font-serif text-4xl font-bold">Search</h1>
+    <div className="mt-5"><SearchBox id="s-q" variant="page" initialValue={q} shortcut /></div>
+    <form action="/search" role="search" aria-label="Refine search" className="mt-4">
+      <input type="hidden" name="q" value={q} />
       <div className="grid gap-3 sm:grid-cols-2">
         <div><label htmlFor="s-state" className="font-medium">State (optional)</label>
         <select id="s-state" name="state" defaultValue={state ?? "Nationwide (federal)"} className="touch mt-1 w-full rounded-md border border-line bg-white p-3">{STATES.map((s) => <option key={s}>{s}</option>)}</select></div>
         <div><label htmlFor="s-cat" className="font-medium">Topic (optional)</label>
         <select id="s-cat" name="category" defaultValue={category ?? ""} className="touch mt-1 w-full rounded-md border border-line bg-white p-3"><option value="">All topics</option>{CATEGORIES.map((c) => <option key={c.slug} value={c.slug}>{c.title}</option>)}</select></div>
-      </div></form>
+      </div>
+      <button className="touch mt-3 rounded-md border border-pine px-5 font-semibold text-pine" type="submit">Apply filters</button>
+    </form>
+
+    {!q ? (<div className="mt-8 space-y-6">
+      <p className="text-ink-soft">Type what you need to do — in English or Pidgin. Suggestions appear as you type, and everything is searched on this device.</p>
+      <PopularSearchChips />
+      <p className="text-ink-soft">Or browse <Link className="font-semibold text-pine underline" href="/topics">topics</Link>, <Link className="font-semibold text-pine underline" href="/tools">free tools</Link> and <Link className="font-semibold text-pine underline" href="/complaint-contacts">complaint contacts</Link>.</p>
+    </div>) : (<>
     <div role="status" aria-live="polite" className="mt-6">
-      {q ? <p className="text-ink-soft">{results.length ? `${results.length} guide${results.length > 1 ? "s" : ""} found for “${q}”.` : `No verified guide matches “${q}”.`}</p> : <p className="text-ink-soft">Type what you need to do — in English or Pidgin — and press Search.</p>}
+      <p className="text-ink-soft">{r.total ? `${r.total} result${r.total > 1 ? "s" : ""} for “${q}”.` : `No verified guide matches “${q}”.`}</p>
     </div>
-    {results.length ? <div className="mt-4 space-y-8">{[...new Set(results.map((r) => guideSectionLabel(r.guide)))].map((label) => { const group = results.filter((r) => guideSectionLabel(r.guide) === label); const sec = sectionBySlug(group[0].guide.sectionSlug); return (
-      <section key={label} aria-label={label}>
-        <h2 className="flex items-center gap-2 font-serif text-xl font-bold">{sec ? <SectionIcon slug={sec.slug} className="h-6 w-6 text-pine" /> : null}{label}</h2>
-        <div className="mt-3 space-y-4">{group.map((r) => (<div key={r.guide.slug}><GuideCard slug={r.guide.slug} title={r.guide.title} summary={r.guide.summary} badge={r.guide.status} categorySlug={r.guide.categorySlug} headingLevel={3} /><p className="mt-1 text-sm text-ink-soft">Section: {label} · Why this result: {r.reason} · {r.guide.jurisdiction} · Source status: needs review</p></div>))}</div>
-      </section>); })}</div>
-    : q ? (<div className="mt-4 space-y-5"><EmptyState title="We do not have a verified guide for that yet">
-      <p>No wahala — it does not mean your problem is not real. We will not invent an answer or send you to a random agent. You can <Link className="underline font-semibold" href="/request-guide">request this guide</Link> so we research it properly, browse <Link className="underline font-semibold" href="/topics">topics</Link>, or check the official sources below.</p></EmptyState>
-      {relevantSources.length ? (<section aria-labelledby="rel-h"><h2 id="rel-h" className="font-serif text-xl font-bold">Official sources that may help</h2>
-      <ul className="mt-2 space-y-2">{relevantSources.map((s) => <li key={s.registryCode}><a className="underline font-semibold" href={s.url} target="_blank" rel="noopener noreferrer">{s.publisher} — {s.title}</a> <span className="text-sm text-ink-soft">({s.domain}; status: needs review)</span></li>)}</ul></section>) : null}
+
+    {results.length ? <div className="mt-4 space-y-8">{[...new Set(results.map((x) => guideSectionLabel(x.guide)))].map((label) => { const group = results.filter((x) => guideSectionLabel(x.guide) === label); const sec = sectionBySlug(group[0].guide.sectionSlug); return (
+      <section key={label} aria-label={`Guides — ${label}`}>
+        <h2 className="flex items-center gap-2 font-serif text-2xl font-bold">{sec ? <SectionIcon slug={sec.slug} className="h-6 w-6 text-pine" /> : null}Guides — {label}</h2>
+        <div className="mt-3 space-y-4">{group.map((x) => (<div key={x.guide.slug}><GuideCard slug={x.guide.slug} title={x.guide.title} summary={x.guide.summary} badge={x.guide.status} categorySlug={x.guide.categorySlug} headingLevel={3} /><p className="mt-1 text-sm text-ink-soft">Why this result: {x.reason} · {x.guide.jurisdiction}</p></div>))}</div>
+      </section>); })}</div> : null}
+
+    {r.tools.length ? (<section aria-labelledby="sr-tools" className="mt-10">
+      <h2 id="sr-tools" className="font-serif text-2xl font-bold">Tools</h2>
+      <ul className="mt-3 space-y-3">{r.tools.map((x) => (<li key={x.tool.href} className="rounded-md border border-line bg-white p-4">
+        <Link className="touch inline-flex items-center font-serif text-lg font-bold text-pine underline-offset-4 hover:underline" href={x.tool.href}>{x.tool.title}</Link>
+        <p className="mt-1 text-ink-soft">{x.tool.desc}</p></li>))}</ul></section>) : null}
+
+    {r.contacts.length ? (<section aria-labelledby="sr-contacts" className="mt-10">
+      <h2 id="sr-contacts" className="font-serif text-2xl font-bold">Contacts</h2>
+      <ul className="mt-3 space-y-3">{r.contacts.map((x) => { const v = verdictWords[x.contact.verdict] ?? x.contact.verdict; return (<li key={x.contact.id} className="rounded-md border border-line bg-white p-4">
+        <Link className="touch inline-flex items-center font-serif text-lg font-bold text-pine underline-offset-4 hover:underline" href={`/complaint-contacts#${x.contact.id}`}>{x.contact.name} — complaint contact</Link>
+        <p className="mt-1 text-ink-soft">{x.sectorLabel} · {x.contact.officialDomain} · {v}</p></li>); })}</ul></section>) : null}
+
+    {r.sources.length ? (<section aria-labelledby="sr-sources" className="mt-10">
+      <h2 id="sr-sources" className="font-serif text-2xl font-bold">Official links</h2>
+      <ul className="mt-3 space-y-3">{r.sources.map((x) => { const v = getLinkVerification(x.source); return (<li key={x.source.registryCode} className="rounded-md border border-line bg-white p-4">
+        <a className="touch inline-flex items-center font-serif text-lg font-bold text-pine underline-offset-4 hover:underline" href={x.source.url} target="_blank" rel="noopener noreferrer">{x.source.publisher} — {x.source.title}</a>
+        <p className="mt-1 text-ink-soft"><span className="font-mono">{x.source.domain}</span> · {verdictWords[v.verdict] ?? v.verdict}{v.lastChecked ? ` · checked ${v.lastChecked}` : ""}</p></li>); })}</ul></section>) : null}
+
+    {!r.total ? (<div className="mt-6 space-y-5"><EmptyState title="We do not have a verified guide for that yet">
+      <p>No wahala — it does not mean your problem is not real. We will not invent an answer or send you to a random agent. You can <Link className="underline font-semibold" href="/request-guide">request this guide</Link> so we research it properly, or browse <Link className="underline font-semibold" href="/topics">topics</Link>.</p></EmptyState>
+      <PopularSearchChips />
     </div>) : null}
+    </>)}
   </div>);
 }

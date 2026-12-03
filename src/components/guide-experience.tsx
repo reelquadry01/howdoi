@@ -268,7 +268,7 @@ export function GuideParcel({ slug, version, stepIds }: { slug: string; version:
   return (
     <figure className="uli-frame mt-5 rounded-md p-3 pb-5">
       <div className="h-36 sm:h-44"><SceneTransfer landed={landed} /></div>
-      <figcaption className="mt-1 text-[0.95rem] text-ink-soft" role="status">
+      <figcaption className="mt-1 text-[0.95rem] text-ink-soft" aria-live="polite">
         {landed
           ? "You have marked every step done — the parcel has landed. If the money itself still has not arrived, the “Still stuck?” section below is your next move."
           : "You sent the money. It has not landed. Here is what to do, in order."}

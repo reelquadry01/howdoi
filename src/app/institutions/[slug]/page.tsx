@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { INSTITUTION_GROUPS_TAXONOMY, institutionBySlug, sectionBySlug, subSectionBySlug, guidesInSubSection } from "@/lib/taxonomy";
 import { guideBySlug } from "@/lib/data";
 import { GuideCard, EmptyState } from "@/components/ui";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 export function generateStaticParams() { return INSTITUTION_GROUPS_TAXONOMY.flatMap((g) => g.institutions.map((i) => ({ slug: i.slug }))); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params; const inst = institutionBySlug(slug); if (!inst) return {};
@@ -14,8 +15,8 @@ export default async function InstitutionPage({ params }: { params: Promise<{ sl
   const specific = inst.guideSlugs.map((s) => guideBySlug(s)!).filter(Boolean);
   const general = group.subSectionSlug ? guidesInSubSection(group.subSectionSlug) : [];
   return (<div className="reading">
-  <p className="text-sm text-ink-soft"><Link className="underline" href="/institutions">Institutions</Link> · {group.title} · <Link className="underline" href={`/topics/${group.sectionSlug}`}>{section?.title}</Link></p>
-  <h1 className="mt-2 font-serif text-3xl font-bold">{inst.name}</h1>
+  <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Institutions", href: "/institutions" }, { label: section?.title ?? group.title, href: `/topics/${group.sectionSlug}` }, { label: inst.name }]} />
+  <h1 className="mt-2 font-serif text-4xl font-bold">{inst.name}</h1>
   <p className="mt-2 text-ink-soft">{group.note}</p>
   <section aria-labelledby="spec-h" className="mt-6"><h2 id="spec-h" className="font-serif text-xl font-bold">Guides for {inst.name}</h2>
   {specific.length ? <div className="mt-3 space-y-4">{specific.map((g) => <GuideCard key={g.slug} slug={g.slug} title={g.title} summary={g.summary} badge={g.status} headingLevel={3} />)}</div>

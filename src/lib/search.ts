@@ -1,4 +1,6 @@
-import { publishedGuides, type Guide } from "./data";
+import { publishedGuides, SOURCES, type Guide, type SourceRec } from "./data";
+import { COMPLAINT_CONTACTS, CONTACT_SECTORS, type ComplaintContact } from "./contacts";
+import { TOOL_CATALOG, type ToolEntry } from "./site";
 // Local search mirrors the Postgres contract in db/migrations/0002_search.sql:
 // weighted title > aliases > steps/category, trigram-style fuzzy tolerance, curated synonyms.
 export const SYNONYMS: Record<string, string[]> = {
@@ -47,6 +49,14 @@ export const SYNONYMS: Record<string, string[]> = {
   "register to vote": ["voter", "pvc", "inec"], "voter card": ["pvc", "inec", "voter"],
   "police clearance": ["police", "character", "certificate"], "police certificate": ["police", "character", "possap"],
   japa: ["police", "character", "passport"],
+  // Polish round (2026-12-04): more typos + Pidgin phrasings people actually type.
+  faled: ["failed"], falied: ["failed"], trasnfer: ["transfer"], transer: ["transfer"], tranfar: ["transfer"],
+  debitted: ["debited"], debitd: ["debited"], reversa: ["reversal"],
+  "money no land": ["failed transfer", "not received"], "money never land": ["failed transfer", "not received"],
+  "e no land": ["failed transfer", "not received"], "alert no enter": ["failed transfer", "not received"],
+  "dem debit me": ["failed transfer", "debited"], "bank remove my money": ["failed transfer", "debited"],
+  "send money no reach": ["failed transfer", "not received"], "transfer no deliver": ["failed transfer", "not received"],
+  "money wey i send": ["failed transfer", "transfer"], "i don send money": ["failed transfer", "transfer"],
 };
 export function normalize(q: string): string { return q.toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim(); }
 export function expandQuery(q: string): string[] {
@@ -65,7 +75,7 @@ export function trigramSimilarity(a: string, b: string): number {
 // failed-transfer guide. Suppress that guide when a distinct marker appears WITHOUT a
 // failed-transfer core marker. The guide's own failureAdvice still signposts these users
 // once they land on it deliberately.
-export const DISTINCT_PROBLEM_MARKERS = ["unauthorised", "unauthorized", "unauthorised debit", "wrong account", "wrong recipient", "wrong person account", "atm", "swallowed", "cash not dispensed", "excess charges", "excess bank charges", "bank charges refund", "open a bank account", "open an account", "opening a bank account"];
+export const DISTINCT_PROBLEM_MARKERS = ["unauthorised", "unauthorized", "unauthorised debit", "wrong account", "wrong recipient", "wrong person account", "atm", "swallowed", "cash not dispensed", "excess charges", "excess bank charges", "bank charges refund", "open a bank account", "open an account", "opening a bank account", "tier 1 account", "tier account", "open a tier", "open account"];
 export const FAILED_TRANSFER_CORE_MARKERS = ["failed", "faild", "hanging", "hang", "pending", "pendng", "not received", "no see", "no reach", "not arrived", "never received", "did not receive", "not reach", "reversal"];
 export function isDistinctProblem(q: string): boolean {
   const n = normalize(q);
@@ -97,4 +107,41 @@ export function searchGuides(rawQuery: string, opts: { category?: string; state?
     if (score >= 18) results.push({ guide, score: Math.round(score * 10) / 10, reason: reasons[0] ?? "Related wording in this guide" });
   }
   return results.sort((a, b) => b.score - a.score || a.guide.title.localeCompare(b.guide.title)).slice(0, 10);
+}
+
+/* --- Unified site search (polish round, 2026-12-04) -----------------------
+   One local index over guides, tools, complaint contacts and official
+   links, so suggestions and the /search page can group results by kind.
+   Everything runs on-device from the in-code registries — no network.
+   Guides keep the strict searchGuides() behaviour (distinct-problem
+   guard, published-only); the other groups use the same synonym/trigram
+   machinery with a plain title-weighted score. */
+function scoreText(q: string, terms: string[], title: string, body: string, aliases: string[] = []): number {
+  const t = normalize(title); const b = normalize(body);
+  let score = 0;
+  if (t.includes(q)) score += 50;
+  for (const a of aliases) { const an = normalize(a); if (an === q || q.includes(an) || an.includes(q)) score += 45; score += trigramSimilarity(q, an) * 20; }
+  for (const term of terms) { if (term.length > 2 && t.includes(term)) score += 10; if (term.length > 3 && b.includes(term)) score += 3; }
+  score += trigramSimilarity(q, t) * 15;
+  return score;
+}
+export interface ToolResult { tool: ToolEntry; score: number }
+export interface ContactResult { contact: ComplaintContact; sectorLabel: string; score: number }
+export interface SourceResult { source: SourceRec; score: number }
+export interface SiteSearchResults { guides: SearchResult[]; tools: ToolResult[]; contacts: ContactResult[]; sources: SourceResult[]; total: number }
+export function searchSite(rawQuery: string, opts: { category?: string; state?: string } = {}): SiteSearchResults {
+  const q = normalize(rawQuery);
+  const guides = searchGuides(rawQuery, opts);
+  if (!q) return { guides, tools: [], contacts: [], sources: [], total: guides.length };
+  const terms = expandQuery(rawQuery);
+  const tools = TOOL_CATALOG.map((tool) => ({ tool, score: scoreText(q, terms, tool.title, `${tool.desc} ${tool.keywords}`) }))
+    .filter((r) => r.score >= 18).sort((a, b) => b.score - a.score).slice(0, 5);
+  const contacts = COMPLAINT_CONTACTS.map((contact) => {
+    const sectorLabel = CONTACT_SECTORS.find((s) => s.key === contact.sector)?.label ?? contact.sector;
+    const aliases = [...contact.matchNames, ...(contact.formerlyCalled ? [contact.formerlyCalled] : [])];
+    return { contact, sectorLabel, score: scoreText(q, terms, contact.name, `${sectorLabel} ${contact.officialDomain} complaint`, aliases) };
+  }).filter((r) => r.score >= 22).sort((a, b) => b.score - a.score).slice(0, 5);
+  const sources = SOURCES.map((source) => ({ source, score: scoreText(q, terms, `${source.publisher} ${source.title}`, `${source.domain} ${source.scope}`) }))
+    .filter((r) => r.score >= 22).sort((a, b) => b.score - a.score).slice(0, 5);
+  return { guides, tools, contacts, sources, total: guides.length + tools.length + contacts.length + sources.length };
 }

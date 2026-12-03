@@ -35,6 +35,21 @@ export const IconBook = base(<><path d="M5 3.5h13A1.5 1.5 0 0 1 19.5 5v14a1.5 1.
 export const IconLifebuoy = base(<><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="3.6" /><path d="m6.2 6.2 3.4 3.4M14.4 14.4l3.4 3.4M17.8 6.2l-3.4 3.4M9.6 14.4l-3.4 3.4" /></>);
 export const IconBackpack = base(<><path d="M7 8V7a5 5 0 0 1 10 0v1" /><path d="M5 8h14v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8Z" /><path d="M9 21v-6h6v6" /></>);
 
+/* Polish round (2026-12-04): chrome + share set, same construction.
+   Share icons are OURS — drawn letterforms/glyphs in the site style,
+   always paired with the platform's name as text. The WhatsApp share
+   button deliberately uses a chat bubble, never the WhatsApp logo. */
+export const IconHome = base(<><path d="m4 11 8-7 8 7" /><path d="M6 9.5V20h12V9.5" /><path d="M10 20v-5h4v5" /></>);
+export const IconMenu = base(<><path d="M4 7h16M4 12h16M4 17h16" /></>);
+export const IconClose = base(<><path d="m6 6 12 12M18 6 6 18" /></>);
+export const IconChevronRight = base(<path d="m9 5 7 7-7 7" />);
+export const IconChat = base(<><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v8a1.5 1.5 0 0 1-1.5 1.5H12l-4.5 4v-4H5.5A1.5 1.5 0 0 1 4 13.5v-8Z" /><path d="M8 9h8M8 12h5" /></>);
+export const IconXSocial = base(<><path d="M4 4l16 16M20 4 4 20" /></>);
+export const IconFacebook = base(<path d="M15.5 3.5h-2.8a4 4 0 0 0-4 4V10H6v3.5h2.7v7h3.6v-7h2.7l.6-3.5h-3.3V7.7c0-.4.3-.7.7-.7h2.5V3.5Z" />);
+export const IconTelegram = base(<><path d="M21 3.5 3 10.8l6.8 2.5L17.5 6l-6.3 8.6v4.9l2.8-2.7 4.5 3.2L21 3.5Z" /><path d="m9.8 13.3 7.7-7.3" /></>);
+export const IconLink = base(<><path d="M10.5 13.5a4 4 0 0 0 5.7 0l3-3a4 4 0 1 0-5.7-5.7l-1.5 1.5" /><path d="M13.5 10.5a4 4 0 0 0-5.7 0l-3 3a4 4 0 1 0 5.7 5.7l1.5-1.5" /></>);
+export const IconCheck = base(<path d="m4.5 12.5 5 5L19.5 7" />);
+
 export const IconSwap = base(<><path d="M4 7.5h13M13.5 4 17 7.5 13.5 11" /><path d="M20 16.5H7M10.5 13 7 16.5l3.5 3.5" /></>);
 /* Blend additions — same construction as public/brand/icons (24 grid, 1.8
    stroke, round caps, currentColor); these mirror the identity crew's SVG

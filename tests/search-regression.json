@@ -1,5 +1,5 @@
 {
- "description": "HowDoI search regression set (Chinedu, spec section 7). expect = slug that must appear in top 3, or null = must return no guide (honest no-result). Only one guide is published (failed-bank-transfer); every query about unpublished topics must return null today \u2014 when a guide for a topic is published, flip its rows to that slug. state is passed to the state filter when present.",
+ "description": "HowDoI search regression set (Chinedu, spec section 7). expect = slug that must appear in top 3, or null = must return no guide (honest no-result). Only one guide is published (failed-bank-transfer); every query about unpublished topics must return null today — when a guide for a topic is published, flip its rows to that slug. state is passed to the state filter when present.",
  "queries": [
   {
    "cat": "formal",
@@ -354,6 +354,141 @@
    "cat": "ux-pass",
    "expect": null,
    "q": "TaxPro Max login"
+  },
+  {
+   "cat": "typo-polish",
+   "expect": "failed-bank-transfer",
+   "q": "faled transfer"
+  },
+  {
+   "cat": "typo-polish",
+   "expect": "failed-bank-transfer",
+   "q": "trasnfer fail for bank"
+  },
+  {
+   "cat": "typo-polish",
+   "expect": "failed-bank-transfer",
+   "q": "bank debitd me transfer faild"
+  },
+  {
+   "cat": "typo-polish",
+   "expect": "failed-bank-transfer",
+   "q": "reversa of failed transfer"
+  },
+  {
+   "cat": "pidgin-polish",
+   "expect": "failed-bank-transfer",
+   "q": "money no land for the person"
+  },
+  {
+   "cat": "pidgin-polish",
+   "expect": "failed-bank-transfer",
+   "q": "dem debit me but money no land"
+  },
+  {
+   "cat": "pidgin-polish",
+   "expect": "failed-bank-transfer",
+   "q": "i don send money e no reach"
+  },
+  {
+   "cat": "pidgin-polish",
+   "expect": "failed-bank-transfer",
+   "q": "send money no reach person"
+  },
+  {
+   "cat": "pidgin-polish",
+   "expect": "failed-bank-transfer",
+   "q": "money wey i send no reach"
+  },
+  {
+   "cat": "pidgin-polish",
+   "expect": "failed-bank-transfer",
+   "q": "my transfer dey hang since yesterday"
+  },
+  {
+   "cat": "pidgin-polish",
+   "expect": "failed-bank-transfer",
+   "q": "bank remove my money transfer no show"
+  },
+  {
+   "cat": "pidgin-polish",
+   "expect": "failed-bank-transfer",
+   "q": "alert no enter since morning"
+  },
+  {
+   "cat": "nigerian-english-polish",
+   "expect": "failed-bank-transfer",
+   "q": "the transfer has been hanging since yesterday"
+  },
+  {
+   "cat": "nigerian-english-polish",
+   "expect": "failed-bank-transfer",
+   "q": "beneficiary has not been credited"
+  },
+  {
+   "cat": "formal-polish",
+   "expect": "failed-bank-transfer",
+   "q": "interbank transfer debited but beneficiary not credited"
+  },
+  {
+   "cat": "honest-null-polish",
+   "expect": null,
+   "q": "how do i check my bvn number"
+  },
+  {
+   "cat": "honest-null-polish",
+   "expect": null,
+   "q": "open a tier 1 bank account"
+  },
+  {
+   "cat": "honest-null-polish",
+   "expect": null,
+   "q": "atm card swallowed by the machine"
+  },
+  {
+   "cat": "honest-null-polish",
+   "expect": null,
+   "q": "my landlord seized my property"
+  },
+  {
+   "cat": "honest-null-polish",
+   "expect": null,
+   "q": "how to buy treasury bills"
+  },
+  {
+   "cat": "honest-null-polish",
+   "expect": null,
+   "q": "dividend warrant not paid"
+  },
+  {
+   "cat": "honest-null-polish",
+   "expect": null,
+   "q": "gtbank complaint email address"
+  },
+  {
+   "cat": "honest-null-polish",
+   "expect": null,
+   "q": "pos agent near me"
+  },
+  {
+   "cat": "honest-null-polish",
+   "expect": null,
+   "q": "how to register for jamb exam"
+  },
+  {
+   "cat": "honest-null-polish",
+   "expect": null,
+   "q": "check if this link is a scam"
+  },
+  {
+   "cat": "honest-null-polish",
+   "expect": null,
+   "q": "mtn data subscription code"
+  },
+  {
+   "cat": "honest-null-polish",
+   "expect": null,
+   "q": "how much is dollar to naira today"
   }
  ]
 }

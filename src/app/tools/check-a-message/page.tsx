@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { ShareRow } from "@/components/share";
 import { CheckMessageTool } from "@/components/tools-client";
 export const metadata: Metadata = { title: "Check a suspicious message", robots: { index: false } };
 export default function CheckAMessagePage() {
   return (
     <div className="reading">
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Free tools", href: "/tools" }, { label: "Check a suspicious message" }]} />
       <h1 className="font-serif text-3xl font-bold">Check a suspicious message</h1>
       <p className="mt-2">Paste an SMS, WhatsApp message or email that is worrying you. We look for the red flags scammers commonly use — threats, rushing, requests for codes, fake grants — and explain each one in plain words. This checker can find warning signs; it can never declare a message safe.</p>
       <div className="mt-6"><CheckMessageTool /></div>
@@ -17,6 +20,7 @@ export default function CheckAMessagePage() {
           <li>Can you confirm it through a channel you open yourself — your bank app, a branch, the institution&rsquo;s real website? If not, do nothing.</li>
         </ol>
       </details>
+      <ShareRow title="Check a suspicious message" path="/tools/check-a-message" />
     </div>
   );
 }

@@ -16,7 +16,22 @@
 }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
-body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.65; }
+/* Type system (polish round, 2026-12-04 — Dare):
+   - Body: Libre Franklin 17px/1.65 (≈66ch at the .reading measure).
+   - Display: Newsreader with optical sizing — big sizes set tight,
+     small serif labels stay open. Serif is for titles/lede only.
+   - Labels/UI chrome: Franklin 500/600, never serif, never mono.
+   - Mono (Courier Prime) is reserved for data: domains, codes,
+     references, folios and aligned figures (tabular via font-variant). */
+body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.65; text-rendering: optimizeLegibility; }
+.font-serif { font-optical-sizing: auto; letter-spacing: -0.011em; }
+h1.font-serif, h2.font-serif { line-height: 1.12; text-wrap: balance; }
+h3.font-serif { line-height: 1.25; }
+.font-mono { font-variant-numeric: tabular-nums; }
+td, .tabular { font-variant-numeric: tabular-nums; }
+/* One spacing rhythm: sections breathe in 2rem steps; cards share a
+   single padding step (1.25rem via Tailwind p-5) and hairline borders. */
+main > div > section + section, main > article > section + section { margin-top: 2.5rem; }
 :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; border-radius: 2px; }
 /* Audit 2026-12-03: --color-focus (#0b5fff) on the pine header is only 2.36:1 — below the 3:1
    focus-indicator minimum (WCAG 2.4.11 / 1.4.11). On pine surfaces use mint (9.63:1 on pine). */
