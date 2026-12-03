@@ -29,6 +29,12 @@ export const SECTIONS: Section[] = [
   { slug: "consumer-telecom", title: "Consumer & telecom", subSections: [
     { slug: "network-problems", title: "Network problems & escalation", description: "Complain to your network first, then escalate to the NCC." },
     { slug: "consumer-rights", title: "Consumer rights & refunds", description: "Refunds, defective products and FCCPC complaints." },
+    { slug: "codes-shortcodes", title: "Codes & shortcodes", description: "The NCC harmonised codes that work on every network, plus per-network and per-bank codes in the codes directory (/codes)." },
+  ] },
+  { slug: "security-devices", title: "Security & devices", subSections: [
+    { slug: "sim-security", title: "SIM security", description: "Default SIM PINs, setting SIM lock, PUK recovery and SIM-swap protection." },
+    { slug: "device-authenticity", title: "Is this phone genuine?", description: "IMEI match checks and the NCC Approved Handsets (Type Approval) register." },
+    { slug: "emergency-numbers", title: "Emergency & official numbers", description: "112 nationwide, FRSC 122, and state emergency lines verified state by state — never copied from Lagos." },
   ] },
   { slug: "business", title: "Work & business", subSections: [
     { slug: "registration", title: "Registering a business", description: "Business name and company registration with CAC." },
@@ -55,6 +61,13 @@ export const SECTIONS: Section[] = [
   { slug: "voting-and-civic", title: "Voting & civic", subSections: [
     { slug: "voter-registration", title: "Voter registration & PVC", description: "Register, check your status and collect your PVC (INEC)." },
   ] },
+  { slug: "visiting-nigeria", title: "New to Nigeria", subSections: [
+    { slug: "visa-and-arrival", title: "Visa, entry & airports", description: "Visa classes and entry basics from NIS, and what to expect at a Nigerian international airport (FAAN)." },
+    { slug: "money-and-phones", title: "Money & getting connected", description: "Naira, cards and licensed currency exchange (CBN), and getting a Nigerian SIM as a visitor (NCC)." },
+    { slug: "getting-around", title: "Getting around", description: "City-by-city transport, starting with Lagos (LAMATA) — other cities are added only when an official source supports them." },
+    { slug: "business-as-a-visitor", title: "Doing business as a foreigner", description: "CAC incorporation plus NIPC registration for companies with foreign participation." },
+    { slug: "words-and-safety", title: "Words, safety & who to call", description: "Everyday Nigerian words explained, staying safe, and the official desk for common problems." },
+  ] },
 ];
 
 export const CATEGORY_TO_SECTION: Record<string, string> = {
@@ -63,6 +76,7 @@ export const CATEGORY_TO_SECTION: Record<string, string> = {
   "business": "business", "utilities": "utilities",
   "education-exams": "education-exams", "health": "health", "work-pensions": "work-pensions",
   "driving-and-vehicles": "driving-and-vehicles", "voting-and-civic": "voting-and-civic",
+  "visiting-nigeria": "visiting-nigeria",
 };
 
 /** Fallback primary sub-section for guides that do not (yet) carry a
@@ -80,6 +94,13 @@ export const GUIDE_SUBSECTION: Record<string, string> = {
   "get-a-birth-certificate": "records-certificates",
   "police-character-certificate": "records-certificates",
   "telecom-complaint-escalation": "network-problems",
+  "network-codes-that-work-everywhere": "codes-shortcodes",
+  "default-sim-pins-change-yours-now": "sim-security",
+  "set-up-sim-lock": "sim-security",
+  "puk-and-blocked-sim-recovery": "sim-security",
+  "check-if-a-phone-is-genuine": "device-authenticity",
+  "sim-swap-fraud-protect-yourself": "sim-security",
+  "emergency-numbers-in-nigeria": "emergency-numbers",
   "electricity-estimated-billing-complaint": "billing-meters",
   "electricity-billing-complaint-preview": "billing-meters",
   "drivers-licence-new-and-renewal": "drivers-licence",
@@ -90,6 +111,13 @@ export const GUIDE_SUBSECTION: Record<string, string> = {
   "nysc-mobilisation-registration-basics": "nysc",
   "health-insurance-nhia-enrolment": "health-insurance",
   "open-a-pension-rsa": "pensions",
+  "nigeria-visa-and-entry-basics": "visa-and-arrival",
+  "arriving-at-a-nigerian-international-airport": "visa-and-arrival",
+  "getting-a-nigerian-sim-as-a-visitor": "money-and-phones",
+  "money-in-nigeria-for-visitors": "money-and-phones",
+  "getting-around-nigerian-cities": "getting-around",
+  "doing-business-in-nigeria-as-a-foreigner": "business-as-a-visitor",
+  "staying-safe-and-who-to-call-in-nigeria": "words-and-safety",
 };
 
 export const TEMPLATE_SUBSECTION: Record<string, string> = {
@@ -175,6 +203,10 @@ export const SOURCE_SUBSECTION: Record<string, string> = {
   "NG-CBN-10": "accounts-bvn", "NG-CBN-11": "accounts-bvn", "NG-CBN-12": "accounts-bvn", "NG-NIBSS-04": "accounts-bvn",
   "NG-FCCPC-01": "consumer-rights", "NG-FCCPC-02": "loans-credit", "NG-FCCPC-03": "loans-credit",
   "NG-NCC-01": "network-problems", "NG-NCC-02": "network-problems",
+  "NG-NCC-04": "codes-shortcodes", "NG-NCC-05": "device-authenticity", "NG-NCC-06": "emergency-numbers",
+  "NG-MTN-01": "sim-security", "NG-SAMSUNG-01": "sim-security", "NG-APPLE-01": "sim-security",
+  "NG-FRSC-02": "emergency-numbers", "NG-LAGOS-01": "emergency-numbers",
+  "NG-GTB-01": "accounts-bvn", "NG-FBN-01": "accounts-bvn", "NG-UBA-01": "accounts-bvn",
   "NG-NIMC-01": "nin", "NG-NIMC-02": "nin", "NG-NIMC-03": "nin", "NG-NIMC-04": "nin",
   "NG-NIS-01": "passport", "NG-NIS-02": "passport",
   "NG-CAC-01": "registration", "NG-CAC-02": "registration", "NG-CAC-03": "registration",
@@ -191,6 +223,8 @@ export const SOURCE_SUBSECTION: Record<string, string> = {
   "NG-NECO-01": "exams-registration", "NG-NECO-02": "exams-registration",
   "NG-NYSC-01": "nysc", "NG-NYSC-02": "nysc", "NG-NYSC-03": "nysc",
   "NG-NHIA-01": "health-insurance", "NG-PENCOM-01": "pensions", "NG-PENCOM-02": "pensions",
+  "NG-NIS-03": "visa-and-arrival", "NG-FAAN-01": "visa-and-arrival", "NG-NCC-03": "money-and-phones",
+  "NG-CBN-13": "money-and-phones", "NG-NIPC-01": "business-as-a-visitor", "NG-LAMATA-01": "getting-around",
 };
 const SOURCE_PREFIX_FALLBACK: [string, string][] = [
   ["NG-CBN", "charges-complaints"], ["NG-NIBSS", "accounts-bvn"], ["NG-FCCPC", "consumer-rights"],
@@ -199,6 +233,8 @@ const SOURCE_PREFIX_FALLBACK: [string, string][] = [
   ["NG-NERC", "billing-meters"], ["NG-FRSC", "drivers-licence"], ["NG-INEC", "voter-registration"],
   ["NG-NPC", "records-certificates"], ["NG-NPF", "records-certificates"], ["NG-JAMB", "exams-registration"],
   ["NG-NECO", "exams-registration"], ["NG-NYSC", "nysc"], ["NG-NHIA", "health-insurance"], ["NG-PENCOM", "pensions"],
+  ["NG-MTN", "sim-security"], ["NG-SAMSUNG", "sim-security"], ["NG-APPLE", "sim-security"],
+  ["NG-LAGOS", "emergency-numbers"], ["NG-GTB", "accounts-bvn"], ["NG-FBN", "accounts-bvn"], ["NG-UBA", "accounts-bvn"],
 ];
 export function sourceSubSectionCode(code: string): string | null {
   if (SOURCE_SUBSECTION[code]) return SOURCE_SUBSECTION[code];
