@@ -93,5 +93,12 @@ export default function Home() {
     <VerifiedSourcesStrip />
     <section className="mt-8 rounded-md bg-mint-soft p-5 reading"><h2 className="font-serif text-xl font-bold">How to trust a guide here</h2>
       <p className="mt-1">Every guide shows its sources, when they were last checked, and what is <strong>not confirmed</strong> — we would rather say that than invent a fee or a deadline. <Link className="underline font-semibold" href="/methodology">Read our methodology</Link>.</p></section>
+
+    {/* Support card (owner instruction 2026-12-03): below all main content,
+        one tasteful card — never blocking a guide, never mid-task. */}
+    <section aria-labelledby="support-h" className="mt-8 rounded-md border border-line bg-white p-5 reading">
+      <h2 id="support-h" className="font-serif text-xl font-bold">HowDoI is free — and stays free</h2>
+      <p className="mt-1 text-ink-soft">No sign-up, no paywall, no agent fees. If a guide helped you and you would like to say thank you, you can support the work — entirely optional, and it never unlocks anything.</p>
+      <p className="mt-3"><Link className="touch inline-flex items-center gap-2 font-semibold text-pine underline" href="/support">Support HowDoI <IconArrow className="h-4 w-4" /></Link></p></section>
   </div>);
 }

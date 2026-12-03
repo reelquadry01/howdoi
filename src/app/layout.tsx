@@ -58,7 +58,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <nav aria-label="Trust and policy"><p className="font-semibold">How we work</p><ul className="mt-2 space-y-1">
           <li><Link className="touch inline-flex items-center underline" href="/methodology">Methodology &amp; sources</Link></li>
           <li><Link className="touch inline-flex items-center underline" href="/corrections">Corrections</Link></li>
-          <li><Link className="touch inline-flex items-center underline" href="/about">About HowDoI</Link></li></ul></nav>
+          <li><Link className="touch inline-flex items-center underline" href="/about">About HowDoI</Link></li>
+          <li><Link className="touch inline-flex items-center underline" href="/support">Support HowDoI</Link></li></ul></nav>
         <nav aria-label="Legal and access"><p className="font-semibold">Your rights</p><ul className="mt-2 space-y-1">
           <li><Link className="touch inline-flex items-center underline" href="/privacy">Privacy</Link></li>
           <li><Link className="touch inline-flex items-center underline" href="/terms">Terms</Link></li>
