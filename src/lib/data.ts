@@ -265,3 +265,94 @@ export const publishedGuides = () => GUIDES.filter((g) => g.status === "publishe
 export const guideBySlug = (slug: string) => GUIDES.find((g) => g.slug === slug);
 export const sourceByCode = (code: string) => SOURCES.find((s) => s.registryCode === code);
 export const STATES = ["Nationwide (federal)", "Lagos", "Abuja FCT", "Kano", "Rivers", "Oyo", "Enugu", "Kaduna", "Anambra", "Delta", "Edo", "Borno", "Kwara", "Osun", "Ondo", "Imo", "Abia", "Plateau", "Benue", "Niger", "Ogun", "Ekiti", "Cross River", "Akwa Ibom", "Bayelsa", "Ebonyi", "Gombe", "Jigawa", "Katsina", "Kebbi", "Kogi", "Nasarawa", "Sokoto", "Taraba", "Yobe", "Zamfara", "Bauchi", "Adamawa"];
+
+// ---------------------------------------------------------------------------
+// Tool pick-lists — SINGLE SOURCE OF TRUTH for the letter tools.
+// Complaint-type (situation) options, resolution options and institution
+// suggestions live HERE, in the data layer, never hard-coded in template
+// definitions or UI components. To update a tool's pick-list, edit this
+// section (with editorial review) — every tool updates automatically.
+// Institution suggestions are pick-or-type: the visitor can always type an
+// institution that is not listed, so a missing name never blocks a letter.
+export interface ToolPickList { situations: { value: string; label: string }[]; resolutions: { value: string; label: string }[]; }
+export const TOOL_PICK_LISTS: Record<string, ToolPickList> = {
+  "failed-transfer-letter": {
+    situations: [
+      { value: "not-received", label: "Debited, but the person never received it" },
+      { value: "pending", label: "Debited and still showing pending" },
+      { value: "reversed-part", label: "Part was reversed, part is still missing" },
+    ],
+    resolutions: [
+    { value: "reverse", label: "Reverse the money back to my account" },
+    { value: "complete", label: "Complete the transfer to the beneficiary" },
+    { value: "explain", label: "Investigate and explain what happened, with a tracking reference" },
+  ],
+  },
+  "electricity-billing-letter": {
+    situations: [
+      { value: "estimated", label: "It is an estimated bill, far above my normal use" },
+      { value: "no-supply", label: "I was billed for a period with little or no supply" },
+      { value: "wrong-meter", label: "The reading / meter details on the bill are wrong" },
+    ],
+    resolutions: [
+    { value: "recalculate", label: "Recalculate the bill from my actual usage / meter reading" },
+    { value: "adjust", label: "Adjust my account and remove the incorrect charge" },
+    { value: "explain", label: "Explain in writing how this bill was calculated" },
+  ],
+  },
+  "telecom-complaint-letter": {
+    situations: [
+      { value: "data", label: "Data or airtime is finishing far too fast / being deducted" },
+      { value: "billing", label: "I was charged for a service I did not subscribe to" },
+      { value: "service", label: "Poor or no service for days" },
+      { value: "sim", label: "SIM / line problem the provider has not fixed" },
+    ],
+    resolutions: [
+    { value: "refund", label: "Refund the charges taken from my line" },
+    { value: "fix", label: "Fix the problem and confirm when it is fixed" },
+    { value: "explain", label: "Explain the charges / usage in writing" },
+  ],
+  },
+  "unauthorised-debit-letter": {
+    situations: [
+      { value: "unknown", label: "I do not recognise this debit at all" },
+      { value: "duplicate", label: "I was charged twice for one transaction" },
+      { value: "cancelled", label: "A subscription/payment I cancelled still debited me" },
+    ],
+    resolutions: [
+    { value: "reverse", label: "Investigate and reverse the debit if it was not authorised" },
+    { value: "explain", label: "Investigate and tell me in writing who took the money and why" },
+  ],
+  },
+  "consumer-refund-letter": {
+    situations: [
+      { value: "defective", label: "The item is defective / stopped working" },
+      { value: "not-delivered", label: "I paid but the item/service was never delivered" },
+      { value: "different", label: "What I received is different from what was advertised" },
+    ],
+    resolutions: [
+    { value: "refund", label: "Refund the full amount I paid" },
+    { value: "replace", label: "Replace the item with a working one" },
+    { value: "repair", label: "Repair the item properly at no cost to me" },
+  ],
+  },
+  "general-request-letter": {
+    situations: [
+      { value: "request", label: "I am requesting a service, document or action" },
+      { value: "complaint", label: "I am making a complaint" },
+      { value: "followup", label: "I am following up on an earlier application or complaint" },
+    ],
+    resolutions: [
+    { value: "act", label: "Attend to my request and tell me the next step" },
+    { value: "respond", label: "Give me a written response I can rely on" },
+  ],
+  },
+};
+export const INSTITUTION_GROUPS: Record<string, string[]> = {
+  banks: ["Access Bank", "Ecobank Nigeria", "Fidelity Bank", "First Bank of Nigeria", "First City Monument Bank (FCMB)", "Globus Bank", "Guaranty Trust Bank (GTBank)", "Jaiz Bank", "Keystone Bank", "Kuda Bank", "Moniepoint MFB", "OPay", "PalmPay", "Polaris Bank", "Providus Bank", "Stanbic IBTC Bank", "Standard Chartered Bank Nigeria", "Sterling Bank", "Titan Trust Bank", "Union Bank of Nigeria", "United Bank for Africa (UBA)", "Unity Bank", "Wema Bank", "Zenith Bank"],
+  discos: ["Abuja Electricity Distribution Company (AEDC)", "Benin Electricity Distribution Company (BEDC)", "Eko Electricity Distribution Company (EKEDP)", "Enugu Electricity Distribution Company (EEDC)", "Ibadan Electricity Distribution Company (IBEDC)", "Ikeja Electric (IE)", "Jos Electricity Distribution Company (JEDC)", "Kaduna Electric", "Kano Electricity Distribution Company (KEDCO)", "Port Harcourt Electricity Distribution Company (PHED)", "Yola Electricity Distribution Company (YEDC)"],
+  telcos: ["MTN Nigeria", "Airtel Nigeria", "Glo (Globacom)", "9mobile"],
+  // Offices a visitor may write a general letter to — derived from the source
+  // registry itself, so a new registry publisher appears here automatically.
+  offices: [...new Set(SOURCES.map((s) => s.publisher))],
+};

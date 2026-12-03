@@ -2,10 +2,11 @@ import Link from "next/link"; import type { Metadata } from "next";
 export const metadata: Metadata = { title: "Free tools" };
 const TOOLS = [
   { slug: "failed-transfer-letter", title: "Failed bank transfer complaint letter", desc: "Create a letter on your device and send it through your bank's own channel.", live: true },
-  { slug: "unauthorised-debit-letter", title: "Unauthorised debit notification", desc: "Planned — use your bank's urgent official channel today; do not wait for this tool.", live: false },
-  { slug: "telecom-complaint-letter", title: "Telecommunications complaint letter", desc: "Planned — see the NCC sources in the official links directory.", live: false },
-  { slug: "consumer-refund-letter", title: "Consumer refund request letter", desc: "Planned — see the FCCPC sources in the official links directory.", live: false },
-  { slug: "general-request-letter", title: "General request letter", desc: "Planned.", live: false },
+  { slug: "electricity-billing-letter", title: "Electricity billing dispute letter", desc: "Draft template — dispute an estimated or wrong bill with your DisCo, on your device.", live: true },
+  { slug: "telecom-complaint-letter", title: "Telecommunications complaint letter", desc: "Draft template — data deductions, unwanted subscriptions, poor service; provider first, NCC escalation paragraph when you already complained.", live: true },
+  { slug: "unauthorised-debit-letter", title: "Unauthorised debit notification", desc: "Draft template — also call or visit your bank's official channel immediately; do not rely on a letter alone.", live: true },
+  { slug: "consumer-refund-letter", title: "Consumer refund request letter", desc: "Draft template — defective, undelivered or misdescribed purchases.", live: true },
+  { slug: "general-request-letter", title: "General request letter", desc: "Draft template — a plain formal letter to any office or organisation.", live: true },
 ];
 export default function ToolsPage() { return (<div className="reading"><h1 className="font-serif text-3xl font-bold">Free tools</h1>
 <p className="mt-2 text-ink-soft">Tools run on your device. HowDoI never submits anything to a bank or agency for you.</p>
