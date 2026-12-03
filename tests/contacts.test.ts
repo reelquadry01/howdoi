@@ -123,9 +123,28 @@ describe("complaint contacts registry", () => {
     }
   });
 
-  it("no entry claims genuine_verified in this pass (Sule corroboration pending)", () => {
+  it("genuine_verified only where Sule's corroboration pass recorded a second official source (2026-12-03)", () => {
+    let verified = 0;
     for (const c of COMPLAINT_CONTACTS) {
-      expect(getContactVerification(c).verdict, c.id).not.toBe("genuine_verified");
+      const v = getContactVerification(c);
+      if (v.verdict === "genuine_verified") {
+        verified += 1;
+        // The guard's conditions, asserted on the raw data too: a recorded
+        // corroborating official source and no email-domain mismatch.
+        expect(c.corroboratingSource, c.id).toBeTruthy();
+        expect(c.corroboratingSource!.url, c.id).toMatch(/^https?:\/\//);
+        expect(v.domainMismatch, c.id).toBe(false);
+        expect(c.emails.length, `${c.id} verified with no email`).toBeGreaterThan(0);
+      }
     }
+    // Sule pass 2026-12-03: 46 of 65 entries corroborated; the rest stay
+    // honestly unverified (single-source, partial, or no-email gaps).
+    expect(verified).toBe(46);
+    expect(COMPLAINT_CONTACTS.length).toBe(65);
+    for (const id of ["nrs", "cac", "nis", "nimc"]) {
+      expect(contactById(id), id).toBeTruthy();
+    }
+    expect(getContactVerification(contactById("nimc")!).verdict).toBe("unverified");
+    expect(getContactVerification(contactById("first-bank")!).verdict).toBe("unverified");
   });
 });
