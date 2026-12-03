@@ -294,3 +294,24 @@ No link redirected anywhere: **all 12 returned 0 redirects**, and no final domai
 5. **Not fetched (checker rate limit, HTTP 429 from the fetch service — NOT a finding about these sites):** NG-SAMSUNG-01 (samsung.com/uk support — pass 3 must also confirm UK-region guidance fits Nigerian-sold devices), NG-APPLE-01 (support.apple.com en-euro variant), NG-FRSC-02 (frsc.gov.ng/contact-us — the FRSC homepage WAS fetched and is genuine, so the domain is not in doubt; this page itself is unchecked), NG-FBN-01 (firstbankgroup.com USSD page — note the registered URL contains a double slash, `ng//personal/...`; Efe to confirm the canonical URL). All four stay unverified and are queued for pass 3.
 
 **Data changes in this pass:** `src/lib/data.ts` — 45 sources gained `linkVerdict: "genuine_verified"`, `lastCheckedAt: "2026-12-03"` and a recorded `corroboratingSource`; NG-CBN-02, NG-CSCS-01, NG-CBN-13, NG-NPF-01 and NG-NHIA-01 carry explicit `linkVerdict: "unverified"` with the reason written into each registry caveat; the four unfetched entries carry the rate-limit note in their caveats. `tests/verification.test.ts` and `tests/tools.test.ts` updated to pin the pass-2 verified set (the guard invariant — genuine_verified requires corroboration — is unchanged and green). Full suite: 184/184 tests pass; production build passes.
+
+# Registry fixes — 2026-12-04 (Efe research + Sule verification)
+
+Pass 2's two flagged sources are now fixed, and two held sources were re-checked. Registry total: **71 of 77 sources genuine_verified** (was 68).
+
+## Fixed
+| Code | What changed | Verdict |
+|---|---|---|
+| NG-CSCS-01 | URL re-pointed from `staging.cscs.ng` to the production `https://www.cscs.ng/2016/07/cscs-achieves-98-4-full-dematerialization-success-rate/` — same article, same slug, fetched live; content identical (published 2016-07-19). Corroborated by CSCS's own About page (cscs.ng), which states CSCS facilitated the full dematerialization of share certificates. | **genuine_verified** |
+| NG-CBN-13 | The registered filename was missing the ` B` suffix. Live URL is `https://www.cbn.gov.ng/Out/2025/CCD/CBN%20Press%20Release%20BDCs%20081225%20B.pdf`, fetched live; content matches the claim exactly (82 BDCs, licences effective 27 Nov 2025, "only Bureaux De Change listed on the Bank's website are authorised", signed Hakama Sidi Ali, 8 Dec 2025). Corroborated by CBN's own Reforms page summarising the same release. | **genuine_verified** |
+| NG-NHIA-01 | Independent official corroboration found: the Federal Ministry of Information and National Orientation (fmino.gov.ng) reports the President signing the NHIA Bill into law, repealing the NHIS Act and establishing the National Health Insurance Authority. | **genuine_verified** |
+
+## Re-checked, still held
+| Code | Outcome |
+|---|---|
+| NG-NPF-01 (possap.gov.ng) | **Still unverified.** No link from the Nigeria Police Force's own police.gov.ng naming possap.gov.ng was found — only third-party coverage — and police.gov.ng itself was unreachable from the checker on 2026-12-04. The corroboration is still not on record. |
+
+## Still unverified (6 of 77)
+NG-CBN-02 (complaints portal, 403 — needs Nigerian-IP/real-browser check), NG-NPF-01 (above), NG-SAMSUNG-01, NG-APPLE-01, NG-FRSC-02, NG-FBN-01 (four unfetched in pass 2 on the checker rate limit; pass 3).
+
+**Data changes in this fix:** `src/lib/data.ts` — the three entries above gained `linkVerdict: "genuine_verified"`, `lastCheckedAt: "2026-12-04"` and a recorded `corroboratingSource`; NG-NPF-01's caveat records the re-check and its `lastCheckedAt` moved to 2026-12-04 (verdict unchanged). `tests/verification.test.ts` updated to pin the new verified set and to accept the 2026-12-04 check date for the fixed entries.

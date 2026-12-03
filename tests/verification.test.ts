@@ -20,6 +20,9 @@ const SULE_GENUINE = [
   "NG-NECO-01", "NG-NECO-02", "NG-NCC-03", "NG-NCC-04", "NG-NCC-05",
   "NG-NCC-06", "NG-MTN-01", "NG-LAGOS-01", "NG-GTB-01", "NG-UBA-01",
   "NG-NIS-03", "NG-FAAN-01", "NG-NIPC-01", "NG-LAMATA-01", "NG-NDPA-01",
+  // Registry fixes, 2026-12-04 (CSCS staging -> production URL, CBN BDC release
+  // re-pointed to the live filename, NHIA corroborated via FMINO)
+  "NG-CSCS-01", "NG-CBN-13", "NG-NHIA-01",
 ];
 
 describe("visitor-facing link verification", () => {
@@ -30,7 +33,8 @@ describe("visitor-facing link verification", () => {
       const v = getLinkVerification(sourceByCode(code)!);
       expect(v.verdict).toBe("genuine_verified");
       expect(v.corroboratingSource).not.toBeNull();
-      expect(v.lastChecked).toBe("2026-12-03");
+      // Passes 1–2 ran 2026-12-03; the 2026-12-04 registry fixes carry that date.
+      expect(["2026-12-03", "2026-12-04"]).toContain(v.lastChecked);
     }
   });
 
