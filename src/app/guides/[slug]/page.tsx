@@ -1,13 +1,15 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { guideBySlug, sourceByCode, GUIDES } from "@/lib/data";
+import { guideBySlug, sourceByCode, GUIDES, CATEGORIES } from "@/lib/data";
 import { SourcePanel, StatusLabel, Warning } from "@/components/ui";
+import { ConfirmYourselfBox, VerificationBadge, VerificationNote } from "@/components/verification";
 import { Checklist, Feedback, SaveGuideButton } from "@/components/client";
 export function generateStaticParams() { return GUIDES.map((g) => ({ slug: g.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params; const g = guideBySlug(slug); if (!g) return {};
-  return { title: g.title, description: g.summary.slice(0, 155), alternates: { canonical: `/guides/${g.slug}` }, robots: g.status === "published-test" ? undefined : { index: false } };
+  return { title: g.title, description: g.summary.slice(0, 155), alternates: { canonical: `/guides/${g.slug}` }, robots: g.status === "published-test" ? undefined : { index: false },
+    openGraph: g.status === "published-test" ? { title: g.title, description: g.summary.slice(0, 200), type: "article", url: `/guides/${g.slug}`, siteName: "HowDoI", locale: "en_NG" } : undefined };
 }
 export default async function GuidePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params; const g = guideBySlug(slug); if (!g) notFound();
@@ -16,7 +18,22 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   if (g.status !== "published-test") return (<div className="reading"><p><StatusLabel status={g.status} /></p>
     <h1 className="mt-3 font-serif text-3xl font-bold">{g.title}</h1><p className="mt-3">{g.summary}</p>
     <p className="mt-4">This guide is not published yet, so there are no steps to follow here. For the official source, use the <Link className="underline font-semibold" href="/official-links">official links directory</Link>.</p></div>);
+  const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${base}/` },
+        { "@type": "ListItem", position: 2, name: CATEGORIES.find((c) => c.slug === g.categorySlug)?.title ?? "Topics", item: `${base}/topics/${g.categorySlug}` },
+        { "@type": "ListItem", position: 3, name: g.title, item: `${base}/guides/${g.slug}` },
+      ] },
+      { "@type": "Article", headline: g.title, description: g.summary, inLanguage: "en-NG", mainEntityOfPage: `${base}/guides/${g.slug}`,
+        author: { "@type": "Organization", name: "HowDoI" }, publisher: { "@type": "Organization", name: "HowDoI" },
+        ...(g.history.length ? { dateModified: g.history[g.history.length - 1].date } : {}) },
+    ],
+  };
   return (<article className="reading">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     <p className="flex flex-wrap gap-2"><StatusLabel status={g.status} /><StatusLabel status="needs_review" /></p>
     <h1 className="mt-3 font-serif text-4xl font-bold leading-tight">{g.title}</h1>
     <p className="mt-3 text-lg">{g.summary}</p>
@@ -31,14 +48,15 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       <div><dt className="font-semibold">Last human review</dt><dd>{g.humanReviewedAt ?? "Not yet human-reviewed (test guide)"}</dd></div>
       <div><dt className="font-semibold">Guide version</dt><dd>Version {g.version} · <Link className="underline" href={`/guides/${g.slug}/history`}>Change history</Link></dd></div>
     </dl>
+    <ConfirmYourselfBox domain="cbn.gov.ng" authority="Central Bank of Nigeria (CBN)" />
     <section id="steps" aria-labelledby="steps-h" className="mt-10 scroll-mt-6">
       <h2 id="steps-h" className="font-serif text-2xl font-bold">Steps</h2>
       <ol className="mt-4 space-y-4">{g.steps.map((s, i) => { const claims = s.claimIds.map((id) => claimById.get(id)!).filter(Boolean); return (
         <li key={s.id} className="rounded-md border border-line bg-white p-5">
           <p><span className="font-serif text-xl font-bold" aria-hidden="true">{i + 1}. </span><span className="sr-only">Step {i + 1}: </span>{s.text}</p>
-          {claims.map((c) => (<p key={c.id} className="mt-2 text-sm text-ink-soft">Source: {c.sourceCodes.map((code) => { const src = sourceByCode(code); return src ? <a key={code} className="underline" href={src.url} target="_blank" rel="noopener noreferrer">{src.publisher} ({src.domain})</a> : code; }).reduce<React.ReactNode[]>((acc, el, idx) => idx === 0 ? [el] : [...acc, "; ", el], [])} — status: {c.evidenceStatus.replaceAll("_", " ")}</p>))}
+          {claims.map((c) => (<p key={c.id} className="mt-2 text-sm text-ink-soft">Source: {c.sourceCodes.map((code) => { const src = sourceByCode(code); return src ? <a key={code} className="underline" href={src.url} target="_blank" rel="noopener noreferrer">{src.publisher} ({src.domain})</a> : code; }).reduce<React.ReactNode[]>((acc, el, idx) => idx === 0 ? [el] : [...acc, "; ", el], [])} — status: {c.evidenceStatus.replaceAll("_", " ")}<br />{c.sourceCodes.map((code) => { const src = sourceByCode(code); return src ? <VerificationBadge key={code} source={src} /> : null; })}</p>))}
           {s.id === "generate-letter" ? <p className="no-print mt-3"><Link className="touch inline-flex items-center rounded-md border border-pine px-4 font-semibold text-pine" href="/tools/failed-transfer-letter">Open the letter generator</Link></p> : null}
-          {s.id === "open-portal" ? <p className="no-print mt-3"><a className="touch inline-flex items-center rounded-md bg-pine px-4 font-semibold text-white" href="https://complaintsportal.cbn.gov.ng/" target="_blank" rel="noopener noreferrer">Open the CBN Complaint Portal (complaintsportal.cbn.gov.ng)</a></p> : null}
+          {s.id === "open-portal" ? <><p className="no-print mt-3"><a className="touch inline-flex items-center rounded-md bg-pine px-4 font-semibold text-white" href="https://complaintsportal.cbn.gov.ng/" target="_blank" rel="noopener noreferrer">Open the CBN Complaint Portal (complaintsportal.cbn.gov.ng)</a></p>{sourceByCode("NG-CBN-02") ? <VerificationNote source={sourceByCode("NG-CBN-02")!} /> : null}</> : null}
         </li>); })}</ol></section>
     <Checklist slug={g.slug} version={g.version} steps={g.steps} />
     <section aria-labelledby="fail-h" className="mt-10"><h2 id="fail-h" className="font-serif text-2xl font-bold">If the normal path does not work</h2>

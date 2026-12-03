@@ -25,3 +25,15 @@ Status key: implemented / tested / blocked / planned. Date: 2026-12-03 (Africa/L
 - [x] Admin login (env password, httpOnly signed session cookie) — staging-only; MFA = production requirement (planned)
 - [x] Sitemap published only, robots, OG metadata, security headers
 - [ ] Postgres integration/staging, Playwright screenshots, axe run, real human editorial review of the test guide — blocked/planned, see README Known limitations
+
+## GUIDE_ANATOMY — visitor-facing link verification (added 2026-12-03, owner instruction)
+Every guide MUST render verification publicly, not only in Sule's internal report. Template = failed-transfer guide; all future guides inherit this.
+
+1. **Beside every official link** (source panel, step citations, and any portal CTA button): exact destination domain in plain text, a verification note, and date last checked.
+   - `Verified genuine` (✅) may ONLY render when the source's data verdict is `genuine_verified` AND a corroborating official source is recorded. Enforced in code: `getLinkVerification()` in `src/lib/verification.ts` downgrades `genuine_verified` without corroboration to `unverified`, and a unit test guards it (`tests/verification.test.ts`).
+   - Corroboration is shown as "Confirmed via <publisher>" with a tappable link to the corroborating official source.
+   - `unverified` links render ⚠️ **"Not yet verified — check carefully before using"** — never dressed as official. This is the current, honest state of ALL registry links, including both CBN links (still `needs_review`): Sule's report is the only thing that may flip a verdict, by writing `linkVerdict` + `lastCheckedAt` + `corroboratingSource` on the `SourceRec` in `src/lib/data.ts`.
+   - `fake_or_suspicious` renders ⛔ "Do not use this link"; `broken` renders ⚠️ "This link is broken".
+2. **"How to confirm this yourself" box** on every guide (`ConfirmYourselfBox`, `src/components/verification.tsx`): 3 short steps — (1) check the address/domain letter by letter, (2) compare with the same link on the authority's own page, (3) never enter PIN/OTP/password on a complaint page. Plain words, light Pidgin where natural, icons + text (never colour alone).
+3. **Components**: `VerificationNote` (full note, used in `SourcePanel` and beside portal CTAs), `VerificationBadge` (compact one-liner beside inline step citations), `ConfirmYourselfBox`. All server-rendered (works without JS), 44px touch targets on links, no jargon.
+4. **Data model**: `SourceRec.linkVerdict?: LinkVerdict`, `lastCheckedAt?: string | null`, `corroboratingSource?: CorroboratingSource | null` — all optional; absent = unverified / not checked / no corroboration. Verdict type: `genuine_verified | unverified | fake_or_suspicious | broken` (Sule's skill verdicts). This is separate from the editorial `verificationStatus` — retrieved/link-checked is NOT genuine-verified.

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { SourceRec } from "@/lib/data";
+import { VerificationNote } from "@/components/verification";
 export function StatusLabel({ status }: { status: string }) {
   const label: Record<string, string> = { needs_review: "Needs review — not yet human-reviewed", "published-test": "Test guide — published for checking this service", preview: "Preview only — not published", human_reviewed: "Human reviewed" };
   return <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1 text-sm font-medium"><span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-full bg-amber-warn" />{label[status] ?? status}</span>;
@@ -23,12 +24,14 @@ export function SourcePanel({ sources }: { sources: SourceRec[] }) {
           <div><dt className="inline font-medium">Last human review: </dt><dd className="inline">{s.humanReviewedAt ?? "not yet human-reviewed"}</dd></div>
         </dl>
         <p className="mt-2 text-sm text-ink-soft">Note: {s.caveat}</p>
+        <VerificationNote source={s} />
       </li>))}</ul></section>);
 }
-export function GuideCard({ slug, title, summary, badge }: { slug: string; title: string; summary: string; badge?: string }) {
+export function GuideCard({ slug, title, summary, badge, headingLevel = 3 }: { slug: string; title: string; summary: string; badge?: string; headingLevel?: 2 | 3 }) {
+  const Heading = headingLevel === 2 ? "h2" : "h3";
   return (<article className="rounded-md border border-line bg-white p-5">
     {badge ? <p className="mb-2"><StatusLabel status={badge} /></p> : null}
-    <h3 className="font-serif text-xl font-bold"><Link className="underline-offset-4 hover:underline" href={`/guides/${slug}`}>{title}</Link></h3>
+    <Heading className="font-serif text-xl font-bold"><Link className="underline-offset-4 hover:underline" href={`/guides/${slug}`}>{title}</Link></Heading>
     <p className="mt-2 text-ink-soft">{summary}</p>
     <p className="mt-3"><Link className="touch inline-flex items-center font-semibold text-pine underline" href={`/guides/${slug}`}>Open this guide</Link></p>
   </article>);
