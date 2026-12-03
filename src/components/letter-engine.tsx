@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { renderLetter, templateBySlug, type Values } from "@/lib/templates";
 import { INSTITUTION_GROUPS } from "@/lib/data";
+import { contactByInstitutionName, getContactVerification, primaryEmail } from "@/lib/contacts";
 
 /** Privacy assurance — shown on EVERY tool, before the form.
  *  Tool-scoped and literally true for these tools: generation is in-browser
@@ -34,7 +35,14 @@ export function TemplateForm({ slug }: { slug: string }) {
       setNote(r.warnings.length ? `Letter created on this device only. Warning: ${r.warnings.join(" ")}` : "Letter created on this device only. Nothing was sent anywhere.");
     } catch (err) { setLetter(""); setError(err instanceof Error ? err.message : "Could not create the letter."); }
   };
-  const mailto = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(letter)}`;
+  // Complaint-contacts registry: when the institution the visitor picked has
+  // a registry entry with an email, pre-fill it as the mailto recipient.
+  // Emails come ONLY from src/lib/contacts.ts — never hard-coded here.
+  const institutionField = template.fields.find((f) => f.listGroup);
+  const institutionContact = institutionField ? contactByInstitutionName(v[institutionField.id] ?? "") : null;
+  const institutionEmail = institutionContact ? primaryEmail(institutionContact) : null;
+  const institutionVerified = institutionContact ? getContactVerification(institutionContact).verdict === "genuine_verified" : false;
+  const mailto = `mailto:${institutionEmail ?? ""}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(letter)}`;
   return (<div>
     <PrivacyAssurance />
     <p className="mt-3 text-sm text-ink-soft">Template status: <strong>Draft</strong> — {template.reviewNote}</p>
@@ -82,6 +90,16 @@ export function TemplateForm({ slug }: { slug: string }) {
         <a className="touch inline-flex items-center rounded-md border border-line px-4 py-2 font-semibold" href={`data:text/plain;charset=utf-8,${encodeURIComponent(`Subject: ${subject}\n\n${letter}`)}`} download={`${template.slug}.txt`}>Download as text file</a>
         <a className="touch inline-flex items-center rounded-md bg-pine px-4 py-2 font-semibold text-white" href={mailto}>Open in my email app</a>
       </div>
+      {institutionContact && institutionEmail ? (
+        <p className="mt-3 rounded-md border border-pine/40 bg-mint-soft p-3 text-sm">
+          We found <strong>{institutionContact.name}</strong> in our complaint contacts directory, so “Open in my email app” will address the letter to its official complaint email: <strong>{institutionEmail}</strong> ({institutionContact.officialDomain}).{" "}
+          {institutionVerified
+            ? "This contact is verified genuine."
+            : <><strong>Not yet verified</strong> — we found it on the institution&apos;s own website, but our independent check is not finished. Check the address carefully before you send.</>}
+        </p>
+      ) : (
+        <p className="mt-3 text-sm text-ink-soft">We do not have a confirmed complaint email for the institution you entered, so no address is pre-filled — check the address on the institution&apos;s own official website before you send.</p>
+      )}
       <p className="mt-3 text-sm text-ink-soft">“Open in my email app” only opens your own email app with the letter filled in — HowDoI never sends mail for you. You choose the address and press send yourself.</p>
     </section>) : null}
   </div>);
