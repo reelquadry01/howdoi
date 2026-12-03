@@ -2,7 +2,9 @@
 
 **Date:** 2026-12-03 · **Status:** PROPOSALS ONLY. Nothing here is approved scope, in build, or promised. The owner decides; Tunde/the crew sequence only what he approves.
 **Ground rules (spec §1, non-negotiable):** free essentials, no signup wall, no invented facts/fees, verified-genuine links only, cross-sector + federal AND state coverage, Nigerian-looking, low-end phone / low-data friendly, never collect NIN/BVN/OTP/PIN/passwords or ID uploads.
-**Already built — not re-proposed here:** search (synonyms/Pidgin/misspellings), failed-transfer guide, local checklist, letter generator, admin + publication gate, source-monitor worker, official-links registry, visitor-facing verification UI (VerificationNote/Badge + "How to confirm this yourself" box, per-guide).
+**Already built — not re-proposed here:** search (synonyms/Pidgin/misspellings), failed-transfer guide, local checklist, a basic (static) letter generator, admin + publication gate, source-monitor worker, official-links registry, visitor-facing verification UI (VerificationNote/Badge + "How to confirm this yourself" box, per-guide).
+
+> **Owner-approved flagship — IN BUILD (not a proposal): Dynamic complaint-letter generator.** Approved by the owner on 2026-12-03 and being built now; it upgrades the basic static letter generator above. Design: a few fields in → a unique, situation-adapted draft out; **100% local, no AI**; conditional and escalation paragraphs that appear based on the visitor's answers (e.g. first complaint vs. already complained with a reference vs. escalating to the regulator); approved phrasing variants only (no free-generated claims, fees or deadlines); a **mailto "open in your email app"** action alongside copy/print/download. First templates: **failed transfer (upgrade of the existing one), billing dispute, telecom complaint.** Everything in §G below is follow-on ranking *after* this flagship ships — those remain proposals.
 
 ---
 
@@ -212,6 +214,22 @@ Business name vs company (decision guide), post-registration obligations, verify
 8. **No personalised medical, legal or investment determinations.** "May qualify / check with the authority" language only (spec §7); determinations create harm and liability the review bench cannot carry.
 9. **No auto-translated language editions labelled as verified.** Machine translation may exist one day as a clearly-labelled draft aid for reviewers — never as published "verified" content (spec §1).
 10. **No engagement machinery** — no streaks, push-notification nudges, infinite feeds or dark patterns. HowDoI succeeds when the visitor leaves and completes their task (spec §20 principle), not when time-on-site grows.
+
+---
+
+## G. Letter-generator follow-on templates (proposals — flagship in §header is approved/in build)
+
+Ranking logic for follow-ons: frequency of the underlying problem × how badly a badly-written letter hurts × how safely the template can be written from approved, evidenced phrasing only. All follow-ons inherit the flagship rules: local-only, no AI, no invented fees/deadlines, conditional/escalation paragraphs, never ask for PIN/OTP/full account number, mailto + copy/print/download.
+
+| Rank | Template | Pitch | Helps | Effort | Risk | Recommendation |
+|---|---|---|---|---|---|---|
+| G1 | **Consumer refund request** | Structured refund letter for goods/services not delivered or defective, with FCCPC escalation paragraph when the seller has refused | Online shoppers, anyone denied a refund | S (reuses flagship engine + conditional logic) | Low–medium — must not state refund entitlements/timelines that aren't evidenced | **Do next** — first follow-on after flagship |
+| G2 | **General request letter** | A safe all-purpose formal request (records, corrections, information) with fill-in purpose/recipient and polite-close variants | Everyone facing an office that "wants it in writing" | S | Low — generic by design; risk is only vagueness, mitigated by guidance prompts per field | **Do next** |
+| G3 | **Tenancy letters** | Rent-receipt request, repair-request, and notice/response letters, Lagos-tenancy-law-aware with jurisdiction warnings | Lagos tenants (and landlords) — pairs with D5 Lagos wave | M | Medium-high — tenancy is state law and fact-sensitive; template must flag "this is a draft, not legal advice" and needs careful Yewande/legal review | **Do next, after D5 Lagos research** — do not ship before the tenancy guide is evidenced |
+| G4 | **Workplace letters** | Salary-delay query, leave request, resignation, and reference request drafts in professional tone | Employees, especially first formal jobs / NYSC | S–M | Medium — employment facts vary by contract; templates must stay neutral and never assert entitlements (leave days, notice periods) as law | **Park** — ship G1/G2 first; revisit with demand data |
+| G5 | **School / institution letters** | Admission-deferral, transcript-request, fee-clarification letters | Students and parents (pairs with D3) | S | Low–medium | **Park** — bundle with the education wave (D3) if it proceeds |
+
+**What would change these calls:** guide-request/feedback data showing a dominant unmet letter need (re-rank by evidence); the flagship's usage showing visitors mostly want escalation paragraphs (prioritise templates with regulator-escalation paths — G1, G3); reviewer capacity — templates are quick to write but each is a new surface for invented-fact risk, so Yewande's review queue, not Temi's writing speed, sets the pace.
 
 ---
 
