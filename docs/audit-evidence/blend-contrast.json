@@ -1,0 +1,66 @@
+{
+ "generated": "2026-12-03",
+ "method": "WCAG 2.x relative luminance, computed",
+ "pairs": [
+  {
+   "pairing": "ink text on danfo (hero search button, step chips)",
+   "ratio": 8.22,
+   "requirement": "AA normal >=4.5"
+  },
+  {
+   "pairing": "danfo headings on pine (states board regions)",
+   "ratio": 6.53,
+   "requirement": "AA normal >=4.5"
+  },
+  {
+   "pairing": "danfo graphic rule on pine (no text)",
+   "ratio": 6.53,
+   "requirement": "graphic only"
+  },
+  {
+   "pairing": "mint on pine (signboard labels)",
+   "ratio": 9.63,
+   "requirement": "AA normal >=4.5"
+  },
+  {
+   "pairing": "mint-soft on pine (signboard body)",
+   "ratio": 11.04,
+   "requirement": "AA normal >=4.5"
+  },
+  {
+   "pairing": "white on pine (signboard headline)",
+   "ratio": 12.1,
+   "requirement": "AA normal >=4.5"
+  },
+  {
+   "pairing": "pine on paper (body/links)",
+   "ratio": 11.49,
+   "requirement": "AA normal >=4.5"
+  },
+  {
+   "pairing": "ink on paper",
+   "ratio": 14.47,
+   "requirement": "AA normal >=4.5"
+  },
+  {
+   "pairing": "gold diamond on mint-soft (stamp, decorative glyph + text carries meaning)",
+   "ratio": 2.58,
+   "requirement": "graphic only — stamp text is pine"
+  },
+  {
+   "pairing": "pine stamp text on mint-soft",
+   "ratio": 11.04,
+   "requirement": "AA normal >=4.5"
+  },
+  {
+   "pairing": "amber-warn text on amber-bg (the one warning)",
+   "ratio": 5.36,
+   "requirement": "AA normal >=4.5"
+  },
+  {
+   "pairing": "danfo on paper — FORBIDDEN pairing (never used for text/graphics on paper)",
+   "ratio": 1.76,
+   "requirement": "must stay unused"
+  }
+ ]
+}
