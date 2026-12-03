@@ -18,10 +18,13 @@ describe("source monitor SSRF guard", () => {
   it("allows the CBN https URL", () => { expect(assertSafeUrl("https://www.cbn.gov.ng/FinInc/FinLit/LodgeComplaint.html").hostname).toBe("www.cbn.gov.ng"); });
   it.each(["http://localhost/admin", "http://127.0.0.1/", "http://169.254.169.254/latest/meta-data/", "http://10.0.0.5/", "http://192.168.1.1/", "ftp://example.com/x", "file:///etc/passwd", "https://metadata.google.internal/"])("blocks %s", (u) => { expect(() => assertSafeUrl(u)).toThrow(); });
   it("blocks a redirect chain that lands on a private IP", () => { expect(() => validateRedirectChain(["https://example.com/", "http://172.16.0.9/"])).toThrow(); });
+  it.each(["http://[::1]/", "http://[::]/", "http://[fd00::1]/", "http://[fc00::1]/", "http://[fe80::1]/", "http://[::ffff:127.0.0.1]/", "http://[::ffff:10.0.0.1]/", "http://[::ffff:8.8.8.8]/"])("blocks private/mapped IPv6 %s", (u) => { expect(() => assertSafeUrl(u)).toThrow(); });
+  it("allows a public IPv6 host", () => { expect(assertSafeUrl("https://[2606:4700:4700::1111]/").hostname).toContain("2606"); });
   it("detects a fee change as major diff", () => { const d = diffContent("<p>Fee is 100 naira</p>", "<p>Fee is 200 naira, deadline 30 days</p>"); expect(d.changed).toBe(true); expect(d.severity).toBe("major"); });
   it("identical content is unchanged", () => { expect(diffContent("<p>Same</p>", "<p>Same</p>").changed).toBe(false); });
 });
 describe("seed integrity", () => {
-  it("registry has all spec §6.5 sources (12 rows), all needs_review", () => { expect(SOURCES).toHaveLength(12); expect(SOURCES.every((s) => s.verificationStatus === "needs_review")).toBe(true); });
+  it("registry contains all spec §6.5 sources (12 rows) plus the 2026-12-03 editorial batch, and no source claims human review without a review date", () => { const codes = SOURCES.map((s) => s.registryCode); for (const c of ["NG-CBN-01", "NG-CBN-02", "NG-FCCPC-01", "NG-NCC-01", "NG-NCC-02", "NG-NIMC-01", "NG-NIMC-02", "NG-NIMC-03", "NG-NIS-01", "NG-CAC-01", "NG-CAC-02", "NG-NDPA-01"]) expect(codes).toContain(c); expect(SOURCES.length).toBeGreaterThanOrEqual(17); expect(SOURCES.every((s) => s.verificationStatus !== "human_reviewed" || s.humanReviewedAt !== null)).toBe(true); });
+  it("draft guides are never in the published set", () => { expect(publishedGuides().every((g) => g.status === "published-test")).toBe(true); });
   it("published test guide states no fee and no duration", () => { const g = publishedGuides()[0]; expect(g.costOfficial).toBeNull(); expect(g.durationText).toBeNull(); });
 });

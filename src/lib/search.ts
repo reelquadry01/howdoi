@@ -12,6 +12,13 @@ export const SYNONYMS: Record<string, string[]> = {
   "no see money": ["failed transfer", "not received"],
   "person no see money": ["failed transfer", "not received"],
   transfar: ["transfer"], tranfer: ["transfer"], trasfer: ["transfer"], faild: ["failed"], recieve: ["receive", "received"],
+  // Draft-guide synonyms (guides stay unpublished until review passes; synonyms are ready for that day and harmless while draft)
+  pali: ["passport"], "international passport": ["passport"], pasport: ["passport"],
+  "get nin": ["nin", "enrolment"], "nin registration": ["nin", "enrolment"],
+  "biz name": ["business name", "cac"], "register business": ["business name", "cac", "registration"],
+  "network dey chop": ["telecom", "complaint", "data"], "data deduction": ["telecom", "complaint"],
+  "crazy bill": ["estimated", "billing", "electricity"], "bill too high": ["estimated", "billing"],
+  "is this broker legit": ["stockbroker", "registered", "sec"], "buy shares": ["stockbroker", "ngx"],
 };
 export function normalize(q: string): string { return q.toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim(); }
 export function expandQuery(q: string): string[] {
@@ -24,12 +31,26 @@ export function trigramSimilarity(a: string, b: string): number {
   const A = trigrams(normalize(a)), B = trigrams(normalize(b)); if (!A.size || !B.size) return 0;
   let inter = 0; A.forEach((t) => { if (B.has(t)) inter++; }); return inter / (A.size + B.size - inter);
 }
+// Distinct-problem guard (audit 2026-12-03, spec §4 journey A): these are DIFFERENT problems
+// from a failed transfer — unauthorised debit, mistaken recipient, ATM/cash faults, excess
+// charges, opening an account. The bare word "debited" must not pull them into the
+// failed-transfer guide. Suppress that guide when a distinct marker appears WITHOUT a
+// failed-transfer core marker. The guide's own failureAdvice still signposts these users
+// once they land on it deliberately.
+export const DISTINCT_PROBLEM_MARKERS = ["unauthorised", "unauthorized", "unauthorised debit", "wrong account", "wrong recipient", "wrong person account", "atm", "swallowed", "cash not dispensed", "excess charges", "excess bank charges", "bank charges refund", "open a bank account", "open an account", "opening a bank account"];
+export const FAILED_TRANSFER_CORE_MARKERS = ["failed", "faild", "hanging", "hang", "pending", "pendng", "not received", "no see", "no reach", "not arrived", "never received", "did not receive", "not reach", "reversal"];
+export function isDistinctProblem(q: string): boolean {
+  const n = normalize(q);
+  if (!DISTINCT_PROBLEM_MARKERS.some((m) => n.includes(m))) return false;
+  return !FAILED_TRANSFER_CORE_MARKERS.some((m) => n.includes(m));
+}
 export interface SearchResult { guide: Guide; score: number; reason: string; }
 export function searchGuides(rawQuery: string, opts: { category?: string; state?: string } = {}): SearchResult[] {
   const q = normalize(rawQuery); if (!q) return [];
   const terms = expandQuery(rawQuery);
   const results: SearchResult[] = [];
   for (const guide of publishedGuides()) {
+    if (guide.slug === "failed-bank-transfer" && isDistinctProblem(rawQuery)) continue;
     if (opts.category && guide.categorySlug !== opts.category) continue;
     if (opts.state && opts.state !== "Nationwide (federal)" && !guide.jurisdiction.includes("nationwide") && !guide.jurisdiction.includes(opts.state)) continue;
     let score = 0; const reasons: string[] = [];
