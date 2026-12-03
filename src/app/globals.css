@@ -18,10 +18,9 @@ header :focus-visible, .bg-pine :focus-visible { outline-color: var(--color-mint
 .skip-link:focus-visible { left: 0.5rem; top: 0.5rem; }
 .touch { min-height: 44px; min-width: 44px; }
 .reading { max-width: 44rem; }
-/* Aso-oke inspired woven band: thin alternating stripes + diamond weave, pure CSS/SVG, decorative only.
-   Colours are the spec brand (pine/mint/paper) with a restrained amber thread. No images, negligible bytes. */
-.pattern-band { height: 10px; background:
-  repeating-linear-gradient(90deg, var(--color-pine) 0 26px, var(--color-mint) 26px 32px, #c98f1b 32px 35px, var(--color-paper) 35px 41px, var(--color-pine) 41px 67px); }
-.pattern-diamonds { height: 22px; opacity: .9; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='22' viewBox='0 0 28 22'%3E%3Cpath d='M14 2 L26 11 L14 20 L2 11 Z' fill='none' stroke='%23103d32' stroke-width='1.6'/%3E%3Ccircle cx='14' cy='11' r='2.2' fill='%23c98f1b'/%3E%3C/svg%3E"); background-repeat: repeat-x; background-position: center; }
+/* Clean pine rule — interim treatment per ADR-011 (2026-12-03): the aso-oke pattern bands were
+   removed on the owner's rejection ("seems boring"). Flat pine line only — no textile pattern —
+   until the owner approves a replacement design direction. */
+.pine-rule { height: 4px; background: var(--color-pine); }
 .hero-wash { background: linear-gradient(180deg, var(--color-mint-soft), var(--color-paper) 78%); }
 @media print { header, footer, .no-print { display: none !important; } body { background: #fff; font-size: 12pt; } a { color: #000; text-decoration: none; } }

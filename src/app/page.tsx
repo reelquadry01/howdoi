@@ -23,7 +23,7 @@ export default function Home() {
             <li key={q}><a className="touch inline-flex items-center rounded-full border border-pine bg-white px-4 py-2 text-[0.95rem] font-medium text-pine hover:bg-mint-soft" href={`/search?q=${encodeURIComponent(q)}`}>{label}</a></li>))}
         </ul>
       </div>
-      <div className="pattern-diamonds mt-7" aria-hidden="true" />
+      <div className="pine-rule mt-7" aria-hidden="true" />
     </section>
     <section aria-labelledby="popular-h" className="mt-12">
       <h2 id="popular-h" className="font-serif text-2xl font-bold">Editorial picks</h2>

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (<html lang="en"><body className="flex min-h-screen flex-col">
     <a href="#main" className="skip-link">Skip to main content</a>
-    <div className="pattern-band" aria-hidden="true" />
+    <div className="pine-rule" aria-hidden="true" />
     <header className="border-b border-line bg-pine text-white">
       <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
         <Link href="/" className="touch inline-flex items-center font-serif text-2xl font-bold" aria-label="HowDoI home">HowDoI</Link>
@@ -32,7 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </form>
       </div></header>
     <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">{children}</main>
-    <div className="pattern-diamonds" aria-hidden="true" />
+    <div className="pine-rule" aria-hidden="true" />
     <footer className="border-t border-line bg-white">
       <div className="mx-auto grid w-full max-w-6xl gap-6 px-4 py-8 text-[0.95rem] sm:grid-cols-3">
         <div><p className="font-serif text-lg font-bold">HowDoI</p><p className="mt-1 text-ink-soft">An independent guide service, made for Nigerians at home and abroad. Not a bank, not a government agency, and not affiliated with any of them. We never ask for your PIN, OTP, password, NIN or BVN.</p></div>

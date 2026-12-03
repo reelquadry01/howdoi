@@ -1,7 +1,7 @@
 import Link from "next/link";
 export default function NotFound() {
   return (<div className="reading">
-    <div className="pattern-diamonds" aria-hidden="true" />
+    <div className="pine-rule" aria-hidden="true" />
     <h1 className="mt-4 font-serif text-3xl font-bold">We no see that page</h1>
     <p className="mt-3">Sorry — the page you are looking for is not here. It may have moved, or the address may have a mistake in it. No wahala: nothing is lost.</p>
     <ul className="mt-5 space-y-2">
