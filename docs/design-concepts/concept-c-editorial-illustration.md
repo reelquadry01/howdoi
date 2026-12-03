@@ -212,4 +212,35 @@ Techniques: SVG only, shared `<symbol>` sprite for the character/prop kit (drawn
 
 ---
 
-*Concept C of 3. Decision and any build work are the owner's. If chosen, first build step is the Tier-1 kit brief + pilot heroes for the failed-transfer guide and homepage, gated by the §4 weight budget and §8 checks.*
+## 10. Logo & icons — coexistence, not competition
+
+**Source of truth:** the logo and icon identity is owned by the dedicated logo & icon identity crew, producing in parallel: 3 SVG logo directions, the icon system, and monogram tiles. **This concept designs no logo and no rival icon set.** Whatever direction the owner picks from that crew is the logo; the icon system they deliver is the icon system. This section only specifies how that identity and this concept's spot illustration share one visual DNA, and where each one stops.
+
+### 10.1 Shared DNA (one hand, two registers)
+
+| Element | Logo / icons (identity crew) | Spot illustration (this concept) | Shared rule |
+|---|---|---|---|
+| Line | Geometric, even-weight or single-taper strokes on the icon grid | Freehand uli-inspired line, swelling 1.5→6px | Both lines **taper to a point at terminals** — the drawn "lift of the pen" is the family signature at every scale |
+| Colour | Pine, mint, paper, ink; ochre only where the identity crew licenses it | Same palette, same single ochre accent, same danfo exception | One palette file, one owner. Illustration never introduces a colour the identity system doesn't already carry |
+| Corners & curves | Icon geometry: consistent radius, spiral/curve motifs from the crew's system | Scene curves (signal arcs, wire curves, road paths) echo the same spiral/curve vocabulary | A signal arc in a telecom scene and the icon for "network" must be recognisably cousins |
+| Ground | Monogram tiles: pine ground, paper line | Hero scenes on pine use paper line, ink line on paper/mint grounds | Same ground logic — a monogram tile can sit inside a hero scene's frame without a style seam |
+| Type beside marks | Identity crew's lockups with Newsreader/Libre Franklin | Captions and scene-adjacent labels in the same faces | No third type voice enters through artwork — no hand-lettering inside scenes except diegetic signage (a danfo slogan, a shop sign), which is drawn as *content*, never as UI text |
+
+### 10.2 Where illustration ends and icon begins (the boundary rule)
+
+- **Icon = one object or one action, no scene, no story.** Readable at 16–24px, drawn on the icon grid, geometric. It answers "what is this / what do I tap?" — search, checklist, verified badge, cost, time, letter tool, section markers.
+- **Illustration = a moment: a person, a place, at least one prop in relation.** Starts at ~120px wide. It answers "what is happening to me, and what happens next?" — heroes, sub-section headers, summary cards.
+- **The grey zone (24–120px) belongs to icons.** Spot glyphs (§5, Tier 3) are *drawn from the icon system's objects* wherever an icon exists for that object (receipt, card, phone, stamp) — the illustration desk does not redraw a second, sketchier receipt. Where no icon exists yet, the spot glyph is drawn in illustration line and is a candidate for the identity crew to formalise into the icon set; until formalised it is never used as a tappable control.
+- **People are the clearest border:** icons never contain faces or figures (the identity crew's system carries objects and symbols); the moment a figure appears, it is illustration, with illustration's review rules (factual check, seriousness dial, alt text).
+- **Monogram tiles** (identity crew) are the bridge asset: used as section avatars, share-card corner marks, and empty-state tiles — flat brand pattern, no narrative. Illustration never imitates a monogram tile, and a monogram tile never grows a scene.
+
+### 10.3 Practical consequences
+
+- The six-scene homepage wall (§2.2) is framed by the aso-oke band and carries the chosen logo lockup untouched — no illustrated variant of the logo, ever; the logo is never redrawn "in the illustration style."
+- Summary cards (§2.4) use: logo/monogram (identity crew) in the pine header band, illustration in the body, icons only inside the step rows if the icon system provides them — three registers on one card, each in its own zone, never blended.
+- Verification badges, cost/time chips and escalation-staircase markers are **icons + data-viz**, not illustration — they stay crisp, geometric and identical on every page; the staircase's *line* may borrow the taper, its symbols come from the icon set.
+- If the identity crew's final icon stroke proves to be even-weight (no taper), the taper rule above inverts: illustration keeps its freehand taper (it is a drawing, not a glyph), and the shared DNA is carried by palette, curve vocabulary and grounds instead. The boundary rules in §10.2 do not change either way.
+
+---
+
+*Concept C of 3. Decision and any build work are the owner's. If chosen, first build step is the Tier-1 kit brief + pilot heroes for the failed-transfer guide and homepage, gated by the §4 weight budget and §8 checks. Logo/icon assets are consumed from the identity crew's deliverables, per §10 — never originated by the illustration desk.*
