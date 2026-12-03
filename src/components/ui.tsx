@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { SourceRec } from "@/lib/data";
 import { VerificationNote } from "@/components/verification";
+import { CategoryIcon, IconChecklist, IconClock, IconCostTag, IconLetter, IconLifebuoy } from "@/components/icons";
 export function StatusLabel({ status }: { status: string }) {
   const label: Record<string, string> = { needs_review: "Needs review — not yet human-reviewed", "published-test": "Test guide — published for checking this service", preview: "Preview only — not published", human_reviewed: "Human reviewed" };
   return <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1 text-sm font-medium"><span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-full bg-amber-warn" />{label[status] ?? status}</span>;
@@ -27,11 +28,46 @@ export function SourcePanel({ sources }: { sources: SourceRec[] }) {
         <VerificationNote source={s} />
       </li>))}</ul></section>);
 }
-export function GuideCard({ slug, title, summary, badge, headingLevel = 3 }: { slug: string; title: string; summary: string; badge?: string; headingLevel?: 2 | 3 }) {
+/**
+ * Guide anatomy: "You will need" + cost/time, shown BEFORE the steps so a
+ * visitor knows what to gather and what it costs before they start.
+ * Cost/duration fall back to an honest "Not confirmed" — never invented.
+ */
+export function YouWillNeed({ items, cost, duration }: { items?: string[]; cost: string | null; duration: string | null }) {
+  return (<section aria-labelledby="need-h" className="mt-6 rounded-md border border-line bg-white p-5">
+    <h2 id="need-h" className="flex items-center gap-2 font-serif text-xl font-bold"><IconChecklist className="h-6 w-6 text-pine" />You will need</h2>
+    {items?.length ? <ul className="mt-3 list-disc space-y-1 pl-6">{items.map((i) => <li key={i}>{i}</li>)}</ul>
+      : <p className="mt-2">Nothing special — just the details of what happened (dates, amounts and any reference numbers).</p>}
+    <dl className="mt-4 grid grid-cols-1 gap-3 text-[0.95rem] sm:grid-cols-2">
+      <div className="flex gap-2"><IconCostTag className="mt-0.5 h-5 w-5 text-pine" /><div><dt className="font-semibold">What it costs</dt><dd>{cost ?? "Not confirmed — we do not state a fee we cannot cite."}</dd></div></div>
+      <div className="flex gap-2"><IconClock className="mt-0.5 h-5 w-5 text-pine" /><div><dt className="font-semibold">How long it takes</dt><dd>{duration ?? "Not confirmed — it depends on your case. We do not invent deadlines."}</dd></div></div>
+    </dl>
+  </section>);
+}
+/**
+ * Guide anatomy: every guide ends with "Still stuck?" — the escalation route,
+ * the matching letter tool, and the official source, so nobody hits a dead end.
+ * For draft guides the caller renders the honest stub instead (see guide page).
+ */
+export function StillStuck({ escalationText, escalationHref, escalationLabel, letterHref, letterLabel, officialSource }: {
+  escalationText: string; escalationHref?: string; escalationLabel?: string;
+  letterHref?: string; letterLabel?: string; officialSource?: SourceRec;
+}) {
+  return (<section aria-labelledby="stuck-h" className="mt-10 rounded-md border border-pine/40 bg-mint-soft p-5">
+    <h2 id="stuck-h" className="flex items-center gap-2 font-serif text-2xl font-bold"><IconLifebuoy className="h-6 w-6 text-pine" />Still stuck?</h2>
+    <p className="mt-2">{escalationText}</p>
+    <ul className="mt-3 space-y-2">
+      {escalationHref && escalationLabel ? <li><a className="touch inline-flex items-center gap-2 rounded-md bg-pine px-4 font-semibold text-white hover:bg-pine-dark" href={escalationHref} target="_blank" rel="noopener noreferrer"><IconLifebuoy />{escalationLabel}</a></li> : null}
+      {letterHref ? <li><Link className="touch inline-flex items-center gap-2 rounded-md border border-pine bg-white px-4 font-semibold text-pine" href={letterHref}><IconLetter />{letterLabel ?? "Write the complaint letter (free tool)"}</Link></li> : null}
+    </ul>
+    {officialSource ? <VerificationNote source={officialSource} /> : null}
+  </section>);
+}
+export function GuideCard({ slug, title, summary, badge, categorySlug, headingLevel = 3 }: { slug: string; title: string; summary: string; badge?: string; categorySlug?: string; headingLevel?: 2 | 3 }) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
   return (<article className="rounded-md border border-line bg-white p-5">
     {badge ? <p className="mb-2"><StatusLabel status={badge} /></p> : null}
-    <Heading className="font-serif text-xl font-bold"><Link className="underline-offset-4 hover:underline" href={`/guides/${slug}`}>{title}</Link></Heading>
+    <Heading className="font-serif text-xl font-bold"><Link className="underline-offset-4 hover:underline" href={`/guides/${slug}`}>{categorySlug ? <CategoryIcon slug={categorySlug} className="mr-2 inline h-6 w-6 align-[-0.25em] text-pine" /> : null}{title}</Link></Heading>
     <p className="mt-2 text-ink-soft">{summary}</p>
     <p className="mt-3"><Link className="touch inline-flex items-center font-semibold text-pine underline" href={`/guides/${slug}`}>Open this guide</Link></p>
   </article>);

@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { CATEGORIES, LIFE_EVENTS, publishedGuides } from "@/lib/data";
+import { CATEGORIES, LIFE_EVENTS, publishedGuides, sectionsForCategory } from "@/lib/data";
 import { GuideCard } from "@/components/ui";
+import { CategoryIcon, IconLetter, IconSearch } from "@/components/icons";
 export default function Home() {
   const featured = publishedGuides();
   return (<div>
@@ -11,7 +12,7 @@ export default function Home() {
         <label htmlFor="home-q" className="font-medium">Describe your problem in your own words</label>
         <div className="mt-2 flex flex-col gap-2 sm:flex-row">
           <input id="home-q" name="q" type="search" className="touch w-full rounded-md border border-line bg-white px-4 text-lg" placeholder="My bank debited me but the money didn't arrive" />
-          <button type="submit" className="touch shrink-0 rounded-md bg-pine px-6 font-semibold text-white hover:bg-pine-dark">Search</button>
+          <button type="submit" className="touch shrink-0 rounded-md bg-pine px-6 font-semibold text-white hover:bg-pine-dark"><IconSearch className="mr-2 inline h-5 w-5 align-[-0.2em]" />Search</button>
         </div>
         <p className="mt-2 text-sm text-ink-soft">Try: “bank debited me but person no see money” — Pidgin and everyday wording work. Describe am as e happen; we go find the guide.</p>
       </form>
@@ -27,16 +28,17 @@ export default function Home() {
     <section aria-labelledby="popular-h" className="mt-12">
       <h2 id="popular-h" className="font-serif text-2xl font-bold">Editorial picks</h2>
       <p className="text-ink-soft">Chosen by our editors for this test release — not ranked by popularity data, because we do not have any yet.</p>
-      <div className="mt-4 grid gap-4 sm:grid-cols-2">{featured.map((g) => <GuideCard key={g.slug} slug={g.slug} title={g.title} summary={g.summary} badge={g.status} />)}</div>
+      <div className="mt-4 grid gap-4 sm:grid-cols-2">{featured.map((g) => <GuideCard key={g.slug} slug={g.slug} title={g.title} summary={g.summary} badge={g.status} categorySlug={g.categorySlug} />)}</div>
     </section>
     <section aria-labelledby="topics-h" className="mt-12"><h2 id="topics-h" className="font-serif text-2xl font-bold">Topics</h2>
       <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{CATEGORIES.map((c) => (<li key={c.slug} className="rounded-md border border-line bg-white p-4">
-        <Link className="touch inline-flex items-center font-semibold text-pine underline" href={`/topics/${c.slug}`}>{c.title}</Link><p className="mt-1 text-ink-soft">{c.description}</p></li>))}</ul></section>
+        <Link className="touch inline-flex items-center gap-2 font-semibold text-pine underline" href={`/topics/${c.slug}`}><CategoryIcon slug={c.slug} className="h-6 w-6" />{c.title}</Link><p className="mt-1 text-ink-soft">{c.description}</p>
+        {sectionsForCategory(c.slug).length ? <ul className="mt-2 space-y-1">{sectionsForCategory(c.slug).map((s) => <li key={s.slug}><Link className="touch inline-flex items-center text-[0.95rem] font-medium text-pine underline" href={`/topics/${c.slug}#${s.slug}`}>{s.title}</Link></li>)}</ul> : null}</li>))}</ul></section>
     <section aria-labelledby="life-h" className="mt-12"><h2 id="life-h" className="font-serif text-2xl font-bold">Life events</h2>
       <ul className="mt-4 grid gap-3 sm:grid-cols-2">{LIFE_EVENTS.map((e) => (<li key={e.slug} className="rounded-md border border-line bg-white p-4">
         <Link className="touch inline-flex items-center font-semibold text-pine underline" href={`/life-events/${e.slug}`}>{e.title}</Link><p className="mt-1 text-ink-soft">{e.description}</p></li>))}</ul></section>
     <section aria-labelledby="tools-h" className="mt-12"><h2 id="tools-h" className="font-serif text-2xl font-bold">Free tools</h2>
-      <div className="mt-4 rounded-md border border-line bg-white p-5"><h3 className="font-serif text-xl font-bold">Failed transfer complaint letter</h3>
+      <div className="mt-4 rounded-md border border-line bg-white p-5"><h3 className="font-serif text-xl font-bold"><IconLetter className="mr-2 inline h-6 w-6 align-[-0.25em] text-pine" />Failed transfer complaint letter</h3>
       <p className="mt-1 text-ink-soft">Create a complaint letter on your own device. Nothing you type is sent to us.</p>
       <p className="mt-3"><Link className="touch inline-flex items-center font-semibold text-pine underline" href="/tools/failed-transfer-letter">Create the letter</Link></p></div></section>
     <section className="mt-12 rounded-md bg-mint-soft p-5 reading"><h2 className="font-serif text-xl font-bold">How to trust a guide here</h2>

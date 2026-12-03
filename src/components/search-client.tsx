@@ -2,8 +2,9 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { searchGuides } from "@/lib/search";
-import { CATEGORIES, STATES, SOURCES } from "@/lib/data";
+import { CATEGORIES, STATES, SOURCES, guideSectionLabel, sectionBySlug } from "@/lib/data";
 import { GuideCard, EmptyState } from "@/components/ui";
+import { SectionIcon } from "@/components/icons";
 
 // Client-side search: the guide catalogue is an in-code repository (ADR-002),
 // so search runs entirely in the browser. This keeps /search fully functional
@@ -30,7 +31,11 @@ export function SearchClient() {
     <div role="status" aria-live="polite" className="mt-6">
       {q ? <p className="text-ink-soft">{results.length ? `${results.length} guide${results.length > 1 ? "s" : ""} found for “${q}”.` : `No verified guide matches “${q}”.`}</p> : <p className="text-ink-soft">Type what you need to do — in English or Pidgin — and press Search.</p>}
     </div>
-    {results.length ? <div className="mt-4 space-y-4">{results.map((r) => (<div key={r.guide.slug}><GuideCard slug={r.guide.slug} title={r.guide.title} summary={r.guide.summary} badge={r.guide.status} headingLevel={2} /><p className="mt-1 text-sm text-ink-soft">Why this result: {r.reason} · {r.guide.jurisdiction} · Source status: needs review</p></div>))}</div>
+    {results.length ? <div className="mt-4 space-y-8">{[...new Set(results.map((r) => guideSectionLabel(r.guide)))].map((label) => { const group = results.filter((r) => guideSectionLabel(r.guide) === label); const sec = sectionBySlug(group[0].guide.sectionSlug); return (
+      <section key={label} aria-label={label}>
+        <h2 className="flex items-center gap-2 font-serif text-xl font-bold">{sec ? <SectionIcon slug={sec.slug} className="h-6 w-6 text-pine" /> : null}{label}</h2>
+        <div className="mt-3 space-y-4">{group.map((r) => (<div key={r.guide.slug}><GuideCard slug={r.guide.slug} title={r.guide.title} summary={r.guide.summary} badge={r.guide.status} categorySlug={r.guide.categorySlug} headingLevel={3} /><p className="mt-1 text-sm text-ink-soft">Section: {label} · Why this result: {r.reason} · {r.guide.jurisdiction} · Source status: needs review</p></div>))}</div>
+      </section>); })}</div>
     : q ? (<div className="mt-4 space-y-5"><EmptyState title="We do not have a verified guide for that yet">
       <p>No wahala — it does not mean your problem is not real. We will not invent an answer or send you to a random agent. You can <Link className="underline font-semibold" href="/request-guide">request this guide</Link> so we research it properly, browse <Link className="underline font-semibold" href="/topics">topics</Link>, or check the official sources below.</p></EmptyState>
       {relevantSources.length ? (<section aria-labelledby="rel-h"><h2 id="rel-h" className="font-serif text-xl font-bold">Official sources that may help</h2>

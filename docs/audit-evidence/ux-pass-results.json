@@ -1,0 +1,334 @@
+{
+  "guide360": {
+    "fold": {
+      "h1": "Fix a failed bank transfer",
+      "ctaStart": "Start: complain to your bank first",
+      "ctaFold": {
+        "top": 693,
+        "inFirstFold": true
+      },
+      "youWillNeed": {
+        "top": 1168,
+        "inFirstFold": false,
+        "inFirstTwoFolds": true
+      },
+      "firstStepText": "1. Step 1: Check the transfer in your bank app. Write down the date, the amount and the tr",
+      "stillStuckPresent": true,
+      "bodyScrollWidth": 360,
+      "innerWidth": 360
+    },
+    "tapViolations": [
+      {
+        "tag": "A",
+        "text": "Change history",
+        "h": 20,
+        "w": 108
+      },
+      {
+        "tag": "A",
+        "text": "Central Bank of Nigeria (CBN) (cbn.gov.n",
+        "h": 39,
+        "w": 246
+      },
+      {
+        "tag": "A",
+        "text": "Central Bank of Nigeria (CBN) (cbn.gov.n",
+        "h": 39,
+        "w": 246
+      },
+      {
+        "tag": "A",
+        "text": "Central Bank of Nigeria (CBN) (cbn.gov.n",
+        "h": 39,
+        "w": 246
+      },
+      {
+        "tag": "A",
+        "text": "Central Bank of Nigeria (CBN) (complaint",
+        "h": 39,
+        "w": 281
+      },
+      {
+        "tag": "A",
+        "text": "Central Bank of Nigeria (CBN) (cbn.gov.n",
+        "h": 39,
+        "w": 246
+      },
+      {
+        "tag": "A",
+        "text": "Central Bank of Nigeria (CBN) (complaint",
+        "h": 39,
+        "w": 281
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "h": 20,
+        "w": 20
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "h": 20,
+        "w": 20
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "h": 20,
+        "w": 20
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "h": 20,
+        "w": 20
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "h": 20,
+        "w": 20
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "h": 20,
+        "w": 20
+      },
+      {
+        "tag": "A",
+        "text": "https://www.cbn.gov.ng/FinInc/FinLit/Lod",
+        "h": 39,
+        "w": 290
+      },
+      {
+        "tag": "A",
+        "text": "https://complaintsportal.cbn.gov.ng/",
+        "h": 39,
+        "w": 292
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "h": 13,
+        "w": 13
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "h": 13,
+        "w": 13
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "h": 13,
+        "w": 13
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "h": 13,
+        "w": 13
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "h": 13,
+        "w": 13
+      }
+    ]
+  },
+  "guide390": {
+    "fold": {
+      "h1": "Fix a failed bank transfer",
+      "ctaStart": "Start: complain to your bank first",
+      "ctaFold": {
+        "top": 693,
+        "inFirstFold": true
+      },
+      "youWillNeed": {
+        "top": 1168,
+        "inFirstFold": false,
+        "inFirstTwoFolds": true
+      },
+      "firstStepText": "1. Step 1: Check the transfer in your bank app. Write down the date, the amount and the tr",
+      "stillStuckPresent": true,
+      "bodyScrollWidth": 390,
+      "innerWidth": 390
+    },
+    "tapViolations": [
+      {
+        "tag": "A",
+        "text": "Change history",
+        "h": 20,
+        "w": 108
+      },
+      {
+        "tag": "A",
+        "text": "Central Bank of Nigeria (CBN) (cbn.gov.n",
+        "h": 39,
+        "w": 246
+      },
+      {
+        "tag": "A",
+        "text": "Central Bank of Nigeria (CBN) (cbn.gov.n",
+        "h": 39,
+        "w": 246
+      },
+      {
+        "tag": "A",
+        "text": "Central Bank of Nigeria (CBN) (cbn.gov.n",
+        "h": 39,
+        "w": 246
+      },
+      {
+        "tag": "A",
+        "text": "Central Bank of Nigeria (CBN) (complaint",
+        "h": 39,
+        "w": 281
+      },
+      {
+        "tag": "A",
+        "text": "Central Bank of Nigeria (CBN) (cbn.gov.n",
+        "h": 39,
+        "w": 246
+      },
+      {
+        "tag": "A",
+        "text": "Central Bank of Nigeria (CBN) (complaint",
+        "h": 39,
+        "w": 281
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "h": 20,
+        "w": 20
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "h": 20,
+        "w": 20
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "h": 20,
+        "w": 20
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "h": 20,
+        "w": 20
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "h": 20,
+        "w": 20
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "h": 20,
+        "w": 20
+      },
+      {
+        "tag": "A",
+        "text": "https://www.cbn.gov.ng/FinInc/FinLit/Lod",
+        "h": 39,
+        "w": 320
+      },
+      {
+        "tag": "A",
+        "text": "https://complaintsportal.cbn.gov.ng/",
+        "h": 39,
+        "w": 310
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "h": 13,
+        "w": 13
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "h": 13,
+        "w": 13
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "h": 13,
+        "w": 13
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "h": 13,
+        "w": 13
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "h": 13,
+        "w": 13
+      }
+    ]
+  },
+  "noJs": {
+    "hasSteps": true,
+    "hasYouWillNeed": true,
+    "hasStillStuck": true,
+    "hasNotConfirmed": true,
+    "hasVerifiedWording": true
+  },
+  "ia": {
+    "investingHasDividendsSection": true,
+    "investingDividendsHonestEmpty": false,
+    "bankingSections": [
+      {
+        "s": "Transfers & payments problems",
+        "present": true
+      },
+      {
+        "s": "ATM, cards & POS",
+        "present": true
+      },
+      {
+        "s": "Accounts & BVN",
+        "present": true
+      },
+      {
+        "s": "Charges & complaints",
+        "present": true
+      },
+      {
+        "s": "Loans & credit",
+        "present": true
+      },
+      {
+        "s": "Savings & basics",
+        "present": true
+      }
+    ],
+    "homeSectionAnchorLinks": [
+      "#main",
+      "/topics/banking-money#transfers-payments",
+      "/topics/banking-money#atm-cards-pos",
+      "/topics/banking-money#accounts-bvn",
+      "/topics/banking-money#charges-complaints",
+      "/topics/banking-money#loans-credit",
+      "/topics/banking-money#savings-basics",
+      "/topics/investing-basics#shares-brokers",
+      "/topics/investing-basics#dividends"
+    ],
+    "searchChopGroupedLabel": true,
+    "searchChopFound": true
+  }
+}

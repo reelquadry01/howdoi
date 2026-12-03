@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
 import { SwRegister } from "@/components/client";
+import { IconSearch } from "@/components/icons";
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   title: { default: "HowDoI — Life doesn't come with a manual. Now it does.", template: "%s · HowDoI" },
@@ -27,7 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <form action="/search" role="search" className="ml-auto flex w-full max-w-xs items-center gap-2 sm:w-auto">
           <label htmlFor="hdr-q" className="sr-only">Search guides</label>
           <input id="hdr-q" name="q" type="search" placeholder="Search guides" className="touch w-full rounded-md border-0 bg-white px-3 text-ink" />
-          <button className="touch rounded-md bg-mint px-4 font-semibold text-pine-dark hover:bg-white" type="submit">Search</button>
+          <button className="touch rounded-md bg-mint px-4 font-semibold text-pine-dark hover:bg-white" type="submit"><IconSearch className="mr-1 inline h-4 w-4 align-[-0.15em]" />Search</button>
         </form>
       </div></header>
     <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">{children}</main>
@@ -36,14 +37,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <div className="mx-auto grid w-full max-w-6xl gap-6 px-4 py-8 text-[0.95rem] sm:grid-cols-3">
         <div><p className="font-serif text-lg font-bold">HowDoI</p><p className="mt-1 text-ink-soft">An independent guide service, made for Nigerians at home and abroad. Not a bank, not a government agency, and not affiliated with any of them. We never ask for your PIN, OTP, password, NIN or BVN.</p></div>
         <nav aria-label="Trust and policy"><p className="font-semibold">How we work</p><ul className="mt-2 space-y-1">
-          <li><Link className="underline" href="/methodology">Methodology &amp; sources</Link></li>
-          <li><Link className="underline" href="/corrections">Corrections</Link></li>
-          <li><Link className="underline" href="/about">About HowDoI</Link></li></ul></nav>
+          <li><Link className="touch inline-flex items-center underline" href="/methodology">Methodology &amp; sources</Link></li>
+          <li><Link className="touch inline-flex items-center underline" href="/corrections">Corrections</Link></li>
+          <li><Link className="touch inline-flex items-center underline" href="/about">About HowDoI</Link></li></ul></nav>
         <nav aria-label="Legal and access"><p className="font-semibold">Your rights</p><ul className="mt-2 space-y-1">
-          <li><Link className="underline" href="/privacy">Privacy</Link></li>
-          <li><Link className="underline" href="/terms">Terms</Link></li>
-          <li><Link className="underline" href="/accessibility">Accessibility</Link></li>
-          <li><Link className="underline" href="/request-guide">Request a guide</Link></li></ul></nav>
+          <li><Link className="touch inline-flex items-center underline" href="/privacy">Privacy</Link></li>
+          <li><Link className="touch inline-flex items-center underline" href="/terms">Terms</Link></li>
+          <li><Link className="touch inline-flex items-center underline" href="/accessibility">Accessibility</Link></li>
+          <li><Link className="touch inline-flex items-center underline" href="/request-guide">Request a guide</Link></li></ul></nav>
       </div></footer>
     <SwRegister /></body></html>);
 }

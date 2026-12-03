@@ -71,9 +71,9 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       officialSource={sourceByCode("NG-CBN-02")}
     />
     <section aria-labelledby="related-h" className="mt-10"><h2 id="related-h" className="font-serif text-xl font-bold">Related</h2>
-      <ul className="mt-2 space-y-1"><li><Link className="underline font-semibold" href="/tools/failed-transfer-letter">Tool: failed transfer complaint letter</Link></li>
-      <li><Link className="underline font-semibold" href="/topics/banking-money">Topic: Banking &amp; money</Link></li>
-      <li><Link className="underline font-semibold" href="/life-events/dealing-with-a-financial-problem">Life event: Dealing with a financial problem</Link></li></ul></section>
+      <ul className="mt-2 space-y-1"><li><Link className="touch inline-flex items-center underline font-semibold" href="/tools/failed-transfer-letter">Tool: failed transfer complaint letter</Link></li>
+      <li><Link className="touch inline-flex items-center underline font-semibold" href="/topics/banking-money">Topic: Banking &amp; money</Link></li>
+      <li><Link className="touch inline-flex items-center underline font-semibold" href="/life-events/dealing-with-a-financial-problem">Life event: Dealing with a financial problem</Link></li></ul></section>
     <SourcePanel sources={sources} />
     <Feedback slug={g.slug} />
   </article>);

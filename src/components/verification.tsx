@@ -1,5 +1,6 @@
 import type { SourceRec } from "@/lib/data";
 import { getLinkVerification } from "@/lib/verification";
+import { IconBlocked, IconSearch, IconShieldCheck, IconWarning } from "@/components/icons";
 
 /**
  * Visitor-facing link verification (server-rendered, works without JS).
@@ -16,7 +17,7 @@ export function VerificationNote({ source }: { source: SourceRec }) {
     return (
       <div className="mt-3 rounded-md border border-pine/40 bg-mint-soft p-3 text-[0.95rem]">
         <p>
-          <span aria-hidden="true">✅ </span>
+          <IconShieldCheck className="mr-1 inline h-5 w-5 align-[-0.2em] text-pine" />
           <strong>Verified genuine.</strong> This link goes to <strong>{source.domain}</strong>. {checked}
         </p>
         <p className="mt-1">
@@ -38,7 +39,7 @@ export function VerificationNote({ source }: { source: SourceRec }) {
     return (
       <div role="alert" className="mt-3 rounded-md border border-amber-warn bg-amber-bg p-3 text-[0.95rem]">
         <p>
-          <span aria-hidden="true">⛔ </span>
+          <IconBlocked className="mr-1 inline h-5 w-5 align-[-0.2em]" />
           <strong>Do not use this link.</strong> It does not look like the real {source.publisher} site. {checked}{" "}
           Go to the organisation yourself — type its address, or use its app.
         </p>
@@ -50,7 +51,7 @@ export function VerificationNote({ source }: { source: SourceRec }) {
     return (
       <div className="mt-3 rounded-md border border-amber-warn/40 bg-amber-bg p-3 text-[0.95rem]">
         <p>
-          <span aria-hidden="true">⚠️ </span>
+          <IconWarning className="mr-1 inline h-5 w-5 align-[-0.2em]" />
           <strong>This link is broken.</strong> It goes to <strong>{source.domain}</strong>, but the page did not open when we checked. {checked}{" "}
           Please check carefully before using it.
         </p>
@@ -61,7 +62,7 @@ export function VerificationNote({ source }: { source: SourceRec }) {
   return (
     <div className="mt-3 rounded-md border border-amber-warn/40 bg-amber-bg p-3 text-[0.95rem]">
       <p>
-        <span aria-hidden="true">⚠️ </span>
+        <IconWarning className="mr-1 inline h-5 w-5 align-[-0.2em]" />
         <strong>Not yet verified — check carefully before using.</strong> This link goes to <strong>{source.domain}</strong>.{" "}
         We have not finished confirming that it is the real {source.publisher} link. {checked}
       </p>
@@ -75,7 +76,7 @@ export function VerificationBadge({ source }: { source: SourceRec }) {
   if (v.verdict === "genuine_verified" && v.corroboratingSource) {
     return (
       <span className="inline-flex items-center gap-1 font-medium text-pine">
-        <span aria-hidden="true">✅</span> Verified genuine · {source.domain}
+        <IconShieldCheck className="h-4 w-4" /> Verified genuine · {source.domain}
         {v.lastChecked ? ` · checked ${v.lastChecked}` : ""}
       </span>
     );
@@ -83,20 +84,20 @@ export function VerificationBadge({ source }: { source: SourceRec }) {
   if (v.verdict === "fake_or_suspicious") {
     return (
       <span className="inline-flex items-center gap-1 font-semibold">
-        <span aria-hidden="true">⛔</span> Do not use — looks fake · {source.domain}
+        <IconBlocked className="h-4 w-4" /> Do not use — looks fake · {source.domain}
       </span>
     );
   }
   if (v.verdict === "broken") {
     return (
       <span className="inline-flex items-center gap-1 font-medium">
-        <span aria-hidden="true">⚠️</span> Link broken · {source.domain}
+        <IconWarning className="h-4 w-4" /> Link broken · {source.domain}
       </span>
     );
   }
   return (
     <span className="inline-flex items-center gap-1 font-medium">
-      <span aria-hidden="true">⚠️</span> Not yet verified — check carefully · {source.domain}
+      <IconWarning className="h-4 w-4" /> Not yet verified — check carefully · {source.domain}
       {v.lastChecked ? ` · checked ${v.lastChecked}` : ""}
     </span>
   );
@@ -113,7 +114,7 @@ export function ConfirmYourselfBox({ domain, authority }: { domain: string; auth
       className="mt-8 rounded-md border border-pine/40 bg-mint-soft p-5"
     >
       <h2 id="confirm-h" className="font-serif text-xl font-bold">
-        <span aria-hidden="true">🔍 </span>How to confirm this yourself
+        <IconSearch className="mr-1 inline h-5 w-5 align-[-0.2em]" />How to confirm this yourself
       </h2>
       <p className="mt-1 text-[0.95rem]">No need to trust us — check am yourself, e go take one minute:</p>
       <ol className="mt-3 list-decimal space-y-2 pl-6">

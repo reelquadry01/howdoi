@@ -1,4 +1,4 @@
-import Link from "next/link"; import type { Metadata } from "next";
+import Link from "next/link"; import type { Metadata } from "next"; import { IconLetter } from "@/components/icons";
 export const metadata: Metadata = { title: "Free tools" };
 const TOOLS = [
   { slug: "failed-transfer-letter", title: "Failed bank transfer complaint letter", desc: "Create a letter on your device and send it through your bank's own channel.", live: true },
@@ -11,5 +11,5 @@ const TOOLS = [
 export default function ToolsPage() { return (<div className="reading"><h1 className="font-serif text-3xl font-bold">Free tools</h1>
 <p className="mt-2 text-ink-soft">Tools run on your device. HowDoI never submits anything to a bank or agency for you.</p>
 <ul className="mt-6 space-y-3">{TOOLS.map((t) => <li key={t.slug} className="rounded-md border border-line bg-white p-5">
-<h2 className="font-serif text-xl font-bold">{t.live ? <Link className="underline" href={`/tools/${t.slug}`}>{t.title}</Link> : t.title}</h2>
+<h2 className="font-serif text-xl font-bold"><IconLetter className="mr-2 inline h-6 w-6 align-[-0.25em] text-pine" />{t.live ? <Link className="underline" href={`/tools/${t.slug}`}>{t.title}</Link> : t.title}</h2>
 <p className="mt-1 text-ink-soft">{t.desc}</p>{!t.live ? <p className="mt-2 text-sm font-medium">Not available yet — no button, because it does not work yet.</p> : null}</li>)}</ul></div>); }
