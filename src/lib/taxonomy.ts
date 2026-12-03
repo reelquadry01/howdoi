@@ -1,0 +1,233 @@
+// Information architecture — the owner-level tree (docs/INFORMATION_ARCHITECTURE.md).
+// Owner instruction 2026-12-03: "separate breakdowns", plus an INSTITUTION
+// layer: sector → sub-section → institution (where a sector splits by
+// provider). Canonical sub-section data for Banking & Money / Investing lives
+// in data.ts (SECTIONS + guide.sectionSlug, owned by the UX/editorial crews);
+// this module layers the remaining sectors, templates and institutions on top
+// WITHOUT duplicating that data. Every guide/template has exactly ONE primary
+// sub-section; cross-links are allowed, duplicate listings are not.
+import { GUIDES, CATEGORIES, INSTITUTION_GROUPS, SECTIONS as DATA_SECTIONS, guideSectionLabel, guideBySlug } from "@/lib/data";
+import type { Guide } from "@/lib/data";
+
+export interface SubSection { slug: string; title: string; description: string; }
+export interface Section { slug: string; title: string; subSections: SubSection[]; }
+
+const dataSubs = (categorySlug: string): SubSection[] => DATA_SECTIONS.filter((s) => s.categorySlug === categorySlug).map((s) => ({ slug: s.slug, title: s.title, description: s.blurb }));
+
+/** Topic sections. Banking & Money is ONE section: its sub-sections are the
+ *  data.ts banking sections PLUS the investing sections (the owner's
+ *  "Investing, dividends & shares" sub-section, presented as two labelled
+ *  groups — Shares & brokers, and Dividends & unclaimed money — so dividends
+ *  are findable in their own right). */
+export const SECTIONS: Section[] = [
+  { slug: "banking-money", title: "Banking & Money", subSections: [...dataSubs("banking-money"), ...dataSubs("investing-basics")] },
+  { slug: "identity-documents", title: "Identity & documents", subSections: [
+    { slug: "nin", title: "NIN & national ID", description: "Enrolment, corrections and the ID card." },
+    { slug: "passport", title: "Passport", description: "First application, renewal and replacement." },
+    { slug: "records-certificates", title: "Records & certificates", description: "Birth certificates, police character certificates and official records." },
+  ] },
+  { slug: "consumer-telecom", title: "Consumer & telecom", subSections: [
+    { slug: "network-problems", title: "Network problems & escalation", description: "Complain to your network first, then escalate to the NCC." },
+    { slug: "consumer-rights", title: "Consumer rights & refunds", description: "Refunds, defective products and FCCPC complaints." },
+  ] },
+  { slug: "business", title: "Work & business", subSections: [
+    { slug: "registration", title: "Registering a business", description: "Business name and company registration with CAC." },
+    { slug: "tax", title: "Tax & Tax ID", description: "Tax ID (NRS, formerly FIRS), state tax and filing basics." },
+  ] },
+  { slug: "utilities", title: "Utilities & electricity", subSections: [
+    { slug: "billing-meters", title: "Billing & meters", description: "Estimated billing, prepaid meters and billing disputes." },
+    { slug: "by-provider", title: "Your DisCo", description: "Find your distribution company and its own channels." },
+  ] },
+  { slug: "education-exams", title: "Education & exams", subSections: [
+    { slug: "exams-registration", title: "Exams & results", description: "JAMB, NECO, WAEC — registration and checking results." },
+    { slug: "nysc", title: "NYSC", description: "Mobilisation and service-year basics for graduates." },
+  ] },
+  { slug: "health", title: "Health", subSections: [
+    { slug: "health-insurance", title: "Health insurance", description: "NHIA enrolment and state schemes (e.g. LASHMA in Lagos) — differs by state." },
+  ] },
+  { slug: "work-pensions", title: "Work & pensions", subSections: [
+    { slug: "pensions", title: "Pensions", description: "Retirement savings accounts (RSA) and PenCom basics — education only, never advice." },
+  ] },
+  { slug: "driving-and-vehicles", title: "Driving & vehicles", subSections: [
+    { slug: "drivers-licence", title: "Driver's licence", description: "First licence, renewal and reissue (FRSC)." },
+    { slug: "vehicle-documents", title: "Vehicle documents", description: "Vehicle registration and change of ownership." },
+  ] },
+  { slug: "voting-and-civic", title: "Voting & civic", subSections: [
+    { slug: "voter-registration", title: "Voter registration & PVC", description: "Register, check your status and collect your PVC (INEC)." },
+  ] },
+];
+
+export const CATEGORY_TO_SECTION: Record<string, string> = {
+  "banking-money": "banking-money", "investing-basics": "banking-money",
+  "identity-documents": "identity-documents", "consumer-telecom": "consumer-telecom",
+  "business": "business", "utilities": "utilities",
+  "education-exams": "education-exams", "health": "health", "work-pensions": "work-pensions",
+  "driving-and-vehicles": "driving-and-vehicles", "voting-and-civic": "voting-and-civic",
+};
+
+/** Fallback primary sub-section for guides that do not (yet) carry a
+ *  sectionSlug in data.ts. guide.sectionSlug always wins when present. */
+export const GUIDE_SUBSECTION: Record<string, string> = {
+  "get-your-tax-id": "tax",
+  "cac-business-name-registration": "registration",
+  "register-a-business-preview": "registration",
+  "nin-first-enrolment": "nin",
+  "nin-id-card-after-enrolment": "nin",
+  "correct-nin-details-preview": "nin",
+  "correct-your-nin-details": "nin",
+  "first-passport-application": "passport",
+  "renew-your-nigerian-passport": "passport",
+  "get-a-birth-certificate": "records-certificates",
+  "police-character-certificate": "records-certificates",
+  "telecom-complaint-escalation": "network-problems",
+  "electricity-estimated-billing-complaint": "billing-meters",
+  "electricity-billing-complaint-preview": "billing-meters",
+  "drivers-licence-new-and-renewal": "drivers-licence",
+  "voter-registration-and-pvc": "voter-registration",
+  "open-a-tier-1-bank-account": "accounts-bvn",
+  "bvn-enrolment-and-safety": "accounts-bvn",
+  "unauthorised-debit-and-atm-dispense-error": "atm-cards-pos",
+  "jamb-utme-registration-basics": "exams-registration",
+  "neco-ssce-registration-and-results": "exams-registration",
+  "nysc-mobilisation-registration-basics": "nysc",
+  "health-insurance-nhia-enrolment": "health-insurance",
+  "open-a-pension-rsa": "pensions",
+};
+
+export const TEMPLATE_SUBSECTION: Record<string, string> = {
+  "failed-transfer-letter": "transfers-payments",
+  "unauthorised-debit-letter": "charges-complaints",
+  "electricity-billing-letter": "billing-meters",
+  "telecom-complaint-letter": "network-problems",
+  "consumer-refund-letter": "consumer-rights",
+  "general-request-letter": "charges-complaints",
+};
+
+export const primarySubSectionOf = (g: Guide): string | undefined => g.sectionSlug ?? GUIDE_SUBSECTION[g.slug];
+export const sectionBySlug = (slug: string) => SECTIONS.find((s) => s.slug === slug);
+export const subSectionBySlug = (slug: string) => SECTIONS.flatMap((s) => s.subSections).find((x) => x.slug === slug);
+export function sectionOfGuide(guideSlug: string): Section | undefined {
+  const sub = primarySubSectionOf(guideBySlug(guideSlug) ?? ({ slug: guideSlug } as Guide));
+  return SECTIONS.find((s) => s.subSections.some((x) => x.slug === sub));
+}
+/** Built from this taxonomy's section/sub-section titles ("Banking & Money —
+ *  Transfers & payments problems"). NOTE: data.ts guideSectionLabel is the
+ *  search-UI label and uses the CATEGORIES title ("Banking & money — …");
+ *  the two labels differ only in the section title's capitalisation and are
+ *  kept separate deliberately — taxonomy.test.ts pins this one. */
+export function sectionPathLabel(guideSlug: string): string | null {
+  const g = guideBySlug(guideSlug); if (!g) return null;
+  const sec = sectionOfGuide(guideSlug); const sub = subSectionBySlug(primarySubSectionOf(g) ?? "");
+  return sec && sub ? `${sec.title} — ${sub.title}` : null;
+}
+export const guidesInSubSection = (subSlug: string) => GUIDES.filter((g) => primarySubSectionOf(g) === subSlug);
+export const subSectionCounts = (subSlug: string) => {
+  const gs = guidesInSubSection(subSlug);
+  return { total: gs.length, published: gs.filter((g) => g.status === "published-test").length, draft: gs.filter((g) => g.status !== "published-test").length };
+};
+
+// ── Institution layer ────────────────────────────────────────────────────────
+// sector → sub-section → INSTITUTION, where a sector splits by provider.
+// Institution-specific guides live under the institution (guideSlugs);
+// general guides stay at sub-section level. An entry here is a NAME in the
+// breakdown — contacts stay needs_review until the Complaint Contacts crew
+// verifies them against each institution's own official site.
+export interface Institution { slug: string; name: string; guideSlugs: string[]; }
+export interface InstitutionGroup {
+  slug: string; title: string; sectionSlug: string; subSectionSlug: string | null;
+  note: string; institutions: Institution[];
+}
+const slugify = (n: string) => n.toLowerCase().replace(/\([^)]*\)/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const named = (names: string[]): Institution[] => names.map((name) => ({ slug: slugify(name), name, guideSlugs: [] }));
+
+export const INSTITUTION_GROUPS_TAXONOMY: InstitutionGroup[] = [
+  { slug: "banks", title: "Banks", sectionSlug: "banking-money", subSectionSlug: null,
+    note: "Pick your own bank for its complaint contacts and any bank-specific guides. General bank guides stay in the Banking & Money sub-sections.",
+    institutions: named(INSTITUTION_GROUPS.banks ?? []) },
+  { slug: "registrars", title: "Registrars & the market", sectionSlug: "banking-money", subSectionSlug: "dividends",
+    note: "The registrar that handles a company's shares and dividends. Names seeded from SEC's published e-dividend forms list plus the major registrars; contacts are being verified.",
+    institutions: named(["Veritas Registrars", "Coronation Registrars", "Meristem Registrars", "CardinalStone Registrars", "GTL Registrars", "Africa Prudential Registrars", "Apel Capital Registrars", "Centurion Registrars", "All Crown Registrars", "DataMax Registrars", "EDC Registrars", "Central Securities Clearing System (CSCS)", "Securities and Exchange Commission (SEC) — investor complaints", "Nigerian Exchange (NGX)"]) },
+  { slug: "telcos", title: "Networks", sectionSlug: "consumer-telecom", subSectionSlug: "network-problems",
+    note: "Pick your network (MTN, Airtel, Glo, 9mobile) for its own complaint channels. The general escalation guide (provider first, then NCC) stays at sub-section level.",
+    institutions: named(INSTITUTION_GROUPS.telcos ?? []) },
+  { slug: "discos", title: "Electricity distribution companies (DisCos)", sectionSlug: "utilities", subSectionSlug: "by-provider",
+    note: "Pick the DisCo that supplies your area for its own customer-care channels. Billing guides stay at sub-section level.",
+    institutions: named(INSTITUTION_GROUPS.discos ?? []) },
+];
+
+/** Directory-only sectors for the Complaint Contacts database — no guide
+ *  section yet, recorded here so the contacts crew builds the same breakdown
+ *  (sector → institution) instead of a flat list. */
+export const CONTACTS_ONLY_SECTORS: { slug: string; title: string; examples: string }[] = [
+  { slug: "insurance", title: "Insurance", examples: "Major insurers first; escalation to NAICOM." },
+  { slug: "pensions", title: "Pensions", examples: "Pension fund administrators (majors first); escalation to PenCom." },
+  { slug: "government-agencies", title: "Government agencies", examples: "Agencies already in the source registry (CBN, NRS, CAC, NIS, NIMC, FCCPC, NCC, NERC, SEC, NDIC)." },
+];
+
+// ── Official-links grouping ──────────────────────────────────────────────────
+// The links directory mirrors the SAME breakdown as the guides (owner:
+// "for the links and all — we have them grouped by categories"):
+// level (federal / state) → sector → sub-section → link, with the visitor-
+// facing genuineness verdict counted inside every group.
+import type { SourceRec } from "@/lib/data";
+export const SOURCE_SUBSECTION: Record<string, string> = {
+  "NG-CBN-01": "charges-complaints", "NG-CBN-02": "charges-complaints", "NG-CBN-03": "loans-credit",
+  "NG-CBN-04": "accounts-bvn", "NG-CBN-05": "accounts-bvn", "NG-CBN-06": "charges-complaints",
+  "NG-CBN-07": "accounts-bvn", "NG-CBN-08": "transfers-payments", "NG-CBN-09": "accounts-bvn",
+  "NG-FCCPC-01": "consumer-rights", "NG-FCCPC-02": "loans-credit", "NG-FCCPC-03": "loans-credit",
+  "NG-NCC-01": "network-problems", "NG-NCC-02": "network-problems",
+  "NG-NIMC-01": "nin", "NG-NIMC-02": "nin", "NG-NIMC-03": "nin", "NG-NIMC-04": "nin",
+  "NG-NIS-01": "passport", "NG-NIS-02": "passport",
+  "NG-CAC-01": "registration", "NG-CAC-02": "registration", "NG-CAC-03": "registration",
+  "NG-NDPA-01": "consumer-rights", "NG-NERC-01": "billing-meters",
+  "NG-SEC-01": "shares-brokers", "NG-SEC-02": "dividends", "NG-SEC-03": "dividends", "NG-SEC-04": "dividends",
+  "NG-NGX-01": "shares-brokers", "NG-CSCS-01": "dividends",
+  "NG-BOI-01": "loans-credit", "NG-SMEDAN-01": "loans-credit", "NG-LSETF-01": "loans-credit",
+  "NG-NRS-01": "tax", "NG-NRS-02": "tax", "NG-LIRS-01": "tax",
+  "NG-FRSC-01": "drivers-licence", "NG-INEC-01": "voter-registration",
+  "NG-NPC-01": "records-certificates", "NG-NPF-01": "records-certificates",
+  "NG-NIBSS-01": "accounts-bvn", "NG-NIBSS-02": "accounts-bvn", "NG-NIBSS-03": "accounts-bvn",
+  "NG-NDIC-01": "savings-basics", "NG-DMO-01": "savings-basics",
+  "NG-JAMB-01": "exams-registration", "NG-JAMB-02": "exams-registration",
+  "NG-NECO-01": "exams-registration", "NG-NECO-02": "exams-registration",
+  "NG-NYSC-01": "nysc", "NG-NYSC-02": "nysc", "NG-NYSC-03": "nysc",
+  "NG-NHIA-01": "health-insurance", "NG-PENCOM-01": "pensions", "NG-PENCOM-02": "pensions",
+};
+const SOURCE_PREFIX_FALLBACK: [string, string][] = [
+  ["NG-CBN", "charges-complaints"], ["NG-NIBSS", "accounts-bvn"], ["NG-FCCPC", "consumer-rights"],
+  ["NG-NCC", "network-problems"], ["NG-NIMC", "nin"], ["NG-NIS", "passport"], ["NG-CAC", "registration"],
+  ["NG-NRS", "tax"], ["NG-LIRS", "tax"], ["NG-SEC", "shares-brokers"], ["NG-NGX", "shares-brokers"],
+  ["NG-NERC", "billing-meters"], ["NG-FRSC", "drivers-licence"], ["NG-INEC", "voter-registration"],
+  ["NG-NPC", "records-certificates"], ["NG-NPF", "records-certificates"], ["NG-JAMB", "exams-registration"],
+  ["NG-NECO", "exams-registration"], ["NG-NYSC", "nysc"], ["NG-NHIA", "health-insurance"], ["NG-PENCOM", "pensions"],
+];
+export function sourceSubSectionCode(code: string): string | null {
+  if (SOURCE_SUBSECTION[code]) return SOURCE_SUBSECTION[code];
+  for (const [prefix, sub] of SOURCE_PREFIX_FALLBACK) if (code.startsWith(prefix)) return sub;
+  return null;
+}
+export type LinkLevel = "federal" | "state";
+export function sourceLevel(s: SourceRec): { level: LinkLevel; stateName: string | null } {
+  const m = s.scope.match(/Lagos|FCT|Kano|Rivers|Oyo|Enugu|Kaduna|Anambra|Delta|Edo|Borno/);
+  if (/lagos/i.test(s.scope) || m) return { level: "state", stateName: /lagos/i.test(s.scope) ? "Lagos" : (m ? m[0] : null) };
+  return { level: "federal", stateName: null };
+}
+export interface LinkGroup { section: Section; sub: SubSection; level: LinkLevel; stateName: string | null; sources: SourceRec[]; }
+export function groupSources(sources: SourceRec[]): LinkGroup[] {
+  const out: LinkGroup[] = [];
+  for (const s of sources) {
+    const subSlug = sourceSubSectionCode(s.registryCode); if (!subSlug) continue;
+    const sub = subSectionBySlug(subSlug); const section = SECTIONS.find((x) => x.subSections.some((y) => y.slug === subSlug));
+    if (!sub || !section) continue;
+    const { level, stateName } = sourceLevel(s);
+    let g = out.find((x) => x.sub.slug === subSlug && x.level === level && x.stateName === stateName);
+    if (!g) { g = { section, sub, level, stateName, sources: [] }; out.push(g); }
+    g.sources.push(s);
+  }
+  const secOrder = SECTIONS.map((s) => s.slug);
+  return out.sort((a, b) => (a.level === b.level ? 0 : a.level === "federal" ? -1 : 1) || secOrder.indexOf(a.section.slug) - secOrder.indexOf(b.section.slug));
+}
+export const ungroupedSources = (sources: SourceRec[]) => sources.filter((s) => !sourceSubSectionCode(s.registryCode));
+
+export const institutionBySlug = (slug: string) => INSTITUTION_GROUPS_TAXONOMY.flatMap((g) => g.institutions.map((i) => ({ ...i, group: g }))).find((i) => i.slug === slug);
+export const categoryTitle = (slug: string) => CATEGORIES.find((c) => c.slug === slug)?.title ?? slug;
