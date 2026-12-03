@@ -221,6 +221,7 @@ Where a fee or timeline is unconfirmed, the specimen panel prints **Not confirme
 
 - The existing hand-drawn SVG set (24px grid, single stroke weight) is the right instinct; Concept B **cuts it to a working set of twelve** for content pages: search, bank, ID card, phone, bolt (electricity), chart (investing), checklist, letter, shield-check, warning, blocked, clock, cost-tag. Section icons may live on the homepage/topics index only.
 - Laws: icons never carry meaning alone (always paired with a word); icons never appear inside body text except the shield in the Evidence Line; no icon is ever animated; no new icon is drawn until Lola and Dare both sign its stroke weight against the set. An icon system you can count is an icon system a visitor can learn.
+- The full identity treatment — how the crew-produced icon system and institution monogram tiles sit inside this concept — is specified in §15. This section states the restraint budget; §15 states the placement law.
 
 ### 7.4 Print — the second edition
 
@@ -313,5 +314,62 @@ Delight here is never a flourish. It is the moment clarity does something the vi
 5. Rebuild the homepage as a contents page (§9).
 6. Write the print stylesheet to §7.4.
 7. Cut the in-content icon set to the twelve (§7.3).
+
+## 15. Logo, wordmark & icon identity — integration rules
+
+**Assets note:** a dedicated logo & icon identity crew is producing, in parallel, **3 real SVG logo directions, a full icon system, and institution monogram tiles** (original monogram tiles in our own style — *never* reproductions of real institutions' logos; using a bank's or agency's actual logo would imply endorsement and borrow trust we have not earned). This concept does **not** design a rival mark. It specifies how whichever direction the owner chooses will *live* inside the public-service system — because in this direction, a logo's beauty is proven by how little it needs to do.
+
+### 15.1 The wordmark's job in this system
+
+In Concept B the wordmark is a **folio element, not a hero**. It behaves the way a newspaper's nameplate behaves on an inside page: present, identical, unhurried — the publication's name spoken at conversational volume. The page's display type (the visitor's question on the homepage, the guide's H1) always outranks it. A wordmark that competes with the visitor's problem has failed this concept, however beautiful it is in isolation.
+
+### 15.2 Placement law
+
+| Surface | Placement | Size | Behaviour |
+|---|---|---|---|
+| Site header | Left, on paper — never on a pine-filled bar | Cap-height ≈ 20px (wordmark width ~110–130px) | Identical on every page, every state, every sector. No seasonal, sector or campaign variants — sameness is the trust signal (§1.4). |
+| Homepage | Header position only. The cover (§9) is carried by the Question in `display` type + the aso-oke band — **the logo is not enlarged for the homepage.** | Same as header | A bigger logo on the homepage is the one move this concept forbids itself; the cover's confidence comes from whitespace and type. |
+| Guide pages | Header only; never repeated inside the guide body | Same as header | The guide's internal identity furniture is the folio line (§8.1) and the Trust Colophon — the colophon may carry a small wordmark at its foot, print-style, ≤ 14px cap-height. |
+| Print edition | Folio footer, beside guide title/version/date (§7.4) | ≤ 12pt | Wordmark in black on print; the shield/stamp keeps pine. |
+| Favicon / app icon | The mark alone (no wordmark text) | 16–180px set | Must survive 16px: if the chosen direction's mark does not read at 16px, the crew's simplified small-size variant is used — never a shrunken full lockup. |
+| Social / share cards | Wordmark + mark, bottom-left, on paper | Cap-height ≈ 24px at card scale | Never over photography (we use none); never on mint. |
+
+### 15.3 Clear space, minimum size, colourways
+
+- **Clear space:** one aso-oke band height (unit 3, 15px) on all sides — the wordmark never touches the band, a rule, or another element. The band sits *below* the header, separated from the wordmark by that clear space, so mark and ornament never merge into a logo-with-decoration.
+- **Minimum size:** wordmark never below 90px wide on screen / 25mm in print; below that, the mark alone.
+- **Colourways — exactly three:** (1) pine wordmark on paper (default, ~95% of appearances); (2) paper/white wordmark on pine (header-inverse and print covers only); (3) black on white (print body pages, fax-grade reproduction, partner documents). **Forbidden colourways:** mint wordmark on paper (1.19:1 — fails everything), amber wordmark (amber is danger's colour, §5.1), gradient or multicolour versions, the mark recoloured per sector or per state.
+- **Never:** rotated, outlined, drop-shadowed, set in a different typeface "just for a campaign", placed inside a button, or used as a watermark behind content.
+
+### 15.4 Icon language — how the crew's system sits inside the restraint budget
+
+The identity crew's full icon system replaces §7.3's provisional twelve as the *asset source*; this concept's *usage law* does not change:
+
+1. **One stroke weight, one grid, one corner language** across the whole set — if the crew's system ships 24px-grid / single-weight stroke icons (as the current hand-drawn set does), that becomes constitutional: no filled, duotone or two-weight icons may join later without amending this concept.
+2. **Sizes — three only:** 20px inline with `small` text (Evidence Line shield), 24px beside `h3`/list labels, 32px on index/contents entries (§9). No other sizes; an icon at a fourth size is a defect.
+3. **Colour:** icons are pine or ink, currentColor only. The sole exceptions are semantic and already defined: mint shield-on-pine for the Verified Stamp treatment, amber for the warning icon inside the page's single amber element. An icon is never mint on paper, never amber for decoration.
+4. **When icons are forbidden:**
+   - Inside body paragraphs and step body text (sole exception: the Evidence Line shield, §6.1).
+   - In the specimen panel — facts are set in type; an icon beside a fee figure is noise beside the page's most important numbers.
+   - In the Trust Colophon and bibliography — apparatus is type-only, like a printed book's.
+   - In error/scam contexts beyond the single warning icon — fear is communicated by words and the one amber budget, never by a gallery of alarm icons.
+   - As bullet markers (bullets are the pine squares of §7.2; icon-bullets are app-UI, not publication).
+   - Anywhere an icon would be the *only* carrier of meaning (the standing law: icon + word, or word alone).
+5. **Icon + word pairing geometry:** icon left, word right, gap = spacing unit 2 (10px), baseline-aligned to the word's cap-height — identical in header nav, index lines, buttons and the Still-stuck block.
+
+### 15.5 Institution monogram tiles
+
+The crew's monogram tiles (e.g. a tile bearing "CBN" or an MTN monogram drawn in our style) have exactly **two lawful homes** in this concept:
+
+- **The complaint-contacts directory and institution pages** — as index furniture: tile (32–40px, paper ground, pine monogram in Libre Franklin semibold, hairline border) + institution name in words + its Evidence/verification line. The tile helps a visitor *find* their institution in a long list; it never vouches for it — the verification wording does that, in type, beside it.
+- **Search results** — small (24px) tile as a scanning aid where results are grouped by institution (§9's labelled-grouping rule).
+
+**Forbidden for tiles:** inside guide steps (a tile beside a step reads as the institution endorsing that step), beside the Verified Stamp (two trust marks together halve each other), in the header, as favicons, or anywhere sized/placed to resemble the institution's real logo. Tiles are set in *our* typeface and *our* colours precisely so they read as HowDoI's index cards — a filing system, not a wall of borrowed crests. Where an institution has no verified entry yet, its tile still appears in the directory (coverage honesty) with "Not yet verified" in words — the tile's presence must never imply a status its line denies.
+
+### 15.6 What the builders change (addition to §14)
+
+8. Adopt the identity crew's chosen logo direction + icon system + monogram tiles under §15's placement, size, colourway and forbidden-use law; retire any icon outside the crew's system; add the §15 colourway/minimum-size checks to design review.
+
+---
 
 *— Dare (Editorial Layout & Typography), with Lola (Colorist). Colour ratios measured, not assumed. Type set in this document's imagination at 66 characters, like everything else we ship.*
