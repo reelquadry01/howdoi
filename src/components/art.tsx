@@ -11,16 +11,20 @@
 type P = { className?: string };
 const pine = "#103D32", mint = "#B9F3C8", paper = "#FAF9F5", ink = "#172923", ochre = "#C98F1B";
 
-/** The hanging parcel: a transfer sent, not yet landed (failed transfer). */
-export function SceneTransfer({ className = "h-full w-full" }: P) {
+/** The hanging parcel: a transfer sent, not yet landed (failed transfer).
+ *  Two-state (Concept C, built under ADR-012): while `landed` is false the
+ *  parcel hangs mid-air on its dotted path; when the reader has marked every
+ *  guide step done, the parcel group lands (CSS transform transition on the
+ *  .parcel group — see globals.css) and the dotted path fades back. */
+export function SceneTransfer({ className = "h-full w-full", landed = false }: P & { landed?: boolean }) {
   return (
     <svg aria-hidden="true" focusable="false" viewBox="0 0 200 120" className={className} role="presentation">
       <rect x="14" y="18" width="44" height="84" rx="7" fill={paper} stroke={pine} strokeWidth="3.5" />
       <path d="M24 34h24M24 46h16" stroke={pine} strokeWidth="2.4" strokeLinecap="round" />
       <circle cx="36" cy="88" r="4" fill={ochre} />
-      <path d="M66 44 C 92 30, 112 34, 132 48" fill="none" stroke={pine} strokeWidth="3" strokeLinecap="round" strokeDasharray="1 9" />
+      <path className={landed ? "parcel-path parcel-path-landed" : "parcel-path"} d="M66 44 C 92 30, 112 34, 132 48" fill="none" stroke={pine} strokeWidth="3" strokeLinecap="round" strokeDasharray="1 9" />
       <path d="M128 40l8 10-12 2" fill="none" stroke={pine} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-      <g>
+      <g className={landed ? "parcel parcel-landed" : "parcel"}>
         <rect x="140" y="52" width="34" height="26" rx="2" fill={mint} stroke={pine} strokeWidth="3" />
         <path d="M140 60h34M157 52v26" stroke={pine} strokeWidth="2.2" />
         <path d="M157 52 C 154 38, 146 34, 140 38 M157 52 C 160 38, 168 34, 174 38" fill="none" stroke={ochre} strokeWidth="2.6" strokeLinecap="round" />

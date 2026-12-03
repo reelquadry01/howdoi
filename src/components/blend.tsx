@@ -21,7 +21,7 @@ export function ScreenBlocks() {
   ];
   return (
     <div className="screen-blocks" aria-hidden="true">
-      {cells.map((c, i) => <span key={i} className={c} />)}
+      {cells.map((c, i) => <span key={i} className={c} style={{ "--i": i } as React.CSSProperties} />)}
     </div>
   );
 }
@@ -72,7 +72,7 @@ export function StatesSignboard() {
           <h3 className="font-mono text-[0.85rem] font-bold uppercase tracking-widest text-danfo">{region}</h3>
           <ul className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
             {STATE_REGISTRY.filter((s) => s.region === region).map((s) => (
-              <li key={s.code} className={`rounded border px-3 py-2 ${s.coverage === "in_progress" ? "border-danfo bg-pine-dark" : "border-white/25 bg-pine-dark/60"}`}>
+              <li key={s.code} className={`state-tile rounded border px-3 py-2 ${s.coverage === "in_progress" ? "border-danfo bg-pine-dark" : "border-white/25 bg-pine-dark/60"}`}>
                 <p className="flex items-baseline justify-between gap-2">
                   <span className="font-serif font-bold">{s.name}</span>
                   <span className="font-mono text-[0.8rem] text-mint">{s.code.replace("NG-", "")}</span>

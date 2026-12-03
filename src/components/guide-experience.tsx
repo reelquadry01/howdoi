@@ -1,10 +1,11 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import {
-  countDone, hasResumable, mergeProgress, parseProgress, progressKey, resumeStep,
+  allDone, countDone, hasResumable, mergeProgress, parseProgress, progressKey, resumeStep,
   type GuideProgress,
 } from "@/lib/guide-progress";
 import { IconChecklist, IconSteps } from "@/components/icons";
+import { SceneTransfer } from "@/components/art";
 
 /**
  * Interactive guide experience — progressive enhancement over the fully
@@ -31,10 +32,25 @@ function useGuideProgress(slug: string, version: number) {
   const [progress, setProgress] = useState<GuideProgress>(initial.progress);
   const loaded = true;
   const versionChanged = initial.hasSaved && initial.progress.version !== undefined && initial.progress.version !== version;
+  // Cross-component sync: several components on a guide page share this one
+  // store (need list, steps, the parcel scene). A save dispatches a
+  // same-window event (storage events only fire in OTHER tabs) so every
+  // reader re-reads the record instead of showing stale progress.
+  useEffect(() => {
+    const sync = () => setProgress(parseProgress(readRaw(key)).progress);
+    const onCustom = (e: Event) => { if ((e as CustomEvent<{ key?: string }>).detail?.key === key) sync(); };
+    const onStorage = (e: StorageEvent) => { if (e.key === key) sync(); };
+    window.addEventListener("howdoi-progress", onCustom);
+    window.addEventListener("storage", onStorage);
+    return () => { window.removeEventListener("howdoi-progress", onCustom); window.removeEventListener("storage", onStorage); };
+  }, [key]);
   const save = (patch: Partial<GuideProgress>) => {
     const next = mergeProgress(readRaw(key), patch, version);
     setProgress(next);
-    try { window.localStorage.setItem(key, JSON.stringify({ guideSlug: slug, ...next })); } catch {}
+    try {
+      window.localStorage.setItem(key, JSON.stringify({ guideSlug: slug, ...next }));
+      window.dispatchEvent(new CustomEvent("howdoi-progress", { detail: { key } }));
+    } catch {}
   };
   return { progress, loaded, versionChanged, save };
 }
@@ -57,7 +73,7 @@ export function NeedChecklist({ slug, version, items }: { slug: string; version:
           </p>
           <ul className="mt-3 space-y-2">{list.map((item) => (
             <li key={item}>
-              <label className="touch flex cursor-pointer items-start gap-3 rounded border border-line p-3 hover:bg-mint-soft">
+              <label className="need-item touch flex cursor-pointer items-start gap-3 rounded border border-line p-3 hover:bg-mint-soft">
                 <input
                   type="checkbox"
                   className="mt-1 h-5 w-5 shrink-0"
@@ -146,7 +162,7 @@ export function GuideSteps({
       </div>
 
       {resumable ? (
-        <div className="no-print mt-4 rounded-md border border-pine/40 bg-mint-soft p-4" role="status">
+        <div className="result-in no-print mt-4 rounded-md border border-pine/40 bg-mint-soft p-4" role="status">
           <p><strong>You left off at Step {resumeStep(progress, stepIds) + 1} of {steps.length}.</strong> {doneCount} of {steps.length} steps marked done — saved on this device only.</p>
           <button type="button" onClick={() => goTo(resumeStep(progress, stepIds))}
             className="touch mt-2 rounded-md bg-pine px-4 py-2 font-semibold text-white hover:bg-pine-dark">
@@ -179,7 +195,7 @@ export function GuideSteps({
           const hiddenInStepMode = progress.mode === "step" && i !== current;
           return (
             <li key={s.id} hidden={hiddenInStepMode}
-              className={`rounded-md border border-line bg-white p-5 ${hiddenInStepMode ? "print:block" : ""}`}>
+              className={`rounded-md border border-line bg-white p-5 ${hiddenInStepMode ? "print:block" : ""} ${progress.mode === "step" && i === current ? "step-enter" : ""}`}>
               <p ref={i === current ? headingRef : undefined} tabIndex={i === current ? -1 : undefined}
                 className="text-[1.05rem] outline-none">
                 <span className="signpost-num mr-2" aria-hidden="true">{i + 1}</span>
@@ -225,7 +241,7 @@ export function GuideSteps({
 
       <div className="no-print mt-6 flex flex-wrap gap-3">
         <button type="button" onClick={() => save({ done: {}, step: 0 })}
-          className="touch rounded-md border border-pine px-4 py-2 font-semibold text-pine hover:bg-mint-soft">
+          className="btn-press touch rounded-md border border-pine px-4 py-2 font-semibold text-pine hover:bg-mint-soft">
           Start again (clear my step ticks)
         </button>
         <button type="button" onClick={() => window.print()}
@@ -234,5 +250,29 @@ export function GuideSteps({
         </button>
       </div>
     </section>
+  );
+}
+
+/**
+ * Two-state hanging parcel (Concept C's deferred moment, built under
+ * ADR-012): the failed-transfer guide's spot scene, driven by the SAME
+ * on-device progress store as the steps. The parcel hangs while any step
+ * is unmarked; when every step is marked done it lands — one calm CSS
+ * transform transition on the SVG group, no JS animation, nothing moves
+ * under reduced-motion (global rule). Without JS the scene simply shows
+ * the hanging state, which is the honest default for a fresh visit.
+ */
+export function GuideParcel({ slug, version, stepIds }: { slug: string; version: number; stepIds: string[] }) {
+  const { progress } = useGuideProgress(slug, version);
+  const landed = allDone(progress.done, stepIds);
+  return (
+    <figure className="uli-frame mt-5 rounded-md p-3 pb-5">
+      <div className="h-36 sm:h-44"><SceneTransfer landed={landed} /></div>
+      <figcaption className="mt-1 text-[0.95rem] text-ink-soft" role="status">
+        {landed
+          ? "You have marked every step done — the parcel has landed. If the money itself still has not arrived, the “Still stuck?” section below is your next move."
+          : "You sent the money. It has not landed. Here is what to do, in order."}
+      </figcaption>
+    </figure>
   );
 }

@@ -30,7 +30,7 @@ export function CheckLinkTool() {
       </form>
       <div aria-live="polite">
         {result ? (
-          <section className={`mt-6 rounded-md border p-5 ${result.kind === "verified_match" ? "border-pine/40 bg-mint-soft" : result.kind === "unknown" || result.kind === "invalid" ? "border-line bg-white" : "border-amber-600/50 bg-amber-50"}`}>
+          <section className={`result-in mt-6 rounded-md border p-5 ${result.kind === "verified_match" ? "border-pine/40 bg-mint-soft" : result.kind === "unknown" || result.kind === "invalid" ? "border-line bg-white" : "border-amber-600/50 bg-amber-50"}`}>
             <h2 className="font-serif text-xl font-bold">{result.headline}</h2>
             {result.host ? <p className="mt-2">Address checked: <strong className="font-mono">{result.host}</strong></p> : null}
             {result.kind === "verified_match" && result.matchedDomain ? (
@@ -74,7 +74,7 @@ export function CheckMessageTool() {
       </form>
       <div aria-live="polite">
         {result ? (
-          <section className={`mt-6 rounded-md border p-5 ${result.flags.length ? "border-amber-600/50 bg-amber-50" : "border-line bg-white"}`}>
+          <section className={`result-in mt-6 rounded-md border p-5 ${result.flags.length ? "border-amber-600/50 bg-amber-50" : "border-line bg-white"}`}>
             <h2 className="font-serif text-xl font-bold">{result.flags.length ? "Red flags found" : "No red flags found — still be careful"}</h2>
             <p className="mt-2">{result.headline}</p>
             {result.flags.length ? (
@@ -131,7 +131,7 @@ export function LoanCostTool() {
       {error ? <p className="mt-3 font-medium" role="alert">{error}</p> : null}
       <div aria-live="polite">
         {result ? (
-          <section className="mt-6 rounded-md border border-pine/40 bg-mint-soft p-5">
+          <section className="result-in mt-6 rounded-md border border-pine/40 bg-mint-soft p-5">
             <h2 className="font-serif text-xl font-bold">What this loan costs</h2>
             <dl className="mt-3 space-y-2">
               <div className="flex justify-between gap-4"><dt>You pay every month</dt><dd className="font-mono font-bold">{naira(result.monthlyPayment)}</dd></div>
@@ -173,7 +173,7 @@ export function SavingsGoalTool() {
       {error ? <p className="mt-3 font-medium" role="alert">{error}</p> : null}
       <div aria-live="polite">
         {result ? (
-          <section className="mt-6 rounded-md border border-pine/40 bg-mint-soft p-5">
+          <section className="result-in mt-6 rounded-md border border-pine/40 bg-mint-soft p-5">
             <h2 className="font-serif text-xl font-bold">Your monthly saving</h2>
             <dl className="mt-3 space-y-2">
               <div className="flex justify-between gap-4"><dt>Save every month</dt><dd className="font-mono font-bold">{naira(result.monthlySaving)}</dd></div>
@@ -206,7 +206,7 @@ export function FindRegistrarTool() {
       <div aria-live="polite">
         {result ? (
           result.found && result.mapping ? (
-            <section className="mt-6 rounded-md border border-pine/40 bg-mint-soft p-5">
+            <section className="result-in mt-6 rounded-md border border-pine/40 bg-mint-soft p-5">
               <h2 className="font-serif text-xl font-bold">{result.mapping.company}</h2>
               <p className="mt-2">Registrar: <strong>{result.mapping.registrarName}</strong></p>
               <p className="mt-2 text-sm">Source: <a className="font-semibold underline" href={result.mapping.sourceUrl} target="_blank" rel="noreferrer">{result.mapping.sourceLabel}</a></p>
@@ -221,7 +221,7 @@ export function FindRegistrarTool() {
               ) : <p className="mt-3 text-sm">We do not hold this registrar&rsquo;s own contact entry yet — find it through the source above, or see <Link className="font-semibold underline" href="/complaint-contacts">complaint contacts</Link>.</p>}
             </section>
           ) : (
-            <section className="mt-6 rounded-md border border-line bg-white p-5">
+            <section className="result-in mt-6 rounded-md border border-line bg-white p-5">
               <h2 className="font-serif text-xl font-bold">Not yet listed — here is how to find out</h2>
               <p className="mt-2">SEC Nigeria does not publish one complete company-to-registrar table, so our verified list is still small and we will not invent a mapping for &ldquo;{searched}&rdquo;. To find the real registrar:</p>
               <ol className="mt-3 list-decimal space-y-2 pl-6">

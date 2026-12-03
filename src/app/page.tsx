@@ -18,20 +18,20 @@ export default function Home() {
         the Arrow's one motion moment, screen-block grid at the hero only. */}
     <section className="signboard -mx-4 px-4 pb-0 pt-8 sm:rounded-b-lg">
       <div className="reading">
-        <p className="font-mono text-sm uppercase tracking-widest text-mint">Free guides · Checked sources · No sign-up</p>
-        <h1 className="mt-3 font-serif text-5xl font-bold leading-[1.05] sm:text-6xl">Life doesn&apos;t come with a manual. <em className="text-mint">Now it does.</em></h1>
-        <p className="mt-4 text-lg text-mint-soft">What do you need to do today? Free guides for everyday wahala in Nigeria — bank transfers, NIN, CAC, NEPA bills — with sources you can check yourself. No agent fees, no charge.</p>
-        <form action="/search" role="search" className="mt-6">
+        <p className="rise-in font-mono text-sm uppercase tracking-widest text-mint">Free guides · Checked sources · No sign-up</p>
+        <h1 className="rise-in mt-3 font-serif text-5xl font-bold leading-[1.05] sm:text-6xl" style={{ "--rise-delay": "60ms" } as React.CSSProperties}>Life doesn&apos;t come with a manual. <em className="text-mint">Now it does.</em></h1>
+        <p className="rise-in mt-4 text-lg text-mint-soft" style={{ "--rise-delay": "120ms" } as React.CSSProperties}>What do you need to do today? Free guides for everyday wahala in Nigeria — bank transfers, NIN, CAC, NEPA bills — with sources you can check yourself. No agent fees, no charge.</p>
+        <form action="/search" role="search" className="rise-in mt-6" style={{ "--rise-delay": "180ms" } as React.CSSProperties}>
           <label htmlFor="home-q" className="font-medium text-white">Describe your problem in your own words</label>
           <div className="mt-2 flex flex-col gap-2 sm:flex-row">
             <input id="home-q" name="q" type="search" className="touch w-full rounded-md border-0 bg-white px-4 text-lg text-ink" placeholder="My bank debited me but the money didn't arrive" />
-            <button type="submit" className="touch inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-danfo px-6 font-bold text-ink hover:bg-white">
-              Search <span className="arrow-in inline-flex"><IconArrow className="h-5 w-5" /></span>
+            <button type="submit" className="hero-search btn-press touch inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-danfo px-6 font-bold text-ink hover:bg-white">
+              Search <span className="arrow-in inline-flex"><span className="btn-arrow"><IconArrow className="h-5 w-5" /></span></span>
             </button>
           </div>
           <p className="mt-2 text-sm text-mint-soft">Try: “bank debited me but person no see money” — Pidgin and everyday wording work. Describe am as e happen; we go find the guide.</p>
         </form>
-        <div className="mt-5 pb-6" role="group" aria-labelledby="examples-h">
+        <div className="rise-in mt-5 pb-6" role="group" aria-labelledby="examples-h" style={{ "--rise-delay": "240ms" } as React.CSSProperties}>
           <p id="examples-h" className="text-sm font-medium text-mint">Common problems right now:</p>
           <ul className="mt-2 flex flex-wrap gap-2">
             {[["I sent ₦50,000 and the person never received it", "bank debited me but person no see money"], ["NEPA estimated bill is too high", "nepa estimated billing"], ["How do I correct my NIN date of birth?", "nin correction"], ["Register a business name with CAC", "cac registration"]].map(([label, q]) => (
@@ -47,8 +47,8 @@ export default function Home() {
     <section aria-labelledby="wall-h" className="mt-10">
       <h2 id="wall-h" className="font-serif text-2xl font-bold">Start from the moment you are in</h2>
       <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {scenes.map(({ Art, label, q }) => (
-          <li key={q} className="uli-frame rounded-md p-3 pb-5">
+        {scenes.map(({ Art, label, q }, idx) => (
+          <li key={q} className="scene-card rise-in uli-frame rounded-md p-3 pb-5" style={{ "--rise-delay": `${idx * 70}ms` } as React.CSSProperties}>
             <div className="h-28"><Art /></div>
             <p className="mt-2"><a className="touch inline-flex items-center font-semibold text-pine underline" href={`/search?q=${encodeURIComponent(q)}`}>{label}</a></p>
           </li>

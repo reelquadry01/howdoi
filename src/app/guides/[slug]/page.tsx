@@ -6,9 +6,8 @@ import { guideBySlug, retiredGuideTarget, sourceByCode, GUIDES, CATEGORIES } fro
 import { FactsStrip, SourcePanel, StatusLabel, StillStuck, Warning } from "@/components/ui";
 import { ConfirmYourselfBox, VerificationNote } from "@/components/verification";
 import { getLinkVerification } from "@/lib/verification";
-import { GuideSteps, NeedChecklist, type StepView } from "@/components/guide-experience";
+import { GuideParcel, GuideSteps, NeedChecklist, type StepView } from "@/components/guide-experience";
 import { VerifiedSourcesStrip, WhatsAppShareCard } from "@/components/blend";
-import { SceneTransfer } from "@/components/art";
 import { ComplaintContactNote } from "@/components/complaint-contact-note";
 import { contactByInstitutionName } from "@/lib/contacts";
 import { Feedback, SaveGuideButton } from "@/components/client";
@@ -81,12 +80,10 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     {/* Concept B folio line: where this guide sits, in mono, before the title. */}
     <p className="folio">{CATEGORIES.find((c) => c.slug === g.categorySlug)?.title ?? "Guide"} · {g.jurisdiction} · Version {g.version}{lastChecked ? ` · Checked ${lastChecked}` : ""}</p>
     <p className="mt-3 flex flex-wrap gap-2"><StatusLabel status={g.status} /><StatusLabel status="needs_review" /></p>
-    {/* Concept C spot scene (failed-transfer guide): the hanging parcel. */}
+    {/* Concept C spot scene (failed-transfer guide): the two-state hanging
+        parcel — hangs until every step is marked done, then lands (ADR-012). */}
     {g.slug === "failed-bank-transfer" ? (
-      <figure className="uli-frame mt-5 rounded-md p-3 pb-5">
-        <div className="h-36 sm:h-44"><SceneTransfer /></div>
-        <figcaption className="mt-1 text-[0.95rem] text-ink-soft">You sent the money. It has not landed. Here is what to do, in order.</figcaption>
-      </figure>
+      <GuideParcel slug={g.slug} version={g.version} stepIds={g.steps.map((s) => s.id)} />
     ) : null}
     <h1 className="mt-3 font-serif text-4xl font-bold leading-tight">{g.title}</h1>
     <p className="mt-3 text-lg">{g.summary}</p>

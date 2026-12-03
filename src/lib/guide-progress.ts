@@ -69,6 +69,11 @@ export function resumeStep(progress: GuideProgress, stepIds: string[]): number {
 export const countDone = (done: Record<string, boolean>, ids: string[]): number =>
   ids.filter((id) => done[id]).length;
 
+/** Every step marked done — drives the two-state hanging parcel (ADR-012):
+ *  the parcel lands only when this is true. An empty step list never lands. */
+export const allDone = (done: Record<string, boolean>, ids: string[]): boolean =>
+  ids.length > 0 && countDone(done, ids) === ids.length;
+
 /** True when there is something worth offering "continue" for. */
 export const hasResumable = (progress: GuideProgress, stepIds: string[]): boolean => {
   const doneCount = countDone(progress.done, stepIds);
