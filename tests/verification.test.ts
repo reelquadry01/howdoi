@@ -23,6 +23,8 @@ const SULE_GENUINE = [
   // Registry fixes, 2026-12-04 (CSCS staging -> production URL, CBN BDC release
   // re-pointed to the live filename, NHIA corroborated via FMINO)
   "NG-CSCS-01", "NG-CBN-13", "NG-NHIA-01",
+  // Pass 3, 2026-12-04 (rate-limited leftovers from pass 2, now fetched)
+  "NG-SAMSUNG-01", "NG-APPLE-01", "NG-FRSC-02", "NG-FBN-01",
 ];
 
 describe("visitor-facing link verification", () => {

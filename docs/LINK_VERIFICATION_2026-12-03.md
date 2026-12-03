@@ -295,6 +295,30 @@ No link redirected anywhere: **all 12 returned 0 redirects**, and no final domai
 
 **Data changes in this pass:** `src/lib/data.ts` — 45 sources gained `linkVerdict: "genuine_verified"`, `lastCheckedAt: "2026-12-03"` and a recorded `corroboratingSource`; NG-CBN-02, NG-CSCS-01, NG-CBN-13, NG-NPF-01 and NG-NHIA-01 carry explicit `linkVerdict: "unverified"` with the reason written into each registry caveat; the four unfetched entries carry the rate-limit note in their caveats. `tests/verification.test.ts` and `tests/tools.test.ts` updated to pin the pass-2 verified set (the guard invariant — genuine_verified requires corroboration — is unchanged and green). Full suite: 184/184 tests pass; production build passes.
 
+---
+
+# Pass 3 — 2026-12-04 (rate-limited leftovers from pass 2 + CBN portal, third attempt)
+
+**Scope:** the four sources pass 2 could not fetch (fetcher HTTP 429), plus one more attempt at NG-CBN-02 from a fresh angle. Fetches were spaced ~25s apart; no 429 recurred. Same Sule standard: exact official domain + live content match + independent official corroboration recorded. HTTPS alone is never proof of genuineness — no verdict in this pass rests on it.
+
+**Result: 75 of 77 registry sources are now `genuine_verified`** (71 before this pass — 68 from pass 2 plus the three 2026-12-04 registry fixes for NG-CSCS-01, NG-CBN-13 and NG-NHIA-01 — **+4 newly verified**). **2 stay unverified:** NG-CBN-02 (portal, third attempt, still uncorroborated — see below) and NG-NPF-01 (live, corroboration still not captured). Nothing was found to be a lookalike or impersonation domain (`fake_or_suspicious`: none).
+
+| Code | Domain | What was fetched | Corroboration recorded | Verdict |
+|---|---|---|---|---|
+| NG-FRSC-02 | frsc.gov.ng | Contact page fetched live 2026-12-04 — content matches (Toll Free: 122; 0700-CALL-FRSC; info@frsc.gov.ng; HQ 4 Maputo St, Zone 3, Wuse, Abuja) | FRSC homepage, frsc.gov.ng (fetched live in pass 2) | genuine_verified |
+| NG-SAMSUNG-01 | samsung.com | UK support page fetched live — content matches the cited steps exactly (Biometrics and security → Other security settings → Set up SIM card lock → Lock SIM card → PIN; default PIN depends on provider / is on the SIM's original packaging). Page shows "Updated: 5th June, 2026" | Samsung homepage, samsung.com (fetched live 2026-12-04) | genuine_verified |
+| NG-APPLE-01 | support.apple.com | Fetched — returned copy was crawled 2026-11-15 and matches the cited content exactly (Settings → Cellular → SIM PIN; never guess a SIM PIN or PUK; "PUK exhausted" means ask the carrier for a new SIM; published 14 January 2026 as recorded) | Apple homepage, apple.com (fetched live 2026-12-04) | genuine_verified |
+| NG-FBN-01 | firstbankgroup.com | USSD page fetched live — content matches exactly (*894# Quick Banking; register/reset *894*0#; balance *894*00#; "How to Deactivate Your Mobile Number on USSD: dial *894*911#") | FirstBank Group homepage, firstbankgroup.com (fetched live 2026-12-04) | genuine_verified |
+| NG-CBN-02 | complaintsportal.cbn.gov.ng | **Still unverified — third attempt.** Fresh-angle search of cbn.gov.ng complaint pages found NO link to complaintsportal: CBN's own Complaints Management page directs complainants to email cpd@cbn.gov.ng, letter, or phone — never to the portal. The portal still returns 403 to automated checks. It must NOT show a "Verified genuine" badge; a check from a Nigerian IP / real browser is still owed. | none | unverified |
+
+## Side issues noted in pass 3 (recorded, not silently fixed)
+- **Samsung UK region:** NG-SAMSUNG-01 remains Samsung's UK support page. The steps are manufacturer One UI menus, network-independent, and the guide already states they are not Nigeria-specific — that caveat stands. No Nigeria-region equivalent was substituted.
+- **Apple en-euro variant:** NG-APPLE-01 remains the en-euro article. Same reasoning: manufacturer steps, region noted in the caveat.
+- **FirstBank double slash:** the registered URL `firstbankgroup.com/ng//personal/ways-to-bank/ussd/` **resolves and serves the page as registered** — the double slash is functional, so the URL was left unchanged (no silent swap). Efe may still confirm the canonical form.
+- **CBN portal — a new finding, not just a non-finding:** CBN's own current complaint guidance does not reference the portal at all. That weakens the portal's standing as the public route and is now recorded in the registry caveat. If the portal is ever to carry a verified badge, the corroboration must come from CBN itself naming it.
+
+**Data changes in this pass:** `src/lib/data.ts` — the four entries gained `linkVerdict: "genuine_verified"`, `lastCheckedAt: "2026-12-04"` and a recorded `corroboratingSource`; each caveat carries the pass-3 fetch note; NG-CBN-02's caveat carries the pass-3 finding and its `lastCheckedAt` moved to 2026-12-04. `tests/verification.test.ts` updated to pin the pass-3 verified set (75 codes; the guard invariant is unchanged and green). Full suite: 206/206 tests pass; production build passes.
+
 # Registry fixes — 2026-12-04 (Efe research + Sule verification)
 
 Pass 2's two flagged sources are now fixed, and two held sources were re-checked. Registry total: **71 of 77 sources genuine_verified** (was 68).
