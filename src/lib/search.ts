@@ -6,6 +6,10 @@ export const SYNONYMS: Record<string, string[]> = {
   light: ["electricity", "billing"],
   "light bill": ["electricity", "billing"],
   "money hanging": ["failed transfer", "pending transfer"],
+  "money hang": ["failed transfer", "pending transfer", "hanging"],
+  "bank chop my money": ["failed transfer", "debited", "not received"],
+  "bank chop": ["failed transfer", "debited"],
+  "chop my money": ["failed transfer", "debited", "not received"],
   hanging: ["failed", "pending", "transfer"],
   debited: ["failed transfer", "debit"],
   reversal: ["failed transfer"],
@@ -33,6 +37,16 @@ export const SYNONYMS: Record<string, string[]> = {
   "get tin": ["tax id", "nrs", "lirs"], "tin number": ["tax id"], "i need tin": ["tax id"],
   "nin card": ["nin", "id card", "enrolment"], "id card": ["nin", "card"], "plastic nin": ["nin", "card"],
   "collect my nin card": ["nin", "card"],
+  // Wave 2A draft guides (2026-12-03):
+  "passport don expire": ["passport", "renewal"], "renew pali": ["passport", "renewal"], "expired passport": ["passport", "renewal"],
+  "change nin name": ["nin", "correction", "modification"], "nin correction": ["nin", "details", "modification"],
+  "wrong date of birth": ["nin", "correction", "date of birth"], "nin no correct": ["nin", "correction"],
+  "drivers licence": ["licence", "frsc", "driving"], "driving licence": ["licence", "frsc"],
+  "licence don expire": ["licence", "renewal"], "learn drive": ["licence", "driving school"],
+  "birth certificate": ["npc", "birth", "attestation"], "pikin birth": ["birth", "certificate", "npc"],
+  "register to vote": ["voter", "pvc", "inec"], "voter card": ["pvc", "inec", "voter"],
+  "police clearance": ["police", "character", "certificate"], "police certificate": ["police", "character", "possap"],
+  japa: ["police", "character", "passport"],
 };
 export function normalize(q: string): string { return q.toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim(); }
 export function expandQuery(q: string): string[] {

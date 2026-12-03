@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { guideBySlug, sourceByCode, GUIDES, CATEGORIES } from "@/lib/data";
-import { SourcePanel, StatusLabel, Warning } from "@/components/ui";
+import { SourcePanel, StatusLabel, StillStuck, Warning, YouWillNeed } from "@/components/ui";
 import { ConfirmYourselfBox, VerificationBadge, VerificationNote } from "@/components/verification";
 import { Checklist, Feedback, SaveGuideButton } from "@/components/client";
 export function generateStaticParams() { return GUIDES.map((g) => ({ slug: g.slug })); }
@@ -17,7 +17,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const claimById = new Map(g.claims.map((c) => [c.id, c]));
   if (g.status !== "published-test") return (<div className="reading"><p><StatusLabel status={g.status} /></p>
     <h1 className="mt-3 font-serif text-3xl font-bold">{g.title}</h1><p className="mt-3">{g.summary}</p>
-    <p className="mt-4">This guide is not published yet, so there are no steps to follow here. For the official source, use the <Link className="underline font-semibold" href="/official-links">official links directory</Link>.</p></div>);
+    <p className="mt-4">This guide is not published yet, so there are no steps to follow here. For the official source, use the <Link className="underline font-semibold" href="/official-links">official links directory</Link>.</p>
+    <StillStuck escalationText="Still stuck? This guide is not ready yet, so we cannot give you steps or an escalation route we have not checked. For now, go straight to the official source in the directory — and check the link carefully before you use it." /></div>);
   const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
   const jsonLd = {
     "@context": "https://schema.org",
@@ -43,12 +44,11 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     <dl className="mt-6 grid grid-cols-1 gap-3 rounded-md border border-line bg-white p-5 text-[0.95rem] sm:grid-cols-2">
       <div><dt className="font-semibold">Where this applies</dt><dd>{g.jurisdiction}</dd></div>
       <div><dt className="font-semibold">Who it is for</dt><dd>{g.audience}</dd></div>
-      <div><dt className="font-semibold">Official cost</dt><dd>{g.costOfficial ?? "Not confirmed — we do not state a fee we cannot cite."}</dd></div>
-      <div><dt className="font-semibold">How long it takes</dt><dd>{g.durationText ?? "Not confirmed — it depends on your bank and complaint type. No universal deadline is stated."}</dd></div>
       <div><dt className="font-semibold">Last human review</dt><dd>{g.humanReviewedAt ?? "Not yet human-reviewed (test guide)"}</dd></div>
       <div><dt className="font-semibold">Guide version</dt><dd>Version {g.version} · <Link className="underline" href={`/guides/${g.slug}/history`}>Change history</Link></dd></div>
     </dl>
-    <ConfirmYourselfBox domain="cbn.gov.ng" authority="Central Bank of Nigeria (CBN)" />
+    <YouWillNeed items={g.youWillNeed} cost={g.costOfficial} duration={g.durationText} />
+    {sources[0] ? <ConfirmYourselfBox domain={sources[0].domain} authority={sources[0].publisher} /> : null}
     <section id="steps" aria-labelledby="steps-h" className="mt-10 scroll-mt-6">
       <h2 id="steps-h" className="font-serif text-2xl font-bold">Steps</h2>
       <ol className="mt-4 space-y-4">{g.steps.map((s, i) => { const claims = s.claimIds.map((id) => claimById.get(id)!).filter(Boolean); return (
@@ -62,6 +62,14 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     <section aria-labelledby="fail-h" className="mt-10"><h2 id="fail-h" className="font-serif text-2xl font-bold">If the normal path does not work</h2>
       <ul className="mt-3 list-disc space-y-2 pl-6">{g.failureAdvice.map((f) => <li key={f}>{f}</li>)}</ul></section>
     <div className="mt-8"><Warning>{g.scamWarning}</Warning></div>
+    <StillStuck
+      escalationText="If your bank still does not sort it out, take your complaint to the Central Bank of Nigeria (CBN). Keep your bank's complaint tracking reference — you will need it."
+      escalationHref="https://complaintsportal.cbn.gov.ng/"
+      escalationLabel="Open the CBN Complaint Portal (complaintsportal.cbn.gov.ng)"
+      letterHref="/tools/failed-transfer-letter"
+      letterLabel="Write the complaint letter (free tool)"
+      officialSource={sourceByCode("NG-CBN-02")}
+    />
     <section aria-labelledby="related-h" className="mt-10"><h2 id="related-h" className="font-serif text-xl font-bold">Related</h2>
       <ul className="mt-2 space-y-1"><li><Link className="underline font-semibold" href="/tools/failed-transfer-letter">Tool: failed transfer complaint letter</Link></li>
       <li><Link className="underline font-semibold" href="/topics/banking-money">Topic: Banking &amp; money</Link></li>
