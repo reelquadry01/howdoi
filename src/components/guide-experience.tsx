@@ -108,9 +108,10 @@ export function GuideSteps({
   finish?: React.ReactNode;
 }) {
   const { progress, loaded, versionChanged, save } = useGuideProgress(slug, version);
+  const [bannerGone, setBannerGone] = useState(false);
   const stepIds = steps.map((s) => s.id);
   const doneCount = countDone(progress.done, stepIds);
-  const resumable = loaded && hasResumable(progress, stepIds);
+  const resumable = loaded && !bannerGone && hasResumable(progress, stepIds);
   const current = Math.min(progress.step, steps.length - 1);
   const headingRef = useRef<HTMLParagraphElement>(null);
   const interacted = useRef(false);
@@ -120,10 +121,10 @@ export function GuideSteps({
   }, [progress.step, progress.mode]);
 
   const goTo = (idx: number) => {
-    interacted.current = true;
+    interacted.current = true; setBannerGone(true);
     save({ mode: "step", step: Math.max(0, Math.min(idx, steps.length - 1)) });
   };
-  const setMode = (mode: "all" | "step") => { interacted.current = true; save({ mode }); };
+  const setMode = (mode: "all" | "step") => { interacted.current = true; setBannerGone(true); save({ mode }); };
   const toggleDone = (id: string, checked: boolean) => save({ done: { ...progress.done, [id]: checked } });
 
   return (
@@ -144,7 +145,7 @@ export function GuideSteps({
         </div>
       </div>
 
-      {resumable && progress.mode === "all" ? (
+      {resumable ? (
         <div className="no-print mt-4 rounded-md border border-pine/40 bg-mint-soft p-4" role="status">
           <p><strong>You left off at Step {resumeStep(progress, stepIds) + 1} of {steps.length}.</strong> {doneCount} of {steps.length} steps marked done — saved on this device only.</p>
           <button type="button" onClick={() => goTo(resumeStep(progress, stepIds))}

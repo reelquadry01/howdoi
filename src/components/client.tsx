@@ -3,25 +3,12 @@ import { useEffect, useState } from "react";
 import { generateFailedTransferLetter, EMPTY_LETTER, type LetterFields } from "@/lib/templates";
 
 function readStored<T>(key: string, fallback: T): T { if (typeof window === "undefined") return fallback; try { const raw = window.localStorage.getItem(key); return raw ? (JSON.parse(raw) as T) : fallback; } catch { return fallback; } }
-export function Checklist({ slug, version, steps }: { slug: string; version: number; steps: { id: string; text: string }[] }) {
-  const key = `howdoi-checklist-${slug}`;
-  const [initial] = useState(() => readStored<{ version?: number; done?: Record<string, boolean> }>(key, {}));
-  const [done, setDone] = useState<Record<string, boolean>>(initial.done ?? {});
-  const changed = initial.version !== undefined && initial.version !== version; const loaded = true;
-  const persist = (next: Record<string, boolean>) => { setDone(next); try { localStorage.setItem(key, JSON.stringify({ guideSlug: slug, version, done: next, savedAt: new Date().toISOString() })); } catch {} };
-  const count = steps.filter((s) => done[s.id]).length;
-  return (<section aria-labelledby="checklist-h" className="no-print mt-10 rounded-md border border-line bg-white p-5">
-    <h2 id="checklist-h" className="font-serif text-2xl font-bold">Your checklist</h2>
-    <p className="mt-1 text-ink-soft" role="status" aria-live="polite">{loaded ? `${count} of ${steps.length} done. Saved on this device only.` : "Loading your saved progress…"}</p>
-    {changed ? <p className="mt-2 rounded bg-amber-bg p-3 text-sm">This guide changed since you last saved progress. Your ticks were kept for steps that still exist — check each step again.</p> : null}
-    <ul className="mt-4 space-y-2">{steps.map((s) => (
-      <li key={s.id}><label className="touch flex cursor-pointer items-start gap-3 rounded border border-line p-3 hover:bg-mint-soft">
-        <input type="checkbox" className="mt-1 h-5 w-5 shrink-0" checked={!!done[s.id]} onChange={(e) => persist({ ...done, [s.id]: e.target.checked })} />
-        <span className={done[s.id] ? "line-through opacity-70" : ""}>{s.text}</span></label></li>))}</ul>
-    <button type="button" className="touch mt-4 rounded-md border border-pine px-4 py-2 font-semibold text-pine hover:bg-mint-soft" onClick={() => persist({})}>Reset checklist</button>
-    <button type="button" className="touch ml-2 mt-4 rounded-md border border-line px-4 py-2" onClick={() => window.print()}>Print checklist</button>
-  </section>);
-}
+{/* The old standalone Checklist component was retired 2026-12-03: guide
+    progress now lives in ONE store (lib/guide-progress) behind the
+    interactive guide experience (components/guide-experience) — the
+    "You will need" ticks, step done-marks and step position share it.
+    The storage key (`howdoi-checklist-<slug>`) is unchanged, so progress
+    saved by this older component is still read by the new one. */}
 
 export function SaveGuideButton({ slug, title }: { slug: string; title: string }) {
   const [saved, setSaved] = useState<boolean>(() => readStored<{ slug: string }[]>("howdoi-saved", []).some((x) => x.slug === slug));
