@@ -31,7 +31,7 @@
 - **Evidence that would change the call:** Pilot users pasting links and misunderstanding the verdict as a guarantee (observed in task tests) → redesign language or park; registry too small to match most pasted links → sequence after registry growth (D-wave).
 
 ### A2. "Genuine domain" cards for the top 30 institutions
-- **Pitch:** One short page per major institution (CBN, major banks, NIMC, NIS, CAC, FRSC, SEC/NGX, FIRS/NRS, JAMB, WAEC) showing only: its genuine domain(s), its genuine app name, what it will never ask for — each fact claim-evidenced and Sule-verified.
+- **Pitch:** One short page per major institution (CBN, major banks, NIMC, NIS, CAC, FRSC, SEC/NGX, NRS (formerly FIRS), JAMB, WAEC) showing only: its genuine domain(s), its genuine app name, what it will never ask for — each fact claim-evidenced and Sule-verified.
 - **Helps:** Visitors doing a 10-second check before tapping anything; also the data backbone for A1.
 - **Effort:** S–M (reuses registry + verification model; mainly editorial).
 - **Risk:** Low–medium — a card that goes stale is a liability; needs review-due dates like guides.

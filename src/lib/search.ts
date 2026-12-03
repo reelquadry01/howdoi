@@ -19,6 +19,13 @@ export const SYNONYMS: Record<string, string[]> = {
   "network dey chop": ["telecom", "complaint", "data"], "data deduction": ["telecom", "complaint"],
   "crazy bill": ["estimated", "billing", "electricity"], "bill too high": ["estimated", "billing"],
   "is this broker legit": ["stockbroker", "registered", "sec"], "buy shares": ["stockbroker", "ngx"],
+  // Institution renames (2025 tax reform, verified on nrs.gov.ng 2026-12-03 — ADR-010):
+  // old names stay as search aliases ONLY; current name is used for display everywhere.
+  firs: ["nrs", "tax", "revenue"], "federal inland revenue": ["nrs", "tax", "revenue"],
+  nrs: ["tax", "revenue"], "nigeria revenue service": ["tax", "revenue"],
+  "taxpro max": ["rev360", "nrs", "tax"], taxpromax: ["rev360", "nrs", "tax"],
+  rev360: ["nrs", "tax", "selfservice"],
+  jtb: ["jrb", "tax"], "joint tax board": ["joint revenue board", "tax"], "joint revenue board": ["tax"],
 };
 export function normalize(q: string): string { return q.toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim(); }
 export function expandQuery(q: string): string[] {
