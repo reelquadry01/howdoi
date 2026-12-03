@@ -102,6 +102,17 @@ editorial verification for naming, recorded here — it does NOT set Sule's link
 | get-your-tax-id | 5 (NG-NRS-01/02, NG-LIRS-01), needs_review | **DEFER** | High-risk tax: human reviewer + review-due date required; fee position unresolved by design (conflict 2); Rev360 rollout is phased per NRS's own FAQ — reviewer must confirm the guide's migration wording still matches NRS's live FAQ at publish time |
 | nin-id-card-after-enrolment | 3 (NG-NIMC-04 only), needs_review | **DEFER** | High-risk identity + **dated evidence** (conflict 3): cannot publish card guidance sourced to a 2019 FAQ until a current NIMC source confirms today's process; links/extends the NIN enrolment draft as required |
 
+## Addendum — owner state-coverage rule (2026-12-03, applied same day)
+State coverage is **all 36 states + FCT**; Lagos stays first in depth but is never
+presented as universal. Applied to this wave: the tax guide's LIRS section now states
+explicitly that LIRS is the Lagos example, that every state has its own internal
+revenue service, and that names/portals/requirements differ by state; the credit
+guide's LSETF section now states the scheme is Lagos-only and differs by state, and
+routes non-Lagos readers to their own state's equivalent. The NIN card guide is a
+federal (NIMC) topic and is nationwide as written. Per-state guides for other states
+require per-state primary sources before drafting — Lagos facts are never copied to
+another state.
+
 ## Notes
 - Every guide: 2-sentence summary, primary action first, failure path, scam warning,
   jurisdiction tagged (federal + Lagos where applicable), Pidgin-inclusive aliases

@@ -26,6 +26,13 @@ export const SYNONYMS: Record<string, string[]> = {
   "taxpro max": ["rev360", "nrs", "tax"], taxpromax: ["rev360", "nrs", "tax"],
   rev360: ["nrs", "tax", "selfservice"],
   jtb: ["jrb", "tax"], "joint tax board": ["joint revenue board", "tax"], "joint revenue board": ["tax"],
+  // Business & Money Essentials wave (draft guides, 2026-12-03):
+  "fg grant": ["government", "loan", "business", "support"], "fg loan": ["government", "loan", "business"],
+  "government money": ["loan", "business", "support"], "boi loan": ["bank of industry", "loan", "business"],
+  "money for my business": ["loan", "business", "support"], "business loan": ["loan", "business", "lsetf"],
+  "get tin": ["tax id", "nrs", "lirs"], "tin number": ["tax id"], "i need tin": ["tax id"],
+  "nin card": ["nin", "id card", "enrolment"], "id card": ["nin", "card"], "plastic nin": ["nin", "card"],
+  "collect my nin card": ["nin", "card"],
 };
 export function normalize(q: string): string { return q.toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim(); }
 export function expandQuery(q: string): string[] {
