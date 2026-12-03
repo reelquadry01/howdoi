@@ -1,0 +1,160 @@
+# Link Verification Report — 2026-12-03
+
+**Verifier:** Sule, HowDoI Link Verifier (independent of Efe, who sourced these links)
+**Last checked:** 2026-12-03 (Africa/Lagos), live checks run ~21:58 UTC
+**Method:** `curl -sL` with full header dump (status, redirect chain, effective URL, TLS verify result) per URL, plus page-text fetch for content-match, plus cross-confirmation searches/fetches for genuineness. Checks were SSRF-safe: only the 12 registry-approved public URLs (and their parent agency pages) were fetched; no arbitrary URLs, no scripts executed, page text treated as untrusted data.
+
+> **HTTPS alone is NOT proof of genuineness.** Every URL below used HTTPS and TLS verification passed (`ssl_verify_result=0`) where a connection completed — that is recorded, but no verdict rests on it. A link is `genuine_verified` only when (a) the domain exactly matches the institution's official domain, **and** (b) an independent official corroborating source is recorded. A page claiming itself official does not count as its own corroboration.
+
+## Summary
+
+| Verdict | Count | Codes |
+|---|---|---|
+| genuine_verified | 10 | NG-CBN-01, NG-FCCPC-01, NG-NCC-01, NG-NCC-02, NG-NIMC-01, NG-NIMC-02, NG-NIMC-03, NG-NIS-01, NG-CAC-01, NG-CAC-02 |
+| unverified | 2 | NG-CBN-02, NG-NDPA-01 |
+| fake_or_suspicious | 0 | — |
+| broken | 0 | — |
+
+No link redirected anywhere: **all 12 returned 0 redirects**, and no final domain differed from the requested domain. No lookalikes, typosquats, subdomain tricks, shorteners or parked pages were found in the registry itself. Two links returned **403 to the automated checker** (NG-CBN-02: "403 Ip Forbidden"; NG-NDPA-01: Cloudflare "Just a moment…" challenge). A 403 to a bot/IP is **not** a 404 and is **not** proof a page is dead — but it does mean content could not be verified, so neither can be `genuine_verified`.
+
+**Failed-transfer guide impact:** the guide cites NG-CBN-01 (`genuine_verified`) and NG-CBN-02 (`unverified`). The CBN portal step must **not** be displayed to visitors as "Verified genuine" until NG-CBN-02 is corroborated and content-checked (suggested: re-check from a Nigerian residential IP / real browser). The guide's publication gate stays blocked, consistent with its current status.
+
+**Registry flag — NG-NDPA-01:** the registry labels the publisher "Nigeria Data Protection Commission (via NCCC resource)", but `nccc.gov.ng` is the **National Cybersecurity Coordination Centre (ONSA)**, a different agency from the NDPC, and no proof of delegation for hosting the NDPA text on that domain was found. Recommendation to Efe/Yewande: replace this source with the NDPC's own Act download on `ndpc.gov.ng` (the regulator's own site, which multiple sources confirm hosts the NDPA 2023) and re-verify. Until then this link stays `unverified` / `needs_review` and must not be presented as an official NDPC source.
+
+---
+
+## Per-link structured data (drop-in for guide/official-links UI)
+
+```json
+[
+  {"registryCode":"NG-CBN-01","url":"https://www.cbn.gov.ng/FinInc/FinLit/LodgeComplaint.html","domain":"cbn.gov.ng","verdict":"genuine_verified","lastChecked":"2026-12-03","corroboratingSourceUrl":"https://www.cbn.gov.ng/supervision/cpdcomgt.html","corroboratingSourceLabel":"CBN — Complaints Management (Consumer Protection) page, cbn.gov.ng"},
+  {"registryCode":"NG-CBN-02","url":"https://complaintsportal.cbn.gov.ng/","domain":"complaintsportal.cbn.gov.ng","verdict":"unverified","lastChecked":"2026-12-03","corroboratingSourceUrl":null,"corroboratingSourceLabel":null},
+  {"registryCode":"NG-FCCPC-01","url":"https://fccpc.gov.ng/consumers/complaint-handling/","domain":"fccpc.gov.ng","verdict":"genuine_verified","lastChecked":"2026-12-03","corroboratingSourceUrl":"https://fccpc.gov.ng/about-us/faqs/","corroboratingSourceLabel":"FCCPC — FAQs page, fccpc.gov.ng (describes filing via the FCCPC website portal)"},
+  {"registryCode":"NG-NCC-01","url":"https://consumer.ncc.gov.ng/consumer-complaints/procedure-to-file-a-complaint/","domain":"consumer.ncc.gov.ng","verdict":"genuine_verified","lastChecked":"2026-12-03","corroboratingSourceUrl":"https://www.ncc.gov.ng/about-ncc/servicom-charter","corroboratingSourceLabel":"NCC — Servicom Charter, ncc.gov.ng (consumer complaint procedures + online complaint form)"},
+  {"registryCode":"NG-NCC-02","url":"https://consumer.ncc.gov.ng/consumer-complaints/complaint-form","domain":"consumer.ncc.gov.ng","verdict":"genuine_verified","lastChecked":"2026-12-03","corroboratingSourceUrl":"https://www.ncc.gov.ng/about-ncc/servicom-charter","corroboratingSourceLabel":"NCC — Servicom Charter, ncc.gov.ng (directs consumers to the online Complaint Form)"},
+  {"registryCode":"NG-NIMC-01","url":"https://nimc.gov.ng/nin/","domain":"nimc.gov.ng","verdict":"genuine_verified","lastChecked":"2026-12-03","corroboratingSourceUrl":"https://nimc.gov.ng/pdfs/FAQs_January_2019.pdf","corroboratingSourceLabel":"NIMC — FAQs (official PDF on nimc.gov.ng, directs the public to www.nimc.gov.ng for enrolment)"},
+  {"registryCode":"NG-NIMC-02","url":"https://nimc.gov.ng/self-service-modifications/","domain":"nimc.gov.ng","verdict":"genuine_verified","lastChecked":"2026-12-03","corroboratingSourceUrl":"https://nimc.gov.ng/pdfs/nimc-service-charter-february-2026.pdf","corroboratingSourceLabel":"NIMC — Service Charter (official PDF on nimc.gov.ng, references the Self-Service Portal for modifications)"},
+  {"registryCode":"NG-NIMC-03","url":"https://nimc.gov.ng/nin/nin-modifications-adults/","domain":"nimc.gov.ng","verdict":"genuine_verified","lastChecked":"2026-12-03","corroboratingSourceUrl":"https://nimc.gov.ng/pdfs/FAQs_January_2019.pdf","corroboratingSourceLabel":"NIMC — FAQs (official PDF on nimc.gov.ng, §3 Modification + fee appendix)"},
+  {"registryCode":"NG-NIS-01","url":"https://passport.immigration.gov.ng/","domain":"passport.immigration.gov.ng","verdict":"genuine_verified","lastChecked":"2026-12-03","corroboratingSourceUrl":"https://punchng.com/use-only-official-passport-visa-websites-nis-tells-nigerians-foreigners/","corroboratingSourceLabel":"NIS public statement (via Punch): NIS names https://passport.immigration.gov.ng as its only authorised passport platform"},
+  {"registryCode":"NG-CAC-01","url":"https://www.cac.gov.ng/services/company-registration","domain":"cac.gov.ng","verdict":"genuine_verified","lastChecked":"2026-12-03","corroboratingSourceUrl":"https://www.cac.gov.ng/","corroboratingSourceLabel":"CAC — homepage, cac.gov.ng (the Commission's own site; registration is its stated mandate)"},
+  {"registryCode":"NG-CAC-02","url":"https://icrp.cac.gov.ng/","domain":"icrp.cac.gov.ng","verdict":"genuine_verified","lastChecked":"2026-12-03","corroboratingSourceUrl":"https://www.cac.gov.ng/services/company-registration","corroboratingSourceLabel":"CAC — Company Registration services page, cac.gov.ng (portal is a subdomain of CAC's own domain)"},
+  {"registryCode":"NG-NDPA-01","url":"https://nccc.gov.ng/resources/nigeria-data-protection-act-2023","domain":"nccc.gov.ng","verdict":"unverified","lastChecked":"2026-12-03","corroboratingSourceUrl":null,"corroboratingSourceLabel":null}
+]
+```
+
+"Verified genuine" may be shown to visitors **only** for `genuine_verified` rows. `unverified` rows stay visibly labelled unverified / needs review.
+
+---
+
+## Per-link detail
+
+### NG-CBN-01 — CBN, "Lodge a complaint" guidance
+- URL: https://www.cbn.gov.ng/FinInc/FinLit/LodgeComplaint.html · Expected domain: `cbn.gov.ng`
+- HTTP status: **200** · Redirect chain: none (0 redirects) · Final domain: `www.cbn.gov.ng` · HTTPS: yes, TLS verify OK
+- Domain match: **exact** — page sits on the CBN's own official domain; no off-domain hop
+- Content match: **yes** — title "Complaint Lodgment | Central Bank of Nigeria"; body is the bank-first complaint guide (complain to your institution first, escalate to CBN Consumer Protection Department if unresolved), which is exactly what the guide's `claim-bank-first` and `claim-cbn-escalation` cite it for. Note the page's own timelines (2 weeks / 30 days for charges & loans) are on the page — the HowDoI guide correctly does not restate a single universal deadline
+- Corroboration: CBN's separate Complaints Management page on cbn.gov.ng (above) describes the same institution-first → CPD escalation process
+- **Verdict: genuine_verified**
+
+### NG-CBN-02 — CBN Complaint Management Portal
+- URL: https://complaintsportal.cbn.gov.ng/ · Expected domain: `complaintsportal.cbn.gov.ng`
+- HTTP status: **403 "Ip Forbidden"** ("Web App - Unavailable") to both curl and the page fetcher · Redirect chain: none · Final domain: unchanged · HTTPS: connection established, TLS OK — but see genuineness note
+- Domain match: host is a true subdomain of `cbn.gov.ng` (only the domain owner can create it; a subdomain scan also lists it under cbn.gov.ng) — no lookalike or off-domain redirect
+- Content match: **could not be checked** — the server refuses this checker's IP, so the portal's actual content was not seen. Third-party guides describe it as CBN's Consumer Complaints Management System, but third-party description is not corroboration
+- Corroboration: **none recorded** — no link to this portal was found on cbn.gov.ng pages fetched/searched in this run
+- **Verdict: unverified** — live domain under CBN's own domain, but uncorroborated and content-unchecked; stays `needs_review`, must not be presented as verified official. Not `broken` (403-to-bot ≠ dead) and not `fake_or_suspicious` (no impersonation evidence). Re-check from a Nigerian IP / real browser and look for a parent-site link from cbn.gov.ng
+
+### NG-FCCPC-01 — FCCPC, complaint handling
+- URL: https://fccpc.gov.ng/consumers/complaint-handling/ · Expected domain: `fccpc.gov.ng`
+- HTTP status: **200** · Redirects: none · Final domain: unchanged · HTTPS: yes, TLS OK
+- Domain match: **exact** — FCCPC's own domain; page banner itself reads "An official website of the Nigerian Government" (recorded, but not used as proof)
+- Content match: **yes** — page describes the FCCPC web-based complaint portal, tracking code by email, and the 1–45 day redress window; matches the cited complaint-handling topic
+- Corroboration: FCCPC's own FAQs page (distinct page, above) describes filing a complaint via the website portal/email/walk-in, consistent with this page
+- **Verdict: genuine_verified**
+
+### NG-NCC-01 — NCC, procedure to file a complaint
+- URL: https://consumer.ncc.gov.ng/consumer-complaints/procedure-to-file-a-complaint/ · Expected domain: `consumer.ncc.gov.ng`
+- HTTP status: **200** · Redirects: none · Final domain: unchanged · HTTPS: yes, TLS OK
+- Domain match: **exact** — subdomain of the NCC's own `ncc.gov.ng`
+- Content match: **yes** — "Procedure To File A Complaint — NCC Consumer Portal": provider-first, then NCC via 622 toll-free, portal, or written complaint to the EVC, Consumer Affairs Bureau; matches the cited provider-first pathway
+- Corroboration: (1) NCC parent site homepage (ncc.gov.ng) carries a "Consumer Portal / Consumer Affairs Bureau" section linking out to `consumer.ncc.gov.ng`; (2) NCC Servicom Charter on ncc.gov.ng sets out the same complaint procedure
+- **Verdict: genuine_verified**
+
+### NG-NCC-02 — NCC, consumer complaint form
+- URL: https://consumer.ncc.gov.ng/consumer-complaints/complaint-form · Expected domain: `consumer.ncc.gov.ng`
+- HTTP status: **200** · Redirects: none · Final domain: unchanged · HTTPS: yes, TLS OK
+- Domain match: **exact** — same NCC subdomain as NG-NCC-01
+- Content match: **yes** — page is the actual complaint form (ticket ID, service provider, complaint type/description fields). HowDoI links out only and does not replicate its personal-data fields, per registry caveat
+- Corroboration: same as NG-NCC-01 — parent ncc.gov.ng links to the consumer portal, and the Servicom Charter directs consumers to "our online Complaint Form"
+- **Verdict: genuine_verified**
+
+### NG-NIMC-01 — NIMC, NIN enrolment
+- URL: https://nimc.gov.ng/nin/ · Expected domain: `nimc.gov.ng`
+- HTTP status: **200** · Redirects: none · Final domain: unchanged · HTTPS: yes, TLS OK
+- Domain match: **exact** — NIMC's own domain
+- Content match: **yes** — "The National Identification Number (NIN)": enrolment, eligibility (all citizens/legal residents from age 0), "Enrolling for and obtaining the NIN is FREE", collection at enrolment centres; matches the cited enrolment topic
+- Corroboration: NIMC's official FAQ PDF hosted on nimc.gov.ng directs applicants to www.nimc.gov.ng and describes the same enrolment process
+- **Verdict: genuine_verified**
+
+### NG-NIMC-02 — NIMC, self-service modifications
+- URL: https://nimc.gov.ng/self-service-modifications/ · Expected domain: `nimc.gov.ng`
+- HTTP status: **200** · Redirects: none · Final domain: unchanged · HTTPS: yes, TLS OK
+- Domain match: **exact**
+- Content match: **yes** — page describes online modification of name, phone, date of birth and address, and itself links the actual portal at `selfservicemodification.nimc.gov.ng` (also a true nimc.gov.ng subdomain). Drift note: the page's process is Paystack/NPC-certificate based — any HowDoI guide must follow this page, not the older in-person process, for the online route
+- Corroboration: NIMC Service Charter PDF on nimc.gov.ng references the Self-Service Portal for modifications; NIMC has also publicly warned (Mar 2025 statement, widely reported) that modifications should only be done on its official self-service portal
+- **Verdict: genuine_verified**
+
+### NG-NIMC-03 — NIMC, NIN modifications (adults)
+- URL: https://nimc.gov.ng/nin/nin-modifications-adults/ · Expected domain: `nimc.gov.ng`
+- HTTP status: **200** · Redirects: none · Final domain: unchanged · HTTPS: yes, TLS OK
+- Domain match: **exact**
+- Content match: **yes, with a scope warning** — this is the **in-person / enrolment-centre** adult modification process (walk in, Remita, ₦500 per field, ₦15,000 for date of birth), a different channel from NG-NIMC-02's online self-service. The fees on this page match NIMC's FAQ appendix (₦500 modifications, ₦15,000 DoB), so no fee drift was detected against that source — but the two NIMC pages must never be merged into one workflow (registry caveat stands)
+- Corroboration: NIMC FAQ PDF on nimc.gov.ng, §3 Modification + Appendix II fees
+- **Verdict: genuine_verified** (genuine and on-topic; the channel-confusion risk is an editorial issue for Yewande, not a link-genuineness failure)
+
+### NG-NIS-01 — NIS, passport application portal
+- URL: https://passport.immigration.gov.ng/ · Expected domain: `passport.immigration.gov.ng`
+- HTTP status: **200** · Redirects: none · Final domain: unchanged · HTTPS: yes, TLS OK
+- Domain match: **exact** — subdomain of the NIS's own `immigration.gov.ng`
+- Content match: **yes** — "Nigerian Immigration Services | Passport": fresh application, renewal/re-issue, correction of data, appointment booking; matches the cited domestic passport portal
+- Corroboration: NIS has publicly stated (statement carried by Punch, above) that "the only authorised platform for passport payments for Nigerians (at home and in diaspora) is https://passport.immigration.gov.ng"; the NIS parent site immigration.gov.ng presents the same online passport application service
+- **Verdict: genuine_verified**
+
+### NG-CAC-01 — CAC, company registration services
+- URL: https://www.cac.gov.ng/services/company-registration · Expected domain: `cac.gov.ng`
+- HTTP status: **200** · Redirects: none · Final domain: unchanged · HTTPS: yes, TLS OK
+- Domain match: **exact** — CAC's own domain
+- Content match: **yes, with a presentation note** — page is headed "Company Registration" with step-by-step registration content; the text extractor landed first on a sub-section (conversion/re-registration of private companies), so a human opening it should confirm the general steps are prominent. Topic match holds; no fee schedule was taken from this page (registry caveat stands)
+- Corroboration: CAC homepage on the same official domain presents company/business registration as the Commission's service
+- **Verdict: genuine_verified**
+
+### NG-CAC-02 — CAC registration portal (iCRP)
+- URL: https://icrp.cac.gov.ng/ · Expected domain: `icrp.cac.gov.ng`
+- HTTP status: **200** · Redirects: none · Final domain: unchanged · HTTPS: yes, TLS OK
+- Domain match: **exact** — subdomain of CAC's own `cac.gov.ng`; only CAC can delegate subdomains of its domain
+- Content match: **yes** — landing page reads "Welcome to the Official Company Registration Portal (CRP) of the Corporate Affairs Commission, Federal Republic of Nigeria", with public search, sign-up/login and registration steps (self-description recorded as content evidence, not as the corroboration)
+- Corroboration: CAC's company-registration services page on cac.gov.ng (NG-CAC-01, itself genuine_verified) is the parent agency page for the registration service this portal performs
+- **Verdict: genuine_verified**
+
+### NG-NDPA-01 — "Nigeria Data Protection Act 2023" via NCCC
+- URL: https://nccc.gov.ng/resources/nigeria-data-protection-act-2023 · Expected domain (as registered): `nccc.gov.ng`
+- HTTP status: **403** — Cloudflare "Just a moment…" bot challenge to both curl and the page fetcher · Redirects: none · Final domain: unchanged · HTTPS: connection established
+- Domain match: **problem** — the domain exactly matches the *registered* domain, but the registered publisher is wrong/misleading: `nccc.gov.ng` belongs to the **National Cybersecurity Coordination Centre (Office of the National Security Adviser)**, not the Nigeria Data Protection Commission. NCCC is a genuine .gov.ng agency (AFRINIC record ORG-NCCC1-AFRINIC; its own event portal cites the NDPA as a law it works under), so this is **not** an impersonation site — but no proof of delegation/authorisation for NCCC to serve as the NDPA's official source was found, and the Act's own regulator is the NDPC (`ndpc.gov.ng`), which hosts the Act itself
+- Content match: **could not be checked** — bot challenge blocked all fetches, so whether the page still carries the Act text is unverified
+- Corroboration: **none recorded** for this URL as an NDPC source
+- **Verdict: unverified** — stays `needs_review`; must not be presented to visitors as an official NDPC source. Recommended fix (for Efe/Yewande, not done here): swap the registry entry to the NDPC's own Act page/download on ndpc.gov.ng and re-run this verification
+
+---
+
+## Failed-transfer guide — link-by-link
+
+| Guide link | Verdict | Note |
+|---|---|---|
+| NG-CBN-01 (complain to your bank first; escalate to CBN CPD) | genuine_verified | Content on the page supports both claims as cited |
+| NG-CBN-02 (CBN Complaint Management Portal, "open the portal" step) | unverified | Portal domain is genuinely under cbn.gov.ng, but content was 403-blocked to this checker and no parent-site corroboration was captured. Do not label "Verified genuine" in the UI; keep the guide's gate blocked pending a successful re-check |
+
+## Checks run / tooling notes
+
+- Source-monitor SSRF guard tests (`tests/evidence.test.ts`, incl. private-IP, metadata-host, scheme and redirect-chain cases): **passed** as part of a 28-test run (27 passed). The single failure in that run was in `tests/misc.test.ts` seed-integrity — the registry count assertion (expected 12) — because another crew's in-progress edits had expanded `SOURCES` to 17 entries (adding NG-NIS-02, NG-CAC-03, NG-NERC-01, NG-SEC-01, NG-NGX-01) during this verification. Those 5 new sources were **not** part of this job and are **not verified by this report**; the count failure is flagged here for the editorial/QA crews, not fixed here (their files, their workstream).
+- This checker never updates human-review dates: every source above remains `verificationStatus: needs_review` in the data until Yewande's human review, regardless of the genuineness verdicts here. Genuineness (this report) and human content review are separate gates.
+- Next scheduled re-check concept (per spec §6.3): critical links (NG-CBN-01, NG-CBN-02, NG-NIS-01, NG-CAC-02) daily; others weekly. NG-CBN-02 and NG-NDPA-01 need an out-of-band re-check first (Nigerian IP / real browser for the portal; registry replacement for NDPA).
