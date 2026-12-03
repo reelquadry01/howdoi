@@ -65,7 +65,10 @@ export function SiteHeader() {
 /**
  * MobileBottomNav: thumb-reach bar for the 5 primary destinations.
  * Mobile only (md:hidden), safe-area padded, 56px+ targets, current
- * destination filled in danfo. Decision (Bayo/Kamsi): YES — most
+ * destination marked with a pine pill (colour tuning 2026-12-04: the
+ * danfo pill was the largest block of saturated yellow on every mobile
+ * page; pine marks the active stop more quietly, danfo keeps the hero
+ * and step signposts). Decision (Bayo/Kamsi): YES — most
  * visitors are one-handed on phones and the primary sections were
  * 2+ taps away through the header menu; the bar makes them 1 tap
  * from anywhere. Desktop keeps the header nav only.
@@ -79,7 +82,7 @@ export function MobileBottomNav() {
           <li key={item.href}>
             <Link href={item.href} aria-current={active ? "page" : undefined}
               className={`flex min-h-14 flex-col items-center justify-center gap-0.5 px-1 py-1.5 text-[0.78rem] font-semibold ${active ? "text-pine" : "text-ink-soft"}`}>
-              <span className={`flex h-7 w-12 items-center justify-center rounded-full ${active ? "bg-danfo" : ""}`}><Icon className="h-5 w-5" /></span>
+              <span className={`flex h-7 w-12 items-center justify-center rounded-full ${active ? "bg-pine text-white" : ""}`}><Icon className="h-5 w-5" /></span>
               {item.label}
             </Link>
           </li>); })}

@@ -1,0 +1,84 @@
+{
+ "generated": "2026-12-04",
+ "round": "refinement — colour tuning (Lola)",
+ "method": "WCAG 2.x relative luminance, computed",
+ "pairs": [
+  {
+   "pairing": "danfo text on pine (hero eyebrow + headline emphasis, NEW)",
+   "fg": "#f5b301",
+   "bg": "#103d32",
+   "ratio": 6.53,
+   "requirement": "AA normal >=4.5"
+  },
+  {
+   "pairing": "white text on pine (hero label, was mint)",
+   "fg": "#ffffff",
+   "bg": "#103d32",
+   "ratio": 12.1,
+   "requirement": "AA normal >=4.5"
+  },
+  {
+   "pairing": "white icon on pine (bottom-nav active pill, NEW)",
+   "fg": "#ffffff",
+   "bg": "#103d32",
+   "ratio": 12.1,
+   "requirement": "AA non-text >=3 / text >=4.5"
+  },
+  {
+   "pairing": "pine-dark focus outline on paper (NEW focus colour)",
+   "fg": "#0b2c24",
+   "bg": "#faf9f5",
+   "ratio": 14.24,
+   "requirement": "focus indicator >=3"
+  },
+  {
+   "pairing": "pine-dark focus outline on white",
+   "fg": "#0b2c24",
+   "bg": "#ffffff",
+   "ratio": 15,
+   "requirement": "focus indicator >=3"
+  },
+  {
+   "pairing": "mint focus outline on pine (unchanged, dark surfaces)",
+   "fg": "#b9f3c8",
+   "bg": "#103d32",
+   "ratio": 9.63,
+   "requirement": "focus indicator >=3"
+  },
+  {
+   "pairing": "amber-warn text on amber-bg (letter checklist + tool warnings, tokens unified)",
+   "fg": "#8a5a00",
+   "bg": "#fdf3d7",
+   "ratio": 5.36,
+   "requirement": "AA normal >=4.5"
+  },
+  {
+   "pairing": "pine text on mint-soft (support verify-before-send note, NEW)",
+   "fg": "#103d32",
+   "bg": "#e7f9ec",
+   "ratio": 11.04,
+   "requirement": "AA normal >=4.5"
+  },
+  {
+   "pairing": "white/35 border on pine-dark (hero chips, decorative)",
+   "fg": "#ffffff",
+   "bg": "#0b2c24",
+   "ratio": 15,
+   "requirement": "graphic only"
+  },
+  {
+   "pairing": "mint on pine (verification contexts ONLY — strip/stamp labels, unchanged)",
+   "fg": "#b9f3c8",
+   "bg": "#103d32",
+   "ratio": 9.63,
+   "requirement": "AA normal >=4.5"
+  },
+  {
+   "pairing": "danfo on paper — FORBIDDEN, still unused",
+   "fg": "#f5b301",
+   "bg": "#faf9f5",
+   "ratio": 1.76,
+   "requirement": "must stay unused"
+  }
+ ]
+}

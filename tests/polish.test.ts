@@ -1,13 +1,14 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { searchSite } from "@/lib/search";
-import { PRIMARY_NAV, BOTTOM_NAV, TOOL_CATALOG, canonicalUrl } from "@/lib/site";
+import { PRIMARY_NAV, SECONDARY_NAV, BOTTOM_NAV, TOOL_CATALOG, canonicalUrl } from "@/lib/site";
 
 const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 
 describe("polish round — navigation", () => {
-  it("primary nav carries the owner's six destinations", () => {
-    expect(PRIMARY_NAV.map((n) => n.href)).toEqual(["/topics", "/tools", "/codes", "/complaint-contacts", "/states", "/new-to-nigeria"]);
+  it("primary nav carries the five working destinations (States demoted 2026-12-04, owner: 'No need for the whole state')", () => {
+    expect(PRIMARY_NAV.map((n) => n.href)).toEqual(["/topics", "/tools", "/codes", "/complaint-contacts", "/new-to-nigeria"]);
+    expect(SECONDARY_NAV.map((n) => n.href)).toContain("/states");
   });
   it("bottom nav is five thumb destinations starting at Home", () => {
     expect(BOTTOM_NAV).toHaveLength(5);

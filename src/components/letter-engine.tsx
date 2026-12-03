@@ -24,7 +24,7 @@ export const PRIVACY_REPEAT = "Privacy reminder: this draft was made only on thi
  *  with a copied working draft too. Wording: Temi (plain + Pidgin), reviewed
  *  by Yewande for one-read clarity. */
 export function BeforeYouSendChecklist() {
-  return (<div className="mt-4 rounded-md border border-amber-500/60 bg-amber-50 p-4" role="note" aria-label="Before you send">
+  return (<div className="mt-4 rounded-md border border-amber-warn/40 bg-amber-bg p-4" role="note" aria-label="Before you send">
     <p><strong>Before you send — check these three things:</strong></p>
     <ol className="mt-1 list-decimal pl-5">
       {BEFORE_YOU_SEND.map((item) => <li key={item}>{item}</li>)}

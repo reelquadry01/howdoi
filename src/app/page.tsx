@@ -2,7 +2,7 @@ import Link from "next/link";
 import { CATEGORIES, LIFE_EVENTS, GUIDES, publishedGuides, sectionsForCategory } from "@/lib/data";
 import { GuideCard } from "@/components/ui";
 import { CategoryIcon, IconArrow, IconLetter } from "@/components/icons";
-import { ScreenBlocks, StatesSignboard, VerifiedSourcesStrip } from "@/components/blend";
+import { ScreenBlocks, VerifiedSourcesStrip } from "@/components/blend";
 import { SearchBox } from "@/components/search-box";
 import { SceneDanfo, SceneIdentity, ScenePos, SceneTransfer } from "@/components/art";
 
@@ -19,18 +19,18 @@ export default function Home() {
         the Arrow's one motion moment, screen-block grid at the hero only. */}
     <section className="signboard -mx-4 px-4 pb-0 pt-8 sm:rounded-b-lg">
       <div className="reading">
-        <p className="rise-in font-mono text-sm uppercase tracking-widest text-mint">Free guides · Checked sources · No sign-up</p>
-        <h1 className="rise-in mt-3 font-serif text-5xl font-bold leading-[1.05] sm:text-6xl" style={{ "--rise-delay": "60ms" } as React.CSSProperties}>Life doesn&apos;t come with a manual. <em className="text-mint">Now it does.</em></h1>
+        <p className="rise-in font-mono text-sm uppercase tracking-widest text-danfo">Free guides · Checked sources · No sign-up</p>
+        <h1 className="rise-in mt-3 font-serif text-5xl font-bold leading-[1.05] sm:text-6xl" style={{ "--rise-delay": "60ms" } as React.CSSProperties}>Life doesn&apos;t come with a manual. <em className="text-danfo">Now it does.</em></h1>
         <p className="rise-in mt-4 text-lg text-mint-soft" style={{ "--rise-delay": "120ms" } as React.CSSProperties}>What do you need to do today? Free guides for everyday wahala in Nigeria — bank transfers, NIN, CAC, NEPA bills — with sources you can check yourself. No agent fees, no charge.</p>
         <div className="rise-in mt-6" style={{ "--rise-delay": "180ms" } as React.CSSProperties}>
           <SearchBox id="home-q" variant="hero" dark />
           <p className="mt-2 text-sm text-mint-soft">Try: “bank debited me but person no see money” — Pidgin and everyday wording work. Describe am as e happen; we go find the guide. Suggestions appear as you type — guides, tools, contacts and official links.</p>
         </div>
         <div className="rise-in mt-5 pb-6" role="group" aria-labelledby="examples-h" style={{ "--rise-delay": "240ms" } as React.CSSProperties}>
-          <p id="examples-h" className="text-sm font-medium text-mint">Common problems right now:</p>
+          <p id="examples-h" className="text-sm font-medium text-white">Common problems right now:</p>
           <ul className="mt-2 flex flex-wrap gap-2">
             {[["I sent ₦50,000 and the person never received it", "bank debited me but person no see money"], ["NEPA estimated bill is too high", "nepa estimated billing"], ["How do I correct my NIN date of birth?", "nin correction"], ["Register a business name with CAC", "cac registration"]].map(([label, q]) => (
-              <li key={q}><a className="touch inline-flex items-center rounded-full border border-mint bg-pine-dark px-4 py-2 text-[0.95rem] font-medium text-white hover:bg-pine" href={`/search?q=${encodeURIComponent(q)}`}>{label}</a></li>))}
+              <li key={q}><a className="touch inline-flex items-center rounded-full border border-white/35 bg-pine-dark px-4 py-2 text-[0.95rem] font-medium text-white hover:bg-pine" href={`/search?q=${encodeURIComponent(q)}`}>{label}</a></li>))}
           </ul>
         </div>
       </div>
@@ -84,7 +84,12 @@ export default function Home() {
       <p className="mt-1 text-ink-soft">Create a complaint letter on your own device. Nothing you type is sent to us.</p>
       <p className="mt-3"><Link className="touch inline-flex items-center gap-2 font-semibold text-pine underline" href="/tools/failed-transfer-letter">Create the letter <IconArrow className="h-4 w-4" /></Link></p></div></section>
 
-    <StatesSignboard />
+    {/* States — quiet line only (owner ruling 2026-12-04: "No need for the
+        whole state"). The full board lives on /states as the rollout record;
+        the homepage carries one honest sentence and the link. */}
+    <section aria-label="Coverage across Nigeria" className="mt-12 border-y border-line py-4">
+      <p className="reading">Made for all of Nigeria — guides roll out state by state, starting with Lagos, and each state gets its own checked sources. <Link className="font-semibold text-pine underline" href="/states">See how the states are rolling out</Link></p>
+    </section>
     <VerifiedSourcesStrip />
     <section className="mt-8 rounded-md bg-mint-soft p-5 reading"><h2 className="font-serif text-xl font-bold">How to trust a guide here</h2>
       <p className="mt-1">Every guide shows its sources, when they were last checked, and what is <strong>not confirmed</strong> — we would rather say that than invent a fee or a deadline. <Link className="underline font-semibold" href="/methodology">Read our methodology</Link>.</p></section>

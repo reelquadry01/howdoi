@@ -40,7 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <SiteHeader />
     <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">{children}</main>
     <div className="pine-rule" aria-hidden="true" />
-    <footer className="border-t border-line bg-white pb-20 md:pb-0">
+    <footer className="bg-white pb-20 md:pb-0">
       <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-8 text-[0.95rem] sm:grid-cols-2 lg:grid-cols-5">
         <div className="lg:col-span-1"><p className="flex items-center gap-2 font-serif text-lg font-bold">
           {/* eslint-disable-next-line @next/next/no-img-element */}

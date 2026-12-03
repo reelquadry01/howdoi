@@ -2,14 +2,26 @@
 /* Design tokens — spec §5 brand + DESIGN BLEND (owner decision 2026-12-03, "Blend"):
    structure & trust from Concept B, energy & identity from Concept A (Signboard),
    story & warmth from Concept C. ADR-011 stands: no textile/aso-oke language anywhere.
-   Colour discipline (B wins conflicts): mint appears ONLY where something was
-   checked/verified; amber is budgeted to one warning per page; danfo is a
-   graphic field colour only — never text on paper, never a status colour. */
+   Colour discipline (B wins conflicts): saturated mint appears ONLY where
+   something was checked/verified (mint-soft is its pale tint — the body
+   tint on pine surfaces and the verified panel wash, never a signal on its
+   own); amber is budgeted to one warning per page; danfo is signboard
+   paint — graphic fields and emphasis ON PINE only, never text on paper,
+   never a status colour.
+   Colour tuning (Lola, 2026-12-04, owner: "Look into the colors as well"):
+   - focus blue #0b5fff REMOVED — a foreign hue against the green/paper
+     system; focus on light surfaces is now pine-dark (14.24:1 on paper),
+     on pine surfaces it stays mint (rule below).
+   - --color-ochre REMOVED — it duplicated --color-gold (#c98f1b) exactly;
+     one token now carries that warmth (stamp diamond, scene art).
+   - Tailwind's default amber-50/500/600 classes banned in components —
+     warnings use amber-warn/amber-bg tokens only (two yellows clashed).
+   - danfo frequency cut: bottom-nav active pill is pine now, not danfo. */
 @theme {
   --color-pine: #103d32; --color-pine-dark: #0b2c24; --color-mint: #b9f3c8; --color-mint-soft: #e7f9ec;
   --color-paper: #faf9f5; --color-ink: #172923; --color-ink-soft: #43554d; --color-amber-warn: #8a5a00; --color-amber-bg: #fdf3d7;
-  --color-danfo: #f5b301; --color-gold: #c98f1b; --color-ochre: #c98f1b;
-  --color-line: #d8ddd6; --color-focus: #0b5fff;
+  --color-danfo: #f5b301; --color-gold: #c98f1b;
+  --color-line: #d8ddd6; --color-focus: #0b2c24;
   --font-sans: "Libre Franklin", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
   --font-mono: "Courier Prime", ui-monospace, "Courier New", monospace;
@@ -33,8 +45,10 @@ td, .tabular { font-variant-numeric: tabular-nums; }
    single padding step (1.25rem via Tailwind p-5) and hairline borders. */
 main > div > section + section, main > article > section + section { margin-top: 2.5rem; }
 :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; border-radius: 2px; }
-/* Audit 2026-12-03: --color-focus (#0b5fff) on the pine header is only 2.36:1 — below the 3:1
-   focus-indicator minimum (WCAG 2.4.11 / 1.4.11). On pine surfaces use mint (9.63:1 on pine). */
+/* Focus on pine surfaces uses mint (9.63:1 on pine): pine-dark, the light-surface
+   focus colour, would vanish against the pine header itself. (The old #0b5fff
+   blue managed only 2.36:1 on pine and clashed with the palette — removed
+   2026-12-04; pine-dark on paper is 14.24:1, far above the 3:1 minimum.) */
 header :focus-visible, .bg-pine :focus-visible, .signboard :focus-visible { outline-color: var(--color-mint); }
 .skip-link { position: absolute; left: -9999px; top: 0; background: var(--color-pine); color: #fff; padding: 0.75rem 1rem; z-index: 50; min-height: 44px; }
 .skip-link:focus-visible { left: 0.5rem; top: 0.5rem; }

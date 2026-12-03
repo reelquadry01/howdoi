@@ -9,17 +9,20 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://howdoi-b97.
 export const canonicalUrl = (path: string) => `${SITE_URL.replace(/\/$/, "")}${path.startsWith("/") ? path : `/${path}`}`;
 
 export interface NavItem { href: string; label: string; match: string[] }
-/** Owner-specified primary destinations (polish round brief). */
+/** Working primary destinations. States was demoted here on 2026-12-04
+ * (owner: "No need for the whole state") — the /states page remains the
+ * honest rollout record, reached from the footer, the mobile menu and
+ * the quiet homepage line, not a headline destination. */
 export const PRIMARY_NAV: NavItem[] = [
   { href: "/topics", label: "Topics", match: ["/topics", "/guides"] },
   { href: "/tools", label: "Tools", match: ["/tools"] },
   { href: "/codes", label: "Codes", match: ["/codes"] },
   { href: "/complaint-contacts", label: "Contacts", match: ["/complaint-contacts", "/institutions"] },
-  { href: "/states", label: "States", match: ["/states"] },
   { href: "/new-to-nigeria", label: "New to Nigeria", match: ["/new-to-nigeria", "/life-events/new-to-nigeria"] },
 ];
 /** Secondary destinations — header menu (mobile) + footer. */
 export const SECONDARY_NAV: NavItem[] = [
+  { href: "/states", label: "States", match: ["/states"] },
   { href: "/life-events", label: "Life events", match: ["/life-events"] },
   { href: "/official-links", label: "Official links", match: ["/official-links"] },
   { href: "/saved", label: "Saved", match: ["/saved"] },

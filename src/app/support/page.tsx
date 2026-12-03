@@ -41,7 +41,7 @@ export default function SupportPage() {
             <div><dt className="text-sm font-semibold text-ink-soft">Account name</dt><dd><CopyText text={bankTransfer.accountName} label="Copy name" /></dd></div>
             <div><dt className="text-sm font-semibold text-ink-soft">Account number</dt><dd><CopyText text={bankTransfer.accountNumber} label="Copy number" /></dd></div>
           </dl>
-          <p className="mt-3 rounded-md bg-amber-bg p-3"><strong>Before you send:</strong> confirm the account name your bank shows matches the account name above. If it is different, do not send — and please tell us through the <Link className="underline" href="/corrections">corrections page</Link>.</p>
+          <p className="mt-3 rounded-md border border-pine/30 bg-mint-soft p-3"><strong>Before you send:</strong> confirm the account name your bank shows matches the account name above. If it is different, do not send — and please tell us through the <Link className="underline" href="/corrections">corrections page</Link>.</p>
           {publishedNote ? <p className="mt-2 text-sm text-ink-soft">{publishedNote}</p> : null}
         </div>) : null}
         {tipLink ? (<div className="rounded-md border border-line bg-white p-5">

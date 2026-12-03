@@ -49,12 +49,13 @@ export function VerifiedSourcesStrip({ codes }: { codes?: string[] }) {
 }
 
 /**
- * States signboard (owner reminder 2026-12-03: "Don't limit state to
- * Lagos"): all 36 states + FCT on one board, driven by STATE_REGISTRY.
- * Lagos is labelled the worked example — deepest coverage today — but the
- * board is visibly a 37-state system: every state has its own tile, its
- * own region and wave, and an honest coverage word. A state whose sources
- * are not yet verified says so; nothing borrows Lagos's facts.
+ * States signboard — /states page ONLY (owner ruling 2026-12-04: "No need
+ * for the whole state" — the board came OFF the homepage, which now
+ * carries one quiet rollout line linking here). All 36 states + FCT on
+ * one board, driven by STATE_REGISTRY: this page is the honest rollout
+ * record. Lagos is labelled the worked example — deepest coverage today;
+ * every other state shows its wave and coverage word. A state whose
+ * sources are not yet verified says so; nothing borrows Lagos's facts.
  */
 export function StatesSignboard() {
   const regions = [...new Set(STATE_REGISTRY.map((s) => s.region))];

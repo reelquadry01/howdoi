@@ -30,7 +30,7 @@ export function CheckLinkTool() {
       </form>
       <div aria-live="polite">
         {result ? (
-          <section className={`result-in mt-6 rounded-md border p-5 ${result.kind === "verified_match" ? "border-pine/40 bg-mint-soft" : result.kind === "unknown" || result.kind === "invalid" ? "border-line bg-white" : "border-amber-600/50 bg-amber-50"}`}>
+          <section className={`result-in mt-6 rounded-md border p-5 ${result.kind === "verified_match" ? "border-pine/40 bg-mint-soft" : result.kind === "unknown" || result.kind === "invalid" ? "border-line bg-white" : "border-amber-warn/40 bg-amber-bg"}`}>
             <h2 className="font-serif text-xl font-bold">{result.headline}</h2>
             {result.host ? <p className="mt-2">Address checked: <strong className="font-mono">{result.host}</strong></p> : null}
             {result.kind === "verified_match" && result.matchedDomain ? (
@@ -74,7 +74,7 @@ export function CheckMessageTool() {
       </form>
       <div aria-live="polite">
         {result ? (
-          <section className={`result-in mt-6 rounded-md border p-5 ${result.flags.length ? "border-amber-600/50 bg-amber-50" : "border-line bg-white"}`}>
+          <section className={`result-in mt-6 rounded-md border p-5 ${result.flags.length ? "border-amber-warn/40 bg-amber-bg" : "border-line bg-white"}`}>
             <h2 className="font-serif text-xl font-bold">{result.flags.length ? "Red flags found" : "No red flags found — still be careful"}</h2>
             <p className="mt-2">{result.headline}</p>
             {result.flags.length ? (
