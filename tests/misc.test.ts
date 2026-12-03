@@ -6,7 +6,7 @@ import { SOURCES, publishedGuides } from "@/lib/data";
 describe("letter generation (local)", () => {
   const letter = generateFailedTransferLetter({ ...EMPTY_LETTER, bankName: "Example Bank", amount: "₦25,000", date: "2026-12-01", reference: "TRX123" });
   it("includes amount, date, reference and tracking request", () => { expect(letter).toContain("₦25,000"); expect(letter).toContain("TRX123"); expect(letter).toContain("complaint tracking reference"); });
-  it("uses placeholders, never invents values, when fields are blank", () => { const blank = generateFailedTransferLetter(EMPTY_LETTER); expect(blank).toContain("[amount"); expect(blank).not.toContain("₦25,000"); });
+  it("uses placeholders, never invents values, when fields are blank", () => { const blank = generateFailedTransferLetter(EMPTY_LETTER); expect(blank).toContain("[DELETE OR REPLACE: amount]"); expect(blank).not.toContain("₦25,000"); });
   it("template schema has no PIN/OTP/account fields", () => { expect(() => assertNoForbiddenFields(Object.keys(EMPTY_LETTER))).not.toThrow(); expect(() => assertNoForbiddenFields(["pin"])).toThrow(); });
 });
 describe("redaction", () => {

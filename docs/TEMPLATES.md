@@ -8,6 +8,42 @@ per paragraph). Templates: failed transfer, electricity billing dispute,
 telecom complaint, unauthorised debit, consumer refund, general request — all
 `reviewStatus: "draft"` (Yewande AI-reviewed 2026-12-03; named human review pending).
 
+## "State the part to delete" — markers & clean copy (owner instruction, 2026-12-03)
+
+A generated draft is a **working draft**. Anything in it that is guidance for
+the visitor — not words for the institution — is marked so a first-time user
+cannot miss it. The mechanism lives in the engine
+(`src/lib/templates/engine.ts`), so all six templates inherit it; no template
+hand-edits its own markers.
+
+- **Guidance block first.** Every marked draft opens with
+  `[DELETE THIS BLOCK BEFORE SENDING — BEFORE YOU SEND: 1) … 2) … 3) …]` —
+  the same three-item checklist the tool UI renders above the draft
+  (`BeforeYouSendChecklist`, plain language + Pidgin line).
+- **Instruction lines** (the template's closing note, the safety reminder)
+  render as `[DELETE THIS LINE BEFORE SENDING — …]`.
+- **Unfilled placeholders** render as `[DELETE OR REPLACE: <label>]`
+  (e.g. `[DELETE OR REPLACE: your bank name]`, `[DELETE OR REPLACE: amount]`).
+- **Conditional / optional paragraphs** (any paragraph with a `when`
+  condition, or flagged `optional`) carry the header note
+  `[DELETE THIS PARAGRAPH IF IT DOES NOT APPLY TO YOU]` in the marked draft.
+- **Clean version.** `cleanLetterText()` strips every DELETE-marked
+  line/block and every bracketed placeholder (a placeholder inside a sentence
+  loses only the token, never the sentence). `renderLetter` returns both:
+  `body`/`fullText` (marked) and `cleanBody`/`cleanFullText`/`cleanSubject`.
+  In the tool UI, **Copy clean version**, **Download clean version** and
+  **Open in my email app** (mailto) all use the clean version — computed live
+  from the editor, so it follows the visitor's own edits; the marked draft
+  remains available as "Copy / Download working draft" for editing.
+- **Tests** (`tests/templates-engine.test.ts`) prove, for all six templates,
+  filled and unfilled: the marked draft contains the markers, and the clean
+  version contains no `[DELETE` text and no bracketed placeholder.
+- **Yewande clarity review (2026-12-03):** marker wording passes — every
+  marker starts with the word DELETE, says *when* (before sending / if it
+  does not apply), and the checklist says *why* (the lines are instructions
+  for the visitor; the institution should never see them). One-read test:
+  a first-time user can tell, without help, which lines are theirs to remove.
+
 ## Privacy assurance (owner-approved, on every tool)
 Every tool page shows a **Privacy Assurance** notice *before* the form, in plain
 language with a Pidgin line, and repeats it briefly at the draft output:

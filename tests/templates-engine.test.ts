@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { TEMPLATES, templateBySlug, renderLetter, blankTemplateText, findSensitiveValues, type Values } from "@/lib/templates";
+import { TEMPLATES, templateBySlug, renderLetter, blankTemplateText, cleanLetterText, findSensitiveValues, BEFORE_YOU_SEND, DELETE_PARAGRAPH_NOTE, type Values } from "@/lib/templates";
 
 const base: Values = { fullName: "Ada Example", institution: "Example Bank", amount: "25000", date: "2026-12-01", reference: "TRX123", situation: "not-received", resolution: "reverse", contact: "" };
 const ft = templateBySlug("failed-transfer-letter")!;
@@ -46,6 +46,65 @@ describe("situation toggles change the letter appropriately", () => {
     const tel = templateBySlug("telecom-complaint-letter")!;
     const t2 = renderLetter(tel, { institution: "Example Mobile", date: "2026-11-05", situation: "billing", resolution: "refund", priorRef: "T-77" });
     expect(t2.body).toContain("Nigerian Communications Commission"); expect(t2.body).toContain("did not subscribe");
+  });
+});
+
+describe("DELETE markers and the clean version (owner instruction 2026-12-03)", () => {
+  it("every template's marked draft opens with the Before-you-send DELETE block and carries DELETE-marked instruction lines", () => {
+    for (const t of TEMPLATES) {
+      const v: Values = { institution: "Example Org", amount: "10000", date: "2026-11-02", situation: t.fields.find((f) => f.id === "situation")?.options?.[0]?.value ?? "", resolution: t.resolutions[0].value };
+      const r = renderLetter(t, v);
+      expect(r.body.startsWith("[DELETE THIS BLOCK BEFORE SENDING"), t.slug).toBe(true);
+      for (const item of BEFORE_YOU_SEND) expect(r.body, t.slug).toContain(item);
+      expect(r.body, t.slug).toContain("[DELETE THIS LINE BEFORE SENDING — NOTE TO YOU, NOT TO THE INSTITUTION:");
+      expect(r.body, t.slug).toContain("[DELETE THIS LINE BEFORE SENDING — REMINDER:");
+      expect(r.markedBody, t.slug).toBe(r.body); expect(r.markedFullText, t.slug).toBe(r.fullText);
+    }
+  });
+  it("unfilled values are [DELETE OR REPLACE: …] placeholders in the marked draft", () => {
+    const r = renderLetter(ft, { ...base, institution: "", amount: "", date: "", reference: "" });
+    expect(r.body).toContain("[DELETE OR REPLACE: your bank name]");
+    expect(r.subject).toContain("[DELETE OR REPLACE: amount]");
+    expect(r.subject).toContain("[DELETE OR REPLACE: date]");
+  });
+  it("conditional paragraphs carry the delete-if-not-applicable note in the marked draft, and only there", () => {
+    const follow = renderLetter(ft, { ...base, priorComplaintDate: "2026-11-20", priorRef: "CMP-9" });
+    expect(follow.body).toContain(DELETE_PARAGRAPH_NOTE);
+    expect(follow.cleanBody).not.toContain(DELETE_PARAGRAPH_NOTE);
+    expect(follow.cleanBody).toContain("CMP-9");
+  });
+  it("clean version contains no DELETE text and no unfilled placeholders — for every template, filled and unfilled", () => {
+    for (const t of TEMPLATES) {
+      const filled: Values = { fullName: "Ada Example", institution: "Example Org", amount: "10000", date: "2026-11-02", reference: "REF-1", situation: t.fields.find((f) => f.id === "situation")?.options?.[0]?.value ?? "", resolution: t.resolutions[0].value, priorComplaintDate: "2026-10-01", priorRef: "P-1", contact: "ada@example.com" };
+      for (const v of [filled, {} as Values]) {
+        const r = renderLetter(t, v);
+        expect(r.cleanBody, t.slug).not.toContain("[DELETE");
+        expect(r.cleanBody, t.slug).not.toContain("[");
+        expect(r.cleanFullText, t.slug).not.toContain("[DELETE");
+        expect(r.cleanSubject, t.slug).not.toContain("[");
+        expect(r.cleanBody.length, t.slug).toBeGreaterThan(100);
+        expect(r.body, t.slug).toContain("[DELETE");
+      }
+    }
+  });
+  it("cleanLetterText strips multi-line DELETE blocks, single DELETE lines and placeholders, and keeps real content", () => {
+    const messy = ["[DELETE THIS BLOCK BEFORE SENDING — BEFORE YOU SEND:", "1) Delete every line marked DELETE.]", "Dear Sir/Madam,", "[DELETE THIS LINE BEFORE SENDING — a note]", "I paid [DELETE OR REPLACE: amount] to [DELETE OR REPLACE: the seller] yesterday.", "[DELETE THIS PARAGRAPH IF IT DOES NOT APPLY TO YOU]", "This paragraph stays."].join("\n");
+    const clean = cleanLetterText(messy);
+    expect(clean).not.toContain("[DELETE"); expect(clean).not.toContain("[");
+    expect(clean).toContain("Dear Sir/Madam,"); expect(clean).toContain("This paragraph stays.");
+    expect(clean).toContain("I paid to yesterday.");
+  });
+  it("the marked draft stays deterministic, markers included", () => {
+    const a = renderLetter(ft, base); const b = renderLetter(ft, { ...base });
+    expect(a.markedFullText).toBe(b.markedFullText); expect(a.cleanFullText).toBe(b.cleanFullText);
+  });
+  it("the tool UI shows the Before-you-send checklist above the draft and defaults mail/clean buttons to the clean version", () => {
+    const src = readFileSync("src/components/letter-engine.tsx", "utf8");
+    expect(src).toContain("BeforeYouSendChecklist");
+    expect(src.indexOf("<BeforeYouSendChecklist />")).toBeGreaterThan(src.indexOf("Your letter"));
+    expect(src).toContain("Copy clean version");
+    expect(src).toContain("cleanLetterText(letter)");
+    expect(src).toContain("body=${encodeURIComponent(cleanBody)}");
   });
 });
 

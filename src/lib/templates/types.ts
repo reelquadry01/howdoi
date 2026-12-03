@@ -19,6 +19,11 @@ export interface Paragraph {
   id: string;
   /** Return false to omit the paragraph entirely (conditional paragraphs). */
   when?: (v: Values) => boolean;
+  /** True when the paragraph only applies in some situations even though it is
+   *  not conditional in code. Conditional (`when`) paragraphs are treated as
+   *  optional too: in the marked working draft they carry the header note
+   *  "[DELETE THIS PARAGRAPH IF IT DOES NOT APPLY TO YOU]" (see engine). */
+  optional?: boolean;
   /** 2–3 APPROVED variants. Engine picks one deterministically from the situation inputs. */
   variants: ((v: Values, h: Helpers) => string)[];
 }
@@ -45,9 +50,20 @@ export interface TemplateDef {
   closingNote: string;
 }
 export interface RenderedLetter {
+  /** Subject of the MARKED working draft (may contain [DELETE OR REPLACE: …] placeholders). */
   subject: string;
+  /** The MARKED working draft: guidance block, DELETE-marked lines and
+   *  [DELETE OR REPLACE: …] placeholders are visible so the visitor can edit. */
   body: string;
   fullText: string;
+  /** Same as `body` / `fullText`, named explicitly. */
+  markedBody: string;
+  markedFullText: string;
+  /** The CLEAN version for sending: every DELETE-marked line/block and every
+   *  bracketed placeholder stripped (see cleanLetterText in the engine). */
+  cleanSubject: string;
+  cleanBody: string;
+  cleanFullText: string;
   variantKey: string;
   warnings: string[];
 }
