@@ -11,8 +11,8 @@ describe("verified domain registry is data-driven from SOURCES", () => {
     expect(domains).toContain("nimc.gov.ng");
     // NG-CBN-02 has no verdict set — its subdomain must NOT appear as its own verified entry.
     expect(domains).not.toContain("complaintsportal.cbn.gov.ng");
-    // NDPA was re-pointed and stays unverified.
-    expect(domains).not.toContain("ndpc.gov.ng");
+    // NDPA was re-pointed to ndpc.gov.ng and re-verified genuine in Sule's pass 2 (2026-12-03).
+    expect(domains).toContain("ndpc.gov.ng");
   });
 });
 

@@ -10,6 +10,16 @@ const SULE_GENUINE = [
   "NG-NIS-02", "NG-CAC-03", "NG-NERC-01", "NG-SEC-01", "NG-NGX-01",
   "NG-CBN-03", "NG-BOI-01", "NG-SMEDAN-01", "NG-LSETF-01", "NG-NRS-01",
   "NG-NRS-02", "NG-LIRS-01", "NG-NIMC-04",
+  // Pass 2, 2026-12-03 (banking wave, Wave 2B, codes, New to Nigeria, NDPA re-verification)
+  "NG-CBN-04", "NG-CBN-05", "NG-CBN-06", "NG-CBN-07", "NG-CBN-08",
+  "NG-CBN-09", "NG-CBN-10", "NG-CBN-11", "NG-CBN-12", "NG-NIBSS-01",
+  "NG-NIBSS-02", "NG-NIBSS-03", "NG-NIBSS-04", "NG-NDIC-01", "NG-SEC-02",
+  "NG-SEC-03", "NG-SEC-04", "NG-DMO-01", "NG-FCCPC-02", "NG-FCCPC-03",
+  "NG-FRSC-01", "NG-INEC-01", "NG-NPC-01", "NG-JAMB-01", "NG-JAMB-02",
+  "NG-NYSC-01", "NG-NYSC-02", "NG-NYSC-03", "NG-PENCOM-01", "NG-PENCOM-02",
+  "NG-NECO-01", "NG-NECO-02", "NG-NCC-03", "NG-NCC-04", "NG-NCC-05",
+  "NG-NCC-06", "NG-MTN-01", "NG-LAGOS-01", "NG-GTB-01", "NG-UBA-01",
+  "NG-NIS-03", "NG-FAAN-01", "NG-NIPC-01", "NG-LAMATA-01", "NG-NDPA-01",
 ];
 
 describe("visitor-facing link verification", () => {
@@ -39,11 +49,13 @@ describe("visitor-facing link verification", () => {
     expect(portal.corroboratingSource).toBeNull();
   });
 
-  it("NG-NDPA-01 now points at the NDPC's own site and stays unverified pending re-verification", () => {
+  it("NG-NDPA-01 points at the NDPC's own site and was re-verified genuine in pass 2", () => {
     const s = sourceByCode("NG-NDPA-01")!;
     expect(s.domain).toBe("ndpc.gov.ng");
     expect(s.url).toBe("https://ndpc.gov.ng/");
-    expect(getLinkVerification(s).verdict).toBe("unverified");
+    const v = getLinkVerification(s);
+    expect(v.verdict).toBe("genuine_verified");
+    expect(v.corroboratingSource).not.toBeNull();
   });
 
   it("a source with no verification fields defaults to unverified / not checked", () => {

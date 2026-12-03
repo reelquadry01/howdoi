@@ -193,3 +193,104 @@ No link redirected anywhere: **all 12 returned 0 redirects**, and no final domai
 **Flag for Efe (not changed here):** NG-LIRS-01's registry URL is `http://` with social tracking parameters (`utm_source=ig…`). Recommend cleaning it to `https://lirs.gov.ng/faq` in the registry — the page is genuine either way; this pass did not alter the URL.
 
 **Unverified after this pass:** NG-CBN-02 (unchanged, see first pass) and NG-NDPA-01 (new NDPC entry, re-verification pending). No source is `fake_or_suspicious` or `broken`.
+
+---
+
+# Pass 2 — 2026-12-03 (new-wave sources: banking, Wave 2B, codes, New to Nigeria + re-verifications)
+
+**Scope:** the ~51 sources that landed after the passes above (banking wave, Wave 2B, Codes Devices & Security, New to Nigeria), the re-verification of the re-pointed NG-NDPA-01, and one more attempt at NG-CBN-02. Same Sule standard: exact official domain + live content match + independent official corroboration recorded. HTTPS alone is never proof of genuineness — no verdict in this pass rests on it.
+
+**Result: 68 of 77 registry sources are now `genuine_verified`** (23 before this pass, **45 newly verified**). **9 stay unverified** — two with loud flags (NG-CSCS-01 staging URL, NG-CBN-13 broken/404), the CBN complaints portal (NG-CBN-02, still 403 and uncorroborated), NG-NPF-01 and NG-NHIA-01 (live and content-matching, corroboration not yet captured), and four pages the checker could not fetch at all (fetcher rate limit — a checker limitation, not a finding about those sites). Nothing was found to be a lookalike or impersonation domain (`fake_or_suspicious`: none).
+
+**Method / honesty disclosure:** all target pages and corroborating pages were fetched live on 2026-12-03 unless stated. The fetcher again hit an upstream rate limit (HTTP 429 from the fetch service, not from target sites) part-way through the codes batch; the four unfetched pages are named below and stay unverified. Corroboration for same-institution subdomains (consumer.ncc.gov.ng, home.sec.gov.ng, contactcentre.nibss-plc.com.ng, nigeriadriverslicence.frsc.gov.ng, cvr.inecnigeria.org, results.neco.gov.ng, m.nipc.gov.ng) is the institution's own parent-domain page, fetched live, exactly as in earlier passes.
+
+## Accounts & BVN — 13 newly verified (group was 0 verified)
+
+| Code | Domain | Corroboration recorded | Verdict |
+|---|---|---|---|
+| NG-CBN-04 | cbn.gov.ng | NIBSS BVN page, nibss-plc.com.ng | genuine_verified |
+| NG-CBN-05 | cbn.gov.ng | CBN Lodge a Complaint page, cbn.gov.ng (NG-CBN-01) | genuine_verified |
+| NG-CBN-06 | cbn.gov.ng | CBN Lodge a Complaint page, cbn.gov.ng (NG-CBN-01) | genuine_verified |
+| NG-CBN-07 | cbn.gov.ng | CBN Lodge a Complaint page, cbn.gov.ng (NG-CBN-01) — the 2018 CPD FAQ carrying the 72-hour ATM rule | genuine_verified |
+| NG-CBN-08 | cbn.gov.ng | CBN Complaints Management page, cbn.gov.ng | genuine_verified |
+| NG-CBN-09 | cbn.gov.ng | CBN Complaints Management page, cbn.gov.ng | genuine_verified |
+| NG-CBN-10 | cbn.gov.ng | CBN BVN page, cbn.gov.ng (NG-CBN-04) | genuine_verified |
+| NG-CBN-11 | cbn.gov.ng | CBN BVN page, cbn.gov.ng (NG-CBN-04) | genuine_verified |
+| NG-CBN-12 | cbn.gov.ng | CBN Lodge a Complaint page, cbn.gov.ng (NG-CBN-01) | genuine_verified |
+| NG-NIBSS-01 | nibss-plc.com.ng | CBN BVN page, cbn.gov.ng — names NIBSS as BVN operator/database holder | genuine_verified |
+| NG-NIBSS-02 | contactcentre.nibss-plc.com.ng | NIBSS BVN page, nibss-plc.com.ng (NG-NIBSS-01) | genuine_verified |
+| NG-NIBSS-03 | nibss-plc.com.ng | CBN BVN page, cbn.gov.ng (NG-CBN-04) | genuine_verified |
+| NG-NIBSS-04 | nibss-plc.com.ng | NIBSS BVN page, nibss-plc.com.ng (NG-NIBSS-01) | genuine_verified |
+
+## Dividends, shares & market — 6 newly verified (group was 0 verified)
+
+| Code | Domain | Corroboration recorded | Verdict |
+|---|---|---|---|
+| NG-NDIC-01 | ndic.gov.ng | NDIC homepage, ndic.gov.ng (fetched live) — the 2 May 2024 MD/CE address on the ₦5m/₦2m coverage review | genuine_verified |
+| NG-SEC-02 | home.sec.gov.ng | SEC Find a Registered Operator, sec.gov.ng (NG-SEC-01) — SEC's main domain; home. is its own subdomain | genuine_verified |
+| NG-SEC-03 | home.sec.gov.ng | SEC Find a Registered Operator, sec.gov.ng (NG-SEC-01) | genuine_verified |
+| NG-SEC-04 | sec.gov.ng | SEC homepage, sec.gov.ng | genuine_verified |
+| NG-DMO-01 | dmo.gov.ng | DMO homepage, dmo.gov.ng (fetched live) | genuine_verified |
+| NG-FCCPC-02 | fccpc.gov.ng | FCCPC FAQs, fccpc.gov.ng (NG-FCCPC-03) | genuine_verified |
+
+## Wave 2A leftovers — 4 newly verified
+
+| Code | Domain | Corroboration recorded | Verdict |
+|---|---|---|---|
+| NG-FCCPC-03 | fccpc.gov.ng | FCCPC Complaint handling, fccpc.gov.ng (NG-FCCPC-01) | genuine_verified |
+| NG-FRSC-01 | nigeriadriverslicence.frsc.gov.ng | FRSC homepage, frsc.gov.ng (fetched live; driver's licence is an FRSC service; portal is its subdomain) | genuine_verified |
+| NG-INEC-01 | cvr.inecnigeria.org | INEC homepage, inecnigeria.org (fetched live; links directly to cvr.inecnigeria.org) | genuine_verified |
+| NG-NPC-01 | nationalpopulation.gov.ng | NPC homepage, nationalpopulation.gov.ng (fetched live) | genuine_verified |
+
+## Education — 9 newly verified (group was 0 verified); NG-NHIA-01 held (below)
+
+| Code | Domain | Corroboration recorded | Verdict |
+|---|---|---|---|
+| NG-JAMB-01 | jamb.gov.ng | JAMB Mandate page, jamb.gov.ng (NG-JAMB-02) | genuine_verified |
+| NG-JAMB-02 | jamb.gov.ng | JAMB homepage, jamb.gov.ng (NG-JAMB-01) | genuine_verified |
+| NG-NYSC-01 | nysc.gov.ng | NYSC homepage, nysc.gov.ng (NG-NYSC-03) | genuine_verified |
+| NG-NYSC-02 | nysc.gov.ng | NYSC Online Registration page, nysc.gov.ng (NG-NYSC-01 — lists nysc.gov.ng among NYSC's official addresses) | genuine_verified |
+| NG-NYSC-03 | nysc.gov.ng | NYSC Online Registration page, nysc.gov.ng (NG-NYSC-01) | genuine_verified |
+| NG-PENCOM-01 | pencom.gov.ng | PenCom FAQ pages, pencom.gov.ng (NG-PENCOM-02) | genuine_verified |
+| NG-PENCOM-02 | pencom.gov.ng | PenCom CPS FAQ document (official PDF), pencom.gov.ng (NG-PENCOM-01) | genuine_verified |
+| NG-NECO-01 | neco.gov.ng | NECO Results portal, results.neco.gov.ng (NG-NECO-02) | genuine_verified |
+| NG-NECO-02 | results.neco.gov.ng | NECO homepage, neco.gov.ng (NG-NECO-01) | genuine_verified |
+
+## Codes, Devices & Security — 7 newly verified; 4 not fetched (below)
+
+| Code | Domain | Corroboration recorded | Verdict |
+|---|---|---|---|
+| NG-NCC-04 | consumer.ncc.gov.ng | NCC Servicom Charter, ncc.gov.ng | genuine_verified |
+| NG-NCC-05 | ncc.gov.ng | NCC Servicom Charter, ncc.gov.ng | genuine_verified |
+| NG-NCC-06 | ncc.gov.ng | NCC Servicom Charter, ncc.gov.ng | genuine_verified |
+| NG-MTN-01 | mtn.ng | MTN Nigeria homepage, mtn.ng (fetched live) — SIM-security page states MTN's default SIM PIN and SIM-lock steps | genuine_verified |
+| NG-LAGOS-01 | lagosstate.gov.ng | Lagos State Citizens Gate, citizensgate.lagosstate.gov.ng (fetched via official listing) | genuine_verified |
+| NG-GTB-01 | gtbank.com | GTBank homepage, gtbank.com (fetched live) | genuine_verified |
+| NG-UBA-01 | ubagroup.com | UBA homepage, ubagroup.com (fetched live) | genuine_verified |
+
+## New to Nigeria — 5 newly verified; 1 broken (below)
+
+| Code | Domain | Corroboration recorded | Verdict |
+|---|---|---|---|
+| NG-NIS-03 | immigration.gov.ng | NIS homepage, immigration.gov.ng | genuine_verified |
+| NG-FAAN-01 | faan.gov.ng | FAAN homepage, faan.gov.ng (fetched live) | genuine_verified |
+| NG-NCC-03 | ncc.gov.ng | NCC Servicom Charter, ncc.gov.ng | genuine_verified |
+| NG-NIPC-01 | m.nipc.gov.ng | NIPC homepage, nipc.gov.ng (fetched live; identical official OSIC contacts — m. is NIPC's own subdomain) | genuine_verified |
+| NG-LAMATA-01 | lamata-ng.com | Lagos State Citizens Gate Departments & Agencies listing, citizensgate.lagosstate.gov.ng — lists LAMATA's website as lamata-ng.com. Non-.gov.ng domain, verified via the state government's own listing (recorded delegation proof, per spec §6.1) | genuine_verified |
+
+## Re-verifications
+
+| Code | Outcome |
+|---|---|
+| NG-NDPA-01 (ndpc.gov.ng) | **Now genuine_verified.** Homepage fetched live (Nigeria Data Protection Commission; info@ndpc.gov.ng); corroborated by the FCCPC FAQ, which names the NDPC as Nigeria's data-protection authority. The earlier "stays unverified" note in the registry caveat has been replaced. Tests updated accordingly (the verified-set pin and the NDPA/tools assertions now reflect pass 2). |
+| NG-CBN-02 (complaintsportal.cbn.gov.ng) | **Still unverified — stated plainly.** Re-attempted 2026-12-03: still HTTP 403 to automated checks, and no page on cbn.gov.ng linking to this portal has been found in any pass. It must NOT show a "Verified genuine" badge. A check from a Nigerian IP / real browser is still owed. |
+
+## ⚠️ FLAGS — read before citing anything near these
+
+1. **NG-CSCS-01 — STAGING URL, stays unverified.** The registered URL is `https://staging.cscs.ng/2016/07/...` — the page literally titles itself "CSCS Staging". The 2016 dematerialisation article content is genuinely CSCS's, but a staging environment is not CSCS's official public address and staging content can differ from production. **Efe: replace with the production cscs.ng equivalent; Sule will re-verify. Do not present this link as CSCS's official address meanwhile.**
+2. **NG-CBN-13 — BROKEN (404), stays unverified.** The registered BDC press-release URL returned HTTP 404 on cbn.gov.ng when fetched live. The document is not at that address. **Efe: re-source the correct CBN URL; do not cite until re-verified.**
+3. **NG-NPF-01 (possap.gov.ng) — live, content matches, stays unverified.** The portal fetched live and is plainly the Police Specialized Services Automation Project (character-certificate service matches the guide). But no link from the Nigeria Police Force's own police.gov.ng naming possap.gov.ng was captured in this pass — only third-party coverage — so under Sule's standard the corroboration is not yet on record. Pass 3: capture the police.gov.ng cross-reference.
+4. **NG-NHIA-01 (nhia.gov.ng) — live, content matches, stays unverified.** Homepage fetched (NHIA Act 2022 content; "formerly NHIS" basis confirmed). No independent official corroborating page was captured in this pass. Pass 3 item.
+5. **Not fetched (checker rate limit, HTTP 429 from the fetch service — NOT a finding about these sites):** NG-SAMSUNG-01 (samsung.com/uk support — pass 3 must also confirm UK-region guidance fits Nigerian-sold devices), NG-APPLE-01 (support.apple.com en-euro variant), NG-FRSC-02 (frsc.gov.ng/contact-us — the FRSC homepage WAS fetched and is genuine, so the domain is not in doubt; this page itself is unchecked), NG-FBN-01 (firstbankgroup.com USSD page — note the registered URL contains a double slash, `ng//personal/...`; Efe to confirm the canonical URL). All four stay unverified and are queued for pass 3.
+
+**Data changes in this pass:** `src/lib/data.ts` — 45 sources gained `linkVerdict: "genuine_verified"`, `lastCheckedAt: "2026-12-03"` and a recorded `corroboratingSource`; NG-CBN-02, NG-CSCS-01, NG-CBN-13, NG-NPF-01 and NG-NHIA-01 carry explicit `linkVerdict: "unverified"` with the reason written into each registry caveat; the four unfetched entries carry the rate-limit note in their caveats. `tests/verification.test.ts` and `tests/tools.test.ts` updated to pin the pass-2 verified set (the guard invariant — genuine_verified requires corroboration — is unchanged and green). Full suite: 184/184 tests pass; production build passes.
