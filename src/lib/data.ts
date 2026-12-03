@@ -362,6 +362,79 @@ export const sourceByCode = (code: string) => SOURCES.find((s) => s.registryCode
 export const STATES = ["Nationwide (federal)", "Lagos", "Abuja FCT", "Kano", "Rivers", "Oyo", "Enugu", "Kaduna", "Anambra", "Delta", "Edo", "Borno", "Kwara", "Osun", "Ondo", "Imo", "Abia", "Plateau", "Benue", "Niger", "Ogun", "Ekiti", "Cross River", "Akwa Ibom", "Bayelsa", "Ebonyi", "Gombe", "Jigawa", "Katsina", "Kebbi", "Kogi", "Nasarawa", "Sokoto", "Taraba", "Yobe", "Zamfara", "Bauchi", "Adamawa"];
 
 // ---------------------------------------------------------------------------
+// ALL-STATES REGISTRY (owner instruction 2026-12-03: all 36 states + FCT are
+// in scope — Lagos first in DEPTH, no state out of scope).
+// STATES above is the visitor-facing name list for the search filter.
+// STATE_REGISTRY below is the structured state dimension: adding coverage for
+// a state means FILLING its verified slots — never restructuring, and never
+// copying another state's facts into it.
+// Slot discipline (Efe/Sule/Yewande): `institutionName` and `url` stay null
+// until a primary source for THAT state has been retrieved; specific names
+// and URLs are never invented or borrowed from Lagos. Every slot starts as
+// needs_review so coverage gaps are VISIBLE, not silently missing.
+export type GeoRegion = "North Central" | "North East" | "North West" | "South East" | "South South" | "South West";
+export type StateCoverage = "in_progress" | "not_started";
+export type StateSlotKind = "revenue_service" | "electricity" | "state_schemes" | "tenancy_local_services" | "business_support";
+export interface StateInstitutionSlot { kind: StateSlotKind; label: string; institutionName: string | null; url: string | null; sourceCode: string | null; status: "needs_review" | "source_retrieved"; }
+export interface StateRec { name: string; code: string; region: GeoRegion; wave: number; coverage: StateCoverage; slots: StateInstitutionSlot[]; }
+const emptySlots = (): StateInstitutionSlot[] => ([
+  { kind: "revenue_service", label: "State internal revenue service (state tax / payer ID)", institutionName: null, url: null, sourceCode: null, status: "needs_review" },
+  { kind: "electricity", label: "Electricity regulator / DisCo variance for this state", institutionName: null, url: null, sourceCode: null, status: "needs_review" },
+  { kind: "state_schemes", label: "State support schemes (credit, grants, empowerment) — genuine schemes only", institutionName: null, url: null, sourceCode: null, status: "needs_review" },
+  { kind: "tenancy_local_services", label: "Tenancy and local services (state law / state agencies)", institutionName: null, url: null, sourceCode: null, status: "needs_review" },
+  { kind: "business_support", label: "State business support / investment promotion", institutionName: null, url: null, sourceCode: null, status: "needs_review" },
+]);
+const stateRec = (name: string, code: string, region: GeoRegion, wave: number, coverage: StateCoverage = "not_started"): StateRec => ({ name, code, region, wave, coverage, slots: emptySlots() });
+export const STATE_REGISTRY: StateRec[] = [
+  stateRec("Abia", "NG-AB", "South East", 3),
+  stateRec("Adamawa", "NG-AD", "North East", 6),
+  stateRec("Akwa Ibom", "NG-AK", "South South", 3),
+  stateRec("Anambra", "NG-AN", "South East", 3),
+  stateRec("Bauchi", "NG-BA", "North East", 6),
+  stateRec("Bayelsa", "NG-BY", "South South", 3),
+  stateRec("Benue", "NG-BE", "North Central", 4),
+  stateRec("Borno", "NG-BO", "North East", 6),
+  stateRec("Cross River", "NG-CR", "South South", 3),
+  stateRec("Delta", "NG-DE", "South South", 3),
+  stateRec("Ebonyi", "NG-EB", "South East", 3),
+  stateRec("Edo", "NG-ED", "South South", 3),
+  stateRec("Ekiti", "NG-EK", "South West", 2),
+  stateRec("Enugu", "NG-EN", "South East", 3),
+  stateRec("FCT — Abuja", "NG-FC", "North Central", 2),
+  stateRec("Gombe", "NG-GO", "North East", 6),
+  stateRec("Imo", "NG-IM", "South East", 3),
+  stateRec("Jigawa", "NG-JI", "North West", 5),
+  stateRec("Kaduna", "NG-KD", "North West", 5),
+  stateRec("Kano", "NG-KN", "North West", 5),
+  stateRec("Katsina", "NG-KT", "North West", 5),
+  stateRec("Kebbi", "NG-KE", "North West", 5),
+  stateRec("Kogi", "NG-KO", "North Central", 4),
+  stateRec("Kwara", "NG-KW", "North Central", 4),
+  { ...stateRec("Lagos", "NG-LA", "South West", 1, "in_progress"), slots: [
+    { kind: "revenue_service", label: "State internal revenue service (state tax / payer ID)", institutionName: "Lagos Internal Revenue Service (LIRS)", url: null, sourceCode: "NG-LIRS-01", status: "source_retrieved" },
+    { kind: "electricity", label: "Electricity regulator / DisCo variance for this state", institutionName: null, url: null, sourceCode: null, status: "needs_review" },
+    { kind: "state_schemes", label: "State support schemes (credit, grants, empowerment) — genuine schemes only", institutionName: "Lagos State Employment Trust Fund (LSETF)", url: null, sourceCode: "NG-LSETF-01", status: "source_retrieved" },
+    { kind: "tenancy_local_services", label: "Tenancy and local services (state law / state agencies)", institutionName: null, url: null, sourceCode: null, status: "needs_review" },
+    { kind: "business_support", label: "State business support / investment promotion", institutionName: null, url: null, sourceCode: null, status: "needs_review" },
+  ] },
+  stateRec("Nasarawa", "NG-NA", "North Central", 4),
+  stateRec("Niger", "NG-NI", "North Central", 4),
+  stateRec("Ogun", "NG-OG", "South West", 2),
+  stateRec("Ondo", "NG-ON", "South West", 2),
+  stateRec("Osun", "NG-OS", "South West", 2),
+  stateRec("Oyo", "NG-OY", "South West", 2),
+  stateRec("Plateau", "NG-PL", "North Central", 4),
+  stateRec("Rivers", "NG-RI", "South South", 3),
+  stateRec("Sokoto", "NG-SO", "North West", 5),
+  stateRec("Taraba", "NG-TA", "North East", 6),
+  stateRec("Yobe", "NG-YO", "North East", 6),
+  stateRec("Zamfara", "NG-ZA", "North West", 5),
+];
+export const stateByCode = (code: string) => STATE_REGISTRY.find((s) => s.code === code);
+export const statesInWave = (wave: number) => STATE_REGISTRY.filter((s) => s.wave === wave);
+
+
+// ---------------------------------------------------------------------------
 // Tool pick-lists — SINGLE SOURCE OF TRUTH for the letter tools.
 // Complaint-type (situation) options, resolution options and institution
 // suggestions live HERE, in the data layer, never hard-coded in template

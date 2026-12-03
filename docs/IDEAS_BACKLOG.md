@@ -15,7 +15,7 @@
 | 1 | **Check a Link** — standalone visitor link-checker tool (§A1) | Do now | M | Extends the trust core we just built into the place scams actually arrive: SMS/WhatsApp. Highest trust + shareability per naira of effort. |
 | 2 | **Scam-spotting pattern library + "Is this message real?" guides** (§B1) | Do now | S–M | Fake bank alerts, fake recruitment and fake FRSC messages are a lived daily problem; content, not code — Efe/Temi/Yewande can ship it inside the existing guide system. |
 | 3 | **WhatsApp-native sharing pack** (§C1) | Do now | S | Nigerians share help on WhatsApp, not by copying URLs. Cheap, no integration, directly serves diaspora-to-home helping. |
-| 4 | **Lagos state-services wave** (§D5) | Do next | M–L | Proves the federal-AND-state promise (spec §3/§12) in the owner's home state before spreading thin nationally. |
+| 4 | **All-states rollout — Lagos = wave 1** (§D5, plan: `docs/ALL_STATES_ROLLOUT.md`) | Do next | M–L (Lagos); L per later wave | Owner instruction 2026-12-03: ALL 36 states + FCT are in scope. Lagos is wave 1 (deep first), not the whole scope; waves 2–6 run by geopolitical region, each state published only after its own sources pass Efe → Sule → Yewande. |
 | 5 | **Tips jar ("Support HowDoI") — after pilot, not before** (§E1) | Do next | S | The owner's stated earning model, but only honest once real visitors exist to support it. Sequencing is the idea, not the button. |
 
 ---
@@ -150,14 +150,15 @@ Verify a recruitment advert is genuine (pairs with B1), JAMB/WAEC genuine portal
 ### D4. Finance & NGX, carefully — Do next (M)
 "Before you invest" cluster: verify a stockbroker/investment firm is SEC-licensed, what the NGX is in plain language, how dividends/unclaimed dividends work, spotting unlicensed schemes (B1 tie-in). **Education only — no recommendations, no return figures, no "best stocks" content, ever.** Risk: medium-high if tone slips into advice; Yewande gate must include a no-advice check.
 
-### D5. Lagos state wave — Do next (M–L, Top 5 #4)
+### D5. Lagos state wave = wave 1 of the all-states rollout — Do next (M–L, Top 5 #4)
+> Scope note (2026-12-03): Lagos is the first wave of `docs/ALL_STATES_ROLLOUT.md`, which covers all 36 states + FCT. This section describes wave 1 only; it is not the whole state scope.
 Lagos first because the owner, the pilot audience and reviewer access are there: LASRRA/resident registration, Lagos tenancy basics (state law, evidenced), LASTMA/FRSC — state vs federal roles explained, Lagos health insurance (LASHMA) enrolment, Lagos business permits vs federal CAC (which is which), state tax (LIRS) basics. Each guide tags jurisdiction NG-LAG explicitly and states where a rule is Lagos-only.
 
-### D6. After Lagos: FCT/Abuja, then Rivers, Kano, Oyo — Park the order, decide with data
-- **Pitch:** FCT next (federal-seat services, large diaspora interest), then one South-South (Rivers), one North (Kano — also unlocks Hausa reviewer recruitment, C4), one South-West neighbour (Oyo).
-- **Effort:** L per state. **Risk:** Medium — spreading thin produces shallow, stale state content; one state done well beats five done badly.
-- **Recommendation:** **Park the sequence; do Lagos properly first.**
-- **Evidence that would change the call:** Search/feedback data showing strong demand concentration in a different state → re-order by evidence.
+### D6. After Lagos: all-states rollout by region — SUPERSEDED by docs/ALL_STATES_ROLLOUT.md
+- **Owner instruction 2026-12-03:** all 36 states + FCT are in scope — Lagos is **wave 1**, not the whole scope. The earlier "park the sequence" recommendation below is superseded.
+- **Phasing (ALL_STATES_ROLLOUT.md):** wave 2 = FCT + rest of South West; wave 3 = South South + South East; wave 4 = North Central; wave 5 = North West; wave 6 = North East. Demand evidence may re-order waves 2–6; wave 1 does not move.
+- **Per state, non-negotiable:** Efe research → Sule genuineness → Yewande review on that state's OWN sources before anything publishes; Lagos facts are never copied onto another state.
+- **Effort:** L per state. **Risk:** Medium — spreading thin produces shallow, stale state content; the wave structure exists precisely to prevent that.
 
 ### D7. Health & security services — Do next, narrow (M)
 Health: NHIA enrolment basics, finding genuine hospital/insurance channels, medical-report/document processes. Security: verifying a police-related request is genuine, reporting channels (evidenced), what genuine FRSC/customs/police recruitment and notices look like (B1 tie-in). **No medical advice, no legal determinations** — preparation and genuine-channel guidance only. Risk: medium — highest reviewer bar; defer any topic a qualified reviewer can't check.
