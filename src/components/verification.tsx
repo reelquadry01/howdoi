@@ -16,6 +16,7 @@ export function VerificationNote({ source }: { source: SourceRec }) {
   if (v.verdict === "genuine_verified" && v.corroboratingSource) {
     return (
       <div className="mt-3 rounded-md border border-pine/40 bg-mint-soft p-3 text-[0.95rem]">
+        <p className="mb-2"><span className="verified-stamp"><span className="diamond" aria-hidden="true" />Verified genuine</span></p>
         <p>
           <IconShieldCheck className="mr-1 inline h-5 w-5 align-[-0.2em] text-pine" />
           <strong>Verified genuine.</strong> This link goes to <strong>{source.domain}</strong>. {checked}

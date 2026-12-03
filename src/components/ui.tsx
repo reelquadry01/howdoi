@@ -10,8 +10,8 @@ export function Warning({ children }: { children: React.ReactNode }) {
   return <div role="note" className="rounded-md border border-amber-warn/40 bg-amber-bg p-4 text-[0.95rem]"><strong>Watch out:</strong> {children}</div>;
 }
 export function SourcePanel({ sources }: { sources: SourceRec[] }) {
-  return (<section aria-labelledby="sources-h" className="mt-10 border-t border-line pt-6">
-    <h2 id="sources-h" className="font-serif text-2xl font-bold">Sources</h2>
+  return (<section aria-labelledby="sources-h" className="mt-10 border-t-2 border-pine pt-6">
+    <h2 id="sources-h" className="font-serif text-2xl font-bold">Sources — the trust colophon</h2>
     <p className="mt-2 text-ink-soft">HowDoI is independent — not a bank or government agency. Check the original source before you act.</p>
     <ul className="mt-4 space-y-4">{sources.map((s) => (
       <li key={s.registryCode} className="rounded-md border border-line bg-white p-4">
@@ -26,7 +26,10 @@ export function SourcePanel({ sources }: { sources: SourceRec[] }) {
         </dl>
         <p className="mt-2 text-sm text-ink-soft">Note: {s.caveat}</p>
         <VerificationNote source={s} />
-      </li>))}</ul></section>);
+      </li>))}</ul>
+    <p className="mt-5 border-t border-line pt-3 font-mono text-[0.85rem] text-ink-soft">
+      Colophon: set from the sources above, each retrieved from the publisher&apos;s own site and checked on the date shown. If any source changes, this guide is flagged for review — it is never silently edited.
+    </p></section>);
 }
 /**
  * Guide anatomy: "You will need" + cost/time, shown BEFORE the steps so a
@@ -62,6 +65,37 @@ export function StillStuck({ escalationText, escalationHref, escalationLabel, le
     </ul>
     {officialSource ? <VerificationNote source={officialSource} /> : null}
   </section>);
+}
+/**
+ * Facts strip (Concept B "Specimen Panel"): the four facts a visitor needs
+ * before starting — Cost / How long / You will need / Last checked — set at
+ * full size at the top of every guide. An unconfirmed fact is printed at
+ * the same dignity as a confirmed one ("Not confirmed", never hidden,
+ * never invented).
+ */
+export function FactsStrip({ cost, duration, needCount, lastChecked }: {
+  cost: string | null; duration: string | null; needCount: number; lastChecked: string | null;
+}) {
+  const fact = (label: string, value: React.ReactNode) => (
+    <div className="border-l-2 border-pine/30 pl-3">
+      <dt className="text-sm font-semibold uppercase tracking-wide text-ink-soft">{label}</dt>
+      <dd className="mt-1">{value}</dd>
+    </div>
+  );
+  const unconfirmed = (what: string) => (
+    <span><span className="font-serif text-xl font-bold">Not confirmed</span>
+      <span className="block text-[0.95rem] text-ink-soft">We do not state a {what} we cannot cite — check the official source below.</span></span>
+  );
+  return (
+    <section aria-label="Key facts" className="mt-6 rounded-md border border-line bg-white p-5">
+      <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {fact("What it costs", cost ? <span className="text-[1.05rem]">{cost}</span> : unconfirmed("fee"))}
+        {fact("How long it takes", duration ? <span className="text-[1.05rem]">{duration}</span> : unconfirmed("deadline"))}
+        {fact("You will need", <span className="text-[1.05rem]">{needCount > 0 ? `${needCount} things — tick them off just below, before you start.` : "Nothing special — just the details of what happened."}</span>)}
+        {fact("Last checked", <span className="text-[1.05rem]">{lastChecked ?? "Not yet checked — treat every link on this page with care."}</span>)}
+      </dl>
+    </section>
+  );
 }
 export function GuideCard({ slug, title, summary, badge, categorySlug, headingLevel = 3 }: { slug: string; title: string; summary: string; badge?: string; categorySlug?: string; headingLevel?: 2 | 3 }) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
