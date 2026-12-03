@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
-import { guideBySlug } from "@/lib/data";
+import { guideBySlug, GUIDES } from "@/lib/data";
+export function generateStaticParams() { return GUIDES.map((g) => ({ slug: g.slug })); }
 export default async function HistoryPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params; const g = guideBySlug(slug); if (!g) notFound();
   return (<div className="reading"><h1 className="font-serif text-3xl font-bold">Change history — {g.title}</h1>

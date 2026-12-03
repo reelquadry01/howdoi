@@ -10,7 +10,9 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "pages:build": "opennextjs-cloudflare build",
-    "pages:deploy": "opennextjs-cloudflare deploy"
+    "pages:deploy": "opennextjs-cloudflare deploy",
+    "build:static": "node scripts/build-static.mjs",
+    "pages:deploy-static": "node scripts/build-static.mjs && python3 ~/workspace/custom-connectors/custom.legacy-cloudflare/bin/cf-pages-deploy.py /home/hatch/workspace/howdoi/out howdoi"
   },
   "dependencies": {
     "next": "16.5.0",

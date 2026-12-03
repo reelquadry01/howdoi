@@ -21,3 +21,32 @@
 - `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET` — only if admin login is wanted on the test site.
 - `NEXT_PUBLIC_SITE_URL=https://howdoi-b97.pages.dev` — for canonical/sitemap URLs.
 Known Pages limitation: feedback/guide-request file storage (`data/*.jsonl`) is local-only; on Workers there is no writable filesystem, so those endpoints need the Postgres/D1 cutover (ADR-002) before they can store on Pages. The test deploy must not claim they persist there.
+
+## RESOLVED — static-export test deployment LIVE (2026-12-03, Osas, howdoi-devops)
+
+Owner delegated the choice ("do what you think is best"). Decision, in the order evaluated:
+
+1. **Adapter upgrade — exhausted.** `@opennextjs/cloudflare` latest on npm is **1.20.19**, the version already installed. There is no newer adapter to upgrade to.
+2. **Downgrade Next — REJECTED.** The Next.js security floor (local-nextjs-frontend-builder skill): Next 16.0.x needs ≥16.0.11 and React ≥19.2.4 for the RSC RCE (CVE-2025-55182, CVSS 10) and later DoS fixes. Pinning Next into OpenNext 1.20.19's older supported range would breach that floor. Not done.
+3. **Static export — CHOSEN and LIVE.** Most HowDoI content is static (in-code catalogue, ADR-002). Changes made:
+   - `/search` and `/official-links` now run **client-side** over the in-code catalogue (`src/components/search-client.tsx`, `official-links-client.tsx`, wrapped in Suspense) — fully functional with no server, in both builds.
+   - `src/app/sitemap.ts` / `robots.ts` gained `export const dynamic = "force-static"`; `guides/[slug]/history` gained `generateStaticParams()` (both also correct in the Node build).
+   - `next.config.ts`: `output: "export"` only when `HOWDOI_STATIC_EXPORT=1`; security headers move to `public/_headers` on Pages (verified live: CSP, X-Frame-Options, Referrer-Policy present).
+   - `scripts/build-static.mjs` (`npm run build:static`) stashes server-only routes (`src/app/api`, `src/app/admin`) out of the export build and always restores them. `npm run pages:deploy-static` builds + direct-uploads `out/` to the Pages project.
+   - Deploy used the stored connector's Pages direct-upload helper with an **absolute** path (the helper's legacy hardcoded cwd makes relative paths fail).
+
+**Live verification (curl, 2026-12-03 ~22:10 UTC):**
+
+| URL | Status |
+|---|---|
+| https://howdoi-b97.pages.dev/ | **200** (hero "What do you need to do today?" present) |
+| https://howdoi-b97.pages.dev/search?q=failed+transfer | **200** |
+| https://howdoi-b97.pages.dev/guides/failed-bank-transfer | **200** ("Not confirmed" cost, bank-first action present) |
+| /topics, /official-links, /tools, /about, /life-events | **200** |
+| /admin | 404 — expected on the static test (see trade-offs) |
+
+Deployment-specific URL: https://984ab0e5.howdoi-b97.pages.dev (also 200 on all three key routes).
+
+**Trade-offs of the static test (truthful):** `/admin` and `/api/*` do not exist on pages.dev; feedback and guide-request forms show their existing "could not be recorded" state there — nothing is silently lost or faked. Search, guides, checklist, letter generator, topics, life events and the official-links directory all work. The full server version remains the default Node build (`npm run build && npm start`, verified passing after these changes) for a Node host or for when OpenNext supports Next 16.5.
+
+**Test note:** at the time of this deploy the suite showed 37/39 passing; the 2 failures are in the parallel SEO/research workstream's in-flight files (registry count 12→17 in `src/lib/data.ts`, and their new `tests/search-regression.test.ts` out-of-scope expectations vs new draft guides) — not in the deployment changes, which do not touch search logic or seed data. Owners of those files to reconcile.

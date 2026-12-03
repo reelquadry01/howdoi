@@ -38,3 +38,4 @@ data/
 .env.local
 .open-next
 .wrangler
+.static-stash/
