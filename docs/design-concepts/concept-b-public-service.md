@@ -4,7 +4,9 @@
 **Status:** Concept for owner decision — research + design direction only. No site code changed.
 **One-line thesis:** HowDoI should look the way a well-run public institution *feels* when it works: calm, exact, warm — where the beauty is the visible discipline of the page, and the proof of trustworthiness is set in the same type as the advice itself.
 
-The other direction (Concept A) reaches for delight through richness. This direction reaches for it through **restraint executed so precisely that it becomes the spectacle**. The references below are the best public-service design systems on earth. None of them is flashy. All of them are trusted by hundreds of millions of people. Our job is to take their craft, refuse their coldness, and let Nigerian warmth — voice, the woven band, the paper — supply the temperature they lack.
+> **Amendment — 3 Dec 2026 (owner decision):** the owner rejected aso-oke as the site's ornament ("seems boring"). Aso-oke and all woven-band/textile ornament are **removed** from this concept. Concept B's ornament discipline is now: **no decorative ornament at all — type, whitespace and structural rules only.** The logo clear-space unit (§15.3) is likewise changed from a band height to a type-based unit (the wordmark's own cap-height).
+
+The other direction (Concept A) reaches for delight through richness. This direction reaches for it through **restraint executed so precisely that it becomes the spectacle**. The references below are the best public-service design systems on earth. None of them is flashy. All of them are trusted by hundreds of millions of people. Our job is to take their craft, refuse their coldness, and let Nigerian warmth — voice, warm paper, plain human language — supply the temperature they lack.
 
 ---
 
@@ -45,9 +47,9 @@ Every source below was visited or retrieved during this research pass (3 Dec 202
 ### 1.5 New Zealand — Govt.nz / NZ Government Design System & Digital Service Design Standard
 - **URLs:** https://www.digital.govt.nz/standards-and-guidance/design-and-ux/new-zealand-government-design-system · https://www.digital.govt.nz/standards-and-guidance/digital-service-design-standard
 - **Borrow — one high-visibility focus ring, defined once as a shared token, applied uniformly to every interactive element.** NZ's system is known for exactly this: focus visibility treated as identity, not as a browser default left to chance. Our current focus handling (blue on paper, mint on pine — already contrast-repaired) gets promoted to a named, celebrated token.
-- **Borrow — principle 9: "Design for our unique constitutional and cultural environment."** NZ writes cultural specificity into the *standard itself*. Our equivalent clause: Nigerian English and Pidgin are first-class content, the aso-oke band is a system element (not decoration pasted on), and state-level difference is surfaced, never smoothed.
+- **Borrow — principle 9: "Design for our unique constitutional and cultural environment."** NZ writes cultural specificity into the *standard itself*. Our equivalent clause: Nigerian English and Pidgin are first-class content, and state-level difference is surfaced, never smoothed.
 - **Reject:** NZ's system has been public *alpha* since 2019 — a cautionary tale. A design system that never ships 1.0 helps no one. Concept B is deliberately small enough to finish.
-- **Warmth fix:** cultural environment is not a principle in a PDF for us; it is the woven band on every page and the visitor's own language in the search box.
+- **Warmth fix:** cultural environment is not a principle in a PDF for us; it is the visitor's own language in the search box and the warm paper every page sits on.
 
 ### 1.6 NHS Digital Service Manual (United Kingdom — health)
 - **URLs:** https://service-manual.nhs.uk/content/how-we-write · https://service-manual.nhs.uk/content/formatting · https://service-manual.nhs.uk/content/standard-for-creating-health-content
@@ -161,8 +163,8 @@ Measured contrast (WCAG, computed for this concept — not eyeballed):
 1. **Pine is the voice of authority.** Headings, links, primary actions, the header. Where pine speaks, the institution is speaking.
 2. **Paper is the room.** #FAF9F5 everywhere; white is reserved *inside* the specimen panel and step cards so they read as documents laid on the table — a subtle, constant metaphor: official paper on warm paper.
 3. **Mint is a verb, not a colour.** Mint (and mint-soft) appears **only** where something has been *checked or confirmed*: the verified-genuine stamp, the confirm-it-yourself panel, a completed checklist. Mint never decorates a heading, never fills a marketing block. Scarcity is what makes a visitor learn, within two pages, "green glow = this was verified." (Mint on paper is 1.19:1 — it is *never* a text colour on paper; the ramp law: mint is a ground for pine, or a mark on pine, nothing else.)
-4. **Amber is rationed to danger and doubt.** Unverified links, scam warnings, broken links. One amber element per page is the budget; two means the page itself has a problem to fix. Amber thread #C98F1B (2.68:1) is decorative-only — the woven band — never text.
-5. **The aso-oke band is the only ornament on the site**, and it is a *system* ornament: full-width at the header foot and above the footer, one thinner echo under the homepage question. Because everything else is restrained, ten pixels of weaving carry the entire Nigerian identity of the page — and carry it proudly.
+4. **Amber is rationed to danger and doubt.** Unverified links, scam warnings, broken links. One amber element per page is the budget; two means the page itself has a problem to fix. A lighter amber tint (#C98F1B family, 2.68:1) may appear only as a background tint inside that single warning element — never as text, and never as decoration anywhere else.
+5. **There is no ornament.** This concept has **no decorative ornament of any kind** — no textile band, no pattern, no motif. The page's visual identity is carried entirely by type (Newsreader display, the type scale of §3), whitespace (the rhythm of §4) and structural hairline rules that separate real sections. A rule is drawn only where it marks a genuine boundary (header foot, section break, table head); it is structure, not decoration. Nigerian identity is carried by voice, language and warm paper — not by applied ornament.
 6. **No colour drift.** Every hex in the build must trace to this table (Lola's provenance law). A near-pine invented by a tired developer at 2 a.m. is a defect, hunted in review like a typo in a fee figure.
 
 ---
@@ -215,7 +217,7 @@ Where a fee or timeline is unconfirmed, the specimen panel prints **Not confirme
 
 - Tables are rare and earn their place (fees by tier, DisCo by state, registrar by company). Grammar from annual-report practice: **no vertical rules, hairline horizontal rules only, figures tabular and right-aligned, row labels in Libre Franklin semibold, header row in caps `micro` over a double rule** — the book-table style (Booktabs) that every well-set report uses. Zebra striping is banned; whitespace rows breathe instead (row padding unit 3).
 - Definition lists (the facts panel) use hanging labels: label in caps `micro`, value in `figure`/body — labels never wider than values deserve.
-- Bulleted lists: pine square markers (a woven-thread nod at 6px), indent unit 5, one idea per bullet, NHS sentence discipline.
+- Bulleted lists: pine square markers (6px), indent unit 5, one idea per bullet, NHS sentence discipline.
 
 ### 7.3 Icons — restraint as policy
 
@@ -252,7 +254,7 @@ What disappears vs. today: the stack of bordered boxes (facts card, confirm box,
 
 The homepage is a **contents page**, and Dare's doctrine applies: it is the page the whole publication is judged by.
 
-1. **The Question, set like a cover.** Newsreader `display` (56px): *"What do you need to do today?"* — with the tagline as a standfirst in italic beneath. At least a third of the first screen is empty paper (the annual-report cover rule). The aso-oke band runs beneath, full width — the cover's single graphic idea.
+1. **The Question, set like a cover.** Newsreader `display` (56px): *"What do you need to do today?"* — with the tagline as a standfirst in italic beneath. At least a third of the first screen is empty paper (the annual-report cover rule). Beneath the standfirst, a single pine hairline rule marks the end of the cover and the start of the contents — a structural rule, not an ornament; the cover has no graphic decoration, and its confidence comes from type and empty paper.
 2. **Search as the page's one instrument.** A single large field (56px tall) with the search icon, placeholder in the visitor's words, and beneath it — set as a contents-style index, not chips — three example problems as *ruled index lines* with dotted leaders to their topics, the way a book's contents points to chapters. (The current pill-chips read as app UI; index lines read as a publication.)
 3. **Topics as a true index.** Two-column contents grammar: section numeral (Newsreader, pine), title (semibold), one-line description (ink-soft), guide count in mono at the line's end. No cards. A contents page that looks typed is a failure; a contents page that looks *set* is the whole concept in miniature.
 4. **Life events** as a second, shorter index under the rule *"Start from what happened"* — Estonia's lesson, typeset.
@@ -275,12 +277,12 @@ Delight here is never a flourish. It is the moment clarity does something the vi
 
 | Risk | Defence |
 |---|---|
-| **Reads as boring** — restraint curdles into blandness | Boredom comes from *sameness without rhythm*. The concept's rhythm is aggressive: display serif at 42–56px, hanging numerals, one mint event per page, one amber event per page, the woven band. A page with a strict event budget cannot be bland; it can only be calm. Calm is the product. |
+| **Reads as boring** — restraint curdles into blandness | Boredom comes from *sameness without rhythm*. The concept's rhythm is aggressive: display serif at 42–56px, hanging numerals, one mint event per page, one amber event per page, and hairline rules that fall only on real structural boundaries. A page with a strict event budget cannot be bland; it can only be calm. Calm is the product. |
 | **Reads as government** — visitors mistake us for (or lump us with) the agencies | Three deliberate separations: warm paper (no government site in Nigeria sits on warm paper), the Pidgin gloss line under every H1 (no ministry writes that), and the Trust Colophon's plain statement of independence + corrections policy. We borrow the state's *craft* while visibly not being the state. |
 | **Restraint reads as "unfinished" next to richer Concept A** | The concept must be judged on a *full guide page*, not a homepage mock: restraint compounds over 2,000 words; decoration compounds into noise over the same distance. |
 | **Serif everywhere slows scanning** | Newsreader is banned below `h3` and from all data; Libre Franklin carries UI, steps' bodies and tables. Serif is for titles, figures and the stamp — voice, not wallpaper. |
 | **Design-system ambition stalls (the NZ alpha trap)** | The entire system is this document: 9 type tokens, 9 spacing units, 7 colour pairings, 12 icons, 5 page furniture pieces. If it cannot be written on two pages, it is too big — it can, so it isn't. |
-| **Warmth drifts into folksiness** | Warmth lives in *voice and two artefacts* (band, paper). Layout, evidence and figures stay austere. The moment a layout decision is made "for warmth", it is wrong — warmth is content's job. |
+| **Warmth drifts into folksiness** | Warmth lives in *voice and one artefact* (warm paper). Layout, evidence and figures stay austere. The moment a layout decision is made "for warmth", it is wrong — warmth is content's job. |
 
 ---
 
@@ -328,7 +330,7 @@ In Concept B the wordmark is a **folio element, not a hero**. It behaves the way
 | Surface | Placement | Size | Behaviour |
 |---|---|---|---|
 | Site header | Left, on paper — never on a pine-filled bar | Cap-height ≈ 20px (wordmark width ~110–130px) | Identical on every page, every state, every sector. No seasonal, sector or campaign variants — sameness is the trust signal (§1.4). |
-| Homepage | Header position only. The cover (§9) is carried by the Question in `display` type + the aso-oke band — **the logo is not enlarged for the homepage.** | Same as header | A bigger logo on the homepage is the one move this concept forbids itself; the cover's confidence comes from whitespace and type. |
+| Homepage | Header position only. The cover (§9) is carried by the Question in `display` type + whitespace and a single structural rule — **the logo is not enlarged for the homepage.** | Same as header | A bigger logo on the homepage is the one move this concept forbids itself; the cover's confidence comes from whitespace and type. |
 | Guide pages | Header only; never repeated inside the guide body | Same as header | The guide's internal identity furniture is the folio line (§8.1) and the Trust Colophon — the colophon may carry a small wordmark at its foot, print-style, ≤ 14px cap-height. |
 | Print edition | Folio footer, beside guide title/version/date (§7.4) | ≤ 12pt | Wordmark in black on print; the shield/stamp keeps pine. |
 | Favicon / app icon | The mark alone (no wordmark text) | 16–180px set | Must survive 16px: if the chosen direction's mark does not read at 16px, the crew's simplified small-size variant is used — never a shrunken full lockup. |
@@ -336,7 +338,7 @@ In Concept B the wordmark is a **folio element, not a hero**. It behaves the way
 
 ### 15.3 Clear space, minimum size, colourways
 
-- **Clear space:** one aso-oke band height (unit 3, 15px) on all sides — the wordmark never touches the band, a rule, or another element. The band sits *below* the header, separated from the wordmark by that clear space, so mark and ornament never merge into a logo-with-decoration.
+- **Clear space:** **one cap-height of the wordmark itself** on all sides (at the header size in §15.2, cap-height ≈ 20px) — a type-based unit that scales automatically wherever the wordmark is set, replacing the former band-height unit. The wordmark never touches a rule or another element; the header's structural rule sits *below* the header, separated from the wordmark by that clear space, so mark and structure never merge into a logo-with-decoration.
 - **Minimum size:** wordmark never below 90px wide on screen / 25mm in print; below that, the mark alone.
 - **Colourways — exactly three:** (1) pine wordmark on paper (default, ~95% of appearances); (2) paper/white wordmark on pine (header-inverse and print covers only); (3) black on white (print body pages, fax-grade reproduction, partner documents). **Forbidden colourways:** mint wordmark on paper (1.19:1 — fails everything), amber wordmark (amber is danger's colour, §5.1), gradient or multicolour versions, the mark recoloured per sector or per state.
 - **Never:** rotated, outlined, drop-shadowed, set in a different typeface "just for a campaign", placed inside a button, or used as a watermark behind content.
