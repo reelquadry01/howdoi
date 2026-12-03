@@ -3,6 +3,7 @@
 
 **Authors:** Seun (Canva design) + Kelechi (infographic & data visualisation)
 **Status:** Concept only — research + direction. No site code changed.
+**Amendment (2026-12-03):** The owner rejected aso-oke entirely ("seems boring — fix all"). All aso-oke dependence has been removed from this concept: the uli-inspired illustration system stands on its own, and every framing that previously leaned on a woven band is now illustration-native — the painted wall edge and scene borders drawn in the uli line language. Ochre is described simply as the palette's warmth accent.
 **Brand anchors (unchanged):** pine `#103D32`, mint `#B9F3C8`, warm paper `#FAF9F5`, ink `#172923`, amber for cautions. Type stays Newsreader (display) / Libre Franklin (UI) / Courier Prime (data mono). No AI-default typography. This concept adds *picture* to the existing system; it does not replace it.
 
 **The one-sentence pitch:** Every guide opens like a page from a beautifully illustrated Nigerian storybook — a hand-drawn scene of the exact moment the reader is living (the ATM that swallowed the card, the bank hall queue, the danfo park argument about change) — drawn in a disciplined uli-inspired line over flat brand colour, then the story resolves, panel by panel, into the steps that fix it.
@@ -44,7 +45,7 @@ Each source was actually visited/searched during this research. "Borrow" is what
 
 ## 2. The concept — "The Storyteller's Wall"
 
-Named for where uli lived: the compound wall, repainted for each season and occasion. HowDoI's wall is the guide page; each guide paints its scene on it. The existing aso-oke CSS bands stay as the woven "cloth edge" of the wall — cloth at the borders, story in the middle.
+Named for where uli lived: the compound wall, repainted for each season and occasion. HowDoI's wall is the guide page; each guide paints its scene on it. The wall needs no borrowed frame: each scene is edged by a painted wall edge — a border drawn in the same swelling, tapering uli line as the scene itself — line at the borders, story in the middle.
 
 ### 2.1 The illustration style — precise enough to brief an illustrator or an image model
 
@@ -55,7 +56,7 @@ Named for where uli lived: the compound wall, repainted for each season and occa
 - Negative space is drawn, not leftover: compositions are asymmetric, motifs breathe, at least ~40% of any spot illustration is empty ground.
 
 **Colour**
-- Flat fills only. Maximum 4 colours per illustration, from this fixed palette: pine `#103D32`, mint `#B9F3C8`, mint-soft `#E7F9EC`, paper `#FAF9F5`, ink `#172923`, plus ONE warmth accent — ochre `#C98F1B` (the amber thread already in the aso-oke band) — used sparingly for skin-tone-adjacent warmth, kerosene-lamp glow, a danfo's yellow.
+- Flat fills only. Maximum 4 colours per illustration, from this fixed palette: pine `#103D32`, mint `#B9F3C8`, mint-soft `#E7F9EC`, paper `#FAF9F5`, ink `#172923`, plus ONE warmth accent — ochre `#C98F1B`, the palette's warmth accent — used sparingly for skin-tone-adjacent warmth, kerosene-lamp glow, a danfo's yellow.
 - The danfo rule: a Lagos danfo is yellow — that yellow is ochre's one licensed loud use.
 - Skin: a flat range of deep browns (three tones: `#8D5524`, `#6B3F1D`, `#4A2C14`) — flat, dignified, never shaded into caricature. Skin is a fill, not a joke.
 - Amber caution colour (`#8A5A00` on `#FDF3D7`) is reserved for warning semantics only — never decorative inside art. If amber appears in a scene, something in the scene is wrong, and the caption says what.
@@ -77,7 +78,7 @@ Every guide header is a **two-state scene: "the wahala" and "the way out."**
 
 - Layout (mobile-first): Newsreader headline; beneath it, the hero scene — a wide (3:2) spot scene of the reader's exact moment of trouble, drawn calm, not comic. The failed-transfer hero: a sender staring at a phone showing a debit alert; across a small gap (a road, a counter), the receiver's phone showing nothing. Between them, the money as a small mint parcel, mid-air, *hanging* — the visual thesis of the whole guide in one image: **your money is somewhere, and here is where.**
 - As the reader completes the guide's steps, the checklist's final state swaps the hero to its resolved twin (same composition, parcel delivered, receiver's phone lit) — the only "animation" is this single crossfade, and it is earned by finishing, not performed on load.
-- Homepage hero: a wall of six small scenes (the six most-needed guides) as a woven grid with the aso-oke band as its frame — "Life doesn't come with a manual. Now it does." set in Newsreader over it. Search stays first and largest; art never delays the search box (it renders after, or not at all on slow connections — see §6).
+- Homepage hero: a wall of six small scenes (the six most-needed guides) arranged as a gallery on the painted wall, each scene bordered by its own painted wall edge in the uli line language — "Life doesn't come with a manual. Now it does." set in Newsreader over it. Search stays first and largest; art never delays the search box (it renders after, or not at all on slow connections — see §6).
 
 ### 2.3 Guide-header art per sub-section
 
@@ -110,7 +111,7 @@ Seriousness dial (applies everywhere, see §7): fraud, bank failure, harassment 
 HowDoI will spread the way Nigeria actually shares information: forwarded images. Every published guide gets a generated summary card:
 
 - **Format:** 1080×1350 (4:5 portrait, WhatsApp-friendly, also fine on Instagram) + a 1200×630 landscape twin for link previews. Generated at publish time from guide data — never hand-made per guide.
-- **Layout:** pine header band with guide title in Newsreader; the guide's hero spot scene; **three** numbered steps maximum (the first three actions), set in Libre Franklin; cost/time line in Courier Prime ("Cost: Not confirmed" prints honestly, in amber if unconfirmed); the official domain printed *as text* (e.g. `cbn.gov.ng`) so a forwarded image still teaches the genuine-link habit; footer: "Free on HowDoI — check the link yourself before you use it" + the aso-oke band.
+- **Layout:** pine header band with guide title in Newsreader; the guide's hero spot scene; **three** numbered steps maximum (the first three actions), set in Libre Franklin; cost/time line in Courier Prime ("Cost: Not confirmed" prints honestly, in amber if unconfirmed); the official domain printed *as text* (e.g. `cbn.gov.ng`) so a forwarded image still teaches the genuine-link habit; footer: "Free on HowDoI — check the link yourself before you use it", closed by a painted wall edge drawn in the uli line language.
 - **Rules:** the card must be fully understandable with no other context (it *will* be forwarded with no other context); no claim appears on a card that isn't in the guide with its citation; QR codes are banned (unverifiable destinations contradict the link-verification doctrine); the card is an image of text — so the guide page always carries the same content as real text (§8).
 
 ### 2.5 Data-viz style — costs, timelines, "how long" (Kelechi)
@@ -133,7 +134,7 @@ HowDoI will spread the way Nigeria actually shares information: forwarded images
 ## 3. Three wow moments
 
 1. **The hanging parcel.** The failed-transfer hero — money visibly suspended between two phones — gives a frightened reader their situation *and* its hope in one glance, before a single word. When they finish the checklist, the parcel lands. No other Nigerian help product has a visual idea this specific; it becomes the share-card image people recognise in a WhatsApp group before they read a word.
-2. **The wall of scenes on the homepage.** Six small Nigerian scenes in a woven frame — a market woman, a POS umbrella, a danfo, a registrar's ledgers — reads instantly as "this was made for us, by people who know our streets," against every generic government portal and every stock-photo fintech page. Recognition *is* the trust signal.
+2. **The wall of scenes on the homepage.** Six small Nigerian scenes, each bordered by its painted wall edge in the uli line — a market woman, a POS umbrella, a danfo, a registrar's ledgers — reads instantly as "this was made for us, by people who know our streets," against every generic government portal and every stock-photo fintech page. Recognition *is* the trust signal.
 3. **The forwarded card that teaches verification.** A summary card lands in a family WhatsApp group: three steps, honest cost line, and the real domain printed in mono — `cbn.gov.ng` — with "check the link yourself." The design doesn't just survive forwarding; it *uses* forwarding to spread the anti-scam habit. Beautiful and load-bearing.
 
 ---
@@ -207,7 +208,7 @@ Techniques: SVG only, shared `<symbol>` sprite for the character/prop kit (drawn
 - No photography (weight, licensing, and the dignity problem of stock "Nigerian" photos).
 - No mascot, no character names, no gamification.
 - No scroll-driven storytelling, no WebGL, no animation library.
-- No new fonts, no palette expansion beyond the one ochre accent already present in the aso-oke band.
+- No new fonts, no palette expansion beyond the one ochre warmth accent.
 - No nsibidi, no invented "traditional meanings", no generic African-pattern clip art.
 
 ---
@@ -236,7 +237,7 @@ Techniques: SVG only, shared `<symbol>` sprite for the character/prop kit (drawn
 
 ### 10.3 Practical consequences
 
-- The six-scene homepage wall (§2.2) is framed by the aso-oke band and carries the chosen logo lockup untouched — no illustrated variant of the logo, ever; the logo is never redrawn "in the illustration style."
+- The six-scene homepage wall (§2.2) is framed by the painted wall edge in the uli line language and carries the chosen logo lockup untouched — no illustrated variant of the logo, ever; the logo is never redrawn "in the illustration style."
 - Summary cards (§2.4) use: logo/monogram (identity crew) in the pine header band, illustration in the body, icons only inside the step rows if the icon system provides them — three registers on one card, each in its own zone, never blended.
 - Verification badges, cost/time chips and escalation-staircase markers are **icons + data-viz**, not illustration — they stay crisp, geometric and identical on every page; the staircase's *line* may borrow the taper, its symbols come from the icon set.
 - If the identity crew's final icon stroke proves to be even-weight (no taper), the taper rule above inverts: illustration keeps its freehand taper (it is a drawing, not a glyph), and the shared DNA is carried by palette, curve vocabulary and grounds instead. The boundary rules in §10.2 do not change either way.
