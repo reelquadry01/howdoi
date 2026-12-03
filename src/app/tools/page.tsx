@@ -1,15 +1,71 @@
-import Link from "next/link"; import type { Metadata } from "next"; import { IconLetter } from "@/components/icons";
+import Link from "next/link"; import type { Metadata } from "next";
+import { IconBank, IconChart, IconChecklist, IconLetter, IconLifebuoy, IconPiggy, IconShieldCheck, IconWarning } from "@/components/icons";
 export const metadata: Metadata = { title: "Free tools" };
-const TOOLS = [
-  { slug: "failed-transfer-letter", title: "Failed bank transfer complaint letter", desc: "Create a letter on your device and send it through your bank's own channel.", live: true },
-  { slug: "electricity-billing-letter", title: "Electricity billing dispute letter", desc: "Draft template — dispute an estimated or wrong bill with your DisCo, on your device.", live: true },
-  { slug: "telecom-complaint-letter", title: "Telecommunications complaint letter", desc: "Draft template — data deductions, unwanted subscriptions, poor service; provider first, NCC escalation paragraph when you already complained.", live: true },
-  { slug: "unauthorised-debit-letter", title: "Unauthorised debit notification", desc: "Draft template — also call or visit your bank's official channel immediately; do not rely on a letter alone.", live: true },
-  { slug: "consumer-refund-letter", title: "Consumer refund request letter", desc: "Draft template — defective, undelivered or misdescribed purchases.", live: true },
-  { slug: "general-request-letter", title: "General request letter", desc: "Draft template — a plain formal letter to any office or organisation.", live: true },
+
+type ToolCard = { href: string; title: string; desc: string; doesNot: string; Icon: (p: { className?: string }) => React.ReactNode };
+type ToolGroup = { heading: string; blurb: string; tools: ToolCard[] };
+
+const GROUPS: ToolGroup[] = [
+  {
+    heading: "Write & complain",
+    blurb: "Answer a few questions and get a complete letter, made on your device. You send it yourself, through the institution's own channel — HowDoI never submits anything for you.",
+    tools: [
+      { href: "/tools/failed-transfer-letter", title: "Failed bank transfer complaint letter", desc: "Create a letter on your device and send it through your bank's own channel.", doesNot: "It does not contact your bank or move any money.", Icon: IconLetter },
+      { href: "/tools/electricity-billing-letter", title: "Electricity billing dispute letter", desc: "Draft template — dispute an estimated or wrong bill with your DisCo, on your device.", doesNot: "It does not change your bill or meter reading.", Icon: IconLetter },
+      { href: "/tools/telecom-complaint-letter", title: "Telecommunications complaint letter", desc: "Draft template — data deductions, unwanted subscriptions, poor service; provider first, NCC escalation when you already complained.", doesNot: "It does not file the complaint with your network or the NCC.", Icon: IconLetter },
+      { href: "/tools/unauthorised-debit-letter", title: "Unauthorised debit notification", desc: "Draft template — also call or visit your bank's official channel immediately; do not rely on a letter alone.", doesNot: "It does not block your card or reverse a debit.", Icon: IconLetter },
+      { href: "/tools/consumer-refund-letter", title: "Consumer refund request letter", desc: "Draft template — defective, undelivered or misdescribed purchases.", doesNot: "It does not guarantee a refund or contact the seller.", Icon: IconLetter },
+      { href: "/tools/general-request-letter", title: "General request letter", desc: "Draft template — a plain formal letter to any office or organisation.", doesNot: "It does not replace an official form where the office requires one.", Icon: IconLetter },
+    ],
+  },
+  {
+    heading: "Check & stay safe",
+    blurb: "Helpers for the messages and links that worry you. They point out danger signs — they can never promise that a link or message is safe.",
+    tools: [
+      { href: "/tools/check-a-link", title: "Check a link", desc: "Paste a link from an SMS, WhatsApp message or email. We compare its address with verified official domains and flag fake-address tricks.", doesNot: "It cannot guarantee any link. If in doubt, type the address yourself.", Icon: IconShieldCheck },
+      { href: "/tools/check-a-message", title: "Check a suspicious message", desc: "Paste a strange message and see its red flags explained in plain words — threats, rushing, OTP requests, fake grants.", doesNot: "It never declares a message safe. No red flags found still means: be careful.", Icon: IconWarning },
+    ],
+  },
+  {
+    heading: "Money calculators",
+    blurb: "Simple maths, done on your device. Education only — not financial advice, and no product is recommended.",
+    tools: [
+      { href: "/tools/loan-cost-calculator", title: "Loan cost calculator", desc: "See what a loan really costs — monthly payment, total repaid and total interest — for flat and reducing-balance loans.", doesNot: "It does not include lender fees or penalties. Check your lender's own figures in writing.", Icon: IconChart },
+      { href: "/tools/savings-goal-calculator", title: "Savings goal calculator", desc: "Work out what to save every month to reach a target in the time you have.", doesNot: "It does not open a savings account or guarantee any interest.", Icon: IconPiggy },
+    ],
+  },
+  {
+    heading: "Find contacts",
+    blurb: "The right place to complain, from our verified registries.",
+    tools: [
+      { href: "/tools/find-your-registrar", title: "Find your registrar", desc: "Name the company, and where an official source publishes it, we name the registrar that handles its dividends and share certificates.", doesNot: "It never guesses a registrar. If a mapping is not officially published, it shows you how to find out.", Icon: IconChecklist },
+      { href: "/complaint-contacts", title: "Complaint contacts directory", desc: "Official complaint emails, phones and portals for banks, telcos, DisCos, insurers, pension funds, registrars and agencies — grouped by sector.", doesNot: "Contacts not yet verified are labelled as such — confirm on the institution's own site before sending anything sensitive.", Icon: IconBank },
+      { href: "/official-links", title: "Official links directory", desc: "Verified genuine links to official services, grouped by category, with the date each was last checked.", doesNot: "A link we have not verified yet is labelled 'Not yet verified' — check carefully before using it.", Icon: IconLifebuoy },
+    ],
+  },
 ];
-export default function ToolsPage() { return (<div className="reading"><h1 className="font-serif text-3xl font-bold">Free tools</h1>
-<p className="mt-2 text-ink-soft">Tools run on your device. HowDoI never submits anything to a bank or agency for you.</p>
-<ul className="mt-6 space-y-3">{TOOLS.map((t) => <li key={t.slug} className="rounded-md border border-line bg-white p-5">
-<h2 className="font-serif text-xl font-bold"><IconLetter className="mr-2 inline h-6 w-6 align-[-0.25em] text-pine" />{t.live ? <Link className="underline" href={`/tools/${t.slug}`}>{t.title}</Link> : t.title}</h2>
-<p className="mt-1 text-ink-soft">{t.desc}</p>{!t.live ? <p className="mt-2 text-sm font-medium">Not available yet — no button, because it does not work yet.</p> : null}</li>)}</ul></div>); }
+
+export default function ToolsPage() {
+  return (
+    <div className="reading">
+      <h1 className="font-serif text-3xl font-bold">Free tools</h1>
+      <div className="danfo-rule mt-3 w-24" aria-hidden="true" />
+      <p className="mt-2 text-ink-soft">Every tool runs on your device. Nothing you type is sent to HowDoI or stored anywhere, and HowDoI never submits anything to a bank or agency for you.</p>
+      {GROUPS.map((g) => (
+        <section key={g.heading} className="mt-10" aria-labelledby={`tools-${g.heading.replace(/[^a-z]+/gi, "-").toLowerCase()}`}>
+          <h2 id={`tools-${g.heading.replace(/[^a-z]+/gi, "-").toLowerCase()}`} className="font-serif text-2xl font-bold">{g.heading}</h2>
+          <p className="mt-1 text-ink-soft">{g.blurb}</p>
+          <ul className="mt-4 space-y-3">
+            {g.tools.map(({ href, title, desc, doesNot, Icon }) => (
+              <li key={href} className="rounded-md border border-line bg-white p-5">
+                <h3 className="font-serif text-xl font-bold"><Icon className="mr-2 inline h-6 w-6 align-[-0.25em] text-pine" /><Link className="underline" href={href}>{title}</Link></h3>
+                <p className="mt-1 text-ink-soft">{desc}</p>
+                <p className="mt-2 text-sm font-medium">What it does not do: {doesNot}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  );
+}
