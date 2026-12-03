@@ -6,7 +6,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   title: { default: "HowDoI — Life doesn't come with a manual. Now it does.", template: "%s · HowDoI" },
   description: "Free, plain-language Nigerian guides with sources you can check: what to do, where to go, what to prepare, and what to do if something goes wrong.",
-  openGraph: { title: "HowDoI", description: "Free, source-checked guides for everyday tasks in Nigeria.", type: "website", locale: "en_NG" },
+  alternates: { canonical: "/" },
+  openGraph: { title: "HowDoI", description: "Free, source-checked guides for everyday tasks in Nigeria.", type: "website", locale: "en_NG", siteName: "HowDoI", url: "/" },
+  twitter: { card: "summary", title: "HowDoI", description: "Free, source-checked guides for everyday tasks in Nigeria." },
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (<html lang="en"><body className="flex min-h-screen flex-col">

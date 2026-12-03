@@ -6,6 +6,19 @@ function isPrivateIp(host: string): boolean {
   const [a, b] = [Number(m[1]), Number(m[2])];
   return a === 10 || a === 127 || a === 0 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 169 && b === 254) || (a === 100 && b >= 64 && b <= 127);
 }
+// IPv6 checks (audit 2026-12-03): the old startsWith("fc") test missed fd00::/8 (ULA is
+// fc00::/7 = fc AND fd), the unspecified address "::", and IPv4-mapped forms like
+// ::ffff:127.0.0.1, whose embedded IPv4 must go through the IPv4 private-range check.
+function isPrivateIpv6(host: string): boolean {
+  const h = host.replace(/^\[|\]$/g, "");
+  if (h === "::1" || h === "::") return true;
+  if (/^f[cd][0-9a-f]{2}:/.test(h)) return true; // ULA fc00::/7
+  if (/^fe[89ab][0-9a-f]:/.test(h)) return true; // link-local fe80::/10
+  const mapped = h.match(/^::ffff:(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})$/);
+  if (mapped) return isPrivateIp(mapped[1]);
+  if (h.startsWith("::ffff:")) return true; // any other mapped/compatible form: fail closed
+  return false;
+}
 export function assertSafeUrl(raw: string): URL {
   let u: URL; try { u = new URL(raw); } catch { throw new Error("invalid_url"); }
   if (u.protocol !== "https:" && u.protocol !== "http:") throw new Error("blocked_scheme");
@@ -13,7 +26,7 @@ export function assertSafeUrl(raw: string): URL {
   const host = u.hostname.toLowerCase();
   if (BLOCKED_HOSTS.has(host) || host.endsWith(".localhost") || host.endsWith(".internal")) throw new Error("blocked_host");
   if (isPrivateIp(host)) throw new Error("blocked_private_ip");
-  if (host === "::1" || host.startsWith("fc") || host.startsWith("fe80")) throw new Error("blocked_private_ipv6");
+  if (host.includes(":") && isPrivateIpv6(host)) throw new Error("blocked_private_ipv6");
   return u;
 }
 export function validateRedirectChain(urls: string[]): URL[] { return urls.map((u) => assertSafeUrl(u)); }

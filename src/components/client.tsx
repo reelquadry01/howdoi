@@ -57,17 +57,17 @@ export function Feedback({ slug }: { slug: string }) {
 export function LetterForm() {
   const [f, setF] = useState<LetterFields>(EMPTY_LETTER); const [letter, setLetter] = useState(""); const [note, setNote] = useState("");
   const set = (k: keyof LetterFields) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setF({ ...f, [k]: e.target.value });
-  const field = (id: keyof LetterFields, label: string, hint?: string, type = "text") => (
+  const field = (id: keyof LetterFields, label: string, hint?: string, type = "text", autoComplete = "off") => (
     <div key={id}><label htmlFor={`lf-${id}`} className="font-medium">{label}</label>{hint ? <p id={`lf-${id}-hint`} className="text-sm text-ink-soft">{hint}</p> : null}
-    <input id={`lf-${id}`} aria-describedby={hint ? `lf-${id}-hint` : undefined} type={type} className="mt-1 w-full rounded-md border border-line p-3" value={f[id]} onChange={set(id)} autoComplete="off" /></div>);
+    <input id={`lf-${id}`} aria-describedby={hint ? `lf-${id}-hint` : undefined} type={type} className="mt-1 w-full rounded-md border border-line p-3" value={f[id]} onChange={set(id)} autoComplete={autoComplete} /></div>);
   return (<div>
     <div className="rounded-md border border-amber-warn/40 bg-amber-bg p-4 text-[0.95rem]"><strong>Privacy:</strong> this letter is created only on your device. Nothing you type here is sent to HowDoI or saved automatically. Never add your PIN, password, OTP, BVN, NIN or full card number.</div>
     <form className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2" onSubmit={(e) => { e.preventDefault(); setLetter(generateFailedTransferLetter(f)); setNote("Letter created on this device only."); }}>
-      {field("fullName", "Your full name (optional)")}{field("bankName", "Your bank's name")}
+      {field("fullName", "Your full name (optional)", undefined, "text", "name")}{field("bankName", "Your bank's name", undefined, "text", "organization")}
       {field("amount", "Amount", "Example: ₦25,000")}{field("date", "Date of transfer", undefined, "date")}
       {field("reference", "Transaction reference", "From your receipt or app — this is not your account number")}
       {field("priorComplaintRef", "Earlier complaint reference (if any)")}
-      {field("resolution", "What you are asking the bank to do")}{field("contact", "Phone or email (only if you want it in the letter)")}
+      {field("resolution", "What you are asking the bank to do")}{field("contact", "Phone or email (only if you want it in the letter)", undefined, "text", "email")}
       <div className="flex flex-wrap gap-3 sm:col-span-2">
         <button type="submit" className="touch rounded-md bg-pine px-5 py-2 font-semibold text-white hover:bg-pine-dark">Create my letter</button>
         <button type="button" className="touch rounded-md border border-pine px-4 py-2 font-semibold text-pine" onClick={() => { setF(EMPTY_LETTER); setLetter(""); setNote("Form cleared."); }}>Reset form</button>

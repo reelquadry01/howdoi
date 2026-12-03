@@ -15,8 +15,8 @@ export default function Home() {
         </div>
         <p className="mt-2 text-sm text-ink-soft">Try: “bank debited me but person no see money” — Pidgin and everyday wording work. Describe am as e happen; we go find the guide.</p>
       </form>
-      <div className="mt-5" aria-label="Example searches">
-        <p className="text-sm font-medium">Common problems right now:</p>
+      <div className="mt-5" role="group" aria-labelledby="examples-h">
+        <p id="examples-h" className="text-sm font-medium">Common problems right now:</p>
         <ul className="mt-2 flex flex-wrap gap-2">
           {[["I sent ₦50,000 and the person never received it", "bank debited me but person no see money"], ["NEPA estimated bill is too high", "nepa estimated billing"], ["How do I correct my NIN date of birth?", "nin correction"], ["Register a business name with CAC", "cac registration"]].map(([label, q]) => (
             <li key={q}><a className="touch inline-flex items-center rounded-full border border-pine bg-white px-4 py-2 text-[0.95rem] font-medium text-pine hover:bg-mint-soft" href={`/search?q=${encodeURIComponent(q)}`}>{label}</a></li>))}

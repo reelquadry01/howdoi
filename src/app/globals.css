@@ -11,6 +11,9 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
 body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.65; }
 :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; border-radius: 2px; }
+/* Audit 2026-12-03: --color-focus (#0b5fff) on the pine header is only 2.36:1 — below the 3:1
+   focus-indicator minimum (WCAG 2.4.11 / 1.4.11). On pine surfaces use mint (11.9:1 vs pine-dark text pair, >3:1 vs pine). */
+header :focus-visible, .bg-pine :focus-visible { outline-color: var(--color-mint); }
 .skip-link { position: absolute; left: -9999px; top: 0; background: var(--color-pine); color: #fff; padding: 0.75rem 1rem; z-index: 50; min-height: 44px; }
 .skip-link:focus-visible { left: 0.5rem; top: 0.5rem; }
 .touch { min-height: 44px; min-width: 44px; }
