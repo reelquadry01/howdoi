@@ -36,6 +36,17 @@ export const IconLifebuoy = base(<><circle cx="12" cy="12" r="8.5" /><circle cx=
 export const IconBackpack = base(<><path d="M7 8V7a5 5 0 0 1 10 0v1" /><path d="M5 8h14v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8Z" /><path d="M9 21v-6h6v6" /></>);
 
 export const IconSwap = base(<><path d="M4 7.5h13M13.5 4 17 7.5 13.5 11" /><path d="M20 16.5H7M10.5 13 7 16.5l3.5 3.5" /></>);
+/* Blend additions — same construction as public/brand/icons (24 grid, 1.8
+   stroke, round caps, currentColor); these mirror the identity crew's SVG
+   files (pos, email, print, share, escalation, unverified) in inline form so
+   they can inherit text colour, and add the Arrow — Concept A's brand glyph. */
+export const IconArrow = base(<><path d="M3 12h16" /><path d="m13 5.5 6.5 6.5L13 18.5" /></>);
+export const IconPos = base(<><rect x="6" y="2.5" width="12" height="19" rx="2" /><path d="M9.5 6h5M9.5 17.5h5" /><path d="M9.5 10h2M13.5 10h2M9.5 13.5h2M13.5 13.5h2" /></>);
+export const IconEmail = base(<><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></>);
+export const IconPrint = base(<><path d="M7 8V3.5h10V8" /><rect x="4" y="8" width="16" height="8" rx="2" /><path d="M7 13.5h10v7H7z" /></>);
+export const IconShare = base(<><circle cx="6" cy="12" r="2.6" /><circle cx="17" cy="5.5" r="2.6" /><circle cx="17" cy="18.5" r="2.6" /><path d="m8.3 10.8 6.4-4M8.3 13.2l6.4 4" /></>);
+export const IconEscalation = base(<><path d="M4 20h4v-4h4v-4h4V8h4" /><path d="M5 9l6-4 4 3 5-4" /><path d="M17.5 4H20v2.5" /></>);
+export const IconShieldQuestion = base(<><path d="M12 3 5 5.8v5.4c0 4.3 2.9 7.4 7 9.3 4.1-1.9 7-5 7-9.3V5.8L12 3Z" /><path d="M9.8 9.6A2.3 2.3 0 1 1 12 12v1.2M12 16.8v.1" /></>);
 export const IconCard = base(<><rect x="3" y="5.5" width="18" height="13" rx="2" /><path d="M3 10h18M6.5 15h4" /></>);
 export const IconPiggy = base(<><path d="M5 10.5A7 7 0 0 1 19 8l2-1-1 3.2A7 7 0 0 1 18 18l-1 2h-2.5l-.7-1.8a7 7 0 0 1-5.6 0L7.5 20H5l-1-2.2A7 7 0 0 1 5 10.5Z" /><circle cx="15.8" cy="11" r="0.6" /><path d="M9 4.5c1.5-1.2 3.5-1.2 5 0" /></>);
 

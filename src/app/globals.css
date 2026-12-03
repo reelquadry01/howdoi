@@ -1,26 +1,71 @@
 @import "tailwindcss";
-/* Design tokens — spec §5 brand. Spec wins over generic defaults. */
+/* Design tokens — spec §5 brand + DESIGN BLEND (owner decision 2026-12-03, "Blend"):
+   structure & trust from Concept B, energy & identity from Concept A (Signboard),
+   story & warmth from Concept C. ADR-011 stands: no textile/aso-oke language anywhere.
+   Colour discipline (B wins conflicts): mint appears ONLY where something was
+   checked/verified; amber is budgeted to one warning per page; danfo is a
+   graphic field colour only — never text on paper, never a status colour. */
 @theme {
   --color-pine: #103d32; --color-pine-dark: #0b2c24; --color-mint: #b9f3c8; --color-mint-soft: #e7f9ec;
   --color-paper: #faf9f5; --color-ink: #172923; --color-ink-soft: #43554d; --color-amber-warn: #8a5a00; --color-amber-bg: #fdf3d7;
+  --color-danfo: #f5b301; --color-gold: #c98f1b; --color-ochre: #c98f1b;
   --color-line: #d8ddd6; --color-focus: #0b5fff;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-serif: Georgia, "Times New Roman", serif;
+  --font-sans: "Libre Franklin", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-mono: "Courier Prime", ui-monospace, "Courier New", monospace;
 }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
 body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.65; }
 :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; border-radius: 2px; }
 /* Audit 2026-12-03: --color-focus (#0b5fff) on the pine header is only 2.36:1 — below the 3:1
-   focus-indicator minimum (WCAG 2.4.11 / 1.4.11). On pine surfaces use mint (11.9:1 vs pine-dark text pair, >3:1 vs pine). */
-header :focus-visible, .bg-pine :focus-visible { outline-color: var(--color-mint); }
+   focus-indicator minimum (WCAG 2.4.11 / 1.4.11). On pine surfaces use mint (9.63:1 on pine). */
+header :focus-visible, .bg-pine :focus-visible, .signboard :focus-visible { outline-color: var(--color-mint); }
 .skip-link { position: absolute; left: -9999px; top: 0; background: var(--color-pine); color: #fff; padding: 0.75rem 1rem; z-index: 50; min-height: 44px; }
 .skip-link:focus-visible { left: 0.5rem; top: 0.5rem; }
 .touch { min-height: 44px; min-width: 44px; }
 .reading { max-width: 44rem; }
-/* Clean pine rule — interim treatment per ADR-011 (2026-12-03): the aso-oke pattern bands were
-   removed on the owner's rejection ("seems boring"). Flat pine line only — no textile pattern —
-   until the owner approves a replacement design direction. */
 .pine-rule { height: 4px; background: var(--color-pine); }
-.hero-wash { background: linear-gradient(180deg, var(--color-mint-soft), var(--color-paper) 78%); }
-@media print { header, footer, .no-print { display: none !important; } body { background: #fff; font-size: 12pt; } a { color: #000; text-decoration: none; } }
+/* Danfo rule — the graphic heat line used at thresholds (hero base, signboard
+   strips). Graphic only: it carries no text and no status meaning. */
+.danfo-rule { height: 6px; background: var(--color-danfo); }
+
+/* --- Concept A: signboard + screen blocks (hero/thresholds only) --- */
+.signboard { background: var(--color-pine); color: #fff; }
+/* Demas Nwoko screen-block grid: a band of blocks in pine-dark/mint/danfo,
+   rendered by the component as plain divs; this class is the container. */
+.screen-blocks { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; }
+.screen-blocks > span { display: block; height: 14px; background: var(--color-pine-dark); }
+.screen-blocks > span.b-mint { background: var(--color-mint); }
+.screen-blocks > span.b-danfo { background: var(--color-danfo); }
+.screen-blocks > span.b-paper { background: var(--color-paper); opacity: .9; }
+/* The Arrow's one motion moment (A): slides 12px into place beside the hero
+   search, once, on load. Killed entirely under reduced-motion (global rule). */
+@keyframes arrow-in { from { transform: translateX(-12px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+.arrow-in { animation: arrow-in 600ms ease-out 1 both; }
+
+/* --- Concept C: painted wall edge (uli line), NOT a textile band --- */
+/* A hand-feel frame: solid pine border plus a wavy uli stroke strip along
+   the bottom edge, drawn as an inline SVG background (pine on transparent). */
+.uli-frame { position: relative; border: 2px solid var(--color-pine); background: #fff; }
+.uli-frame::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 10px; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='10' viewBox='0 0 48 10'%3E%3Cpath d='M1 6 Q 8 1, 16 5 T 32 5 T 47 4' fill='none' stroke='%23103d32' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: repeat-x; background-position: bottom left; }
+
+/* --- Concept B: trust furniture --- */
+/* Verified Stamp: seal treatment, rendered only for genuine_verified. */
+.verified-stamp { display: inline-flex; align-items: center; gap: .45rem; border: 2px solid var(--color-pine);
+  border-radius: 4px; padding: .3rem .6rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  font-size: .8rem; color: var(--color-pine); background: var(--color-mint-soft); }
+.verified-stamp .diamond { width: 9px; height: 9px; background: var(--color-gold); transform: rotate(45deg); flex: none; }
+/* Folio line (B): the small mono line at the head of a guide. */
+.folio { font-family: var(--font-mono); font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; color: var(--color-ink-soft); }
+/* Contents-page dotted leaders (B homepage contents treatment). */
+.leader { display: flex; align-items: baseline; gap: .5rem; }
+.leader .dots { flex: 1; border-bottom: 2px dotted var(--color-line); transform: translateY(-4px); }
+/* Step signposts (A): the step numeral sits in a danfo chip — graphic field,
+   ink numeral (ink-on-danfo ≈ 7.9:1, measured). Text remains ink on white. */
+.signpost-num { display: inline-flex; align-items: center; justify-content: center; min-width: 2.4rem; height: 2.4rem;
+  padding: 0 .5rem; background: var(--color-danfo); color: var(--color-ink); border-radius: 4px;
+  font-family: var(--font-serif); font-weight: 700; font-size: 1.25rem; }
+@media print { header, footer, .no-print { display: none !important; } body { background: #fff; font-size: 12pt; } a { color: #000; text-decoration: none; } .uli-frame { border-color: #000; } }
