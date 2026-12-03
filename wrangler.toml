@@ -1,0 +1,16 @@
+# HowDoI — Cloudflare Pages (TEST deployment on the free pages.dev subdomain).
+# Owner decision 2026-12-03: no domain purchase yet; test here first. See docs/DOMAIN_AND_BRAND_CHECK.md.
+name = "howdoi"
+main = ".open-next/worker.js"
+compatibility_date = "2026-12-03"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = ".open-next/assets"
+binding = "ASSETS"
+
+# Build & deploy:
+#   npm run pages:build   -> npx opennextjs-cloudflare build
+#   npm run pages:deploy  -> npx opennextjs-cloudflare deploy   (uploads to the Pages project above)
+# Secrets are NEVER in this file. Admin test login on Pages requires ADMIN_PASSWORD and
+# ADMIN_SESSION_SECRET set as encrypted Pages environment variables, never plain text here.
