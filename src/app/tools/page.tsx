@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { HUB_ENTRIES } from "@/lib/service-hubs";
+import { HUB_ENTRIES } from "@/lib/hub-catalogue";
 import { CALCULATORS } from "@/lib/everyday-calculators";
 import { ToolFinder } from "@/components/tool-finder";
 import { IconBank, IconChart, IconChecklist, IconLetter, IconLifebuoy, IconPiggy, IconShieldCheck, IconWarning } from "@/components/icons";

@@ -1,4 +1,4 @@
-import { HUB_ENTRIES } from "./service-hubs";
+import { HUB_ENTRIES } from "./hub-catalogue";
 import { CALCULATORS } from "./everyday-calculators";
 /**
  * Site chrome + catalogue data (polish round, 2026-12-04).
