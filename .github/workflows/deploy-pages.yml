@@ -1,0 +1,63 @@
+name: Deploy HowDoI to Cloudflare Pages
+on:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/deploy-pages.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: howdoi-production-pages
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run build:static
+        env:
+          NEXT_PUBLIC_SITE_URL: https://howdoi-b97.pages.dev
+      - uses: actions/upload-artifact@v4
+        with:
+          name: howdoi-pages-build
+          path: out/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Deploy existing Pages project
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CI: 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "${CLOUDFLARE_API_TOKEN:-}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
+            echo "::error::Cloudflare Pages deployment needs repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID. A validated build is available in the run artifacts."
+            exit 1
+          fi
+          branch="$(curl --fail --silent --show-error --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/howdoi" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{let j=JSON.parse(s);if(!j.success||j.result?.subdomain!=="howdoi-b97.pages.dev"||!j.result?.production_branch)process.exit(1);process.stdout.write(j.result.production_branch)})')"
+          test -n "$branch"
+          # Use an isolated working directory to avoid the Workers-specific
+          # wrangler.toml in the repository root.
+          cd "$(mktemp -d)"
+          "$GITHUB_WORKSPACE/node_modules/.bin/wrangler" pages deploy "$GITHUB_WORKSPACE/out" --project-name=howdoi --branch="$branch" --commit-hash="$GITHUB_SHA"
+      - name: Confirm public routes
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --retry 4 --retry-delay 5 https://howdoi-b97.pages.dev/ -o /tmp/howdoi-home.html
+          grep -q 'landing-hero' /tmp/howdoi-home.html
+          curl --fail --silent --show-error --retry 4 --retry-delay 5 https://howdoi-b97.pages.dev/tools/affidavit -o /tmp/howdoi-affidavit.html
+          grep -qi 'affidavit' /tmp/howdoi-affidavit.html
+          curl --fail --silent --show-error --retry 4 --retry-delay 5 https://howdoi-b97.pages.dev/tools/dynamic-letter-studio -o /tmp/howdoi-letter.html
+          grep -qi 'letter' /tmp/howdoi-letter.html
