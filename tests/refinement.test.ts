@@ -41,12 +41,12 @@ describe("refinement — colour tokens (Lola)", () => {
       expect(src, f).not.toMatch(/amber-(50|100|500|600|700)\b/);
     }
   });
-  it("hero emphasis on pine is danfo; saturated mint is not decorative there", () => {
+  it("landing uses a calm search surface and warm accent", () => {
     const home = read("src/app/page.tsx");
-    const hero = home.slice(0, home.indexOf("Concept C hero wall"));
-    expect(hero).not.toContain("text-mint\"");
-    expect(hero).not.toContain("border-mint");
-    expect(hero).toContain("text-danfo");
+    expect(home).toContain('className="landing-hero"');
+    expect(home).not.toContain("ScreenBlocks");
+    expect(css).toContain("--landing-canvas:#f0f4ed");
+    expect(css).toContain("background:var(--landing-accent)");
   });
   it("bottom-nav active pill is pine, not danfo", () => {
     const chrome = read("src/components/chrome.tsx");

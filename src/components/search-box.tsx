@@ -93,17 +93,17 @@ export function SearchBox({ id, variant = "page", initialValue = "", shortcut = 
 
   return (
     <form action="/search" role="search" className="relative" onSubmit={() => saveRecent(value)}>
-      <label htmlFor={id} translate="no" className={`notranslate ${variant === "header" ? "sr-only" : "font-medium"}`}>
+      <label htmlFor={id} translate="no" className={`notranslate ${variant === "header" || variant === "hero" ? "sr-only" : "font-medium"}`}>
         {variant === "header" ? t("searchLabel") : t("searchDescribe")}
       </label>
-      <div className={`mt-0 flex gap-2 ${variant === "page" || variant === "hero" ? "mt-2 flex-col sm:flex-row" : ""}`}>
+      <div className={`mt-0 flex gap-2 ${variant === "hero" ? "hero-search-row" : variant === "page" ? "mt-2 flex-col sm:flex-row" : ""}`}>
         <input ref={inputRef} id={id} name="q" type="search" value={value} autoFocus={autoFocus}
           onChange={(e) => { setValue(e.target.value); setOpen(true); setActive(-1); }}
           onFocus={() => setOpen(true)} onBlur={() => window.setTimeout(close, 120)} onKeyDown={onKeyDown}
           role="combobox" aria-expanded={open && (items.length > 0 || showRecent)} aria-controls={listId} aria-activedescendant={active >= 0 ? `${listId}-${active}` : undefined} aria-autocomplete="list"
-          placeholder={variant === "hero" ? "My bank debited me but the money didn't arrive" : t("searchPlaceholder")}
-          className={`notranslate touch w-full rounded-md px-4 text-ink ${dark ? "border-0 bg-white" : "border border-line bg-white"} ${variant === "hero" ? "text-lg" : ""}`} />
-        <button type="submit" translate="no" className={`notranslate touch inline-flex shrink-0 items-center justify-center gap-2 rounded-md px-5 font-semibold ${variant === "hero" ? "bg-danfo font-bold text-ink hover:bg-white" : "bg-pine text-white hover:bg-pine-dark"}`}>
+          placeholder={variant === "hero" ? "Describe your problem…" : t("searchPlaceholder")}
+          className={`notranslate touch w-full min-w-0 rounded-md px-4 text-ink ${dark ? "border-0 bg-white" : "border border-line bg-white"} ${variant === "hero" ? "hero-search-input" : ""}`} />
+        <button type="submit" translate="no" className={`notranslate touch inline-flex shrink-0 items-center justify-center gap-2 rounded-md px-5 font-semibold ${variant === "hero" && dark ? "bg-danfo font-bold text-ink hover:bg-white" : "bg-pine text-white hover:bg-pine-dark"} ${variant === "hero" ? "hero-search-button" : ""}`}>
           <IconSearch className="h-5 w-5" />{t("search")}
         </button>
       </div>

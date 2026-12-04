@@ -112,16 +112,15 @@ describe("m1 — Enter with no highlighted suggestion submits the search", () =>
 
 describe("m2/m3/m4 — small polish fixes from the panel", () => {
   it("homepage hero search opts into the '/' shortcut like /search does", () => {
-    expect(read("src/app/page.tsx")).toContain('variant="hero" dark shortcut');
+    expect(read("src/app/page.tsx")).toContain('variant="hero" shortcut');
   });
   it("the guide has no duplicate 'Share this guide' H2 (WhatsApp card renamed)", () => {
     const blend = read("src/components/blend.tsx");
     expect(blend).not.toContain(">Share this guide<");
     expect(blend).toContain("The short version — for WhatsApp");
   });
-  it("homepage sub-section links get a >=24px hit area (py-1 + leading-8)", () => {
-    const home = read("src/app/page.tsx");
-    expect(home).toContain("leading-8");
-    expect(home).toContain("py-1 font-medium text-pine underline");
+  it("homepage topic links have comfortable touch targets", () => {
+    expect(read("src/app/page.tsx")).toContain('className="landing-topic"');
+    expect(read("src/app/globals.css")).toMatch(/\.landing-topic \{[^}]*min-height:68px/);
   });
 });
