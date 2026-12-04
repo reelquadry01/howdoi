@@ -3,7 +3,7 @@ import { useState } from "react";
 import { renderLetter, missingFields, BLANK, BEFORE_YOU_SEND, BEFORE_YOU_SEND_REPEAT, templateBySlug, type FieldSchema, type Values } from "@/lib/templates";
 import { letterInstitutionGroups } from "@/lib/dropdowns";
 import { useLanguage } from "@/components/language";
-import { contactByInstitutionName, getContactVerification, primaryEmail } from "@/lib/contacts";
+import { LetterRecipients } from "@/components/letter-recipients";
 
 /** Privacy assurance — shown on EVERY tool, before the form.
  *  Tool-scoped and literally true for these tools: generation is in-browser
@@ -77,6 +77,7 @@ export function TemplateForm({ slug }: { slug: string }) {
   const [note, setNote] = useState(""); const [error, setError] = useState("");
   const [priorOn, setPriorOn] = useState(false);
   const [editing, setEditing] = useState(false);
+  const [recipientContext, setRecipientContext] = useState({ institution: "", priorComplaint: false, generation: 0 });
   /** Free-text names for the institution pick-list's "not in the list"
    *  option, keyed by field id — the select itself carries "__other__". */
   const [instOther, setInstOther] = useState<Record<string, string>>({});
@@ -91,15 +92,13 @@ export function TemplateForm({ slug }: { slug: string }) {
     try {
       const r = renderLetter(template, effective);
       setLetter(r.body); setSubject(r.subject); setEditing(false);
+      setRecipientContext((previous) => ({ institution: effective.institution ?? "", priorComplaint: priorOn && Boolean(effective.priorComplaintDate?.trim() || effective.priorRef?.trim()), generation: previous.generation + 1 }));
       const warn = r.warnings.length ? ` Warning: ${r.warnings.join(" ")}` : "";
       setNote(r.missing.length
         ? `Letter created on this device only. Nothing was sent anywhere. Some blanks are still empty — the “Still to fill in” list shows which.${warn}`
         : `Letter created on this device only. Nothing was sent anywhere.${warn}`);
     } catch (err) { setLetter(""); setError(err instanceof Error ? err.message : "Could not create the letter."); }
   };
-  // Complaint-contacts registry: when the institution the visitor picked has
-  // a registry entry with an email, pre-fill it as the mailto recipient.
-  // Emails come ONLY from src/lib/contacts.ts — never hard-coded here.
   const institutionField = template.fields.find((f) => f.listGroup);
   // The institution pick-list is a drop-down over the FULL complaint
   // contacts registry (lib/dropdowns), grouped by sector with this
@@ -108,13 +107,6 @@ export function TemplateForm({ slug }: { slug: string }) {
     ? (v[institutionField.id] === "__other__" ? (instOther[institutionField.id] ?? "") : (v[institutionField.id] ?? ""))
     : "";
   const displayValues: Values = institutionField ? { ...v, [institutionField.id]: effectiveInstitution } : v;
-  const institutionContact = institutionField ? contactByInstitutionName(effectiveInstitution) : null;
-  const institutionEmail = institutionContact ? primaryEmail(institutionContact) : null;
-  const institutionVerified = institutionContact ? getContactVerification(institutionContact).verdict === "genuine_verified" : false;
-  // ONE version of the letter: the text in the preview/editor is exactly
-  // what copy, download and the email app use. No marked/clean split.
-  const mailto = `mailto:${institutionEmail ?? ""}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(letter)}`;
-
   const renderField = (f: FieldSchema) => (
     <div key={f.id} className={f.kind === "short-text" ? "sm:col-span-2" : ""}>
       <label htmlFor={`tf-${f.id}`} className="font-medium">{f.label}</label>
@@ -196,6 +188,7 @@ export function TemplateForm({ slug }: { slug: string }) {
       <p className="mt-1 text-sm font-medium">{PRIVACY_REPEAT}</p>
       <BeforeYouSendChecklist />
       <StillToFillIn slug={slug} values={displayValues} />
+      <LetterRecipients key={recipientContext.generation} slug={slug} institution={recipientContext.institution} priorComplaint={recipientContext.priorComplaint} subject={subject} body={letter} />
       <p className="mt-4 text-sm"><strong>Subject:</strong> <LetterText text={subject} /></p>
       {editing ? (
         <>
@@ -212,24 +205,12 @@ export function TemplateForm({ slug }: { slug: string }) {
         <button type="button" className="touch rounded-md border border-pine px-4 py-2 font-semibold text-pine" onClick={() => setEditing(!editing)}>{editing ? "Done editing — back to reading view" : "Edit the letter"}</button>
         <button type="button" className="touch rounded-md border border-pine px-4 py-2 font-semibold text-pine" onClick={() => window.print()}>Print letter</button>
         <a className="touch inline-flex items-center rounded-md border border-line px-4 py-2 font-semibold" href={`data:text/plain;charset=utf-8,${encodeURIComponent(`Subject: ${subject}\n\n${letter}`)}`} download={`${template.slug}.txt`}>Download letter</a>
-        <a className="touch inline-flex items-center rounded-md bg-pine px-4 py-2 font-semibold text-white" href={mailto}>Open in my email app</a>
       </div>
       <div className="mt-4 rounded-md border border-pine/40 bg-mint-soft p-4 text-sm" role="note" aria-label="A note for you">
         <p><strong>A note for you</strong> — this is not part of the letter:</p>
         <p className="mt-1">{template.closingNote}</p>
         <p className="mt-1">Before you send, check once more that you have <strong>not</strong> included your PIN, password, OTP, BVN, NIN or full account/card number anywhere in the letter.</p>
       </div>
-      {institutionContact && institutionEmail ? (
-        <p className="mt-3 rounded-md border border-pine/40 bg-mint-soft p-3 text-sm">
-          We found <strong>{institutionContact.name}</strong> in our complaint contacts directory, so “Open in my email app” will address the letter to its official complaint email: <strong>{institutionEmail}</strong> ({institutionContact.officialDomain}).{" "}
-          {institutionVerified
-            ? "This contact is verified genuine."
-            : <><strong>Not yet verified</strong> — we found it on the institution&apos;s own website, but our independent check is not finished. Check the address carefully before you send.</>}
-        </p>
-      ) : (
-        <p className="mt-3 text-sm text-ink-soft">We do not have a confirmed complaint email for the institution you entered, so no address is pre-filled — check the address on the institution&apos;s own official website before you send.</p>
-      )}
-      <p className="mt-3 text-sm text-ink-soft">“Open in my email app” only opens your own email app with the letter filled in — HowDoI never sends mail for you. You choose the address and press send yourself.</p>
     </section>) : null}
   </div>);
 }
