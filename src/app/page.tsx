@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { CATEGORIES, LIFE_EVENTS, GUIDES, publishedGuides, sectionsForCategory } from "@/lib/data";
 import { GuideCard } from "@/components/ui";
-import { CategoryIcon, IconArrow, IconLetter } from "@/components/icons";
+import { CategoryIcon, IconArrow, IconLetter, IconChecklist, IconLifebuoy, IconChart, IconBank } from "@/components/icons";
 import { ScreenBlocks, VerifiedSourcesStrip } from "@/components/blend";
 import { SearchBox } from "@/components/search-box";
+import { TOOL_CATALOG } from "@/lib/site";
 import { SceneDanfo, SceneIdentity, ScenePos, SceneTransfer } from "@/components/art";
 
 export default function Home() {
@@ -17,22 +18,22 @@ export default function Home() {
   return (<div>
     {/* Concept A signboard hero: pine as architecture, poster-scale Newsreader,
         the Arrow's one motion moment, screen-block grid at the hero only. */}
-    <section className="signboard -mx-4 px-4 pb-0 pt-8 sm:rounded-b-lg">
+    <section className="signboard home-hero">
       <div className="reading">
-        <p className="rise-in font-mono text-sm uppercase tracking-widest text-danfo">Free guides · Checked sources · No sign-up</p>
+        <p className="text-sm font-semibold tracking-wide text-mint-soft">Free guides · Checked sources · No sign-up</p>
         {/* Tagline lockup (owner fix, 2026-12-04): two lines by construction —
             the problem on line one, the danfo answer on its own line. The fluid
             clamp sizes the type to the measure (line one measures ~15 units
             wide per unit of font size in Newsreader 700 with optical sizing;
             verified by render at 320/360/768/1440) so neither line wraps. */}
-        <h1 className="rise-in mt-3 font-serif text-[clamp(1.25rem,5.9vw,2.875rem)] font-bold leading-[1.08]" style={{ "--rise-delay": "60ms" } as React.CSSProperties}><span className="block">Life doesn&rsquo;t come with a manual.</span><em className="block text-danfo">Now it does.</em></h1>
+        <h1 className="mt-3 font-serif font-bold" style={{ "--rise-delay": "60ms" } as React.CSSProperties}><span className="block">Life doesn&rsquo;t come with a manual.</span><em className="block text-danfo">Now it does.</em></h1>
         <p className="rise-in mt-4 text-lg text-mint-soft" style={{ "--rise-delay": "120ms" } as React.CSSProperties}>What do you need to do today? Free guides for everyday problems in Nigeria — bank transfers, NIN, CAC, electricity bills — with sources you can check yourself. No agent fees, no charge.</p>
         <div className="rise-in mt-6" style={{ "--rise-delay": "180ms" } as React.CSSProperties}>
           <SearchBox id="home-q" variant="hero" dark shortcut />
           <p className="mt-2 text-sm text-mint-soft">Describe your problem in your own words — for example, “my bank debited me but the person did not receive the money”. Suggestions appear as you type — guides, tools, contacts and official links.</p>
         </div>
         <div className="rise-in mt-5 pb-6" role="group" aria-labelledby="examples-h" style={{ "--rise-delay": "240ms" } as React.CSSProperties}>
-          <p id="examples-h" className="text-sm font-medium text-white">Common problems right now:</p>
+          <p id="examples-h" className="text-sm font-medium text-white">Common problems:</p>
           <ul className="mt-2 flex flex-wrap gap-2">
             {[["I sent ₦50,000 and the person never received it", "bank debited me but person no see money"], ["NEPA estimated bill is too high", "nepa estimated billing"], ["How do I correct my NIN date of birth?", "nin correction"], ["Register a business name with CAC", "cac registration"]].map(([label, q]) => (
               <li key={q}><a className="touch inline-flex items-center rounded-full border border-white/35 bg-pine-dark px-4 py-2 text-[0.95rem] font-medium text-white hover:bg-pine" href={`/search?q=${encodeURIComponent(q)}`}>{label}</a></li>))}
@@ -45,8 +46,16 @@ export default function Home() {
 
     <section aria-labelledby="act-h" className="mt-8">
       <h2 id="act-h" className="font-serif text-2xl font-bold">Get things done</h2>
-      <ul className="mt-3 grid gap-3 sm:grid-cols-2">
-        {[{"href":"/tools/complaint-centre","title":"Complaint Resolution Centre","desc":"Track complaints, follow-up dates and progress on this device."},{"href":"/tools/smart-assist","title":"Smart Problem Solver","desc":"Find a practical next step for your situation and the right guide or tool."},{"href":"/tools/official-fees","title":"Official Fee Checker","desc":"Find published fee evidence, conflicts and unconfirmed costs."},{"href":"/tools/institution-finder","title":"Institution Finder","desc":"Find the relevant provider or regulator by issue and sector."}].map((item) => <li key={item.href} className="rounded-md border border-line bg-white p-4"><Link className="touch inline-flex items-center gap-2 font-semibold text-pine underline" href={item.href}>{item.title}<IconArrow className="h-4 w-4" /></Link><p className="mt-1 text-sm text-ink-soft">{item.desc}</p></li>)}
+      <p className="mt-1 text-ink-soft">Choose a free tool to move from information to action.</p>
+      <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {[
+          { slug: "smart-assist", title: "Solve a problem", Icon: IconLifebuoy },
+          { slug: "complaint-centre", title: "Track a complaint", Icon: IconChecklist },
+          { slug: "official-fees", title: "Check official fees", Icon: IconChart },
+          { slug: "institution-finder", title: "Find an institution", Icon: IconBank },
+          { slug: "document-checklist", title: "Prepare documents", Icon: IconChecklist },
+          { slug: "deadline-calculator", title: "Calculate dates", Icon: IconChart },
+        ].map(({slug,title,Icon}) => { const item=TOOL_CATALOG.find(t=>t.href==="/tools/"+slug); return item?<li key={slug}><Link className="ui-action-card" href={item.href}><span className="ui-action-icon" aria-hidden="true"><Icon className="h-5 w-5"/></span><span className="ui-action-title">{title}<IconArrow className="h-4 w-4 shrink-0"/></span><span className="ui-action-description">{item.desc}</span></Link></li>:null; })}
       </ul>
     </section>
 

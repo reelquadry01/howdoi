@@ -12,7 +12,7 @@ export function StatusLabel({ status }: { status: string }) {
   // official sources. Before/after text and the panel re-read (Emeka +
   // Mama Ronke: PASS) are recorded in TESTING_OBSERVATIONS §7.
   const label: Record<string, string> = { needs_review: "Needs review — not yet human-reviewed", "published-test": "Steps checked against official sources — test guide, not yet finally reviewed", preview: "Preview only — not published", human_reviewed: "Human reviewed", draft: "In preparation — short answer only; the full guide is still being checked" };
-  return <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1 text-sm font-medium"><span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-full bg-amber-warn" />{label[status] ?? status}</span>;
+  return <span className="ui-status" data-tone={status==="human_reviewed"?"checked":status==="published-test"||status==="needs_review"?"warning":"neutral"}><span aria-hidden="true" className="inline-block h-2 w-2 shrink-0 rounded-full bg-current" />{label[status] ?? status}</span>;
 }
 export function Warning({ children }: { children: React.ReactNode }) {
   return <div role="note" className="rounded-md border border-amber-warn/40 bg-amber-bg p-4 text-[0.95rem]"><strong>Watch out:</strong> {children}</div>;

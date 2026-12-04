@@ -44,19 +44,19 @@ export function SiteHeader() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const linkCls = (active: boolean) =>
-    `touch relative inline-flex items-center rounded px-3 text-[0.95rem] font-medium hover:bg-pine-dark ${active ? "text-white after:absolute after:inset-x-3 after:bottom-1 after:h-[3px] after:bg-danfo" : "text-mint-soft"}`;
+    `touch relative inline-flex items-center rounded px-3 text-[0.95rem] font-medium hover:bg-pine-dark ${active ? "text-white after:absolute after:inset-x-3 after:bottom-1 after:h-[3px] after:bg-mint" : "text-mint-soft"}`;
   return (
     /* notranslate: header chrome is owned by the Tier-1 dictionary
        switcher — Google Translate skips it and translates content
        only (division of labour, src/lib/google-translate.ts). */
-    <header translate="no" className="notranslate sticky top-0 z-50 border-b border-pine-dark bg-pine text-white shadow-sm">
+    <header translate="no" className="notranslate sticky top-0 z-50 border-b border-white/15 bg-pine text-white">
       <div className="mx-auto flex h-14 w-full max-w-6xl items-center gap-2 px-2 min-[260px]:px-4">
-        <Link href="/" className="touch inline-flex items-center gap-2 font-serif text-[1.35rem] font-bold leading-none" aria-label="HowDoI home">
+        <Link href="/" className="touch inline-flex items-center gap-2 font-sans text-xl font-semibold leading-none tracking-tight" aria-label="HowDoI home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/question-path/mark-reversed.svg" alt="" width="26" height="26" className="shrink-0" />
           HowDoI
         </Link>
-        <nav aria-label="Main" className="ml-2 hidden items-center gap-0.5 lg:flex">
+        <nav aria-label="Main" className="ml-2 hidden items-center gap-0.5 xl:flex">
           {PRIMARY_NAV.map((item) => { const active = isNavActive(item, pathname); return (
             <span key={item.href} className="inline-flex items-center">
               <Link href={item.href} aria-current={active ? "page" : undefined} className={linkCls(active)}>{t(NAV_KEYS[item.href] ?? "home")}</Link>
@@ -65,11 +65,11 @@ export function SiteHeader() {
         </nav>
         <div className="ml-auto flex items-center gap-1">
           <span className="hidden md:inline-flex"><LanguageSwitcher /></span>
-          <span className="hidden md:inline-flex"><GoogleTranslateControl id="google-translate-header" /></span>
+          <span className="hidden 2xl:inline-flex"><GoogleTranslateControl id="google-translate-header" /></span>
           <button type="button" aria-label={t("search")} className="touch inline-flex items-center gap-2 rounded px-2 font-medium hover:bg-pine-dark min-[260px]:px-3" aria-expanded={searchOpen} aria-controls="header-search-panel" onClick={() => { setSearchOpen((v) => !v); setMenuOpen(false); }}>
             <IconSearch className="h-5 w-5" /><span className="hidden sm:inline">{t("search")}</span>
           </button>
-          <button type="button" aria-label={t("menu")} className="touch inline-flex items-center gap-2 rounded px-2 font-medium hover:bg-pine-dark min-[260px]:px-3 lg:hidden" aria-expanded={menuOpen} aria-controls="header-menu-panel" onClick={() => { setMenuOpen((v) => !v); setSearchOpen(false); }}>
+          <button type="button" aria-label={t("menu")} className="touch inline-flex items-center gap-2 rounded px-2 font-medium hover:bg-pine-dark min-[260px]:px-3 xl:hidden" aria-expanded={menuOpen} aria-controls="header-menu-panel" onClick={() => { setMenuOpen((v) => !v); setSearchOpen(false); }}>
             {menuOpen ? <IconClose className="h-5 w-5" /> : <IconMenu className="h-5 w-5" />}<span className="hidden min-[260px]:inline">{t("menu")}</span>
           </button>
         </div>
@@ -80,14 +80,14 @@ export function SiteHeader() {
         </div>
       ) : null}
       {menuOpen ? (
-        <nav id="header-menu-panel" aria-label="Menu" className="border-t border-white/15 bg-pine px-4 py-2 lg:hidden">
+        <nav id="header-menu-panel" aria-label="Menu" className="border-t border-white/15 bg-pine px-4 py-2 xl:hidden">
           <ul className="mx-auto grid w-full max-w-6xl gap-0.5 sm:grid-cols-2">
             {[...PRIMARY_NAV, ...SECONDARY_NAV].map((item) => { const active = isNavActive(item, pathname); return (
               <li key={item.href}><Link href={item.href} aria-current={active ? "page" : undefined} onClick={() => setMenuOpen(false)}
                 className={`touch flex items-center rounded px-3 font-medium hover:bg-pine-dark ${active ? "bg-pine-dark text-white" : "text-mint-soft"}`}>{t(NAV_KEYS[item.href] ?? "home")}{active ? <span className="ml-2 h-2 w-2 rounded-full bg-danfo" aria-hidden="true" /> : null}</Link></li>); })}
           </ul>
           <p className="mx-auto mt-2 w-full max-w-6xl px-3 pb-1 md:hidden"><LanguageSwitcher /></p>
-          <div className="mx-auto w-full max-w-6xl px-3 pb-2 md:hidden"><GoogleTranslateControl id="google-translate-menu" /></div>
+          <div className="mx-auto w-full max-w-6xl px-3 pb-2 2xl:hidden"><GoogleTranslateControl id="google-translate-menu" /></div>
           <MobileNavExtras />
         </nav>
       ) : null}

@@ -37,7 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
      no separate translated URLs — Tier 1 is an on-device chrome choice
      and Tier 2 lives on the translation service's domain, so there is
      nothing valid for hreflang to point at. */
-  return (<html lang="en" className={`${newsreader.variable} ${libreFranklin.variable} ${courierPrime.variable}`}><body className="flex min-h-screen flex-col">
+  return (<html lang="en" className={`${newsreader.variable} ${libreFranklin.variable} ${courierPrime.variable} font-sans`}><body className="flex min-h-screen flex-col">
     <LanguageProvider>
     <SkipLink />
     <SiteHeader />

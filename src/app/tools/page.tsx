@@ -55,20 +55,19 @@ const GROUPS: ToolGroup[] = [
 
 export default function ToolsPage() {
   return (
-    <div className="reading">
-      <h1 className="font-serif text-3xl font-bold">Free tools</h1>
-      <div className="danfo-rule mt-3 w-24" aria-hidden="true" />
+    <div className="ui-page">
+      <h1 className="ui-page-title">Free tools</h1>
       <p className="mt-2 text-ink-soft">Tools run on your device. The Complaint Resolution Centre saves only your chosen case details in this browser; other tool inputs are not automatically saved. HowDoI never submits a complaint for you.</p>
       {GROUPS.map((g) => (
         <section key={g.heading} className="mt-10" aria-labelledby={`tools-${g.heading.replace(/[^a-z]+/gi, "-").toLowerCase()}`}>
           <h2 id={`tools-${g.heading.replace(/[^a-z]+/gi, "-").toLowerCase()}`} className="font-serif text-2xl font-bold">{g.heading}</h2>
           <p className="mt-1 text-ink-soft">{g.blurb}</p>
-          <ul className="mt-4 space-y-3">
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {g.tools.map(({ href, title, desc, doesNot, Icon }) => (
-              <li key={href} className="rounded-md border border-line bg-white p-5">
-                <h3 className="font-serif text-xl font-bold"><Icon className="mr-2 inline h-6 w-6 align-[-0.25em] text-pine" /><Link className="underline" href={href}>{title}</Link></h3>
+              <li key={href} className="ui-panel flex flex-col">
+                <span className="ui-action-icon" aria-hidden="true"><Icon className="h-5 w-5" /></span><h3 className="mt-3 text-base font-semibold"><Link className="text-pine underline" href={href}>{title}</Link></h3>
                 <p className="mt-1 text-ink-soft">{desc}</p>
-                <p className="mt-2 text-sm font-medium">What it does not do: {doesNot}</p>
+                <p className="mt-3 border-t border-line pt-3 text-sm text-ink-soft">{doesNot}</p>
               </li>
             ))}
           </ul>
