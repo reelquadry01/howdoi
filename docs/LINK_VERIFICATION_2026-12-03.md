@@ -339,3 +339,60 @@ Pass 2's two flagged sources are now fixed, and two held sources were re-checked
 NG-CBN-02 (complaints portal, 403 — needs Nigerian-IP/real-browser check), NG-NPF-01 (above), NG-SAMSUNG-01, NG-APPLE-01, NG-FRSC-02, NG-FBN-01 (four unfetched in pass 2 on the checker rate limit; pass 3).
 
 **Data changes in this fix:** `src/lib/data.ts` — the three entries above gained `linkVerdict: "genuine_verified"`, `lastCheckedAt: "2026-12-04"` and a recorded `corroboratingSource`; NG-NPF-01's caveat records the re-check and its `lastCheckedAt` moved to 2026-12-04 (verdict unchanged). `tests/verification.test.ts` updated to pin the new verified set and to accept the 2026-12-04 check date for the fixed entries.
+
+# Pass 4 — 2026-12-04 (populate-wave sources, 31 new registry entries)
+
+**Verifier:** Sule (independent of Efe, who sourced these in the Populate Guides wave, commits `7307ced`/`747753c`). **Scope:** the 31 sources the populate wave added with no genuineness verdict (registry total now **109**). Same standard as every pass: live fetch + exact official domain + an **independent official corroborating source on record**. HTTPS alone is never proof of genuineness — no verdict in this pass rests on it.
+
+**Result: 20 of 31 newly `genuine_verified`; 11 stay `unverified` with reasons recorded on each registry entry. Registry total: 95 of 109 `genuine_verified`, 14 unverified (the 11 below + NG-CBN-02 + NG-NPF-01). Nothing was found to be a lookalike or impersonation domain (`fake_or_suspicious`: none).** NG-FCCPC-01 was enriched by the wave but was already `genuine_verified` from pass 1 — not counted in the 31.
+
+## Newly verified (20)
+
+| Code | Domain | Live fetch | Corroboration recorded |
+|---|---|---|---|
+| NG-WAEC-02 | waecnigeria.org | 200, PDF, no redirect | WAEC Nigeria homepage, waecnigeria.org |
+| NG-NIMC-05 | nimc.gov.ng | 200 (1 same-domain redirect to trailing slash); content re-confirmed live (₦500 figures, "Immediately") | NIMC Fees page, nimc.gov.ng/fees — its Re-Issuance row links directly to this page |
+| NG-NIMC-06 | nimc.gov.ng | 200 (1 same-domain redirect); fees content re-confirmed live 2026-12-04 | NIMC homepage, nimc.gov.ng (links /fees) |
+| NG-CMB-01 | lagosstatemoj.org | 200 | Lagos State Ministry of Justice homepage (links /cmc/) |
+| NG-NAFDAC-01 | nafdac.gov.ng | 200 | NAFDAC official sitemap, nafdac.gov.ng (lists the URL) |
+| NG-NAFDAC-02 | nafdac.gov.ng | 200 | NAFDAC MSME landing page (homepage-linked) links this section page |
+| NG-SON-01 | son.gov.ng | 200 | SON official sitemap, son.gov.ng (lists the URL) |
+| NG-SON-02 | son.gov.ng | 200 | SON official sitemap, son.gov.ng (lists the URL) |
+| NG-NEPC-01 | nepc.gov.ng | 200 | NEPC homepage (links the e-Registration portal, nepc.gov.ng/ereg/) |
+| NG-ACCESS-01 | accessbankplc.com | 200 | Access Bank homepage (links the Corporate Account page) |
+| NG-NIPO-01 | nipo.gov.ng | 200 | NIPO homepage (links trademark.jsp) |
+| NG-NIS-04 | immigration.gov.ng | 200 | NIS homepage (links the exact CERPAC page) |
+| NG-NERC-02 | nerc.gov.ng | 200 | NERC homepage (the Commission's own site — same basis as NG-NERC-01) |
+| NG-NERC-03 | nerc.gov.ng | 200 | NERC homepage (links the FAQ section) |
+| NG-NERC-04 | nerc.gov.ng | 200 | NERC homepage (release sits in the Commission's own media section) |
+| NG-JAMB-03 | portal.jamb.gov.ng | 200 | JAMB homepage, jamb.gov.ng (links portal.jamb.gov.ng) |
+| NG-NHIA-02 | nhia.gov.ng | 200 | NHIA homepage (links the GIFSHIP land-insurance page) |
+| NG-NHIA-03 | nhia.gov.ng | 200 | NHIA GIFSHIP page NG-NHIA-02 (links this requirements page) |
+| NG-PENCOM-04 | pencom.gov.ng | 200 | PenCom FAQ index page (links this FAQ) |
+| NG-NAICOM-01 | naicom.gov.ng | 200 | NAICOM homepage (links /faq-2/) |
+
+## Held unverified (11) — reasons, also recorded on each registry entry
+
+| Code | Reason |
+|---|---|
+| NG-WAEC-01 (request.waec.ng) | Live 200, content matches — but no page on WAEC's own sites (waecnigeria.org, waeconline.org.ng, waec.org all fetched and checked) was captured naming or linking the portal; third-party coverage only. Same standard as NG-CBN-02. |
+| NG-FRSC-03 / 04 / 05 (nvis.frsc.gov.ng) | Live 200, content matches — but no frsc.gov.ng page was captured naming or linking NVIS (homepage checked; FRSC's own /nvis path is 404); third-party coverage only. |
+| NG-GTB-02 | PDF is GTBank's documentation on its face, but it is served from a **third-party CDN host** (`gtbank-plc.files.svdcdn.com`), not GTBank's domain, and no link from gtbank.com to that host was captured (gtbank.com unreachable from the checker). Delegation unproven. |
+| NG-NCAA-01 | Content fetched live via the page fetcher and matches the guide's claims exactly (curl from the checker timed out), but no independent official source naming ncaa.gov.ng was captured. |
+| NG-PENCOM-03 | PDF fetched live (200) from pencom.gov.ng, but PenCom's FAQ index does not list/link the 2023 booklet in its captured HTML; no other PenCom page naming it was captured. |
+| NG-LASRERA-01 | **Not live-checked** — connection from the checker failed and the page fetcher also failed; only the wave's 2025-12-13 cache exists. |
+| NG-LANDS-01 | **Live check failed** — HTTP 522 (origin unreachable) today; the fetcher's only copy is dated 2024-11-29. |
+| NG-LWC-01 / NG-LWC-02 | **Not live-checked** — lagoswater.org unreachable from the checker; fetcher copies are stale Aug/Sep 2026 crawls; no Lagos State listing delegating lagoswater.org to the Water Corporation was captured (Citizens Gate listing is script-driven). |
+
+## ⚠️ NIMC fee conflict — documented, NOT resolved (Sule + Efe)
+
+The populate wave's NG-NIMC-06 (NIMC Fees page) conflicts with NG-NIMC-03 behind the existing `correct-your-nin-details` guide. Both pages were **re-fetched live on 2026-12-04** for this review, and both figure sets stand as published on nimc.gov.ng at the same time:
+
+| | Per updatable field | Change of date of birth |
+|---|---|---|
+| **NG-NIMC-03** — Modifications (Adults) page, nimc.gov.ng/nin/nin-modifications-adults/ (fetched 2026-12-03; re-fetched 2026-12-04) | **₦500** ("service Fee: N500 per field") | **₦15,000** ("The approved fee for a Change of Date of Birth request is ₦15,000"; "REMITA payment printout should be for N15,000") |
+| **NG-NIMC-06** — Fees page, nimc.gov.ng/fees (fetched 2026-12-04; re-fetched 2026-12-04) | **₦2,000** ("Modifications (Adults) N2000 per updatable field") | **₦28,574** ("Date of Birth… carries its own fee of N28,574.00") |
+
+**Action taken (marking, not choosing):** the guide gained `claim-nimc-modification-fee-conflict` (kind + evidenceStatus: `conflict`, sourced to both pages); `claim-nimc-inperson-fees` is marked `conflict`; the guide's summary, cost line, Requirements fee item, in-person step and failure advice now display **both** figure sets as **Not confirmed**. The guide's original figures were **not** swapped for the Fees page's, and no fee is stated as settled. **Which figure set is current is for the named human reviewer to decide.** Full note: `docs/EDITORIAL_REVIEW_2026-12-04_POPULATE_WAVE.md` (addendum). NG-NIMC-03's registry caveat now records the conflict; its `lastCheckedAt` moved to 2026-12-04 (re-fetch), verdict unchanged (`genuine_verified` — the page is genuinely NIMC's; the conflict is about its content, not its authenticity).
+
+**Data changes in this pass:** `src/lib/data.ts` — 20 entries gained `genuine_verified` + corroboration; 11 gained `unverified` + recorded reasons; NIMC conflict markings above. `tests/verification.test.ts` — the pinned genuine set now includes the 20 pass-4 codes (95 total). A checker run never updates human-review dates: every `humanReviewedAt` is untouched.

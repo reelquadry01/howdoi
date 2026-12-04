@@ -25,6 +25,13 @@ const SULE_GENUINE = [
   "NG-CSCS-01", "NG-CBN-13", "NG-NHIA-01",
   // Pass 3, 2026-12-04 (rate-limited leftovers from pass 2, now fetched)
   "NG-SAMSUNG-01", "NG-APPLE-01", "NG-FRSC-02", "NG-FBN-01",
+  // Pass 4, 2026-12-04 (populate-wave sources: 20 of 31 verified; the other 11
+  // stay unverified with reasons recorded in the registry — see the Pass-4
+  // section of docs/LINK_VERIFICATION_2026-12-03.md)
+  "NG-WAEC-02", "NG-NIMC-05", "NG-NIMC-06", "NG-CMB-01", "NG-NAFDAC-01",
+  "NG-NAFDAC-02", "NG-SON-01", "NG-SON-02", "NG-NEPC-01", "NG-ACCESS-01",
+  "NG-NIPO-01", "NG-NIS-04", "NG-NERC-02", "NG-NERC-03", "NG-NERC-04",
+  "NG-JAMB-03", "NG-NHIA-02", "NG-NHIA-03", "NG-PENCOM-04", "NG-NAICOM-01",
 ];
 
 describe("visitor-facing link verification", () => {

@@ -85,3 +85,18 @@ confirmed". No guide needs a retrofit under the current standard.
    NG-SON-01/02, NG-NEPC-01, NG-GTB-02, NG-ACCESS-01, NG-NIPO-01, NG-NIS-04,
    NG-NCAA-01, NG-NERC-02/03/04, NG-JAMB-03, NG-NHIA-02/03, NG-PENCOM-03/04,
    NG-LWC-01/02, NG-NAICOM-01) plus the enriched NG-FCCPC-01.
+
+---
+
+## Addendum (2026-12-04) — Sule pass 4 + NIMC modification-fee conflict
+
+**Sule pass 4 is complete** (full record: Pass-4 section of `docs/LINK_VERIFICATION_2026-12-03.md`). Of the 31 sources this wave added, **20 are now `genuine_verified`** and **11 stay unverified** with reasons on their registry entries: NG-WAEC-01 and NG-FRSC-03/04/05 (live and matching, but no page on the institution's own site captured naming/linking the portal — third-party coverage only), NG-GTB-02 (PDF served from a third-party CDN host; delegation from gtbank.com not captured), NG-NCAA-01 and NG-PENCOM-03 (live content matches; independent corroboration not captured), NG-LASRERA-01, NG-LANDS-01, NG-LWC-01/02 (could not be live-checked — connection failures / HTTP 522 / stale caches only). Registry total: **95 of 109 genuine_verified**. The standing flag #6 above is therefore closed for 20 sources and narrowed to the 11 named.
+
+### NIMC modification-fee conflict — for the human reviewer (flag #2, expanded)
+
+The side-finding on `reprint-or-replace-your-nin-slip` is now a documented conflict on the existing **`correct-your-nin-details`** guide. Both NIMC pages were re-fetched live on **2026-12-04** (Sule pass 4, Efe supporting) and both stand as published:
+
+- **NG-NIMC-03** (Modifications (Adults) page, retrieved 2026-12-03, re-fetched 2026-12-04): **₦500 per field; date of birth ₦15,000** — "service Fee: N500 per field (except for Change of Date of Birth which is N15,000…)"; "The approved fee for a Change of Date of Birth request is ₦15,000"; "REMITA payment printout should be for N15,000".
+- **NG-NIMC-06** (Fees page, retrieved 2026-12-04, re-fetched 2026-12-04): **₦2,000 per updatable field; date of birth ₦28,574** — "Modifications (Adults) N2000 per updatable field (note Date of Birth not included in this group and carries its own fee of N28,574.00)".
+
+**What was done:** the conflict is recorded on the guide as `claim-nimc-modification-fee-conflict` (kind + evidenceStatus: `conflict`); `claim-nimc-inperson-fees` is marked `conflict`; the summary, cost line, Requirements fee item, in-person step and failure advice now show both figure sets as **Not confirmed**, so the page displays the conflict honestly. **What was NOT done:** the guide's figures were not swapped, replaced or averaged — which set is current is the named human reviewer's decision, and the publication gate now carries the unresolved-conflict block on this guide until then. (The separate re-issuance conflict on the slip guide — ₦500 vs ₦600/₦1,000 — is unchanged and was already documented there.)
