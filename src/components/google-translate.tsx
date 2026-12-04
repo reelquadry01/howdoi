@@ -47,10 +47,10 @@ export function GoogleTranslateControl({ id, variant = "header" }: { id: string;
   if (variant === "footer") {
     return (
       <div className="notranslate" translate="no">
-        <p className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <span className="font-medium">Translate</span>{enable}
           <GoogleTranslateSlot id={id} />
-        </p>
+        </div>
         <p className="mt-1 text-sm text-ink-soft">
           Page translation by Google Translate — machine translation can make mistakes, and the English version is the checked one.{" "}
           <Link className="underline" href="/privacy">How this affects your privacy</Link>
