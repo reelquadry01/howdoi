@@ -1,5 +1,6 @@
 import Link from "next/link"; import type { Metadata } from "next";
 import { CALCULATORS } from "@/lib/everyday-calculators";
+import { ToolFinder } from "@/components/tool-finder";
 import { IconBank, IconChart, IconChecklist, IconLetter, IconLifebuoy, IconPiggy, IconShieldCheck, IconWarning } from "@/components/icons";
 export const metadata: Metadata = { title: "Free tools" };
 
@@ -62,6 +63,7 @@ export default function ToolsPage() {
     <div className="ui-page">
       <h1 className="ui-page-title">Free tools</h1>
       <p className="mt-2 text-ink-soft">Tools run on your device. The Complaint Resolution Centre saves only your chosen case details in this browser; other tool inputs are not automatically saved. HowDoI never submits a complaint for you.</p>
+      <ToolFinder entries={GROUPS.flatMap(g=>g.tools.map(t=>({href:t.href,title:t.title,desc:t.desc,group:g.heading})))}/>
       {GROUPS.map((g) => (
         <section key={g.heading} className="mt-10" aria-labelledby={`tools-${g.heading.replace(/[^a-z]+/gi, "-").toLowerCase()}`}>
           <h2 id={`tools-${g.heading.replace(/[^a-z]+/gi, "-").toLowerCase()}`} className="font-serif text-2xl font-bold">{g.heading}</h2>

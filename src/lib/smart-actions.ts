@@ -14,7 +14,7 @@ const patterns: [IssueId,RegExp[]][]=[
 export function detectIssue(input:string):IssueMatch[]{
  const q=input.slice(0,500).normalize("NFKC").replace(/[’‘]/g,"'").replace(/\s+/g," ").trim();
  if(!q)return [];
- return patterns.map(([issue,rules])=>({issue,label:issueById(issue)!.label,score:rules.reduce((n,r)=>n+Number(r.test(q)),0)})).filter(m=>m.score>0).sort((a,b)=>a.issue==="fraud"?-1:b.issue==="fraud"?1:b.score-a.score);
+ return patterns.map(([issue,rules])=>({issue,label:issueById(issue)!.label,score:rules.reduce((n,r)=>n+Number(r.test(q)),0)})).filter(m=>m.score>0).sort((a,b)=>Number(b.issue==="fraud")-Number(a.issue==="fraud")||b.score-a.score);
 }
 const common=["Record the date and a brief description of what happened","Keep the original receipt, agreement or service record","Keep a copy of the complaint and any response","Keep the complaint tracking reference privately"];
 const byIssue:Partial<Record<IssueId,string[]>>={

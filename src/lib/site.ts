@@ -1,3 +1,4 @@
+import { CALCULATORS } from "./everyday-calculators";
 /**
  * Site chrome + catalogue data (polish round, 2026-12-04).
  * One source of truth for: the canonical base URL, primary navigation,
@@ -45,13 +46,7 @@ export interface ToolEntry { href: string; title: string; desc: string; keywords
 /** Every public tool, for search grouping + the tools hub cross-checks. */
 export const TOOL_CATALOG: ToolEntry[] = [
   {href:"/tools/evidence-checklist",title:"Complaint evidence checklist",desc:"Prepare receipts, correspondence and supporting evidence for your complaint.",keywords:"evidence receipt proof documents complaint checklist dispute attachments"},
-  {"href":"/tools/budget-calculator","title":"Monthly budget planner","desc":"See what remains after expenses and planned savings.","keywords":"salary income budget expenses monthly spending"},
-  {"href":"/tools/rent-calculator","title":"Rent and move-in cost calculator","desc":"Calculate total upfront costs and monthly saving needed for rent.","keywords":"rent landlord agency caution deposit moving housing"},
-  {"href":"/tools/instalment-calculator","title":"Cash vs instalment comparison","desc":"Compare full instalment cost with the cash price.","keywords":"buy now pay later hire purchase installment cash price"},
-  {"href":"/tools/electricity-calculator","title":"Electricity usage estimator","desc":"Estimate appliance energy use and cost using your own tariff.","keywords":"nepa light bill kwh watts prepaid meter energy"},
-  {"href":"/tools/data-usage-calculator","title":"Data plan estimator","desc":"Estimate monthly data needs using your own usage assumptions.","keywords":"internet data bundle gb streaming browsing mtn airtel"},
-  {"href":"/tools/unit-price-calculator","title":"Best value price comparison","desc":"Compare two pack sizes on the same unit basis.","keywords":"shopping market bulk price compare cost per unit"},
-  {"href":"/tools/split-expense-calculator","title":"Split expenses","desc":"Calculate equal shares and outstanding amounts for a group.","keywords":"split bill friends contribution shared expenses"},
+  ...CALCULATORS.map(c=>({href:"/tools/"+c.slug,title:c.title,desc:c.desc,keywords:c.keywords})),
   { href: "/tools/document-checklist", title: "Document & eligibility checklist", desc: "Prepare for a service using its recorded requirements and sources.", keywords: "documents requirements eligibility checklist prepare application" },
   { href: "/tools/deadline-calculator", title: "Date and deadline calculator", desc: "Count calendar days between dates or add days to a date.", keywords: "deadline date calculator days followup calendar" },
   {"href":"/tools/complaint-centre","title":"Complaint Resolution Centre","desc":"Track complaints, follow-up dates and progress on this device.","keywords":"track complaint case follow up reminder resolution"},

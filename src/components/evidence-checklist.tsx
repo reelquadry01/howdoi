@@ -1,10 +1,11 @@
 "use client";
-import {useState} from "react";
+import {useEffect,useState} from "react";
 import Link from "next/link";
-import {ISSUES,type IssueId} from "@/lib/problem-tools";
+import {ISSUES,issueById,type IssueId} from "@/lib/problem-tools";
 import {evidenceItems} from "@/lib/smart-actions";
 export function EvidenceChecklist(){
  const [issue,setIssue]=useState<IssueId>("transfer");const [done,setDone]=useState<number[]>([]);const [notice,setNotice]=useState("");
+ useEffect(()=>{const value=new URLSearchParams(window.location.search).get("issue");if(value&&issueById(value))setIssue(value as IssueId);},[]);
  const items=evidenceItems(issue);
  return <div className="space-y-4"><p className="ui-note">This is a preparation checklist, not an official list of mandatory documents. Keep originals privately; do not upload or paste sensitive records here.</p><div><label htmlFor="evidence-issue">Your issue</label><select id="evidence-issue" className="ui-field" value={issue} onChange={e=>{setIssue(e.target.value as IssueId);setDone([]);setNotice("");}}>{ISSUES.map(i=><option key={i.id} value={i.id}>{i.label}</option>)}</select></div>
  <section className="ui-panel"><h2 className="text-lg font-semibold">Evidence to prepare</h2><p role="status" className="mt-2 text-sm text-ink-soft">{done.length} of {items.length} ready</p><progress className="mt-2 w-full" value={done.length} max={items.length} aria-label="Evidence preparation progress"/><ul className="mt-4 space-y-2">{items.map((item,i)=><li key={i}><label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-md border border-line p-3 hover:bg-surface-soft"><input type="checkbox" checked={done.includes(i)} onChange={e=>setDone(old=>e.target.checked?[...old,i]:old.filter(x=>x!==i))}/><span>{item}</span></label></li>)}</ul>
