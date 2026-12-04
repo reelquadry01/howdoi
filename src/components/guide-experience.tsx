@@ -98,21 +98,7 @@ export interface StepView { id: string; text: string; evidence: StepEvidence[] }
 
 function EvidenceLine({ evidence }: { evidence: StepEvidence[] }) {
   if (!evidence.length) return null;
-  return (
-    <div className="mt-3 border-t border-line pt-3 text-[0.95rem] text-ink-soft">
-      {evidence.map((e, i) => (
-        <p key={i} className="mt-1 first:mt-0">
-          Source:{" "}
-          <a className="font-medium text-pine underline" href={e.url} target="_blank" rel="noopener noreferrer">
-            {e.publisher}
-          </a>{" "}
-          (<span className="font-mono text-[0.9em] [overflow-wrap:anywhere]">{e.domain}</span>)
-          {" "}· Status: {e.status}
-          {e.checked ? <> · Checked: {e.checked}</> : null}
-        </p>
-      ))}
-    </div>
-  );
+  return <details className="mt-3 text-sm text-ink-soft"><summary className="cursor-pointer font-medium">Sources for this step</summary>{evidence.map((e,i)=><p key={i} className="mt-2">{e.url?<a className="underline" href={e.url} target="_blank" rel="noopener noreferrer">{e.publisher}</a>:<span>{e.publisher} — use its official website directly</span>}{e.status?<> · {e.status}</>:null}{e.checked?<> · Checked {e.checked}</>:null}</p>)}</details>;
 }
 
 export function GuideSteps({

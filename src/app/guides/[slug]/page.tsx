@@ -50,7 +50,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   // status in words. Server-rendered into the client component's first
   // paint, so the full guide (steps + evidence) is complete without JS.
   const verdictWords: Record<string, string> = {
-    genuine_verified: "link verified genuine", unverified: "link not yet verified",
+    genuine_verified: "", unverified: "Use official website directly",
     fake_or_suspicious: "link flagged — do not use", broken: "link broken",
   };
   const stepViews: StepView[] = g.steps.map((s) => {
@@ -62,8 +62,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         const src = sourceByCode(code); if (!src) continue;
         const v = getLinkVerification(src);
         evidence.push({
-          publisher: src.publisher, domain: src.domain, url: src.url,
-          status: `${claim.evidenceStatus.replaceAll("_", " ")} · ${verdictWords[v.verdict] ?? v.verdict}`,
+          publisher: src.publisher, domain: src.domain, url: v.verdict === "genuine_verified" ? src.url : "",
+          status: claim.evidenceStatus === "conflict" ? "Conflicting evidence" : verdictWords[v.verdict] ?? "",
           checked: v.lastChecked,
         });
       }
@@ -118,7 +118,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     <dl className="mt-4 grid grid-cols-1 gap-3 text-[0.95rem] sm:grid-cols-2">
       <div><dt className="font-semibold">Where this applies</dt><dd>{g.jurisdiction}</dd></div>
       <div><dt className="font-semibold">Who it is for</dt><dd>{g.audience}</dd></div>
-      <div><dt className="font-semibold">Last human review</dt><dd>{g.humanReviewedAt ?? "Not yet — this test guide's steps are checked against the official sources listed below"}</dd></div>
+      <div><dt className="font-semibold">Last human review</dt><dd>{g.humanReviewedAt ?? "Independent review pending"}</dd></div>
       <div><dt className="font-semibold">Guide version</dt><dd>Version {g.version} · <Link className="underline" href={`/guides/${g.slug}/history`}>Change history</Link></dd></div>
     </dl>
     <NeedChecklist slug={g.slug} version={g.version} items={g.youWillNeed} />
