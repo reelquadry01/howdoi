@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import { ServiceGuidePage } from "@/components/service-guide-page";
 import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -21,7 +22,7 @@ import { requirementsCount } from "@/lib/data";
 export function generateStaticParams() { return GUIDES.map((g) => ({ slug: g.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params; const g = guideBySlug(slug); if (!g) return {};
-  return { title: g.title, description: g.summary.slice(0, 155), alternates: { canonical: `/guides/${g.slug}` }, robots: { index: false },
+  return { title: g.title, description: g.summary.slice(0, 155), alternates: { canonical: `/guides/${g.slug}` }, robots: { index: g.status === "service-guide" },
     openGraph: g.status === "published-test" ? { title: g.title, description: g.summary.slice(0, 200), type: "article", url: `/guides/${g.slug}`, siteName: "HowDoI", locale: "en_NG", images: [{ url: "/brand/og.png", width: 1200, height: 630, alt: `HowDoI — ${g.title}` }] } : undefined,
     twitter: g.status === "published-test" ? { card: "summary_large_image", title: g.title, description: g.summary.slice(0, 200), images: ["/brand/og.png"] } : undefined };
 }
@@ -29,6 +30,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const { slug } = await params; const g = guideBySlug(slug);
   if (!g) { const target = retiredGuideTarget(slug); if (target) redirect(`/guides/${target}`); notFound(); }
   const sources = [...new Set(g.claims.flatMap((c) => c.sourceCodes))].map((c) => sourceByCode(c)!).filter(Boolean);
+  if (g.status === "service-guide") return <ServiceGuidePage guide={g} sources={sources}/>;
   const claimById = new Map(g.claims.map((c) => [c.id, c]));
   if (g.status !== "published-test") return (<div className="reading"><Breadcrumbs items={[{ label: "Home", href: "/" }, { label: CATEGORIES.find((c) => c.slug === g.categorySlug)?.title ?? "Topics", href: `/topics/${g.categorySlug}` }, { label: g.title }]} /><p><StatusLabel status={g.status} /></p>
     <h1 className="mt-3 font-serif text-3xl font-bold">{g.title}</h1><p className="mt-3">{g.summary}</p>
@@ -43,7 +45,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     {g.scamWarning ? <div className="mt-8"><Warning>{g.scamWarning}</Warning></div> : null}
     <SourcePanel sources={sources} />
     {relatedProblemsFor(g).length ? (<section aria-labelledby="rel-stub-h" className="mt-10"><h2 id="rel-stub-h" className="font-serif text-xl font-bold">Related problems</h2>
-      <ul className="mt-2 space-y-1">{relatedProblemsFor(g).map((r) => (<li key={r.slug}><Link className="touch inline-flex items-center underline font-semibold" href={`/guides/${r.slug}`}>{r.title}</Link>{r.status !== "published-test" ? <span className="text-ink-soft"> (in preparation)</span> : null}</li>))}</ul></section>) : null}
+      <ul className="mt-2 space-y-1">{relatedProblemsFor(g).map((r) => (<li key={r.slug}><Link className="touch inline-flex items-center underline font-semibold" href={`/guides/${r.slug}`}>{r.title}</Link>{r.status === "draft" || r.status === "preview" ? <span className="text-ink-soft"> (in preparation)</span> : null}</li>))}</ul></section>) : null}
     <StillStuck escalationText="Still stuck? This guide is not ready yet, so we cannot give you steps or an escalation route we have not checked. For now, go straight to the official sources listed above — and check each link carefully before you use it." /></div>);
   // Interactive experience data: per-step Evidence Lines (Concept B) built
   // from the step's claims — publisher · official domain · checked date ·
@@ -143,7 +145,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     </div>
     <section aria-labelledby="related-h" className="mt-10"><h2 id="related-h" className="font-serif text-xl font-bold">Related problems</h2>
       <p className="mt-1 text-ink-soft">Problems that often sit next to this one — the same journey, one step along.</p>
-      <ul className="mt-2 space-y-1">{relatedProblemsFor(g).map((r) => (<li key={r.slug}><Link className="touch inline-flex items-center underline font-semibold" href={`/guides/${r.slug}`}>{r.title}</Link>{r.status !== "published-test" ? <span className="text-ink-soft"> (in preparation)</span> : null}</li>))}
+      <ul className="mt-2 space-y-1">{relatedProblemsFor(g).map((r) => (<li key={r.slug}><Link className="touch inline-flex items-center underline font-semibold" href={`/guides/${r.slug}`}>{r.title}</Link>{r.status === "draft" || r.status === "preview" ? <span className="text-ink-soft"> (in preparation)</span> : null}</li>))}
       <li><Link className="touch inline-flex items-center underline font-semibold" href="/topics/banking-money">Topic: Banking &amp; money</Link></li>
       <li><Link className="touch inline-flex items-center underline font-semibold" href="/life-events/dealing-with-a-financial-problem">Life event: Dealing with a financial problem</Link></li></ul></section>
     <ShareRow title={g.title} path={`/guides/${g.slug}`} text={`${g.title} — free, source-checked guide on HowDoI: what to do, step by step.`} />

@@ -29,7 +29,7 @@ describe("M6 — Check-a-Link names the institution actually being imitated", ()
 describe("B1/M3/M4/M5 — draft guides discoverable, honestly labelled, never mixed into verified results", () => {
   it("published search still returns ONLY published guides", () => {
     for (const q of ["atm swallow my card", "how to get nin number", "pos no give me my money", "passport renewal"]) {
-      expect(searchGuides(q).every((r) => r.guide.status === "published-test"), q).toBe(true);
+      expect(searchGuides(q).every((r) => (r.guide.status === "published-test" || r.guide.status === "service-guide")), q).toBe(true);
     }
   });
   it("the trader's POS question now finds a POS guide in preparation", () => {

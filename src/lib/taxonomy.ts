@@ -164,7 +164,7 @@ export function sectionPathLabel(guideSlug: string): string | null {
 export const guidesInSubSection = (subSlug: string) => GUIDES.filter((g) => primarySubSectionOf(g) === subSlug);
 export const subSectionCounts = (subSlug: string) => {
   const gs = guidesInSubSection(subSlug);
-  return { total: gs.length, published: gs.filter((g) => g.status === "published-test").length, draft: gs.filter((g) => g.status !== "published-test").length };
+  return { total: gs.length, published: gs.filter((g) => g.status === "published-test" || g.status === "service-guide").length, draft: gs.filter((g) => g.status === "draft" || g.status === "preview").length };
 };
 
 // ── Institution layer ────────────────────────────────────────────────────────
@@ -212,6 +212,15 @@ export const CONTACTS_ONLY_SECTORS: { slug: string; title: string; examples: str
 // facing genuineness verdict counted inside every group.
 import type { SourceRec } from "@/lib/data";
 export const SOURCE_SUBSECTION: Record<string, string> = {
+  "NG-HDI-SERVICE-0": "records-certificates",
+  "NG-HDI-SERVICE-1": "records-certificates",
+  "NG-HDI-SERVICE-2": "exams-registration",
+  "NG-HDI-SERVICE-3": "trade-export",
+  "NG-HDI-SERVICE-4": "trade-export",
+  "NG-HDI-SERVICE-5": "records-certificates",
+  "NG-HDI-SERVICE-6": "registration",
+  "NG-HDI-SERVICE-7": "product-regulation",
+  "NG-HDI-SERVICE-8": "records-certificates",
   "NG-CBN-01": "charges-complaints", "NG-CBN-02": "charges-complaints", "NG-CBN-03": "loans-credit",
   "NG-CBN-04": "accounts-bvn", "NG-CBN-05": "accounts-bvn", "NG-CBN-06": "charges-complaints",
   "NG-CBN-07": "accounts-bvn", "NG-CBN-08": "transfers-payments", "NG-CBN-09": "accounts-bvn",

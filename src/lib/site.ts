@@ -1,3 +1,4 @@
+import { HUB_ENTRIES } from "./hub-catalogue";
 import { CALCULATORS } from "./everyday-calculators";
 /**
  * Site chrome + catalogue data (polish round, 2026-12-04).
@@ -42,10 +43,12 @@ export function isNavActive(item: NavItem, pathname: string): boolean {
   return item.match.some((m) => pathname === m || pathname.startsWith(`${m}/`));
 }
 
-export interface ToolEntry { href: string; title: string; desc: string; keywords: string }
+export interface ToolEntry { href: string; title: string; desc: string; keywords: string; aliases?: string[] }
 /** Every public tool, for search grouping + the tools hub cross-checks. */
 export const TOOL_CATALOG: ToolEntry[] = [
-  {href:"/tools/dynamic-letter-studio",title:"Smart letter and email studio",desc:"Prepare issue-specific complaints, formal requests and follow-ups with editable recipients.",keywords:"mail email letter complaint follow up salary leave refund request transcript passport landlord payroll invoice"} ,
+  ...HUB_ENTRIES,
+  {href:"/tools/service-hubs",title:"Service hubs",desc:"Detailed guides by stage of life, including students, retirees, civil servants and businesses.",keywords:"student retiree pension civil servant scheme opportunities career business"} ,
+  {href:"/tools/dynamic-letter-studio",title:"Smart letter and email studio",desc:"Prepare enquiries, applications, proposals, complaints and follow-ups with editable recipients.",keywords:"mail email letter enquiry inquiry application proposal scholarship nelfund siwes pension ptad civil servant grant scheme internship complaint follow up salary leave refund request transcript passport landlord payroll invoice"} ,
   {"href":"/tools/affidavit","title":"Affidavit and sworn declaration","desc":"Find official affidavit services and prepare for the correct type of declaration.","keywords":"affidavit affidavits e-affidavit sworn affidavit court oath sworn declaration declaration of age age declaration change of name lost documents loss of sim card marriage affidavit commissioner for oaths notarisation notary"},
   {href:"/tools/evidence-checklist",title:"Complaint evidence checklist",desc:"Prepare receipts, correspondence and supporting evidence for your complaint.",keywords:"evidence receipt proof documents complaint checklist dispute attachments"},
   ...CALCULATORS.map(c=>({href:"/tools/"+c.slug,title:c.title,desc:c.desc,keywords:c.keywords})),

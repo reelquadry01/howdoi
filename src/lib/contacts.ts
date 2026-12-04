@@ -23,6 +23,7 @@ import type { CorroboratingSource, LinkVerdict } from "@/lib/data";
  * display "Not yet verified" honestly.
  *
  * Sule corroboration pass 2026-12-03: 46 of 65 entries are now
+ * (66 entries since the NAFDAC phone entry was added on 2026-12-04)
  * `genuine_verified`, each with its second official source recorded in
  * `corroboratingSource` (a different page of the institution's own site, or
  * a regulator/NGX official publication). The rest stay `unverified` with
@@ -466,6 +467,11 @@ export const COMPLAINT_CONTACTS: ComplaintContact[] = [
     sourcePageUrl: "https://nerc.gov.ng/forum-offices/", lastCheckedAt: CHECKED, verdict: U, corroboratingSource: null,
     matchNames: ["nigerian electricity regulatory commission (nerc)", "nerc"],
     notes: "NERC's own Forum Offices page lists a forum email for each city (e.g. abujaforum@nerc.gov.ng) — use the forum for your area from that page. A headquarters complaints email appears in secondary sources but was NOT confirmed on nerc.gov.ng in this pass, so it is not listed. States with their own electricity regulator (e.g. Lagos) no longer use NERC Forum Offices." },
+  { id: "nafdac", name: "National Agency for Food and Drug Administration and Control (NAFDAC)", sector: "government", officialDomain: "nafdac.gov.ng",
+    emails: [], phones: ["0700-1-NAFDAC (0700-1-623322)", "0800-1-NAFDAC (0800-1-623322)"], complaintPageUrl: null,
+    sourcePageUrl: "https://www.nafdac.gov.ng/", lastCheckedAt: "2026-12-04", verdict: U, corroboratingSource: null,
+    matchNames: ["national agency for food and drug administration and control (nafdac)", "nafdac"],
+    notes: "Phones only, added 2026-12-04 (PR #2 pass): NAFDAC's own homepage publishes its Enquiries line 0700-1-NAFDAC (0700-1-623322) and Complaints line 0800-1-NAFDAC (0800-1-623322), captured first-hand. No email is listed — none was captured from NAFDAC's own site in this pass. Entry starts unverified: own-site publication is the listing bar; the Verified genuine label awaits Sule corroboration." },
   { id: "ndic", name: "Nigeria Deposit Insurance Corporation (NDIC)", sector: "government", officialDomain: "ndic.gov.ng",
     emails: [{ address: "helpdesk@ndic.gov.ng", label: "Help Desk — depositor complaints and enquiries" }, { address: "claimscomplaints@ndic.gov.ng", label: "Claims — depositors of failed / liquidated banks" }],
     phones: ["0800 6342 4357 (toll-free)"], complaintPageUrl: "https://www.ndic.gov.ng/make-a-complaint",

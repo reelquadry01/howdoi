@@ -3,6 +3,20 @@ import { SOURCES, sourceByCode, type SourceRec } from "@/lib/data";
 import { getLinkVerification, isGenuineVerified } from "@/lib/verification";
 
 const SULE_GENUINE = [
+  // Pass 5, 2026-12-04 (Sule — PR #2 service-guide sources, under ADR-015):
+  // seven of the nine service sources earned genuine_verified with independent
+  // official corroboration captured first-hand. NG-HDI-SERVICE-1 (MFA document
+  // authentication) and NG-HDI-SERVICE-5 (Lagos probate) stay UNVERIFIED — both
+  // portals are live on their institutions' own domains, but no independent
+  // official page naming or linking the service was captured (both parent
+  // sites render via JavaScript). NG-HDI-SERVICE-7 was repointed from the
+  // iRIMS stakeholder portal to the NAFDAC Greenbook, the actual public check.
+  "NG-HDI-SERVICE-0", "NG-HDI-SERVICE-2", "NG-HDI-SERVICE-3", "NG-HDI-SERVICE-4",
+  "NG-HDI-SERVICE-6", "NG-HDI-SERVICE-7", "NG-HDI-SERVICE-8",
+  // Pass 5 also reconciled NG-NPF-01 (POSSAP): the NPF's own PCC validation
+  // notice on npf.gov.ng names possap.gov.ng — earlier passes checked the
+  // unreachable police.gov.ng and found nothing.
+  "NG-NPF-01",
   // Sule's first pass, docs/LINK_VERIFICATION_2026-12-03.md
   "NG-CBN-01", "NG-FCCPC-01", "NG-NCC-01", "NG-NCC-02", "NG-NIMC-01",
   "NG-NIMC-02", "NG-NIMC-03", "NG-NIS-01", "NG-CAC-01", "NG-CAC-02",

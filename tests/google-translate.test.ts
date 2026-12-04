@@ -50,7 +50,7 @@ describe("Google Translate element (owner decision 2026-12-04, ADR-014)", () => 
     expect(included).not.toContain("bin");
   });
 
-  it("CSP allows only Google's Translate hosts beyond 'self' — identical in next.config.ts and public/_headers", () => {
+  it("CSP limits external scripts to Google Translate — identical in next.config.ts and public/_headers", () => {
     const fromConfig = read("next.config.ts").match(/Content-Security-Policy", value: "([^"]+)"/)?.[1];
     const fromHeaders = read("public/_headers").match(/Content-Security-Policy: (.+)/)?.[1]?.trim();
     expect(fromConfig).toBeTruthy();

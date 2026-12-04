@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CATEGORIES, LIFE_EVENTS, publishedGuides } from "@/lib/data";
 import { CategoryIcon, IconArrow, IconBank, IconChart, IconCheck, IconChecklist, IconChevronRight, IconLetter, IconLifebuoy, IconLink, IconShieldCheck, IconSteps } from "@/components/icons";
 import { SearchBox } from "@/components/search-box";
+import { SERVICE_HUBS } from "@/lib/service-hubs";
 import { TOOL_CATALOG } from "@/lib/site";
 
 const QUICK_TASKS = [
@@ -24,7 +25,7 @@ function SectionHead({id,title,desc,href,label}:{id:string;title:string;desc:str
 }
 export default function Home(){
  const topics=TOPICS.flatMap(slug=>CATEGORIES.filter(c=>c.slug===slug));
- const featured=publishedGuides().slice(0,3);
+ const featured=publishedGuides().filter(g=>g.status==="service-guide").slice(0,3);
  return <div className="landing">
  <section className="landing-hero" aria-labelledby="home-h">
    <div className="min-w-0">
@@ -45,6 +46,7 @@ export default function Home(){
  <ul className="landing-trust" aria-label="HowDoI principles"><li><IconCheck className="h-4 w-4"/> Free to use</li><li><IconShieldCheck className="h-4 w-4"/> Sources you can check</li><li><IconChecklist className="h-4 w-4"/> No sign-up required</li></ul>
  <section aria-labelledby="act-h"><SectionHead id="act-h" title="Get things done" desc="Choose a tool and take the next step." href="/tools" label="All tools"/>
  <ul className="landing-actions">{ACTIONS.map(({slug,title,desc,Icon})=><li key={slug}><Link prefetch={false} className="landing-action" href={"/tools/"+slug}><span className="landing-icon" aria-hidden="true"><Icon className="h-5 w-5"/></span><span className="landing-action-copy"><strong>{title}</strong><span>{desc}</span></span><IconChevronRight className="landing-chevron h-4 w-4 shrink-0"/></Link></li>)}</ul></section>
+ <section aria-labelledby="hubs-h"><SectionHead id="hubs-h" title="Find help for your situation" desc="Detailed service information, not just links." href="/tools/service-hubs" label="All service hubs"/><ul className="landing-actions">{SERVICE_HUBS.map(h=><li key={h.slug}><Link prefetch={false} className="landing-action" href={"/tools/service-hubs/"+h.slug}><span className="landing-icon"><CategoryIcon slug={h.category} className="h-5 w-5"/></span><span className="landing-action-copy"><strong>{h.title}</strong><span>{h.desc}</span></span><IconChevronRight className="h-4 w-4 shrink-0"/></Link></li>)}</ul></section>
  <section aria-labelledby="topics-h"><SectionHead id="topics-h" title="Browse by topic" desc="Find guidance for the things that matter to you." href="/topics" label="All topics"/>
  <ul className="landing-topics">{topics.map(c=><li key={c.slug}><Link prefetch={false} className="landing-topic" href={"/topics/"+c.slug}><CategoryIcon slug={c.slug} className="h-6 w-6 shrink-0 text-pine"/><span>{c.title}</span><IconChevronRight className="landing-chevron h-4 w-4 shrink-0"/></Link></li>)}</ul></section>
  <section aria-labelledby="tools-h"><SectionHead id="tools-h" title="Everyday utilities" desc="Simple tools for your money, home and online safety." href="/tools" label="Explore tools"/>

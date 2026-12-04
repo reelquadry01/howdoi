@@ -347,7 +347,7 @@ export function relatedProblemsFor(guide: Guide, limit = 4): Guide[] {
   const sub = primarySubSectionOf(guide);
   if (sub) GUIDES.filter((g) => primarySubSectionOf(g) === sub).forEach((g) => push(g.slug));
   GUIDES.filter((g) => g.categorySlug === guide.categorySlug).forEach((g) => push(g.slug));
-  return out.sort((a, b) => Number(b.status === "published-test") - Number(a.status === "published-test")).slice(0, limit);
+  return out.sort((a, b) => Number(b.status === "published-test" || b.status === "service-guide") - Number(a.status === "published-test" || a.status === "service-guide")).slice(0, limit);
 }
 
 // ── 5b. Escalation ladder (generated from the contacts registry chains) ────

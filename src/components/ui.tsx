@@ -80,7 +80,7 @@ export { FactsStrip } from "@/components/facts-strip";
 export function GuideCard({ slug, title, summary, badge, categorySlug, headingLevel = 3 }: { slug: string; title: string; summary: string; badge?: string; categorySlug?: string; headingLevel?: 2 | 3 }) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
   return (<article className="rounded-md border border-line bg-white p-5">
-    {badge && badge !== "human_reviewed" ? <p className="mb-2 text-sm text-ink-soft">{badge === "draft" ? "Short answer available" : badge === "published-test" ? "Test guide" : "Preview"}</p> : null}
+    {badge && badge !== "human_reviewed" && badge !== "service-guide" ? <p className="mb-2 text-sm text-ink-soft">{badge === "draft" ? "Short answer available" : badge === "published-test" ? "Test guide" : "Preview"}</p> : null}
     <Heading className="font-serif text-xl font-bold"><Link className="underline-offset-4 hover:underline" href={`/guides/${slug}`}>{categorySlug ? <CategoryIcon slug={categorySlug} className="mr-2 inline h-6 w-6 align-[-0.25em] text-pine" /> : null}{title}</Link></Heading>
     <p className="mt-2 text-ink-soft">{summary}</p>
     <p className="mt-3"><Link className="touch inline-flex items-center font-semibold text-pine underline" href={`/guides/${slug}`}>Open this guide</Link></p>
