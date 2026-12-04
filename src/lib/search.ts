@@ -1,4 +1,4 @@
-import { publishedGuides, SOURCES, type Guide, type SourceRec } from "./data";
+import { draftGuides, publishedGuides, SOURCES, type Guide, type SourceRec } from "./data";
 import { COMPLAINT_CONTACTS, CONTACT_SECTORS, type ComplaintContact } from "./contacts";
 import { TOOL_CATALOG, type ToolEntry } from "./site";
 // Local search mirrors the Postgres contract in db/migrations/0002_search.sql:
@@ -83,11 +83,12 @@ export function isDistinctProblem(q: string): boolean {
   return !FAILED_TRANSFER_CORE_MARKERS.some((m) => n.includes(m));
 }
 export interface SearchResult { guide: Guide; score: number; reason: string; }
-export function searchGuides(rawQuery: string, opts: { category?: string; state?: string } = {}): SearchResult[] {
+function searchInGuides(list: Guide[], rawQuery: string, opts: { category?: string; state?: string }, scoring: { bodyWeight?: number } = {}): SearchResult[] {
+  const bodyWeight = scoring.bodyWeight ?? 3;
   const q = normalize(rawQuery); if (!q) return [];
   const terms = expandQuery(rawQuery);
   const results: SearchResult[] = [];
-  for (const guide of publishedGuides()) {
+  for (const guide of list) {
     if (guide.slug === "failed-bank-transfer" && isDistinctProblem(rawQuery)) continue;
     if (opts.category && guide.categorySlug !== opts.category) continue;
     if (opts.state && opts.state !== "Nationwide (federal)" && !guide.jurisdiction.includes("nationwide") && !guide.jurisdiction.includes(opts.state)) continue;
@@ -102,11 +103,39 @@ export function searchGuides(rawQuery: string, opts: { category?: string; state?
     }
     for (const t of terms) { if (t.length > 2 && title.includes(t)) score += 10; }
     const body = normalize([guide.summary, ...guide.steps.map((s) => s.text), guide.categorySlug].join(" "));
-    for (const t of terms) if (t.length > 3 && body.includes(t)) score += 3;
+    for (const t of terms) if (t.length > 3 && body.includes(t)) score += bodyWeight;
     score += trigramSimilarity(q, title) * 15;
     if (score >= 18) results.push({ guide, score: Math.round(score * 10) / 10, reason: reasons[0] ?? "Related wording in this guide" });
   }
   return results.sort((a, b) => b.score - a.score || a.guide.title.localeCompare(b.guide.title)).slice(0, 10);
+}
+export function searchGuides(rawQuery: string, opts: { category?: string; state?: string } = {}): SearchResult[] {
+  return searchInGuides(publishedGuides(), rawQuery, opts);
+}
+/** Draft guides (still in review) — surfaced ONLY in a clearly labelled
+ *  "in preparation" group, never mixed into verified results (testing
+ *  panel 2026-12-04: B1/M3/M4/M5 — a NIN question was answered with a TIN
+ *  result and a POS question with nothing, because drafts were invisible
+ *  to search even though their short-answer pages are public). The
+ *  distinct-problem guard still applies via searchInGuides. */
+export function searchDraftGuides(rawQuery: string, opts: { category?: string; state?: string } = {}): SearchResult[] {
+  // Stricter than published search, on purpose: with ~50 drafts, the loose
+  // body/trigram scoring that is harmless against one published guide
+  // starts inventing relevance (a scholarship question "matched" a CAC
+  // guide at 96 points). Draft results therefore get NO body-text weight
+  // and must clear a lexical anchor: a query term (or its synonym
+  // expansion) of 3+ letters appearing in the guide's title or aliases,
+  // or a title/alias match reason. No anchor, no result — the honest
+  // no-result still exists for drafts.
+  const ANCHOR_STOPWORDS = new Set(["how", "the", "and", "for", "with", "can", "get", "got", "want", "need", "from", "what", "when", "where", "who", "why", "does", "did", "will", "would", "should", "into", "your", "yours", "mine", "this", "that", "them", "they", "then", "than", "but", "not", "you", "are", "was", "were", "has", "have", "had", "all", "any", "per", "via", "free"]);
+  const ANCHOR_SHORT = new Set(["nin", "bvn", "pos", "atm", "sim", "cac", "tin", "pvc"]);
+  const terms = expandQuery(rawQuery).filter((t) => !ANCHOR_STOPWORDS.has(t) && (t.length >= 4 || ANCHOR_SHORT.has(t)));
+  return searchInGuides(draftGuides(), rawQuery, opts, { bodyWeight: 0 }).filter((r) => {
+    if (r.reason !== "Related wording in this guide") return true;
+    const title = normalize(r.guide.title);
+    const aliases = r.guide.aliases.map((a) => normalize(a));
+    return terms.some((t) => title.includes(t) || aliases.some((a) => a.includes(t)));
+  });
 }
 
 /* --- Unified site search (polish round, 2026-12-04) -----------------------
@@ -114,8 +143,10 @@ export function searchGuides(rawQuery: string, opts: { category?: string; state?
    links, so suggestions and the /search page can group results by kind.
    Everything runs on-device from the in-code registries — no network.
    Guides keep the strict searchGuides() behaviour (distinct-problem
-   guard, published-only); the other groups use the same synonym/trigram
-   machinery with a plain title-weighted score. */
+   guard, published-only); draft guides ride along in their own labelled
+   group via searchDraftGuides (testing panel fix, 2026-12-04); the other
+   groups use the same synonym/trigram machinery with a plain
+   title-weighted score. */
 function scoreText(q: string, terms: string[], title: string, body: string, aliases: string[] = []): number {
   const t = normalize(title); const b = normalize(body);
   let score = 0;
@@ -128,11 +159,12 @@ function scoreText(q: string, terms: string[], title: string, body: string, alia
 export interface ToolResult { tool: ToolEntry; score: number }
 export interface ContactResult { contact: ComplaintContact; sectorLabel: string; score: number }
 export interface SourceResult { source: SourceRec; score: number }
-export interface SiteSearchResults { guides: SearchResult[]; tools: ToolResult[]; contacts: ContactResult[]; sources: SourceResult[]; total: number }
+export interface SiteSearchResults { guides: SearchResult[]; draftGuides: SearchResult[]; tools: ToolResult[]; contacts: ContactResult[]; sources: SourceResult[]; total: number }
 export function searchSite(rawQuery: string, opts: { category?: string; state?: string } = {}): SiteSearchResults {
   const q = normalize(rawQuery);
   const guides = searchGuides(rawQuery, opts);
-  if (!q) return { guides, tools: [], contacts: [], sources: [], total: guides.length };
+  const draftGuides = searchDraftGuides(rawQuery, opts);
+  if (!q) return { guides, draftGuides, tools: [], contacts: [], sources: [], total: guides.length };
   const terms = expandQuery(rawQuery);
   const tools = TOOL_CATALOG.map((tool) => ({ tool, score: scoreText(q, terms, tool.title, `${tool.desc} ${tool.keywords}`) }))
     .filter((r) => r.score >= 18).sort((a, b) => b.score - a.score).slice(0, 5);
@@ -143,5 +175,5 @@ export function searchSite(rawQuery: string, opts: { category?: string; state?: 
   }).filter((r) => r.score >= 22).sort((a, b) => b.score - a.score).slice(0, 5);
   const sources = SOURCES.map((source) => ({ source, score: scoreText(q, terms, `${source.publisher} ${source.title}`, `${source.domain} ${source.scope}`) }))
     .filter((r) => r.score >= 22).sort((a, b) => b.score - a.score).slice(0, 5);
-  return { guides, tools, contacts, sources, total: guides.length + tools.length + contacts.length + sources.length };
+  return { guides, draftGuides, tools, contacts, sources, total: guides.length + tools.length + contacts.length + sources.length };
 }

@@ -97,7 +97,7 @@ export function WhatsAppShareCard() {
   );
   return (
     <section aria-labelledby="share-card-h" className="no-print mt-10">
-      <h2 id="share-card-h" className="font-serif text-2xl font-bold">Share this guide</h2>
+      <h2 id="share-card-h" className="font-serif text-2xl font-bold">The short version — for WhatsApp</h2>
       <p className="mt-1 text-ink-soft">Forward the card on WhatsApp — the official domain is printed on it, so the warning travels with the help.</p>
       <div className="uli-frame mt-4 max-w-md rounded-md p-0">
         <div className="signboard flex items-center gap-3 px-5 py-3">
@@ -112,7 +112,7 @@ export function WhatsAppShareCard() {
         </ol>
         <p className="px-5 pb-5 text-[0.95rem]">
           Official portal, printed so you can check it letter by letter:{" "}
-          <span className="font-mono font-bold">complaintsportal.cbn.gov.ng</span>
+          <span className="font-mono font-bold [overflow-wrap:anywhere]">complaintsportal.cbn.gov.ng</span>
           <span className="mt-1 block text-ink-soft">Free on HowDoI — check the link yourself before you use it.</span>
         </p>
       </div>

@@ -15,11 +15,11 @@ export function VerificationNote({ source }: { source: SourceRec }) {
 
   if (v.verdict === "genuine_verified" && v.corroboratingSource) {
     return (
-      <div className="mt-3 rounded-md border border-pine/40 bg-mint-soft p-3 text-[0.95rem]">
+      <div className="mt-3 rounded-md border border-pine/40 bg-mint-soft p-3 text-[0.95rem] [overflow-wrap:anywhere]">
         <p className="mb-2"><span className="verified-stamp"><span className="diamond" aria-hidden="true" />Verified genuine</span></p>
         <p>
           <IconShieldCheck className="mr-1 inline h-5 w-5 align-[-0.2em] text-pine" />
-          <strong>Verified genuine.</strong> This link goes to <strong>{source.domain}</strong>. {checked}
+          <strong>Verified genuine.</strong> This link goes to <strong className="[overflow-wrap:anywhere]">{source.domain}</strong>. {checked}
         </p>
         <p className="mt-1">
           Confirmed via {v.corroboratingSource.publisher}:{" "}
@@ -38,7 +38,7 @@ export function VerificationNote({ source }: { source: SourceRec }) {
 
   if (v.verdict === "fake_or_suspicious") {
     return (
-      <div role="alert" className="mt-3 rounded-md border border-amber-warn bg-amber-bg p-3 text-[0.95rem]">
+      <div role="alert" className="mt-3 rounded-md border border-amber-warn bg-amber-bg p-3 text-[0.95rem] [overflow-wrap:anywhere]">
         <p>
           <IconBlocked className="mr-1 inline h-5 w-5 align-[-0.2em]" />
           <strong>Do not use this link.</strong> It does not look like the real {source.publisher} site. {checked}{" "}
@@ -50,10 +50,10 @@ export function VerificationNote({ source }: { source: SourceRec }) {
 
   if (v.verdict === "broken") {
     return (
-      <div className="mt-3 rounded-md border border-amber-warn/40 bg-amber-bg p-3 text-[0.95rem]">
+      <div className="mt-3 rounded-md border border-amber-warn/40 bg-amber-bg p-3 text-[0.95rem] [overflow-wrap:anywhere]">
         <p>
           <IconWarning className="mr-1 inline h-5 w-5 align-[-0.2em]" />
-          <strong>This link is broken.</strong> It goes to <strong>{source.domain}</strong>, but the page did not open when we checked. {checked}{" "}
+          <strong>This link is broken.</strong> It goes to <strong className="[overflow-wrap:anywhere]">{source.domain}</strong>, but the page did not open when we checked. {checked}{" "}
           Please check carefully before using it.
         </p>
       </div>
@@ -61,10 +61,10 @@ export function VerificationNote({ source }: { source: SourceRec }) {
   }
 
   return (
-    <div className="mt-3 rounded-md border border-amber-warn/40 bg-amber-bg p-3 text-[0.95rem]">
+    <div className="mt-3 rounded-md border border-amber-warn/40 bg-amber-bg p-3 text-[0.95rem] [overflow-wrap:anywhere]">
       <p>
         <IconWarning className="mr-1 inline h-5 w-5 align-[-0.2em]" />
-        <strong>Not yet verified — check carefully before using.</strong> This link goes to <strong>{source.domain}</strong>.{" "}
+        <strong>Not yet verified — check carefully before using.</strong> This link goes to <strong className="[overflow-wrap:anywhere]">{source.domain}</strong>.{" "}
         We have not finished confirming that it is the real {source.publisher} link. {checked}
       </p>
     </div>
@@ -76,7 +76,7 @@ export function VerificationBadge({ source }: { source: SourceRec }) {
   const v = getLinkVerification(source);
   if (v.verdict === "genuine_verified" && v.corroboratingSource) {
     return (
-      <span className="inline-flex items-center gap-1 font-medium text-pine">
+      <span className="inline-flex items-center gap-1 [overflow-wrap:anywhere] font-medium text-pine">
         <IconShieldCheck className="h-4 w-4" /> Verified genuine · {source.domain}
         {v.lastChecked ? ` · checked ${v.lastChecked}` : ""}
       </span>
@@ -84,20 +84,20 @@ export function VerificationBadge({ source }: { source: SourceRec }) {
   }
   if (v.verdict === "fake_or_suspicious") {
     return (
-      <span className="inline-flex items-center gap-1 font-semibold">
+      <span className="inline-flex items-center gap-1 [overflow-wrap:anywhere] font-semibold">
         <IconBlocked className="h-4 w-4" /> Do not use — looks fake · {source.domain}
       </span>
     );
   }
   if (v.verdict === "broken") {
     return (
-      <span className="inline-flex items-center gap-1 font-medium">
+      <span className="inline-flex items-center gap-1 [overflow-wrap:anywhere] font-medium">
         <IconWarning className="h-4 w-4" /> Link broken · {source.domain}
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1 font-medium">
+    <span className="inline-flex items-center gap-1 [overflow-wrap:anywhere] font-medium">
       <IconWarning className="h-4 w-4" /> Not yet verified — check carefully · {source.domain}
       {v.lastChecked ? ` · checked ${v.lastChecked}` : ""}
     </span>

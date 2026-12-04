@@ -185,4 +185,96 @@ Coordinated by Jide (CTO). Kamsi keeps WCAG sign-off; Tobi is the persona chair.
 Filled in during the fix phase (Step 3 of the owner's order). Each finding:
 FIXED (how) / DEFERRED (why) / REJECTED (why), with the retest result.
 
-_Pending — updated in the fix commit._
+**Retest method:** fixes were verified in the same headless Chromium against
+the rebuilt static export served locally (the live Pages site still serves
+the previous build until Osas redeploys). Full suite after fixes: **224/224
+tests pass** (18 new, in `tests/testing-panel.test.ts`), typecheck clean.
+
+### Blocker
+
+- **B1 (Risi — POS guides invisible in search): FIXED (discovery) /
+  DEFERRED (publication).** Draft guides now surface in search in a
+  separate, clearly labelled **"Guides in preparation"** group — on the
+  /search page and as labelled suggestions in the search box ("Short answer
+  only — full guide still being checked"). Drafts use stricter matching
+  than published guides (a topical anchor term is required; filler words
+  like "how/get/free" never match), and the published results and the
+  97-query regression are untouched. *Retest:* Risi's exact query
+  ("pos no give me my money back wetin i go do") now returns the POS draft
+  group; Bisi's NIN query returns the NIN draft. **Publication of the POS
+  guides themselves stays DEFERRED** — it is gated on the named human
+  reviewer, the same standing blocker as every other draft; no testing
+  finding can override the publication gate.
+
+### Major
+
+- **M1 (Tobi — horizontal scrolling at 320px, WCAG 1.4.10): FIXED.**
+  Honest correction: the panel's first culprit (§2) was wrong. The bottom
+  nav was a *victim* — a fixed element stretched to a layout viewport that
+  page content had already widened. The real culprits, found by bisecting
+  the live DOM: at 320px, the unbreakable button label "Open the CBN
+  Complaint Portal (complaintsportal.cbn.gov.ng)" inside a padded step
+  card (page 335px wide); at 195px (200% zoom), the header's labelled Menu
+  button, mono domain strings in evidence/verification lines, and the
+  portal domain as plain text inside the colophon's source notes. Fixes:
+  the long buttons, evidence domains, verification notes/badges, WhatsApp
+  card domain and colophon notes can now wrap
+  (`[overflow-wrap:anywhere]`); the header compacts below 260px (icon-only
+  Menu with an aria-label, tighter padding); the bottom nav also gained
+  shrinkable items as hardening. *Retest:* guide and homepage measure
+  **no horizontal overflow at 320px and at 195px** in the browser.
+- **M2 (Emeka — "Test guide" banner undermines trust): DEFERRED.** The
+  banner is honest pilot labelling on the one published-test guide;
+  removing or softening it is a publication decision for the owner, tied
+  to the same human-review gate as B1. Not a code defect.
+- **M3 (Bisi — "how to get nin number" finds no NIN anything): FIXED** by
+  the B1 discovery change — the NIN draft now appears, labelled as in
+  preparation, above the official links. *Retest:* draft group present,
+  NIN draft inside it.
+- **M4 (Yetunde — remittance guide is a stub): FIXED (discovery) /
+  DEFERRED (publication)** — same mechanism and same gate as B1.
+- **M5 (Jonas — SIM-as-visitor guide is a stub): FIXED (discovery) /
+  DEFERRED (publication)** — same mechanism and same gate as B1.
+- **M6 (Farouk — Check-a-Link blames the wrong domain): FIXED.** The
+  lookalike matcher now scores *every* known official domain and names the
+  closest one (previously it took the first registry entry within edit
+  distance 2 — ncc.gov.ng — and skipped exact joined-string matches).
+  *Retest:* `nimc-gov.ng` now reports "spelled almost like
+  **nimc.gov.ng**"; all six adversarial verdicts from the panel still
+  correct; unit tests pin the case.
+
+### Minor
+
+- **m1 (Enter does nothing): FIXED.** Reproduced locally, so not a method
+  artefact: with the suggestion list open and nothing highlighted, implicit
+  form submission does not fire in the tested browser. The combobox now
+  submits explicitly (`requestSubmit()`). *Retest:* Enter lands on
+  `/search?q=money+no+land`.
+- **m2 (`/` shortcut missing on homepage): FIXED** — the hero search box
+  now opts into the shortcut. *Retest:* `/` focuses the hero input.
+- **m3 (duplicate "Share this" headings): FIXED** — the WhatsApp card is
+  now headed "The short version — for WhatsApp". *Retest:* guide H2s are
+  "Share this" and "The short version — for WhatsApp".
+- **m4 (sub-24px homepage links): FIXED** — sub-section links gained
+  vertical padding/leading so each target is at least 24px tall.
+- **m5 (no `tel:` link on the guide): DEFERRED.** The verified CBN record
+  genuinely publishes no phone for this route; inventing one is exactly
+  what this site must never do. If Sule verifies a published CBN phone,
+  the registry gains it and the guide picks it up automatically.
+- **m6 (/codes page weight): DEFERRED.** It is a single-page directory by
+  design (one fetch, then everything is on-device — the right trade for
+  Risi's data bundle in most cases). Revisit if the state waves grow it
+  substantially.
+- **m7 (37-state native select): NO ACTION** — recorded by the panel
+  itself as usable; native selects are the most accessible option on
+  cheap phones.
+
+### Method artefacts — closure
+
+- **A2 (resume looked broken): CLOSED — not a bug.** The panel script had
+  clicked the "You will need" checklist instead of a step checkbox.
+  Re-run clicking the actual step checkbox: progress saved
+  (`done={"check-status":true}`), resume banner reads *"You left off at
+  Step 2 of 6. 1 of 6 steps marked done — saved on this device only."*,
+  and the parcel lands when all steps are done. The feature works as
+  designed; no code change.

@@ -3,7 +3,7 @@ import type { SourceRec } from "@/lib/data";
 import { VerificationNote } from "@/components/verification";
 import { CategoryIcon, IconChecklist, IconClock, IconCostTag, IconLetter, IconLifebuoy } from "@/components/icons";
 export function StatusLabel({ status }: { status: string }) {
-  const label: Record<string, string> = { needs_review: "Needs review — not yet human-reviewed", "published-test": "Test guide — published for checking this service", preview: "Preview only — not published", human_reviewed: "Human reviewed" };
+  const label: Record<string, string> = { needs_review: "Needs review — not yet human-reviewed", "published-test": "Test guide — published for checking this service", preview: "Preview only — not published", human_reviewed: "Human reviewed", draft: "In preparation — short answer only; the full guide is still being checked" };
   return <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1 text-sm font-medium"><span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-full bg-amber-warn" />{label[status] ?? status}</span>;
 }
 export function Warning({ children }: { children: React.ReactNode }) {
@@ -24,7 +24,7 @@ export function SourcePanel({ sources }: { sources: SourceRec[] }) {
           <div><dt className="inline font-medium">Last retrieved: </dt><dd className="inline">{s.retrievedAt ?? "not yet retrieved in this test build"}</dd></div>
           <div><dt className="inline font-medium">Last human review: </dt><dd className="inline">{s.humanReviewedAt ?? "not yet human-reviewed"}</dd></div>
         </dl>
-        <p className="mt-2 text-sm text-ink-soft">Note: {s.caveat}</p>
+        <p className="mt-2 text-sm text-ink-soft [overflow-wrap:anywhere]">Note: {s.caveat}</p>
         <VerificationNote source={s} />
       </li>))}</ul>
     <p className="mt-5 border-t border-line pt-3 font-mono text-[0.85rem] text-ink-soft">
@@ -60,7 +60,7 @@ export function StillStuck({ escalationText, escalationHref, escalationLabel, le
     <h2 id="stuck-h" className="flex items-center gap-2 font-serif text-2xl font-bold"><IconLifebuoy className="h-6 w-6 text-pine" />Still stuck?</h2>
     <p className="mt-2">{escalationText}</p>
     <ul className="mt-3 space-y-2">
-      {escalationHref && escalationLabel ? <li><a className="touch inline-flex items-center gap-2 rounded-md bg-pine px-4 font-semibold text-white hover:bg-pine-dark" href={escalationHref} target="_blank" rel="noopener noreferrer"><IconLifebuoy />{escalationLabel}</a></li> : null}
+      {escalationHref && escalationLabel ? <li><a className="touch inline-flex max-w-full items-center gap-2 whitespace-normal text-left leading-snug [overflow-wrap:anywhere] rounded-md bg-pine px-4 font-semibold text-white hover:bg-pine-dark" href={escalationHref} target="_blank" rel="noopener noreferrer"><IconLifebuoy />{escalationLabel}</a></li> : null}
       {letterHref ? <li><Link className="touch inline-flex items-center gap-2 rounded-md border border-pine bg-white px-4 font-semibold text-pine" href={letterHref}><IconLetter />{letterLabel ?? "Write the complaint letter (free tool)"}</Link></li> : null}
     </ul>
     {officialSource ? <VerificationNote source={officialSource} /> : null}

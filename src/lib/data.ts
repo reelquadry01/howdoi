@@ -2010,6 +2010,11 @@ export const RETIRED_GUIDE_SLUGS: Record<string, string> = {
 };
 export const retiredGuideTarget = (slug: string) => RETIRED_GUIDE_SLUGS[slug];
 export const publishedGuides = () => GUIDES.filter((g) => g.status === "published-test");
+/** Real guides still in review (status "draft") — their pages are public and
+ *  carry a sourced short answer, so search may surface them in a clearly
+ *  labelled "in preparation" group (testing panel 2026-12-04, findings
+ *  B1/M3/M4/M5). Preview fixtures are NOT drafts and never surface. */
+export const draftGuides = () => GUIDES.filter((g) => g.status === "draft");
 export const guideBySlug = (slug: string) => GUIDES.find((g) => g.slug === slug);
 export const guideAudiences = (g: Guide): AudienceTag[] => g.audiences ?? ["resident"];
 export const guidesForAudience = (tag: AudienceTag) => GUIDES.filter((g) => guideAudiences(g).includes(tag));

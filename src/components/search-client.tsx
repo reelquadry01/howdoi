@@ -11,8 +11,11 @@ import { PopularSearchChips, SearchBox } from "@/components/search-box";
 // Search results page (polish round, 2026-12-04): one local index,
 // results grouped by kind — Guides / Tools / Contacts / Official links.
 // The guide group keeps the state/topic filters and the honest
-// no-result behaviour; drafts are never surfaced (searchSite delegates
-// guides to searchGuides, which is published-only).
+// no-result behaviour. Testing-panel fix (2026-12-04, B1/M3/M4/M5):
+// draft guides now surface in their own clearly labelled "Guides in
+// preparation" group — their short-answer pages are already public, and
+// hiding them sent a NIN question to a TIN result and a POS question to
+// nothing. They are never mixed into the verified Guides group.
 export function SearchClient() {
   const sp = useSearchParams();
   const q = sp.get("q") ?? "";
@@ -41,7 +44,7 @@ export function SearchClient() {
       <p className="text-ink-soft">Or browse <Link className="font-semibold text-pine underline" href="/topics">topics</Link>, <Link className="font-semibold text-pine underline" href="/tools">free tools</Link> and <Link className="font-semibold text-pine underline" href="/complaint-contacts">complaint contacts</Link>.</p>
     </div>) : (<>
     <div role="status" aria-live="polite" className="mt-6">
-      <p className="text-ink-soft">{r.total ? `${r.total} result${r.total > 1 ? "s" : ""} for “${q}”.` : `No verified guide matches “${q}”.`}</p>
+      <p className="text-ink-soft">{r.total ? `${r.total} result${r.total > 1 ? "s" : ""} for “${q}”.` : r.draftGuides.length ? `No verified guide matches “${q}” yet — but ${r.draftGuides.length === 1 ? "a guide is" : "guides are"} in preparation below.` : `No verified guide matches “${q}”.`}</p>
     </div>
 
     {results.length ? <div className="mt-4 space-y-8">{[...new Set(results.map((x) => guideSectionLabel(x.guide)))].map((label) => { const group = results.filter((x) => guideSectionLabel(x.guide) === label); const sec = sectionBySlug(group[0].guide.sectionSlug); return (
@@ -49,6 +52,12 @@ export function SearchClient() {
         <h2 className="flex items-center gap-2 font-serif text-2xl font-bold">{sec ? <SectionIcon slug={sec.slug} className="h-6 w-6 text-pine" /> : null}Guides — {label}</h2>
         <div className="mt-3 space-y-4">{group.map((x) => (<div key={x.guide.slug}><GuideCard slug={x.guide.slug} title={x.guide.title} summary={x.guide.summary} badge={x.guide.status} categorySlug={x.guide.categorySlug} headingLevel={3} /><p className="mt-1 text-sm text-ink-soft">Why this result: {x.reason} · {x.guide.jurisdiction}</p></div>))}</div>
       </section>); })}</div> : null}
+
+    {r.draftGuides.length ? (<section aria-labelledby="sr-drafts" className="mt-10">
+      <h2 id="sr-drafts" className="font-serif text-2xl font-bold">Guides in preparation</h2>
+      <p className="mt-1 text-ink-soft">These guides are still being checked, so they carry a short answer from the official source — no steps yet. We will not rush them out half-checked.</p>
+      <div className="mt-3 space-y-4">{r.draftGuides.map((x) => (<div key={x.guide.slug}><GuideCard slug={x.guide.slug} title={x.guide.title} summary={x.guide.summary} badge={x.guide.status} categorySlug={x.guide.categorySlug} headingLevel={3} /><p className="mt-1 text-sm text-ink-soft">Why this result: {x.reason} · {x.guide.jurisdiction}</p></div>))}</div>
+    </section>) : null}
 
     {r.tools.length ? (<section aria-labelledby="sr-tools" className="mt-10">
       <h2 id="sr-tools" className="font-serif text-2xl font-bold">Tools</h2>
@@ -68,7 +77,7 @@ export function SearchClient() {
         <a className="touch inline-flex items-center font-serif text-lg font-bold text-pine underline-offset-4 hover:underline" href={x.source.url} target="_blank" rel="noopener noreferrer">{x.source.publisher} — {x.source.title}</a>
         <p className="mt-1 text-ink-soft"><span className="font-mono">{x.source.domain}</span> · {verdictWords[v.verdict] ?? v.verdict}{v.lastChecked ? ` · checked ${v.lastChecked}` : ""}</p></li>); })}</ul></section>) : null}
 
-    {!r.total ? (<div className="mt-6 space-y-5"><EmptyState title="We do not have a verified guide for that yet">
+    {!r.total && !r.draftGuides.length ? (<div className="mt-6 space-y-5"><EmptyState title="We do not have a verified guide for that yet">
       <p>No wahala — it does not mean your problem is not real. We will not invent an answer or send you to a random agent. You can <Link className="underline font-semibold" href="/request-guide">request this guide</Link> so we research it properly, or browse <Link className="underline font-semibold" href="/topics">topics</Link>.</p></EmptyState>
       <PopularSearchChips />
     </div>) : null}

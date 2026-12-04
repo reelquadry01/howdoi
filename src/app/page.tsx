@@ -23,7 +23,7 @@ export default function Home() {
         <h1 className="rise-in mt-3 font-serif text-5xl font-bold leading-[1.05] sm:text-6xl" style={{ "--rise-delay": "60ms" } as React.CSSProperties}>Life doesn&apos;t come with a manual. <em className="text-danfo">Now it does.</em></h1>
         <p className="rise-in mt-4 text-lg text-mint-soft" style={{ "--rise-delay": "120ms" } as React.CSSProperties}>What do you need to do today? Free guides for everyday wahala in Nigeria — bank transfers, NIN, CAC, NEPA bills — with sources you can check yourself. No agent fees, no charge.</p>
         <div className="rise-in mt-6" style={{ "--rise-delay": "180ms" } as React.CSSProperties}>
-          <SearchBox id="home-q" variant="hero" dark />
+          <SearchBox id="home-q" variant="hero" dark shortcut />
           <p className="mt-2 text-sm text-mint-soft">Try: “bank debited me but person no see money” — Pidgin and everyday wording work. Describe am as e happen; we go find the guide. Suggestions appear as you type — guides, tools, contacts and official links.</p>
         </div>
         <div className="rise-in mt-5 pb-6" role="group" aria-labelledby="examples-h" style={{ "--rise-delay": "240ms" } as React.CSSProperties}>
@@ -69,8 +69,8 @@ export default function Home() {
               <span className="font-mono text-sm text-ink-soft">{count} guide{count === 1 ? "" : "s"}</span>
             </p>
             <p className="mt-1 text-ink-soft">{c.description}</p>
-            {sectionsForCategory(c.slug).length ? <p className="mt-1 text-[0.95rem]">{sectionsForCategory(c.slug).map((s, i) => (
-              <span key={s.slug}>{i > 0 ? " · " : ""}<Link className="font-medium text-pine underline" href={`/topics/${c.slug}#${s.slug}`}>{s.title}</Link></span>))}</p> : null}
+            {sectionsForCategory(c.slug).length ? <p className="mt-1 text-[0.95rem] leading-8">{sectionsForCategory(c.slug).map((s, i) => (
+              <span key={s.slug}>{i > 0 ? " · " : ""}<Link className="py-1 font-medium text-pine underline" href={`/topics/${c.slug}#${s.slug}`}>{s.title}</Link></span>))}</p> : null}
           </li>);
         })}
       </ul></section>

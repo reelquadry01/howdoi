@@ -56,7 +56,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   });
   const stepExtras: (React.ReactNode | null)[] = g.steps.map((s) => {
     if (s.id === "generate-letter") return <p key={s.id} className="no-print mt-3"><Link className="touch inline-flex items-center rounded-md border border-pine px-4 font-semibold text-pine" href="/tools/failed-transfer-letter">Open the letter generator</Link></p>;
-    if (s.id === "open-portal") return <Fragment key={s.id}><p className="no-print mt-3"><a className="touch inline-flex items-center rounded-md bg-pine px-4 font-semibold text-white" href="https://complaintsportal.cbn.gov.ng/" target="_blank" rel="noopener noreferrer">Open the CBN Complaint Portal (complaintsportal.cbn.gov.ng)</a></p>{sourceByCode("NG-CBN-02") ? <VerificationNote source={sourceByCode("NG-CBN-02")!} /> : null}</Fragment>;
+    if (s.id === "open-portal") return <Fragment key={s.id}><p className="no-print mt-3"><a className="touch inline-flex max-w-full items-center whitespace-normal text-left leading-snug [overflow-wrap:anywhere] rounded-md bg-pine px-4 font-semibold text-white" href="https://complaintsportal.cbn.gov.ng/" target="_blank" rel="noopener noreferrer">Open the CBN Complaint Portal (complaintsportal.cbn.gov.ng)</a></p>{sourceByCode("NG-CBN-02") ? <VerificationNote source={sourceByCode("NG-CBN-02")!} /> : null}</Fragment>;
     return null;
   });
   const lastChecked = sources.map((s) => getLinkVerification(s).lastChecked).filter(Boolean).sort().at(-1)

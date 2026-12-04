@@ -163,22 +163,40 @@ export function checkLink(input: string): LinkCheckResult {
   }
 
   // 3) Lookalike spelling of a known official domain (small edit distance).
+  //    Best match wins — NOT first match in registry order (testing panel
+  //    2026-12-04, finding M6: "nimc-gov.ng" was explained as a copy of
+  //    ncc.gov.ng because NCC comes first in the registry and the true twin
+  //    nimc.gov.ng scored 0 on the joined-letters candidate, which the old
+  //    dist>0 rule skipped). A punctuation-only difference (hyphen moved or
+  //    added, letters identical when joined) is the strongest lookalike
+  //    signal of all, so a joined distance of 0 counts when the registrable
+  //    domains themselves differ. Ties break toward the longest shared
+  //    opening of the core label, so the explanation names the institution
+  //    the address is actually imitating.
   const inputCore = coreLabel(reg);
   const inputJoined = reg.replace(/[^a-z0-9]/g, "");
+  let best: { knownReg: string; dist: number; prefix: number } | null = null;
   for (const known of knownDomains()) {
     const knownReg = registrableDomain(known);
-    const candidates: [string, string][] = [
-      [inputCore, coreLabel(knownReg)],
-      [inputJoined, knownReg.replace(/[^a-z0-9]/g, "")],
-      [inputCore, knownReg.replace(/[^a-z0-9]/g, "")],
-    ];
-    const dist = Math.min(...candidates.map(([a, b]) => levenshtein(a, b)));
-    if (dist > 0 && dist <= 2 && inputCore.length >= 3) {
-      flags.push(
-        `This address is spelled almost like ${knownReg}, an official domain we know — but it is not the same. One or two letters are different. Fake addresses are often spelled this way on purpose.`,
-      );
-      return { kind: "lookalike", host, matchedDomain: null, flags, headline: "Do not use this link — it looks like a copy of an official address." };
+    if (knownReg === reg) continue;
+    const knownJoined = knownReg.replace(/[^a-z0-9]/g, "");
+    const dist = Math.min(
+      levenshtein(inputCore, coreLabel(knownReg)),
+      levenshtein(inputJoined, knownJoined),
+      levenshtein(inputCore, knownJoined),
+    );
+    let prefix = 0;
+    const kc = coreLabel(knownReg);
+    while (prefix < inputCore.length && prefix < kc.length && inputCore[prefix] === kc[prefix]) prefix++;
+    if (dist <= 2 && inputCore.length >= 3 && (!best || dist < best.dist || (dist === best.dist && prefix > best.prefix))) {
+      best = { knownReg, dist, prefix };
     }
+  }
+  if (best) {
+    flags.push(
+      `This address is spelled almost like ${best.knownReg}, an official domain we know — but it is not the same. One or two letters are different. Fake addresses are often spelled this way on purpose.`,
+    );
+    return { kind: "lookalike", host, matchedDomain: null, flags, headline: "Do not use this link — it looks like a copy of an official address." };
   }
 
   // 4) Other red flags that still leave the verdict "unknown".

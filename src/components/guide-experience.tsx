@@ -105,7 +105,7 @@ function EvidenceLine({ evidence }: { evidence: StepEvidence[] }) {
           <a className="font-medium text-pine underline" href={e.url} target="_blank" rel="noopener noreferrer">
             {e.publisher}
           </a>{" "}
-          (<span className="font-mono text-[0.9em]">{e.domain}</span>)
+          (<span className="font-mono text-[0.9em] [overflow-wrap:anywhere]">{e.domain}</span>)
           {" "}· Status: {e.status}
           {e.checked ? <> · Checked: {e.checked}</> : null}
         </p>

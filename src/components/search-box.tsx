@@ -31,6 +31,7 @@ function suggestionsFor(q: string): Suggestion[] {
   const r = searchSite(q);
   const out: Suggestion[] = [];
   r.guides.slice(0, 4).forEach((x) => out.push({ key: `g-${x.guide.slug}`, group: "Guides", label: x.guide.title, sub: x.reason, href: `/guides/${x.guide.slug}` }));
+  r.draftGuides.slice(0, 2).forEach((x) => out.push({ key: `d-${x.guide.slug}`, group: "Guides in preparation", label: x.guide.title, sub: "Short answer only — full guide still being checked", href: `/guides/${x.guide.slug}` }));
   r.tools.slice(0, 3).forEach((x) => out.push({ key: `t-${x.tool.href}`, group: "Tools", label: x.tool.title, sub: "Free tool", href: x.tool.href }));
   r.contacts.slice(0, 3).forEach((x) => out.push({ key: `c-${x.contact.id}`, group: "Contacts", label: `${x.contact.name} — complaint contact`, sub: x.sectorLabel, href: `/complaint-contacts#${x.contact.id}` }));
   r.sources.slice(0, 3).forEach((x) => out.push({ key: `s-${x.source.registryCode}`, group: "Official links", label: `${x.source.publisher} — ${x.source.title}`, sub: x.source.domain, href: "/official-links" }));
@@ -65,6 +66,14 @@ export function SearchBox({ id, variant = "page", initialValue = "", shortcut = 
     if (e.key === "ArrowDown" && items.length) { e.preventDefault(); setOpen(true); setActive((a) => (a + 1) % items.length); }
     else if (e.key === "ArrowUp" && items.length) { e.preventDefault(); setActive((a) => (a <= 0 ? items.length - 1 : a - 1)); }
     else if (e.key === "Enter" && open && active >= 0 && items[active]) { e.preventDefault(); saveRecent(value); window.location.href = items[active].href; }
+    else if (e.key === "Enter" && active < 0) {
+      // Testing panel 2026-12-04 (finding m1): with the suggestion list
+      // open and nothing highlighted, implicit form submission does not
+      // fire in the tested browsers — the visitor presses Enter and
+      // nothing visibly happens. Submit explicitly instead of relying on
+      // implicit submission.
+      e.preventDefault(); saveRecent(value); (e.currentTarget as HTMLInputElement).form?.requestSubmit();
+    }
     else if (e.key === "Escape") { if (value) { setValue(""); setActive(-1); } else close(); }
   };
 
