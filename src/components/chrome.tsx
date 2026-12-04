@@ -49,11 +49,11 @@ export function SiteHeader() {
     /* notranslate: header chrome is owned by the Tier-1 dictionary
        switcher — Google Translate skips it and translates content
        only (division of labour, src/lib/google-translate.ts). */
-    <header translate="no" className="notranslate sticky top-0 z-50 border-b border-white/15 bg-pine text-white">
+    <header translate="no" className="site-chrome notranslate sticky top-0 z-50 border-b border-line bg-white text-ink">
       <div className="mx-auto flex h-14 w-full max-w-6xl items-center gap-2 px-2 min-[260px]:px-4">
-        <Link href="/" className="touch inline-flex items-center gap-2 font-sans text-xl font-semibold leading-none tracking-tight" aria-label="HowDoI home">
+        <Link href="/" className="touch inline-flex items-center gap-2 font-sans text-xl font-bold leading-none tracking-tight text-pine" aria-label="HowDoI home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/question-path/mark-reversed.svg" alt="" width="26" height="26" className="shrink-0" />
+          <img src="/brand/question-path/mark.svg" alt="" width="26" height="26" className="shrink-0" />
           HowDoI
         </Link>
         <nav aria-label="Main" className="ml-2 hidden items-center gap-0.5 xl:flex">
@@ -65,7 +65,7 @@ export function SiteHeader() {
         </nav>
         <div className="ml-auto flex items-center gap-1">
           <span className="hidden md:inline-flex"><LanguageSwitcher /></span>
-          <span className="hidden 2xl:inline-flex"><GoogleTranslateControl id="google-translate-header" /></span>
+          
           <button type="button" aria-label={t("search")} className="touch inline-flex items-center gap-2 rounded px-2 font-medium hover:bg-pine-dark min-[260px]:px-3" aria-expanded={searchOpen} aria-controls="header-search-panel" onClick={() => { setSearchOpen((v) => !v); setMenuOpen(false); }}>
             <IconSearch className="h-5 w-5" /><span className="hidden sm:inline">{t("search")}</span>
           </button>
@@ -75,12 +75,12 @@ export function SiteHeader() {
         </div>
       </div>
       {searchOpen ? (
-        <div id="header-search-panel" className="border-t border-white/15 bg-pine px-4 pb-4 pt-3">
-          <div className="mx-auto w-full max-w-3xl"><SearchBox id="hdr-q" variant="header" shortcut autoFocus dark /></div>
+        <div id="header-search-panel" className="border-t border-line bg-white px-4 pb-4 pt-3">
+          <div className="mx-auto w-full max-w-3xl"><SearchBox id="hdr-q" variant="header" shortcut autoFocus /></div>
         </div>
       ) : null}
       {menuOpen ? (
-        <nav id="header-menu-panel" aria-label="Menu" className="border-t border-white/15 bg-pine px-4 py-2 xl:hidden">
+        <nav id="header-menu-panel" aria-label="Menu" className="border-t border-white/15 bg-pine px-4 py-2 text-white xl:hidden">
           <ul className="mx-auto grid w-full max-w-6xl gap-0.5 sm:grid-cols-2">
             {[...PRIMARY_NAV, ...SECONDARY_NAV].map((item) => { const active = isNavActive(item, pathname); return (
               <li key={item.href}><Link href={item.href} aria-current={active ? "page" : undefined} onClick={() => setMenuOpen(false)}

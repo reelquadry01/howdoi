@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 import { searchSite, type SearchResultType, type SearchSort } from "@/lib/search";
 import type { QuickAnswer } from "@/lib/smart-search";
@@ -42,11 +43,11 @@ export function SearchClient() {
   const audience = (sp.get("audience") || undefined) as AudienceTag | undefined;
   const type = (sp.get("type") || undefined) as SearchResultType | undefined;
   const sort = (sp.get("sort") || undefined) as SearchSort | undefined;
-  const r = searchSite(q, { category, state, audience, type, sort });
+  const r = useMemo(()=>searchSite(q, { category, state, audience, type, sort }),[q,category,state,audience,type,sort]);
   // Counts for the Type drop-down come from the same search WITHOUT the
   // type filter — the numbers beside each option are the real result
   // counts for this query, never estimates.
-  const counts = searchSite(q, { category, state, audience });
+  const counts = useMemo(()=>type ? searchSite(q, { category, state, audience, autocomplete:true }) : r,[q,category,state,audience,type,r]);
   const typeCounts = {
     all: counts.guides.length + counts.draftGuides.length + counts.tools.length + counts.contacts.length + counts.sources.length,
     guides: counts.guides.length + counts.draftGuides.length,
@@ -96,7 +97,7 @@ export function SearchClient() {
 
   return (<div className="reading">
     <h1 className="font-serif text-4xl font-bold">Search</h1>
-    <div className="mt-5"><SearchBox id="s-q" variant="page" initialValue={q} shortcut /></div>
+    <div className="mt-5"><SearchBox key={q} id="s-q" variant="page" initialValue={q} shortcut /></div>
     <form action="/search" role="search" aria-label="Refine search" className="mt-4">
       <input type="hidden" name="q" value={q} />
       <div className="grid gap-3 sm:grid-cols-2">

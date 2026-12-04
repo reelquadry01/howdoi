@@ -1,10 +1,12 @@
 "use client";
 import Link from "next/link";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 declare global {
   interface Window {
     __howdoiGtInitSlot?: (id: string) => void;
+    __howdoiRequestTranslate?: ()=>void;
+    __howdoiTranslateState?: "idle"|"loading"|"ready"|"error";
   }
 }
 
@@ -39,11 +41,14 @@ export function GoogleTranslateSlot({ id }: { id: string }) {
  * labour).
  */
 export function GoogleTranslateControl({ id, variant = "header" }: { id: string; variant?: "header" | "footer" }) {
+  const [state,setState]=useState<"idle"|"loading"|"ready"|"error">("idle");
+  useEffect(()=>{const sync=()=>setState(window.__howdoiTranslateState??"idle");sync();window.addEventListener("howdoi:translate-state",sync);return ()=>window.removeEventListener("howdoi:translate-state",sync);},[]);
+  const enable=state!=="ready"?<button type="button" className="touch rounded border border-current px-2 text-sm" disabled={state==="loading"} onClick={()=>window.__howdoiRequestTranslate?.()}>{state==="loading"?"Loading translation…":state==="error"?"Retry translation":"Enable translation"}</button>:null;
   if (variant === "footer") {
     return (
       <div className="notranslate" translate="no">
         <p className="flex flex-wrap items-center gap-2">
-          <span className="font-medium">Translate</span>
+          <span className="font-medium">Translate</span>{enable}
           <GoogleTranslateSlot id={id} />
         </p>
         <p className="mt-1 text-sm text-ink-soft">
@@ -56,7 +61,7 @@ export function GoogleTranslateControl({ id, variant = "header" }: { id: string;
   return (
     <span className="notranslate inline-flex items-center gap-2" translate="no">
       <span className="text-[0.95rem] font-medium text-mint-soft">Translate</span>
-      <span className="gt-on-dark"><GoogleTranslateSlot id={id} /></span>
+      {enable}<span className="gt-on-dark"><GoogleTranslateSlot id={id} /></span>
     </span>
   );
 }

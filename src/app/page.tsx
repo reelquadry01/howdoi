@@ -30,7 +30,7 @@ export default function Home(){
    <div className="min-w-0">
      <p className="landing-eyebrow"><span className="landing-dot" aria-hidden="true"/> Everyday help, made for Nigeria</p>
      <h1 id="home-h">What do you need help with today?</h1>
-     <p className="landing-lede">Life doesn’t come with a manual. Now it does. Find clear answers, practical tools and the right people to contact — all in one place.</p>
+     <p className="landing-lede">Find clear answers, practical tools and the right people to contact. Free, independent help for everyday life in Nigeria.</p>
      <div className="landing-search"><SearchBox id="home-q" variant="hero" shortcut /></div>
      <p className="landing-hint">Use your own words. Leave out account numbers, PINs and personal details.</p>
      <ul className="landing-quick" aria-label="Common problems">{QUICK_TASKS.map(([label,q])=><li key={q}><Link href={"/search?q="+encodeURIComponent(q)}>{label}<IconChevronRight className="h-3.5 w-3.5 shrink-0"/></Link></li>)}</ul>
@@ -38,7 +38,7 @@ export default function Home(){
    <aside className="landing-assist" aria-labelledby="assist-h">
      <span className="landing-assist-icon" aria-hidden="true"><IconLifebuoy className="h-6 w-6"/></span>
      <h2 id="assist-h">Not sure where to start?</h2><p>Tell us what happened. We’ll help you find the next step.</p>
-     <ol>{["Describe your issue","Get a practical action plan","Use the right tools"].map((s,i)=><li key={s}><span>{i+1}</span>{s}</li>)}</ol>
+     
      <Link className="landing-cta" href="/tools/smart-assist">Find my next step <IconArrow className="h-4 w-4 shrink-0"/></Link>
    </aside>
  </section>

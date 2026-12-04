@@ -73,8 +73,13 @@ export function expandQuery(q: string): string[] {
   return [...terms];
 }
 function trigrams(s: string): Set<string> { const p = `  ${s} `; const out = new Set<string>(); for (let i = 0; i < p.length - 2; i++) out.add(p.slice(i, i + 3)); return out; }
+const gramsCache = new Map<string,Set<string>>();
+function cachedGrams(value:string):Set<string>{
+  const key=normalize(value); const hit=gramsCache.get(key); if(hit)return hit;
+  const grams=trigrams(key); if(key.length<=500){if(gramsCache.size>=1024){const oldest=gramsCache.keys().next();if(!oldest.done)gramsCache.delete(oldest.value);}gramsCache.set(key,grams);}return grams;
+}
 export function trigramSimilarity(a: string, b: string): number {
-  const A = trigrams(normalize(a)), B = trigrams(normalize(b)); if (!A.size || !B.size) return 0;
+  const A = cachedGrams(a), B = cachedGrams(b); if (!A.size || !B.size) return 0;
   let inter = 0; A.forEach((t) => { if (B.has(t)) inter++; }); return inter / (A.size + B.size - inter);
 }
 // Distinct-problem guard (audit 2026-12-03, spec §4 journey A): these are DIFFERENT problems
@@ -99,8 +104,9 @@ function searchInGuides(list: Guide[], rawQuery: string, opts: { category?: stri
   const q = normalize(rawQuery); if (!q) return [];
   const terms = expandQuery(rawQuery);
   const results: SearchResult[] = [];
+  const distinct = isDistinctProblem(rawQuery);
   for (const guide of list) {
-    if (guide.slug === "failed-bank-transfer" && isDistinctProblem(rawQuery)) continue;
+    if (guide.slug === "failed-bank-transfer" && distinct) continue;
     if (opts.category && guide.categorySlug !== opts.category) continue;
     if (opts.audience && !guideAudiences(guide).includes(opts.audience)) continue;
     if (opts.state && opts.state !== "Nationwide (federal)" && !guide.jurisdiction.includes("nationwide") && !guide.jurisdiction.includes(opts.state)) continue;
@@ -189,8 +195,9 @@ export interface SiteSearchResults {
 }
 export type SearchResultType = "guides" | "tools" | "contacts" | "sources";
 export type SearchSort = "best" | "az" | "checked";
-export interface SiteSearchOptions { category?: string; state?: string; audience?: AudienceTag; type?: SearchResultType; sort?: SearchSort }
+export interface SiteSearchOptions { category?: string; state?: string; audience?: AudienceTag; type?: SearchResultType; sort?: SearchSort; autocomplete?: boolean }
 export function searchSite(rawQuery: string, opts: SiteSearchOptions = {}): SiteSearchResults {
+  rawQuery = rawQuery.slice(0,500);
   const q = normalize(rawQuery);
   const guides = searchGuides(rawQuery, opts);
   const draftGuides = searchDraftGuides(rawQuery, opts);
@@ -242,8 +249,8 @@ export function searchSite(rawQuery: string, opts: SiteSearchOptions = {}): Site
     ? [...sources].sort((a, b) => byTitle(`${a.source.publisher} ${a.source.title}`, `${b.source.publisher} ${b.source.title}`))
     : opts.sort === "checked" ? [...sources].sort((a, b) => (b.source.lastCheckedAt ?? "").localeCompare(a.source.lastCheckedAt ?? "") || b.score - a.score) : sources);
   const total = finalGuides.length + finalTools.length + finalContacts.length + finalSources.length;
-  const quickAnswer = quickAnswerFor(rawQuery, intent, entities);
+  const quickAnswer = opts.autocomplete ? null : quickAnswerFor(rawQuery, intent, entities);
   // Did-you-mean only where it helps: nothing (or almost nothing) was found.
-  const suggestion = total === 0 && !finalDrafts.length ? suggestCorrection(rawQuery) : null;
+  const suggestion = !opts.autocomplete && total === 0 && !finalDrafts.length ? suggestCorrection(rawQuery) : null;
   return { guides: finalGuides, draftGuides: finalDrafts, tools: finalTools, contacts: finalContacts, sources: finalSources, total, intent, entities, quickAnswer, suggestion };
 }
