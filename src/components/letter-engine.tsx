@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { renderLetter, missingFields, BLANK, BEFORE_YOU_SEND, BEFORE_YOU_SEND_REPEAT, templateBySlug, type FieldSchema, type Values } from "@/lib/templates";
-import { INSTITUTION_GROUPS } from "@/lib/data";
+import { letterInstitutionGroups } from "@/lib/dropdowns";
 import { useLanguage } from "@/components/language";
 import { contactByInstitutionName, getContactVerification, primaryEmail } from "@/lib/contacts";
 
@@ -12,7 +12,7 @@ import { contactByInstitutionName, getContactVerification, primaryEmail } from "
  *  the site (e.g. guide checklists, which do save progress on the device). */
 export function PrivacyAssurance() {
   const { t } = useLanguage();
-  return (<div className="rounded-md border border-pine/40 bg-mint-soft p-4 text-[0.95rem]" role="note" aria-label="Privacy assurance">
+  return (<div translate="no" className="notranslate rounded-md border border-pine/40 bg-mint-soft p-4 text-[0.95rem]" role="note" aria-label="Privacy assurance">
     <p><strong>{t("privacyTitle")}</strong></p>
     <p className="mt-1">{t("privacyBody")}</p>
     <p className="mt-1 italic">{t("privacyRepeat")}</p>
@@ -77,6 +77,9 @@ export function TemplateForm({ slug }: { slug: string }) {
   const [note, setNote] = useState(""); const [error, setError] = useState("");
   const [priorOn, setPriorOn] = useState(false);
   const [editing, setEditing] = useState(false);
+  /** Free-text names for the institution pick-list's "not in the list"
+   *  option, keyed by field id — the select itself carries "__other__". */
+  const [instOther, setInstOther] = useState<Record<string, string>>({});
   const set = (k: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => setV({ ...v, [k]: e.target.value });
 
   const generate = (e: React.FormEvent) => {
@@ -84,7 +87,7 @@ export function TemplateForm({ slug }: { slug: string }) {
     // The "I already raised this before" toggle is the control for the
     // prior-complaint and escalation paragraphs: off means those answers
     // do not reach the letter at all.
-    const effective: Values = priorOn ? v : { ...v, priorComplaintDate: "", priorRef: "" };
+    const effective: Values = priorOn ? displayValues : { ...displayValues, priorComplaintDate: "", priorRef: "" };
     try {
       const r = renderLetter(template, effective);
       setLetter(r.body); setSubject(r.subject); setEditing(false);
@@ -98,7 +101,14 @@ export function TemplateForm({ slug }: { slug: string }) {
   // a registry entry with an email, pre-fill it as the mailto recipient.
   // Emails come ONLY from src/lib/contacts.ts — never hard-coded here.
   const institutionField = template.fields.find((f) => f.listGroup);
-  const institutionContact = institutionField ? contactByInstitutionName(v[institutionField.id] ?? "") : null;
+  // The institution pick-list is a drop-down over the FULL complaint
+  // contacts registry (lib/dropdowns), grouped by sector with this
+  // template's own sector first. "__other__" swaps in the typed name.
+  const effectiveInstitution = institutionField
+    ? (v[institutionField.id] === "__other__" ? (instOther[institutionField.id] ?? "") : (v[institutionField.id] ?? ""))
+    : "";
+  const displayValues: Values = institutionField ? { ...v, [institutionField.id]: effectiveInstitution } : v;
+  const institutionContact = institutionField ? contactByInstitutionName(effectiveInstitution) : null;
   const institutionEmail = institutionContact ? primaryEmail(institutionContact) : null;
   const institutionVerified = institutionContact ? getContactVerification(institutionContact).verdict === "genuine_verified" : false;
   // ONE version of the letter: the text in the preview/editor is exactly
@@ -109,7 +119,23 @@ export function TemplateForm({ slug }: { slug: string }) {
     <div key={f.id} className={f.kind === "short-text" ? "sm:col-span-2" : ""}>
       <label htmlFor={`tf-${f.id}`} className="font-medium">{f.label}</label>
       {f.hint ? <p id={`tf-${f.id}-hint`} className="text-sm text-ink-soft">{f.hint}</p> : null}
-      {f.kind === "select" ? (
+      {f.listGroup ? (
+        <>
+          <select id={`tf-${f.id}`} aria-describedby={f.hint ? `tf-${f.id}-hint` : undefined} className="touch mt-1 w-full rounded-md border border-line bg-white p-3" value={v[f.id] ?? ""} onChange={set(f.id)}>
+            <option value="">Choose from the list…</option>
+            {letterInstitutionGroups(f.listGroup).map((g) => (
+              <optgroup key={g.key} label={g.label}>
+                {g.contacts.map((c) => <option key={c.id} value={c.name}>{c.name}</option>)}
+              </optgroup>
+            ))}
+            <option value="__other__">Not in the list — I will type the name</option>
+          </select>
+          {v[f.id] === "__other__" ? (
+            <input id={`tf-${f.id}-other`} aria-label={`${f.label} — type the name`} className="mt-2 w-full rounded-md border border-line p-3" value={instOther[f.id] ?? ""} onChange={(e) => setInstOther({ ...instOther, [f.id]: e.target.value })} maxLength={140} autoComplete="off" placeholder="Type the name exactly as it appears on your bill, statement or letter" />
+          ) : null}
+          <p className="mt-1 text-sm text-ink-soft">The list is our complaint contacts directory — every bank, network, DisCo, insurer, pension fund, registrar and agency we hold, grouped by sector.</p>
+        </>
+      ) : f.kind === "select" ? (
         <select id={`tf-${f.id}`} className="touch mt-1 w-full rounded-md border border-line bg-white p-3" value={v[f.id] ?? ""} onChange={set(f.id)}>
           {f.options?.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
         </select>
@@ -117,8 +143,7 @@ export function TemplateForm({ slug }: { slug: string }) {
         <input id={`tf-${f.id}`} aria-describedby={f.hint ? `tf-${f.id}-hint` : undefined} className="mt-1 w-full rounded-md border border-line p-3" value={v[f.id] ?? ""} onChange={set(f.id)} maxLength={f.maxLength ?? 140} autoComplete="off" />
       ) : (
         <>
-        <input id={`tf-${f.id}`} aria-describedby={f.hint ? `tf-${f.id}-hint` : undefined} type={f.kind === "date" ? "date" : "text"} inputMode={f.kind === "amount" ? "decimal" : undefined} className="mt-1 w-full rounded-md border border-line p-3" value={v[f.id] ?? ""} onChange={set(f.id)} maxLength={f.maxLength} autoComplete={f.autoComplete ?? "off"} list={f.listGroup ? `tf-${f.id}-list` : undefined} />
-        {f.listGroup ? (<datalist id={`tf-${f.id}-list`}>{(INSTITUTION_GROUPS[f.listGroup] ?? []).map((name) => <option key={name} value={name} />)}</datalist>) : null}
+        <input id={`tf-${f.id}`} aria-describedby={f.hint ? `tf-${f.id}-hint` : undefined} type={f.kind === "date" ? "date" : "text"} inputMode={f.kind === "amount" ? "decimal" : undefined} className="mt-1 w-full rounded-md border border-line p-3" value={v[f.id] ?? ""} onChange={set(f.id)} maxLength={f.maxLength} autoComplete={f.autoComplete ?? "off"} />
         </>
       )}
     </div>
@@ -156,16 +181,21 @@ export function TemplateForm({ slug }: { slug: string }) {
       </div>
       <div className="flex flex-wrap gap-3 sm:col-span-2">
         <button type="submit" className="touch rounded-md bg-pine px-5 py-2 font-semibold text-white hover:bg-pine-dark">Create my letter</button>
-        <button type="button" className="touch rounded-md border border-pine px-4 py-2 font-semibold text-pine" onClick={() => { setV(initial); setPriorOn(false); setLetter(""); setSubject(""); setEditing(false); setNote("Form cleared."); setError(""); }}>Reset form</button>
+        <button type="button" className="touch rounded-md border border-pine px-4 py-2 font-semibold text-pine" onClick={() => { setV(initial); setInstOther({}); setPriorOn(false); setLetter(""); setSubject(""); setEditing(false); setNote("Form cleared."); setError(""); }}>Reset form</button>
       </div>
     </form>
     {error ? <p role="alert" className="mt-4 rounded-md border border-red-300 bg-red-50 p-4 font-medium">{error}</p> : null}
-    {letter ? (<section aria-labelledby="letter-h" className="result-in mt-6">
+    {/* notranslate (Damilola, 2026-12-04): the generated letter is the
+        visitor's own document, written from our checked templates —
+        Google Translate must never translate it (a machine-changed
+        formal letter is a different letter) and must never carry its
+        text to Google. The PrivacyAssurance promise depends on this. */}
+    {letter ? (<section aria-labelledby="letter-h" translate="no" className="notranslate result-in mt-6">
       <h2 id="letter-h" className="font-serif text-2xl font-bold">Your letter</h2>
       <p role="status" className="text-sm text-ink-soft">{note}</p>
       <p className="mt-1 text-sm font-medium">{PRIVACY_REPEAT}</p>
       <BeforeYouSendChecklist />
-      <StillToFillIn slug={slug} values={v} />
+      <StillToFillIn slug={slug} values={displayValues} />
       <p className="mt-4 text-sm"><strong>Subject:</strong> <LetterText text={subject} /></p>
       {editing ? (
         <>

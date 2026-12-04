@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import { generateFailedTransferLetter, EMPTY_LETTER, type LetterFields } from "@/lib/templates";
+import { requestCategoryGroups, requestStateOptions } from "@/lib/dropdowns";
+import { sectionPathLabel } from "@/lib/taxonomy";
 
 function readStored<T>(key: string, fallback: T): T { if (typeof window === "undefined") return fallback; try { const raw = window.localStorage.getItem(key); return raw ? (JSON.parse(raw) as T) : fallback; } catch { return fallback; } }
 {/* The old standalone Checklist component was retired 2026-12-03: guide
@@ -23,8 +25,9 @@ export function SaveGuideButton({ slug, title }: { slug: string; title: string }
 
 export function Feedback({ slug }: { slug: string }) {
   const [type, setType] = useState("helpful"); const [message, setMessage] = useState(""); const [status, setStatus] = useState("");
+  const [category, setCategory] = useState(sectionPathLabel(slug) ?? "");
   const submit = async (e: React.FormEvent) => { e.preventDefault(); setStatus("Sending…");
-    const res = await fetch("/api/feedback", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ guideSlug: slug, type, message }) }).catch(() => null);
+    const res = await fetch("/api/feedback", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ guideSlug: slug, type, message, category }) }).catch(() => null);
     setStatus(res?.ok ? "Thank you — your feedback was recorded for review." : "Feedback could not be recorded. Please try again."); if (res?.ok) setMessage(""); };
   return (<section aria-labelledby="fb-h" className="no-print mt-10 border-t border-line pt-6">
     <h2 id="fb-h" className="font-serif text-xl font-bold">Was this guide helpful?</h2>
@@ -33,6 +36,12 @@ export function Feedback({ slug }: { slug: string }) {
         {[["helpful", "Helpful"], ["not_helpful", "Not helpful"], ["outdated", "Outdated information"], ["broken_link", "Broken link"], ["wrong_jurisdiction", "Wrong for my state"]].map(([v, l]) => (
           <label key={v} className="touch flex cursor-pointer items-center gap-2 rounded-full border border-line bg-white px-3 py-2"><input type="radio" name="fbtype" value={v} checked={type === v} onChange={() => setType(v)} />{l}</label>))}
       </div></fieldset>
+      <div><label htmlFor="fb-category" className="font-medium">What part of HowDoI is this about?</label>
+      <select id="fb-category" className="touch mt-1 w-full rounded-md border border-line bg-white p-3" value={category} onChange={(e) => setCategory(e.target.value)}>
+        <option value="">General — not one topic</option>
+        {requestCategoryGroups().map((g) => (<optgroup key={g.section} label={g.section}>{g.options.map((o) => <option key={o} value={o}>{o}</option>)}</optgroup>))}
+        <option value="Something else">Something else</option>
+      </select></div>
       <div><label htmlFor="fb-msg" className="font-medium">Anything to add? (optional)</label>
       <p id="fb-msg-hint" className="text-sm text-ink-soft">Never include account numbers, PINs, OTPs or ID numbers — they are automatically removed before storage.</p>
       <textarea id="fb-msg" aria-describedby="fb-msg-hint" className="mt-1 w-full rounded-md border border-line p-3" rows={3} maxLength={1000} value={message} onChange={(e) => setMessage(e.target.value)} /></div>
@@ -84,16 +93,23 @@ export function SavedList() {
 
 export function RequestGuideForm() {
   const [topic, setTopic] = useState(""); const [state, setState] = useState("Nationwide (federal)"); const [status, setStatus] = useState("");
+  const [category, setCategory] = useState("");
   const submit = async (e: React.FormEvent) => { e.preventDefault();
-    const res = await fetch("/api/guide-requests", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ topic, state }) }).catch(() => null);
+    const res = await fetch("/api/guide-requests", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ topic, state, category }) }).catch(() => null);
     setStatus(res?.ok ? "Thank you — your request was recorded. We cannot reply individually." : "Your request could not be recorded. Please try again."); if (res?.ok) setTopic(""); };
   return (<form onSubmit={submit} className="mt-5 space-y-4">
     <div><label htmlFor="rg-topic" className="font-medium">What do you need to do?</label>
     <p id="rg-hint" className="text-sm text-ink-soft">Describe the task only — never include account numbers, ID numbers, PINs or passwords. Sensitive-looking details are removed automatically.</p>
     <textarea id="rg-topic" aria-describedby="rg-hint" required minLength={5} maxLength={500} rows={4} className="mt-1 w-full rounded-md border border-line p-3" value={topic} onChange={(e) => setTopic(e.target.value)} /></div>
+    <div><label htmlFor="rg-category" className="font-medium">Which topic is it closest to?</label>
+    <select id="rg-category" className="touch mt-1 w-full rounded-md border border-line bg-white p-3" value={category} onChange={(e) => setCategory(e.target.value)}>
+      <option value="">Choose the closest topic…</option>
+      {requestCategoryGroups().map((g) => (<optgroup key={g.section} label={g.section}>{g.options.map((o) => <option key={o} value={o}>{o}</option>)}</optgroup>))}
+      <option value="Something else">Something else</option>
+    </select></div>
     <div><label htmlFor="rg-state" className="font-medium">Which state does this apply to?</label>
     <select id="rg-state" className="touch mt-1 w-full rounded-md border border-line bg-white p-3" value={state} onChange={(e) => setState(e.target.value)}>
-      {["Nationwide (federal)", "Lagos", "Abuja FCT", "Kano", "Rivers", "Oyo", "Other"].map((s) => <option key={s}>{s}</option>)}</select></div>
+      {requestStateOptions().map((s) => <option key={s}>{s}</option>)}</select></div>
     <button className="touch rounded-md bg-pine px-5 py-2 font-semibold text-white hover:bg-pine-dark" type="submit">Request this guide</button>
     <p role="status" aria-live="polite">{status}</p></form>);
 }

@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { CONTACT_SECTORS, type ContactSector } from "@/lib/contacts";
+import { CONTACT_SECTORS, contactsBySector, type ContactSector } from "@/lib/contacts";
+import { contactSectorGroups } from "@/lib/dropdowns";
 import { IconSearch } from "@/components/icons";
 
 /**
@@ -12,6 +13,20 @@ export function ComplaintContactsFilter() {
   const [query, setQuery] = useState("");
   const [sector, setSector] = useState<ContactSector | "all">("all");
   const [applied, setApplied] = useState("");
+  const [jump, setJump] = useState("");
+
+  /** Institution drop-down: pick an institution and go straight to its
+   *  entry. Clears any filter first so the entry is never hidden, then
+   *  scrolls to the server-rendered card (id `contact-<id>`). */
+  const jumpTo = (id: string) => {
+    setJump(id);
+    if (!id) return;
+    setQuery(""); setSector("all"); apply("", "all");
+    requestAnimationFrame(() => {
+      const el = document.getElementById(`contact-${id}`);
+      if (el) { el.scrollIntoView({ block: "start" }); window.location.hash = `contact-${id}`; }
+    });
+  };
 
   const apply = (q: string, s: ContactSector | "all") => {
     const needle = q.trim().toLowerCase();
@@ -57,9 +72,25 @@ export function ComplaintContactsFilter() {
             onChange={(e) => { const s = e.target.value as ContactSector | "all"; setSector(s); apply(query, s); }}
           >
             <option value="all">All sectors</option>
-            {CONTACT_SECTORS.map((s) => <option key={s.key} value={s.key}>{s.label}</option>)}
+            {CONTACT_SECTORS.map((s) => <option key={s.key} value={s.key}>{s.label} ({contactsBySector(s.key).length})</option>)}
           </select>
         </div>
+      </div>
+      <div className="mt-3">
+        <label htmlFor="cc-jump" className="font-medium">Jump to an institution</label>
+        <select
+          id="cc-jump"
+          className="touch mt-1 w-full rounded-md border border-line bg-white p-3"
+          value={jump}
+          onChange={(e) => jumpTo(e.target.value)}
+        >
+          <option value="">Choose an institution…</option>
+          {contactSectorGroups().map((g) => (
+            <optgroup key={g.key} label={g.label}>
+              {g.contacts.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+            </optgroup>
+          ))}
+        </select>
       </div>
       {applied ? <p role="status" className="mt-2 text-sm text-ink-soft">{applied}</p> : null}
     </div>

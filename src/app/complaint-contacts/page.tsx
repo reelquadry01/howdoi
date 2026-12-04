@@ -39,7 +39,7 @@ function InstitutionCard({ contact }: { contact: ComplaintContact }) {
       data-contact-entry=""
       data-contact-sector={contact.sector}
       data-contact-text={searchText}
-      className="rounded-md border border-line bg-white p-5"
+      className="scroll-mt-24 rounded-md border border-line bg-white p-5"
     >
       <h3 className="font-serif text-xl font-bold">{contact.name}</h3>
       {contact.formerlyCalled ? <p className="mt-1 text-sm text-ink-soft">Formerly called: {contact.formerlyCalled}</p> : null}

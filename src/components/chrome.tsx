@@ -5,7 +5,9 @@ import { useState } from "react";
 import { BOTTOM_NAV, PRIMARY_NAV, SECONDARY_NAV, isNavActive } from "@/lib/site";
 import { IconBook, IconCard, IconClose, IconHome, IconLetter, IconMapPin, IconMenu, IconPhone, IconSearch } from "@/components/icons";
 import { SearchBox } from "@/components/search-box";
+import { ContactsMenu, MobileNavExtras, ToolsMenu, TopicsMenu } from "@/components/nav-menus";
 import { LanguageSwitcher, useLanguage } from "@/components/language";
+import { GoogleTranslateControl } from "@/components/google-translate";
 import type { DictKey } from "@/lib/i18n";
 
 /** Tier-1 chrome labels by href (2026-12-04): nav keeps short labels;
@@ -44,7 +46,10 @@ export function SiteHeader() {
   const linkCls = (active: boolean) =>
     `touch relative inline-flex items-center rounded px-3 text-[0.95rem] font-medium hover:bg-pine-dark ${active ? "text-white after:absolute after:inset-x-3 after:bottom-1 after:h-[3px] after:bg-danfo" : "text-mint-soft"}`;
   return (
-    <header className="sticky top-0 z-50 border-b border-pine-dark bg-pine text-white shadow-sm">
+    /* notranslate: header chrome is owned by the Tier-1 dictionary
+       switcher — Google Translate skips it and translates content
+       only (division of labour, src/lib/google-translate.ts). */
+    <header translate="no" className="notranslate sticky top-0 z-50 border-b border-pine-dark bg-pine text-white shadow-sm">
       <div className="mx-auto flex h-14 w-full max-w-6xl items-center gap-2 px-2 min-[260px]:px-4">
         <Link href="/" className="touch inline-flex items-center gap-2 font-serif text-[1.35rem] font-bold leading-none" aria-label="HowDoI home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -53,10 +58,14 @@ export function SiteHeader() {
         </Link>
         <nav aria-label="Main" className="ml-2 hidden items-center gap-0.5 lg:flex">
           {PRIMARY_NAV.map((item) => { const active = isNavActive(item, pathname); return (
-            <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} className={linkCls(active)}>{t(NAV_KEYS[item.href] ?? "home")}</Link>); })}
+            <span key={item.href} className="inline-flex items-center">
+              <Link href={item.href} aria-current={active ? "page" : undefined} className={linkCls(active)}>{t(NAV_KEYS[item.href] ?? "home")}</Link>
+              {item.href === "/topics" ? <TopicsMenu /> : item.href === "/tools" ? <ToolsMenu /> : item.href === "/complaint-contacts" ? <ContactsMenu /> : null}
+            </span>); })}
         </nav>
         <div className="ml-auto flex items-center gap-1">
           <span className="hidden md:inline-flex"><LanguageSwitcher /></span>
+          <span className="hidden md:inline-flex"><GoogleTranslateControl id="google-translate-header" /></span>
           <button type="button" aria-label={t("search")} className="touch inline-flex items-center gap-2 rounded px-2 font-medium hover:bg-pine-dark min-[260px]:px-3" aria-expanded={searchOpen} aria-controls="header-search-panel" onClick={() => { setSearchOpen((v) => !v); setMenuOpen(false); }}>
             <IconSearch className="h-5 w-5" /><span className="hidden sm:inline">{t("search")}</span>
           </button>
@@ -78,6 +87,8 @@ export function SiteHeader() {
                 className={`touch flex items-center rounded px-3 font-medium hover:bg-pine-dark ${active ? "bg-pine-dark text-white" : "text-mint-soft"}`}>{t(NAV_KEYS[item.href] ?? "home")}{active ? <span className="ml-2 h-2 w-2 rounded-full bg-danfo" aria-hidden="true" /> : null}</Link></li>); })}
           </ul>
           <p className="mx-auto mt-2 w-full max-w-6xl px-3 pb-1 md:hidden"><LanguageSwitcher /></p>
+          <div className="mx-auto w-full max-w-6xl px-3 pb-2 md:hidden"><GoogleTranslateControl id="google-translate-menu" /></div>
+          <MobileNavExtras />
         </nav>
       ) : null}
     </header>
@@ -99,7 +110,7 @@ export function MobileBottomNav() {
   const pathname = usePathname() ?? "/";
   const { t } = useLanguage();
   return (
-    <nav aria-label="Primary" className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] md:hidden">
+    <nav aria-label="Primary" translate="no" className="notranslate fixed inset-x-0 bottom-0 z-50 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] md:hidden">
       <ul className="grid grid-cols-5">
         {BOTTOM_NAV.map((item) => { const active = isNavActive(item, pathname); const Icon = BOTTOM_ICONS[item.href] ?? IconMapPin; return (
           <li key={item.href} className="min-w-0">
@@ -131,13 +142,14 @@ const FOOTER_GROUPS: { headingKey: DictKey; links: string[] }[] = [
 export function SiteFooter() {
   const { t } = useLanguage();
   return (
-    <footer className="bg-white pb-20 md:pb-0">
+    <footer translate="no" className="notranslate bg-white pb-20 md:pb-0">
       <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-8 text-[0.95rem] sm:grid-cols-2 lg:grid-cols-5">
         <div className="lg:col-span-1"><p className="flex items-center gap-2 font-serif text-lg font-bold">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/question-path/mark.svg" alt="" width="22" height="22" />HowDoI</p>
           <p className="mt-2 text-ink-soft">{t("footerBlurb")}</p>
-          <p className="mt-4"><LanguageSwitcher variant="footer" /></p></div>
+          <p className="mt-4"><LanguageSwitcher variant="footer" /></p>
+          <div className="mt-4"><GoogleTranslateControl id="google-translate-footer" variant="footer" /></div></div>
         {FOOTER_GROUPS.map((g) => (
           <nav key={g.headingKey} aria-label={t(g.headingKey)}><p className="font-semibold">{t(g.headingKey)}</p>
             <ul className="mt-2 space-y-0.5">{g.links.map((href) => (

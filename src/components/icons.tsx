@@ -43,6 +43,7 @@ export const IconHome = base(<><path d="m4 11 8-7 8 7" /><path d="M6 9.5V20h12V9
 export const IconMenu = base(<><path d="M4 7h16M4 12h16M4 17h16" /></>);
 export const IconClose = base(<><path d="m6 6 12 12M18 6 6 18" /></>);
 export const IconChevronRight = base(<path d="m9 5 7 7-7 7" />);
+export const IconChevronDown = base(<path d="m5 9 7 7 7-7" />);
 export const IconChat = base(<><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v8a1.5 1.5 0 0 1-1.5 1.5H12l-4.5 4v-4H5.5A1.5 1.5 0 0 1 4 13.5v-8Z" /><path d="M8 9h8M8 12h5" /></>);
 export const IconXSocial = base(<><path d="M4 4l16 16M20 4 4 20" /></>);
 export const IconFacebook = base(<path d="M15.5 3.5h-2.8a4 4 0 0 0-4 4V10H6v3.5h2.7v7h3.6v-7h2.7l.6-3.5h-3.3V7.7c0-.4.3-.7.7-.7h2.5V3.5Z" />);

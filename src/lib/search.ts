@@ -1,4 +1,5 @@
-import { draftGuides, publishedGuides, SOURCES, type Guide, type SourceRec } from "./data";
+import { draftGuides, publishedGuides, guideAudiences, SOURCES, type AudienceTag, type Guide, type SourceRec } from "./data";
+import { guideCheckedDate } from "./dropdowns";
 import { COMPLAINT_CONTACTS, CONTACT_SECTORS, type ComplaintContact } from "./contacts";
 import { TOOL_CATALOG, type ToolEntry } from "./site";
 import { classifyIntent, detectEntities, quickAnswerFor, suggestCorrection, type DetectedEntity, type QuickAnswer, type SearchIntent } from "./smart-search";
@@ -92,7 +93,7 @@ export function isDistinctProblem(q: string): boolean {
   return !FAILED_TRANSFER_CORE_MARKERS.some((m) => n.includes(m));
 }
 export interface SearchResult { guide: Guide; score: number; reason: string; }
-function searchInGuides(list: Guide[], rawQuery: string, opts: { category?: string; state?: string }, scoring: { bodyWeight?: number } = {}): SearchResult[] {
+function searchInGuides(list: Guide[], rawQuery: string, opts: { category?: string; state?: string; audience?: AudienceTag }, scoring: { bodyWeight?: number } = {}): SearchResult[] {
   const bodyWeight = scoring.bodyWeight ?? 3;
   const q = normalize(rawQuery); if (!q) return [];
   const terms = expandQuery(rawQuery);
@@ -100,6 +101,7 @@ function searchInGuides(list: Guide[], rawQuery: string, opts: { category?: stri
   for (const guide of list) {
     if (guide.slug === "failed-bank-transfer" && isDistinctProblem(rawQuery)) continue;
     if (opts.category && guide.categorySlug !== opts.category) continue;
+    if (opts.audience && !guideAudiences(guide).includes(opts.audience)) continue;
     if (opts.state && opts.state !== "Nationwide (federal)" && !guide.jurisdiction.includes("nationwide") && !guide.jurisdiction.includes(opts.state)) continue;
     let score = 0; const reasons: string[] = [];
     const title = normalize(guide.title);
@@ -118,7 +120,7 @@ function searchInGuides(list: Guide[], rawQuery: string, opts: { category?: stri
   }
   return results.sort((a, b) => b.score - a.score || a.guide.title.localeCompare(b.guide.title)).slice(0, 10);
 }
-export function searchGuides(rawQuery: string, opts: { category?: string; state?: string } = {}): SearchResult[] {
+export function searchGuides(rawQuery: string, opts: { category?: string; state?: string; audience?: AudienceTag } = {}): SearchResult[] {
   return searchInGuides(publishedGuides(), rawQuery, opts);
 }
 /** Draft guides (still in review) — surfaced ONLY in a clearly labelled
@@ -127,7 +129,7 @@ export function searchGuides(rawQuery: string, opts: { category?: string; state?
  *  result and a POS question with nothing, because drafts were invisible
  *  to search even though their short-answer pages are public). The
  *  distinct-problem guard still applies via searchInGuides. */
-export function searchDraftGuides(rawQuery: string, opts: { category?: string; state?: string } = {}): SearchResult[] {
+export function searchDraftGuides(rawQuery: string, opts: { category?: string; state?: string; audience?: AudienceTag } = {}): SearchResult[] {
   // Stricter than published search, on purpose: with ~50 drafts, the loose
   // body/trigram scoring that is harmless against one published guide
   // starts inventing relevance (a scholarship question "matched" a CAC
@@ -184,7 +186,10 @@ export interface SiteSearchResults {
    *  All are ranking/display aids — none of them invents content. */
   intent: SearchIntent; entities: DetectedEntity[]; quickAnswer: QuickAnswer | null; suggestion: string | null;
 }
-export function searchSite(rawQuery: string, opts: { category?: string; state?: string } = {}): SiteSearchResults {
+export type SearchResultType = "guides" | "tools" | "contacts" | "sources";
+export type SearchSort = "best" | "az" | "checked";
+export interface SiteSearchOptions { category?: string; state?: string; audience?: AudienceTag; type?: SearchResultType; sort?: SearchSort }
+export function searchSite(rawQuery: string, opts: SiteSearchOptions = {}): SiteSearchResults {
   const q = normalize(rawQuery);
   const guides = searchGuides(rawQuery, opts);
   const draftGuides = searchDraftGuides(rawQuery, opts);
@@ -217,9 +222,27 @@ export function searchSite(rawQuery: string, opts: { category?: string; state?: 
   };
   const boostedGuides = boostGuides(guides);
   const boostedDrafts = boostGuides(draftGuides);
-  const total = boostedGuides.length + tools.length + contacts.length + sources.length;
+  // Drop-down filters (owner, 2026-12-04): result TYPE keeps only its own
+  // groups (drafts ride with Guides); SORT reorders inside each group —
+  // "az" by title, "checked" by the latest source-check date behind each
+  // guide / source (unproven dates sort last, never invented). Best match
+  // (the default) is the score order computed above.
+  const byTitle = (a: string, b: string) => a.localeCompare(b);
+  const sortGuides = (list: SearchResult[]): SearchResult[] => {
+    if (opts.sort === "az") return [...list].sort((a, b) => byTitle(a.guide.title, b.guide.title));
+    if (opts.sort === "checked") return [...list].sort((a, b) => (guideCheckedDate(b.guide) ?? "").localeCompare(guideCheckedDate(a.guide) ?? "") || b.score - a.score);
+    return list;
+  };
+  const finalGuides = opts.type && opts.type !== "guides" ? [] : sortGuides(boostedGuides);
+  const finalDrafts = opts.type && opts.type !== "guides" ? [] : sortGuides(boostedDrafts);
+  const finalTools = opts.type && opts.type !== "tools" ? [] : (opts.sort === "az" ? [...tools].sort((a, b) => byTitle(a.tool.title, b.tool.title)) : tools);
+  const finalContacts = opts.type && opts.type !== "contacts" ? [] : (opts.sort === "az" ? [...contacts].sort((a, b) => byTitle(a.contact.name, b.contact.name)) : contacts);
+  const finalSources = opts.type && opts.type !== "sources" ? [] : (opts.sort === "az"
+    ? [...sources].sort((a, b) => byTitle(`${a.source.publisher} ${a.source.title}`, `${b.source.publisher} ${b.source.title}`))
+    : opts.sort === "checked" ? [...sources].sort((a, b) => (b.source.lastCheckedAt ?? "").localeCompare(a.source.lastCheckedAt ?? "") || b.score - a.score) : sources);
+  const total = finalGuides.length + finalTools.length + finalContacts.length + finalSources.length;
   const quickAnswer = quickAnswerFor(rawQuery, intent, entities);
   // Did-you-mean only where it helps: nothing (or almost nothing) was found.
-  const suggestion = total === 0 && !boostedDrafts.length ? suggestCorrection(rawQuery) : null;
-  return { guides: boostedGuides, draftGuides: boostedDrafts, tools, contacts, sources, total, intent, entities, quickAnswer, suggestion };
+  const suggestion = total === 0 && !finalDrafts.length ? suggestCorrection(rawQuery) : null;
+  return { guides: finalGuides, draftGuides: finalDrafts, tools: finalTools, contacts: finalContacts, sources: finalSources, total, intent, entities, quickAnswer, suggestion };
 }

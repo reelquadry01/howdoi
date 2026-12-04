@@ -29,7 +29,7 @@ export default function StatesPage() {
         <h2 id={`st-${region}`} className="font-serif text-2xl font-bold">{region}</h2>
         <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {STATE_REGISTRY.filter((s) => s.region === region).map((s) => (
-            <li key={s.code} className="rounded-md border border-line bg-white p-4">
+            <li key={s.code} id={`state-${s.code}`} className="scroll-mt-24 rounded-md border border-line bg-white p-4">
               <p className="flex items-baseline justify-between gap-2">
                 <span className="font-serif text-lg font-bold">{s.name}</span>
                 <span className="font-mono text-sm text-ink-soft">{s.code}</span>
