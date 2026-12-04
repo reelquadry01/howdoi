@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { HUB_ENTRIES } from "@/lib/service-hubs";
 import { CALCULATORS } from "@/lib/everyday-calculators";
 import { ToolFinder } from "@/components/tool-finder";
 import { IconBank, IconChart, IconChecklist, IconLetter, IconLifebuoy, IconPiggy, IconShieldCheck, IconWarning } from "@/components/icons";
@@ -8,6 +9,7 @@ type ToolCard = { href: string; title: string; desc: string; doesNot: string; Ic
 type ToolGroup = { heading: string; blurb: string; tools: ToolCard[] };
 
 const GROUPS: ToolGroup[] = [
+ {heading:"Service hubs",blurb:"Detailed guidance for different stages of life.",tools:[{href:"/tools/service-hubs",title:"All service hubs",desc:"Explore detailed services by audience.",doesNot:"Does not approve applications.",Icon:IconChecklist},...HUB_ENTRIES.map(h=>({...h,doesNot:"Institutions determine eligibility and approval.",Icon:IconChecklist}))]},
   { heading: "Solve & track", blurb: "Find your next step, check official fees and keep track of your complaint.", tools: [
     {href:"/tools/affidavit",title:"Affidavit and sworn declaration",desc:"Find the appropriate judiciary service and prepare your facts before applying.",doesNot:"HowDoI does not issue, swear or notarise affidavits.",Icon:IconLetter},
     {href:"/tools/evidence-checklist",title:"Complaint evidence checklist",desc:"Prepare supporting records before complaining or following up.",doesNot:"No documents are uploaded; requirements vary by case.",Icon:IconChecklist},
