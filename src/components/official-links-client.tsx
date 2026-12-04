@@ -1,7 +1,7 @@
 "use client";
 import { useSearchParams } from "next/navigation";
 import { SOURCES } from "@/lib/data";
-import { StatusLabel } from "@/components/ui";
+import { sourcePublicNote } from "@/lib/public-notes";
 import { VerificationNote } from "@/components/verification";
 import { groupSources, ungroupedSources } from "@/lib/taxonomy";
 import { getLinkVerification } from "@/lib/verification";
@@ -22,12 +22,11 @@ export function OfficialLinksClient() {
   };
   const card = (s: typeof list[number]) => (
     <li key={s.registryCode} className="rounded-md border border-line bg-white p-5">
-      <p><StatusLabel status={s.verificationStatus} /></p>
-      <h4 className="mt-2 font-serif text-lg font-bold">{s.publisher}</h4><p>{s.title}</p>
+      <h4 className="font-serif text-lg font-bold">{s.publisher}</h4><p>{s.title}</p>
       <p className="mt-2 break-all text-sm"><a className="underline font-semibold" href={s.url} target="_blank" rel="noopener noreferrer">{s.url}</a></p>
-      <p className="mt-1 text-sm text-ink-soft">{s.domain} · {s.scope} · Registry: {s.registryCode}</p>
+      <p className="mt-1 text-sm text-ink-soft">{s.domain} · {s.scope}</p>
       <VerificationNote source={s} />
-      <p className="mt-1 text-sm text-ink-soft">Note: {s.caveat}</p>
+      {sourcePublicNote(s) ? <p className="mt-1 text-sm text-ink-soft">Note: {sourcePublicNote(s)}</p> : null}
     </li>);
   const levels: { key: "federal" | "state"; title: string }[] = [
     { key: "federal", title: "Federal — nationwide" },

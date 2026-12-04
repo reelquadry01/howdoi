@@ -116,8 +116,8 @@ const VERIFIED_BANK_USSD: Record<string, { code: string; sourceCode: string; not
 };
 
 const BANK_USSD_OVERRIDES: Record<string, string> = {
-  "Access Bank": "Widely published as *901#, but HowDoI could not retrieve the code from Access Bank's own website in this pass (the bank's *901# help page could not be fetched). Not listed until it is confirmed on accessbankplc.com — ask the bank or check its site.",
-  "Zenith Bank": "Widely published as *966# (EazyBanking), and Zenith's own *966# page exists, but fetching it was blocked (403) on 2026-12-03, so the code is not listed until Sule re-checks it on zenithbank.com.",
+  "Access Bank": "Widely published as *901#, but we could not confirm the code on Access Bank's own website, so it is not listed — ask the bank or check accessbankplc.com.",
+  "Zenith Bank": "Widely published as *966# (EazyBanking), but we could not confirm the code on Zenith Bank's own website, so it is not listed — ask the bank or check zenithbank.com.",
 };
 
 export const BANK_USSD_CODES: BankUssdEntry[] = (INSTITUTION_GROUPS.banks ?? []).map((bank) => {

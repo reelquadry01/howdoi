@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { SourceRec } from "@/lib/data";
+import { sourcePublicNote } from "@/lib/public-notes";
 import { VerificationNote } from "@/components/verification";
 import { CategoryIcon, IconChecklist, IconClock, IconCostTag, IconLetter, IconLifebuoy } from "@/components/icons";
 export function StatusLabel({ status }: { status: string }) {
@@ -24,13 +25,10 @@ export function SourcePanel({ sources }: { sources: SourceRec[] }) {
         <p className="font-semibold">{s.publisher} — {s.title}</p>
         <p className="mt-1 break-all text-sm">Destination: <a className="underline" href={s.url} target="_blank" rel="noopener noreferrer">{s.url}</a> <span className="text-ink-soft">({s.domain})</span></p>
         <dl className="mt-2 grid grid-cols-1 gap-1 text-sm text-ink-soft sm:grid-cols-2">
-          <div><dt className="inline font-medium">Status: </dt><dd className="inline">{s.verificationStatus.replaceAll("_", " ")}</dd></div>
           <div><dt className="inline font-medium">Scope: </dt><dd className="inline">{s.scope}</dd></div>
           <div><dt className="inline font-medium">Published/effective date: </dt><dd className="inline">{s.publicationDate ?? "not confirmed"}</dd></div>
-          <div><dt className="inline font-medium">Last retrieved: </dt><dd className="inline">{s.retrievedAt ?? "not yet retrieved in this test build"}</dd></div>
-          <div><dt className="inline font-medium">Last human review: </dt><dd className="inline">{s.humanReviewedAt ?? "not yet human-reviewed"}</dd></div>
         </dl>
-        <p className="mt-2 text-sm text-ink-soft [overflow-wrap:anywhere]">Note: {s.caveat}</p>
+        {sourcePublicNote(s) ? <p className="mt-2 text-sm text-ink-soft [overflow-wrap:anywhere]">Note: {sourcePublicNote(s)}</p> : null}
         <VerificationNote source={s} />
       </li>))}</ul>
     <p className="mt-5 border-t border-line pt-3 font-mono text-[0.85rem] text-ink-soft">

@@ -9,6 +9,7 @@ import {
   type ComplaintContact,
   type ContactSector,
 } from "@/lib/contacts";
+import { contactPublicNote } from "@/lib/public-notes";
 import { ContactVerificationLabel } from "@/components/complaint-contact-note";
 import { ComplaintContactsFilter } from "@/components/complaint-contacts-client";
 import { IconBank, IconBolt, IconBriefcase, IconChart, IconIdCard, IconLetter, IconLifebuoy, IconPhone } from "@/components/icons";
@@ -84,7 +85,7 @@ function InstitutionCard({ contact }: { contact: ComplaintContact }) {
           Where we found it: <a className="underline" href={contact.sourcePageUrl} target="_blank" rel="noopener noreferrer">{contact.sourcePageUrl}</a>
         </p>
       ) : null}
-      {contact.notes ? <p className="mt-2 text-sm text-ink-soft">{contact.notes}</p> : null}
+      {contactPublicNote(contact) ? <p className="mt-2 text-sm text-ink-soft">{contactPublicNote(contact)}</p> : null}
 
       <p className="mt-3 border-t border-line pt-3 text-[0.95rem]">
         <strong>Still stuck?</strong> {esc.route}
