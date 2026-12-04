@@ -270,6 +270,7 @@ export const HISTORY_PUBLIC_NOTES: Record<string, string> = {
 };
 
 export function sourcePublicNote(source: SourceRec): string | null {
+  if (/^NG-HDI-SERVICE-\d+$/.test(source.registryCode)) return "Official service information checked on "+source.retrievedAt+". Confirm current instructions with the institution.";
   return SOURCE_PUBLIC_NOTES[source.registryCode] ?? null;
 }
 
@@ -278,6 +279,7 @@ export function contactPublicNote(contact: ComplaintContact): string | null {
 }
 
 export function historyPublicNote(guideSlug: string, index: number): string | null {
+  if (index===0 && ["get-an-affidavit","authenticate-documents-for-use-abroad","print-jamb-admission-letter","verify-nepc-exporter-certificate","renew-nepc-exporter-certificate","find-lagos-probate-services","verify-a-registered-company","verify-a-nafdac-registration","validate-police-character-certificate"].includes(guideSlug)) return "First edition, prepared from the institution’s published service information.";
   return HISTORY_PUBLIC_NOTES[`${guideSlug}|${index}`] ?? null;
 }
 

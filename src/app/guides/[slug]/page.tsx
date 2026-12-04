@@ -45,7 +45,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     {g.scamWarning ? <div className="mt-8"><Warning>{g.scamWarning}</Warning></div> : null}
     <SourcePanel sources={sources} />
     {relatedProblemsFor(g).length ? (<section aria-labelledby="rel-stub-h" className="mt-10"><h2 id="rel-stub-h" className="font-serif text-xl font-bold">Related problems</h2>
-      <ul className="mt-2 space-y-1">{relatedProblemsFor(g).map((r) => (<li key={r.slug}><Link className="touch inline-flex items-center underline font-semibold" href={`/guides/${r.slug}`}>{r.title}</Link>{r.status !== "published-test" ? <span className="text-ink-soft"> (in preparation)</span> : null}</li>))}</ul></section>) : null}
+      <ul className="mt-2 space-y-1">{relatedProblemsFor(g).map((r) => (<li key={r.slug}><Link className="touch inline-flex items-center underline font-semibold" href={`/guides/${r.slug}`}>{r.title}</Link>{r.status === "draft" || r.status === "preview" ? <span className="text-ink-soft"> (in preparation)</span> : null}</li>))}</ul></section>) : null}
     <StillStuck escalationText="Still stuck? This guide is not ready yet, so we cannot give you steps or an escalation route we have not checked. For now, go straight to the official sources listed above — and check each link carefully before you use it." /></div>);
   // Interactive experience data: per-step Evidence Lines (Concept B) built
   // from the step's claims — publisher · official domain · checked date ·
@@ -145,7 +145,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     </div>
     <section aria-labelledby="related-h" className="mt-10"><h2 id="related-h" className="font-serif text-xl font-bold">Related problems</h2>
       <p className="mt-1 text-ink-soft">Problems that often sit next to this one — the same journey, one step along.</p>
-      <ul className="mt-2 space-y-1">{relatedProblemsFor(g).map((r) => (<li key={r.slug}><Link className="touch inline-flex items-center underline font-semibold" href={`/guides/${r.slug}`}>{r.title}</Link>{r.status !== "published-test" ? <span className="text-ink-soft"> (in preparation)</span> : null}</li>))}
+      <ul className="mt-2 space-y-1">{relatedProblemsFor(g).map((r) => (<li key={r.slug}><Link className="touch inline-flex items-center underline font-semibold" href={`/guides/${r.slug}`}>{r.title}</Link>{r.status === "draft" || r.status === "preview" ? <span className="text-ink-soft"> (in preparation)</span> : null}</li>))}
       <li><Link className="touch inline-flex items-center underline font-semibold" href="/topics/banking-money">Topic: Banking &amp; money</Link></li>
       <li><Link className="touch inline-flex items-center underline font-semibold" href="/life-events/dealing-with-a-financial-problem">Life event: Dealing with a financial problem</Link></li></ul></section>
     <ShareRow title={g.title} path={`/guides/${g.slug}`} text={`${g.title} — free, source-checked guide on HowDoI: what to do, step by step.`} />

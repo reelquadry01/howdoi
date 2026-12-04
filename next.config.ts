@@ -13,7 +13,7 @@ const securityHeaders = [
   // and its banner/menu frame (frame-src). Everything else stays
   // 'self'. The identical policy ships on Pages via public/_headers;
   // tests/google-translate.test.ts pins the two copies together.
-  { key: "Content-Security-Policy", value: "default-src 'self'; script-src 'self' 'unsafe-inline' https://translate.google.com https://translate.googleapis.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://translate.googleapis.com https://www.gstatic.com; img-src 'self' data: https://translate.google.com https://translate.googleapis.com https://www.gstatic.com; font-src 'self' data: https://www.gstatic.com; connect-src 'self' https://translate.google.com https://translate.googleapis.com; frame-src https://translate.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'" },
+  { key: "Content-Security-Policy", value: "default-src 'self'; script-src 'self' 'unsafe-inline' https://translate.google.com https://translate.googleapis.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://translate.googleapis.com https://www.gstatic.com; img-src 'self' data: https://foreignaffairs.gov.ng https://translate.google.com https://translate.googleapis.com https://www.gstatic.com; font-src 'self' data: https://www.gstatic.com; connect-src 'self' https://translate.google.com https://translate.googleapis.com; frame-src https://translate.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'" },
 ];
 // Static-export mode (HOWDOI_STATIC_EXPORT=1) is used ONLY for the Cloudflare
 // Pages test deployment (see docs/CLOUDFLARE_PAGES.md and scripts/build-static.mjs).

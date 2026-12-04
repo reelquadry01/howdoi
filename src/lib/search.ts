@@ -112,6 +112,7 @@ function searchInGuides(list: Guide[], rawQuery: string, opts: { category?: stri
     if (opts.state && opts.state !== "Nationwide (federal)" && !guide.jurisdiction.includes("nationwide") && !guide.jurisdiction.includes(opts.state)) continue;
     let score = 0; const reasons: string[] = [];
     const title = normalize(guide.title);
+    if (guide.status === "service-guide" && !((" "+title+" ").includes(" "+q+" ") && q.length>=8) && !guide.aliases.some(alias=>{const a=normalize(alias);return a.length>=4&&(" "+q+" ").includes(" "+a+" ");})) continue;
     if (title.includes(q)) { score += 50; reasons.push("Title match"); }
     for (const alias of guide.aliases) {
       const a = normalize(alias);

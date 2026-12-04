@@ -125,13 +125,76 @@ export const SERVICE_SOURCES: SourceRec[] = [
       "publisher": "Lagos State Judiciary — Probate Registry",
       "url": "https://probate.lagosjudiciary.gov.ng/home/about"
     }
+  },
+  {
+    "registryCode": "NG-HDI-SERVICE-6",
+    "publisher": "Corporate Affairs Commission (CAC)",
+    "authorityType": "Official institution",
+    "title": "Check if a business is registered with CAC",
+    "url": "https://icrp.cac.gov.ng/public-search/",
+    "domain": "icrp.cac.gov.ng",
+    "scope": "Nigeria — federal",
+    "verificationStatus": "content_retrieved",
+    "caveat": "Official service information checked 4 December 2026. Confirm current instructions.",
+    "retrievedAt": "2026-12-04",
+    "humanReviewedAt": null,
+    "publicationDate": null,
+    "linkVerdict": "genuine_verified",
+    "lastCheckedAt": "2026-12-04",
+    "corroboratingSource": {
+      "label": "Related official institution page",
+      "publisher": "Corporate Affairs Commission (CAC)",
+      "url": "https://cac.gov.ng/"
+    }
+  },
+  {
+    "registryCode": "NG-HDI-SERVICE-7",
+    "publisher": "National Agency for Food and Drug Administration and Control (NAFDAC)",
+    "authorityType": "Official institution",
+    "title": "Check a NAFDAC product registration number",
+    "url": "https://services.nafdac.gov.ng/",
+    "domain": "services.nafdac.gov.ng",
+    "scope": "Nigeria — federal",
+    "verificationStatus": "content_retrieved",
+    "caveat": "Official service information checked 4 December 2026. Confirm current instructions.",
+    "retrievedAt": "2026-12-04",
+    "humanReviewedAt": null,
+    "publicationDate": null,
+    "linkVerdict": "genuine_verified",
+    "lastCheckedAt": "2026-12-04",
+    "corroboratingSource": {
+      "label": "Related official institution page",
+      "publisher": "National Agency for Food and Drug Administration and Control (NAFDAC)",
+      "url": "https://registration.nafdac.gov.ng/"
+    }
+  },
+  {
+    "registryCode": "NG-HDI-SERVICE-8",
+    "publisher": "Nigeria Police Force (NPF)",
+    "authorityType": "Official institution",
+    "title": "Validate a Police Character Certificate",
+    "url": "https://possap.gov.ng/",
+    "domain": "possap.gov.ng",
+    "scope": "Nigeria — federal",
+    "verificationStatus": "content_retrieved",
+    "caveat": "Official service information checked 4 December 2026. Confirm current instructions.",
+    "retrievedAt": "2026-12-04",
+    "humanReviewedAt": null,
+    "publicationDate": null,
+    "linkVerdict": "genuine_verified",
+    "lastCheckedAt": "2026-12-04",
+    "corroboratingSource": {
+      "label": "Related official institution page",
+      "publisher": "Nigeria Police Force (NPF)",
+      "url": "https://police.gov.ng/news/details/528"
+    }
   }
 ];
 export const SERVICE_GUIDES: Guide[] = [
   {
     "slug": "get-an-affidavit",
     "title": "Get an affidavit through the Federal High Court",
-    "summary": "Follow the official Federal High Court of Nigeria service route. Prepare the relevant records, check the current requirements and use the institution’s own channels.",
+    "summary": "Use the Federal High Court e-affidavit service to submit a draft for court review and download the issued affidavit. Confirm the accepted court and affidavit type first.",
     "categorySlug": "identity-documents",
     "sectionSlug": "records-certificates",
     "status": "service-guide",
@@ -264,12 +327,12 @@ export const SERVICE_GUIDES: Guide[] = [
   {
     "slug": "authenticate-documents-for-use-abroad",
     "title": "Authenticate Nigerian documents for use abroad",
-    "summary": "Follow the official Ministry of Foreign Affairs service route. Prepare the relevant records, check the current requirements and use the institution’s own channels.",
+    "summary": "The Ministry of Foreign Affairs authenticates documents for international use. Check what the receiving organisation requires before applying.",
     "categorySlug": "identity-documents",
     "sectionSlug": "records-certificates",
     "status": "service-guide",
     "version": 1,
-    "jurisdiction": "Nigeria — federal",
+    "jurisdiction": "Nigeria — nationwide (federal)",
     "jurisdictionCode": "NG-FED",
     "audience": "People seeking this official service",
     "riskTier": "low",
@@ -397,7 +460,7 @@ export const SERVICE_GUIDES: Guide[] = [
   {
     "slug": "print-jamb-admission-letter",
     "title": "Print your JAMB admission letter",
-    "summary": "Follow the official Joint Admissions and Matriculation Board (JAMB) service route. Prepare the relevant records, check the current requirements and use the institution’s own channels.",
+    "summary": "Print your admission letter through JAMB e-Facility using your candidate profile, examination year and registration number.",
     "categorySlug": "education-exams",
     "sectionSlug": "exams-registration",
     "status": "service-guide",
@@ -526,7 +589,7 @@ export const SERVICE_GUIDES: Guide[] = [
   {
     "slug": "verify-nepc-exporter-certificate",
     "title": "Verify an NEPC exporter certificate",
-    "summary": "Follow the official Nigerian Export Promotion Council (NEPC) service route. Prepare the relevant records, check the current requirements and use the institution’s own channels.",
+    "summary": "NEPC provides a public search for exporter certificates using a company name or certificate number.",
     "categorySlug": "business",
     "sectionSlug": "trade-export",
     "status": "service-guide",
@@ -637,7 +700,7 @@ export const SERVICE_GUIDES: Guide[] = [
   {
     "slug": "renew-nepc-exporter-certificate",
     "title": "Renew your NEPC exporter certificate",
-    "summary": "Follow the official Nigerian Export Promotion Council (NEPC) service route. Prepare the relevant records, check the current requirements and use the institution’s own channels.",
+    "summary": "Renew an existing exporter certificate using the NEPC e-registration platform.",
     "categorySlug": "business",
     "sectionSlug": "trade-export",
     "status": "service-guide",
@@ -766,7 +829,7 @@ export const SERVICE_GUIDES: Guide[] = [
   {
     "slug": "find-lagos-probate-services",
     "title": "Find probate and estate administration services in Lagos",
-    "summary": "Follow the official Lagos State Judiciary — Probate Registry service route. Prepare the relevant records, check the current requirements and use the institution’s own channels.",
+    "summary": "Find probate, letters of administration, re-sealing and additional-asset services through the Lagos Probate Registry.",
     "categorySlug": "identity-documents",
     "sectionSlug": "records-certificates",
     "status": "service-guide",
@@ -876,6 +939,345 @@ export const SERVICE_GUIDES: Guide[] = [
         "note": "Actual source-backed service navigation; no independent professional approval claimed."
       }
     ]
+  },
+  {
+    "slug": "verify-a-registered-company",
+    "title": "Check if a business is registered with CAC",
+    "summary": "Search CAC’s public registry by name or registration number.",
+    "categorySlug": "business",
+    "sectionSlug": "registration",
+    "status": "service-guide",
+    "version": 1,
+    "jurisdiction": "Nigeria — nationwide (federal)",
+    "jurisdictionCode": "NG-FED",
+    "audience": "People seeking the official verification service",
+    "riskTier": "low",
+    "author": "HowDoI source research",
+    "reviewer": null,
+    "humanReviewedAt": null,
+    "retrievedAt": "2026-12-04",
+    "reviewDueAt": null,
+    "costOfficial": null,
+    "durationText": null,
+    "aliases": [
+      "verify cac",
+      "cac search",
+      "check business registration",
+      "verify company registration",
+      "check cac certificate",
+      "verify registered company",
+      "check rc number"
+    ],
+    "youWillNeed": [
+      "Exact business name, registration number or AV code"
+    ],
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "Open CAC’s public search through its official website.",
+        "claimIds": [
+          "source-1"
+        ]
+      },
+      {
+        "id": "step-2",
+        "text": "Choose the appropriate search option and enter the entity name, RC number or AV code.",
+        "claimIds": [
+          "source-2"
+        ]
+      },
+      {
+        "id": "step-3",
+        "text": "Compare the returned registration details with the information you were given.",
+        "claimIds": [
+          "source-3"
+        ]
+      },
+      {
+        "id": "step-4",
+        "text": "If details differ or no record appears, contact CAC before relying on the claim.",
+        "claimIds": [
+          "source-4"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "id": "source-1",
+        "statement": "Open CAC’s public search through its official website.",
+        "kind": "service-navigation",
+        "evidenceStatus": "content_retrieved",
+        "sourceCodes": [
+          "NG-HDI-SERVICE-6"
+        ],
+        "locator": "Official service page and practical navigation"
+      },
+      {
+        "id": "source-2",
+        "statement": "Choose the appropriate search option and enter the entity name, RC number or AV code.",
+        "kind": "service-navigation",
+        "evidenceStatus": "content_retrieved",
+        "sourceCodes": [
+          "NG-HDI-SERVICE-6"
+        ],
+        "locator": "Official service page and practical navigation"
+      },
+      {
+        "id": "source-3",
+        "statement": "Compare the returned registration details with the information you were given.",
+        "kind": "service-navigation",
+        "evidenceStatus": "content_retrieved",
+        "sourceCodes": [
+          "NG-HDI-SERVICE-6"
+        ],
+        "locator": "Official service page and practical navigation"
+      },
+      {
+        "id": "source-4",
+        "statement": "If details differ or no record appears, contact CAC before relying on the claim.",
+        "kind": "service-navigation",
+        "evidenceStatus": "content_retrieved",
+        "sourceCodes": [
+          "NG-HDI-SERVICE-6"
+        ],
+        "locator": "Official service page and practical navigation"
+      }
+    ],
+    "failureAdvice": [
+      "A registration record is not a guarantee of solvency or a safe transaction."
+    ],
+    "scamWarning": "Use the official website and avoid sharing sensitive information with unofficial agents.",
+    "history": [
+      {
+        "date": "2026-12-04",
+        "note": "Source-backed service navigation; no independent professional approval claimed."
+      }
+    ]
+  },
+  {
+    "slug": "verify-a-nafdac-registration",
+    "title": "Check a NAFDAC product registration number",
+    "summary": "Look up the registration number in NAFDAC’s official service.",
+    "categorySlug": "business",
+    "sectionSlug": "product-regulation",
+    "status": "service-guide",
+    "version": 1,
+    "jurisdiction": "Nigeria — nationwide (federal)",
+    "jurisdictionCode": "NG-FED",
+    "audience": "People seeking the official verification service",
+    "riskTier": "low",
+    "author": "HowDoI source research",
+    "reviewer": null,
+    "humanReviewedAt": null,
+    "retrievedAt": "2026-12-04",
+    "reviewDueAt": null,
+    "costOfficial": null,
+    "durationText": null,
+    "aliases": [
+      "check nafdac number",
+      "verify nafdac",
+      "nafdac verification",
+      "check nafdac registration",
+      "verify product registration"
+    ],
+    "youWillNeed": [
+      "Product packaging or certificate",
+      "NAFDAC registration number"
+    ],
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "Find the registration number on the packaging or certificate.",
+        "claimIds": [
+          "source-1"
+        ]
+      },
+      {
+        "id": "step-2",
+        "text": "Open the official NAFDAC services portal and locate verification.",
+        "claimIds": [
+          "source-2"
+        ]
+      },
+      {
+        "id": "step-3",
+        "text": "Enter the number exactly as printed and select the verification action.",
+        "claimIds": [
+          "source-3"
+        ]
+      },
+      {
+        "id": "step-4",
+        "text": "Compare the returned details with the packaging. Contact NAFDAC if they differ.",
+        "claimIds": [
+          "source-4"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "id": "source-1",
+        "statement": "Find the registration number on the packaging or certificate.",
+        "kind": "service-navigation",
+        "evidenceStatus": "content_retrieved",
+        "sourceCodes": [
+          "NG-HDI-SERVICE-7"
+        ],
+        "locator": "Official service page and practical navigation"
+      },
+      {
+        "id": "source-2",
+        "statement": "Open the official NAFDAC services portal and locate verification.",
+        "kind": "service-navigation",
+        "evidenceStatus": "content_retrieved",
+        "sourceCodes": [
+          "NG-HDI-SERVICE-7"
+        ],
+        "locator": "Official service page and practical navigation"
+      },
+      {
+        "id": "source-3",
+        "statement": "Enter the number exactly as printed and select the verification action.",
+        "kind": "service-navigation",
+        "evidenceStatus": "content_retrieved",
+        "sourceCodes": [
+          "NG-HDI-SERVICE-7"
+        ],
+        "locator": "Official service page and practical navigation"
+      },
+      {
+        "id": "source-4",
+        "statement": "Compare the returned details with the packaging. Contact NAFDAC if they differ.",
+        "kind": "service-navigation",
+        "evidenceStatus": "content_retrieved",
+        "sourceCodes": [
+          "NG-HDI-SERVICE-7"
+        ],
+        "locator": "Official service page and practical navigation"
+      }
+    ],
+    "failureAdvice": [
+      "For suspected falsified medicines, consult a pharmacist. Registration lookup cannot establish the contents of a physical package."
+    ],
+    "scamWarning": "Use the official website and avoid sharing sensitive information with unofficial agents.",
+    "history": [
+      {
+        "date": "2026-12-04",
+        "note": "Source-backed service navigation; no independent professional approval claimed."
+      }
+    ]
+  },
+  {
+    "slug": "validate-police-character-certificate",
+    "title": "Validate a Police Character Certificate",
+    "summary": "Use the Nigeria Police Force’s published POSSAP document validation procedure.",
+    "categorySlug": "identity-documents",
+    "sectionSlug": "records-certificates",
+    "status": "service-guide",
+    "version": 1,
+    "jurisdiction": "Nigeria — nationwide (federal)",
+    "jurisdictionCode": "NG-FED",
+    "audience": "People seeking the official verification service",
+    "riskTier": "low",
+    "author": "HowDoI source research",
+    "reviewer": null,
+    "humanReviewedAt": null,
+    "retrievedAt": "2026-12-04",
+    "reviewDueAt": null,
+    "costOfficial": null,
+    "durationText": null,
+    "aliases": [
+      "validate police character certificate",
+      "verify police character certificate",
+      "verify pcc",
+      "possap certificate validation",
+      "check police clearance"
+    ],
+    "youWillNeed": [
+      "Unique document number on the certificate"
+    ],
+    "steps": [
+      {
+        "id": "step-1",
+        "text": "Open the official POSSAP website.",
+        "claimIds": [
+          "source-1"
+        ]
+      },
+      {
+        "id": "step-2",
+        "text": "Select the document validation option.",
+        "claimIds": [
+          "source-2"
+        ]
+      },
+      {
+        "id": "step-3",
+        "text": "Enter the unique document number and proceed.",
+        "claimIds": [
+          "source-3"
+        ]
+      },
+      {
+        "id": "step-4",
+        "text": "Compare the displayed record with the certificate; if no record appears, contact the police through their official channels.",
+        "claimIds": [
+          "source-4"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "id": "source-1",
+        "statement": "Open the official POSSAP website.",
+        "kind": "service-navigation",
+        "evidenceStatus": "content_retrieved",
+        "sourceCodes": [
+          "NG-HDI-SERVICE-8"
+        ],
+        "locator": "Official service page and practical navigation"
+      },
+      {
+        "id": "source-2",
+        "statement": "Select the document validation option.",
+        "kind": "service-navigation",
+        "evidenceStatus": "content_retrieved",
+        "sourceCodes": [
+          "NG-HDI-SERVICE-8"
+        ],
+        "locator": "Official service page and practical navigation"
+      },
+      {
+        "id": "source-3",
+        "statement": "Enter the unique document number and proceed.",
+        "kind": "service-navigation",
+        "evidenceStatus": "content_retrieved",
+        "sourceCodes": [
+          "NG-HDI-SERVICE-8"
+        ],
+        "locator": "Official service page and practical navigation"
+      },
+      {
+        "id": "source-4",
+        "statement": "Compare the displayed record with the certificate; if no record appears, contact the police through their official channels.",
+        "kind": "service-navigation",
+        "evidenceStatus": "content_retrieved",
+        "sourceCodes": [
+          "NG-HDI-SERVICE-8"
+        ],
+        "locator": "Official service page and practical navigation"
+      }
+    ],
+    "failureAdvice": [
+      "A validation result does not guarantee acceptance by a visa, licensing or employment authority."
+    ],
+    "scamWarning": "Use the official website and avoid sharing sensitive information with unofficial agents.",
+    "history": [
+      {
+        "date": "2026-12-04",
+        "note": "Source-backed service navigation; no independent professional approval claimed."
+      }
+    ]
   }
 ];
-export const SERVICE_MARKS: Record<string,string> = {"NG-HDI-SERVICE-0":"FHC","NG-HDI-SERVICE-1":"MFA","NG-HDI-SERVICE-2":"JAMB","NG-HDI-SERVICE-3":"NEPC","NG-HDI-SERVICE-4":"NEPC","NG-HDI-SERVICE-5":"LSJ"};
+export const SERVICE_MARKS: Record<string,string> = {"NG-HDI-SERVICE-0":"FHC","NG-HDI-SERVICE-1":"MFA","NG-HDI-SERVICE-2":"JAMB","NG-HDI-SERVICE-3":"NEPC","NG-HDI-SERVICE-4":"NEPC","NG-HDI-SERVICE-5":"LSJ","NG-HDI-SERVICE-6":"CAC","NG-HDI-SERVICE-7":"NAFDAC","NG-HDI-SERVICE-8":"NPF"};

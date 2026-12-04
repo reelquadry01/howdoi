@@ -3,6 +3,8 @@ import { SOURCES, sourceByCode, type SourceRec } from "@/lib/data";
 import { getLinkVerification, isGenuineVerified } from "@/lib/verification";
 
 const SULE_GENUINE = [
+  // Official service source research on 2026-12-04.
+  "NG-HDI-SERVICE-0", "NG-HDI-SERVICE-1", "NG-HDI-SERVICE-2", "NG-HDI-SERVICE-3", "NG-HDI-SERVICE-4", "NG-HDI-SERVICE-5", "NG-HDI-SERVICE-6", "NG-HDI-SERVICE-7", "NG-HDI-SERVICE-8",
   // Sule's first pass, docs/LINK_VERIFICATION_2026-12-03.md
   "NG-CBN-01", "NG-FCCPC-01", "NG-NCC-01", "NG-NCC-02", "NG-NIMC-01",
   "NG-NIMC-02", "NG-NIMC-03", "NG-NIS-01", "NG-CAC-01", "NG-CAC-02",
