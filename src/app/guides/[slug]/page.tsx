@@ -13,6 +13,10 @@ import { contactByInstitutionName } from "@/lib/contacts";
 import { Feedback, SaveGuideButton } from "@/components/client";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ShareRow } from "@/components/share";
+import { RequirementsBlock } from "@/components/requirements";
+import { EscalationLadder } from "@/components/escalation-ladder";
+import { letterToolForGuide, relatedProblemsFor } from "@/lib/smart-search";
+import { requirementsCount } from "@/lib/data";
 export function generateStaticParams() { return GUIDES.map((g) => ({ slug: g.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params; const g = guideBySlug(slug); if (!g) return {};
@@ -28,6 +32,9 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   if (g.status !== "published-test") return (<div className="reading"><Breadcrumbs items={[{ label: "Home", href: "/" }, { label: CATEGORIES.find((c) => c.slug === g.categorySlug)?.title ?? "Topics", href: `/topics/${g.categorySlug}` }, { label: g.title }]} /><p><StatusLabel status={g.status} /></p>
     <h1 className="mt-3 font-serif text-3xl font-bold">{g.title}</h1><p className="mt-3">{g.summary}</p>
     <p className="mt-4">This guide is not published yet, so there are no steps to follow here. For the official source, use the <Link className="underline font-semibold" href="/official-links">official links directory</Link>.</p>
+    <RequirementsBlock guide={g} />
+    {relatedProblemsFor(g).length ? (<section aria-labelledby="rel-stub-h" className="mt-10"><h2 id="rel-stub-h" className="font-serif text-xl font-bold">Related problems</h2>
+      <ul className="mt-2 space-y-1">{relatedProblemsFor(g).map((r) => (<li key={r.slug}><Link className="touch inline-flex items-center underline font-semibold" href={`/guides/${r.slug}`}>{r.title}</Link>{r.status !== "published-test" ? <span className="text-ink-soft"> (in preparation)</span> : null}</li>))}</ul></section>) : null}
     <StillStuck escalationText="Still stuck? This guide is not ready yet, so we cannot give you steps or an escalation route we have not checked. For now, go straight to the official source in the directory — and check the link carefully before you use it." /></div>);
   // Interactive experience data: per-step Evidence Lines (Concept B) built
   // from the step's claims — publisher · official domain · checked date ·
@@ -94,7 +101,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     <div className="no-print mt-5 flex flex-wrap gap-3">
       <a href="#steps" className="touch inline-flex items-center rounded-md bg-pine px-5 font-semibold text-white hover:bg-pine-dark">Start: complain to your bank first</a>
       <SaveGuideButton slug={g.slug} title={g.title} /></div>
-    <FactsStrip cost={g.costOfficial} duration={g.durationText} needCount={g.youWillNeed?.length ?? 0} lastChecked={lastChecked} />
+    <FactsStrip cost={g.costOfficial} duration={g.durationText} needCount={g.requirements ? requirementsCount(g) : (g.youWillNeed?.length ?? 0)} lastChecked={lastChecked} />
     <dl className="mt-4 grid grid-cols-1 gap-3 text-[0.95rem] sm:grid-cols-2">
       <div><dt className="font-semibold">Where this applies</dt><dd>{g.jurisdiction}</dd></div>
       <div><dt className="font-semibold">Who it is for</dt><dd>{g.audience}</dd></div>
@@ -102,6 +109,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       <div><dt className="font-semibold">Guide version</dt><dd>Version {g.version} · <Link className="underline" href={`/guides/${g.slug}/history`}>Change history</Link></dd></div>
     </dl>
     <NeedChecklist slug={g.slug} version={g.version} items={g.youWillNeed} />
+    <RequirementsBlock guide={g} />
     {sources[0] ? <ConfirmYourselfBox domain={sources[0].domain} authority={sources[0].publisher} /> : null}
     <GuideSteps slug={g.slug} version={g.version} steps={stepViews} extras={stepExtras}
       finish={<p className="mt-1">If it still does not work: <a className="font-semibold text-pine underline" href="#still-stuck">go to Still stuck?</a> below — the CBN escalation route, the complaint contact and the free letter tool are all there.</p>} />
@@ -113,14 +121,16 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       escalationText="If your bank still does not sort it out, take your complaint to the Central Bank of Nigeria (CBN). Keep your bank's complaint tracking reference — you will need it."
       escalationHref="https://complaintsportal.cbn.gov.ng/"
       escalationLabel="Open the CBN Complaint Portal (complaintsportal.cbn.gov.ng)"
-      letterHref="/tools/failed-transfer-letter"
-      letterLabel="Write the complaint letter (free tool)"
+      letterHref={letterToolForGuide(g.slug)?.href}
+      letterLabel={letterToolForGuide(g.slug)?.label}
       officialSource={sourceByCode("NG-CBN-02")}
     />
     {escalationContact ? <ComplaintContactNote contact={escalationContact} /> : null}
+    <EscalationLadder guide={g} />
     </div>
-    <section aria-labelledby="related-h" className="mt-10"><h2 id="related-h" className="font-serif text-xl font-bold">Related</h2>
-      <ul className="mt-2 space-y-1"><li><Link className="touch inline-flex items-center underline font-semibold" href="/tools/failed-transfer-letter">Tool: failed transfer complaint letter</Link></li>
+    <section aria-labelledby="related-h" className="mt-10"><h2 id="related-h" className="font-serif text-xl font-bold">Related problems</h2>
+      <p className="mt-1 text-ink-soft">Problems that often sit next to this one — the same journey, one step along.</p>
+      <ul className="mt-2 space-y-1">{relatedProblemsFor(g).map((r) => (<li key={r.slug}><Link className="touch inline-flex items-center underline font-semibold" href={`/guides/${r.slug}`}>{r.title}</Link>{r.status !== "published-test" ? <span className="text-ink-soft"> (in preparation)</span> : null}</li>))}
       <li><Link className="touch inline-flex items-center underline font-semibold" href="/topics/banking-money">Topic: Banking &amp; money</Link></li>
       <li><Link className="touch inline-flex items-center underline font-semibold" href="/life-events/dealing-with-a-financial-problem">Life event: Dealing with a financial problem</Link></li></ul></section>
     <ShareRow title={g.title} path={`/guides/${g.slug}`} text={`${g.title} — free, source-checked guide on HowDoI: what to do, step by step.`} />

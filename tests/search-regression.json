@@ -489,6 +489,81 @@
    "cat": "honest-null-polish",
    "expect": null,
    "q": "how much is dollar to naira today"
+  },
+  {
+   "q": "dem never reverse am",
+   "expect": "failed-bank-transfer",
+   "cat": "panel-phrasing"
+  },
+  {
+   "q": "bank never reverse my money",
+   "expect": "failed-bank-transfer",
+   "cat": "panel-phrasing"
+  },
+  {
+   "q": "transfer still pending since yesterday",
+   "expect": "failed-bank-transfer",
+   "cat": "panel-phrasing"
+  },
+  {
+   "q": "i sent money and the person did not receive it",
+   "expect": "failed-bank-transfer",
+   "cat": "formal"
+  },
+  {
+   "q": "my money is hanging in the app",
+   "expect": "failed-bank-transfer",
+   "cat": "panel-phrasing"
+  },
+  {
+   "q": "pos collect money no print",
+   "expect": null,
+   "cat": "panel-phrasing"
+  },
+  {
+   "q": "pos no give me my money",
+   "expect": null,
+   "cat": "panel-phrasing"
+  },
+  {
+   "q": "how to cook jollof rice",
+   "expect": null,
+   "cat": "out-of-scope"
+  },
+  {
+   "q": "weather in lagos today",
+   "expect": null,
+   "cat": "out-of-scope"
+  },
+  {
+   "q": "buy bitcoin with naira",
+   "expect": null,
+   "cat": "out-of-scope"
+  },
+  {
+   "q": "scholarship to study in canada",
+   "expect": null,
+   "cat": "out-of-scope"
+  },
+  {
+   "q": "gtbank customer care email address",
+   "expect": null,
+   "cat": "contact-intent"
+  },
+  {
+   "q": "emergency number for nigeria",
+   "expect": null,
+   "cat": "code-intent"
+  },
+  {
+   "q": "open tier 1 account requirements",
+   "expect": null,
+   "cat": "distinct-problem"
+  },
+  {
+   "q": "atm swallow my card what do i do",
+   "expect": null,
+   "cat": "distinct-problem"
   }
  ]
 }

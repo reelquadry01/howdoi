@@ -50,6 +50,10 @@ export interface TemplateDef {
   reviewedBy: string;
   reviewNote: string;
   fields: FieldSchema[];
+  /** "What to have ready" — practical items to gather before filling the
+   *  form, shown beside the form (never inside the letter). Only where it
+   *  genuinely applies (smart-guides pass, 2026-12-04). */
+  haveReady?: string[];
   resolutions: { value: string; label: string }[];
   subject: (v: Values, h: Helpers) => string;
   paragraphs: Paragraph[];

@@ -181,6 +181,20 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
 ];
 export interface Claim { id: string; statement: string; kind: string; evidenceStatus: VerificationStatus; sourceCodes: string[]; locator: string; }
 export interface GuideStep { id: string; text: string; claimIds: string[]; }
+/** One stated requirement. `text` is a plain-English summary of the claim
+ *  named by `claimId` (same guide) — it may shorten the claim, never add
+ *  to it. The claim carries the registry sources and evidence status. */
+export interface RequirementItem { text: string; claimId: string; }
+export interface GuideRequirements {
+  eligibility?: RequirementItem[];
+  documents?: RequirementItem[];
+  fees?: RequirementItem[];
+  preChecks?: RequirementItem[];
+}
+export const requirementsCount = (g: Guide): number => {
+  const r = g.requirements; if (!r) return 0;
+  return (r.eligibility?.length ?? 0) + (r.documents?.length ?? 0) + (r.fees?.length ?? 0) + (r.preChecks?.length ?? 0);
+};
 /** Audience tags (owner instruction 2026-12-03: the site must also help
  *  foreigners/visitors, not only residents). A guide carries every audience it
  *  genuinely serves; collections (e.g. the "New to Nigeria" life event) surface
@@ -194,6 +208,16 @@ export interface Guide {
   costOfficial: string | null; durationText: string | null; aliases: string[];
   /** Plain "You will need" list shown before the steps (UX pass 2026-12-03). Optional: guides without it get an honest generic line. */
   youWillNeed?: string[];
+  /** Structured REQUIREMENTS block (owner instruction 2026-12-04: "add
+   *  requirements to where needed"). Distinct from youWillNeed (practical
+   *  items for following the steps): these are the process's own stated
+   *  requirements. EVERY item references a claim in this guide's claims[]
+   *  by claimId, so each requirement inherits that claim's registry
+   *  sources — a requirement with no sourced claim cannot be written.
+   *  Guides without this field have NO source-stated requirements: the
+   *  UI shows "Requirements not confirmed" instead of a plausible list.
+   *  Audit: docs/REQUIREMENTS_AUDIT_2026-12-04.md. */
+  requirements?: GuideRequirements;
   /** IA sub-section within the guide's category (SECTIONS). Optional: unsectioned guides group under their category alone. */
   sectionSlug?: string;
   /** Audiences this guide genuinely serves (see AudienceTag). Optional: defaults to ["resident"]. */
@@ -241,6 +265,15 @@ export const GUIDES: Guide[] = [
     author: "Efe (research) / Temi (writing) — HowDoI editorial desk", reviewer: null, humanReviewedAt: null, retrievedAt: "2026-12-03", reviewDueAt: null,
     costOfficial: null, durationText: null,
     aliases: ["first passport", "fresh passport", "international passport", "apply for passport", "pali", "get my pali", "passport application nigeria", "new passport"],
+    requirements: {
+      documents: [
+        { text: "An NPC birth certificate or a high-court declaration of age, and a state of origin certificate — uploaded on the portal.", claimId: "claim-nis-fresh-online" },
+        { text: "Adults applying as citizens by birth: an identification letter from your LGA/State of origin or residence (or a National Identity Card), the completed form with two photographs endorsed by your guarantor, and a guarantor's form signed by a Commissioner for Oaths, with the guarantor's e-passport data page.", claimId: "claim-nis-adult-docs" },
+      ],
+      preChecks: [
+        { text: "You must appear in person at your chosen passport office for photograph and biometric capture — the application cannot be completed online alone.", claimId: "claim-nis-biometric" },
+      ],
+    },
     steps: [
       { id: "prepare-documents", text: "Get your documents ready first. For an adult citizen by birth, NIS lists: a letter of identification from your Local Government/State of origin or residence (or National Identity Card), the completed application form with 2 passport photographs endorsed by your guarantor, a guarantor's form signed by a Commissioner for Oaths with a copy of the guarantor's Nigerian e-passport data page, and an NPC birth certificate (required if you were born from December 1992) or an age declaration endorsed by a Commissioner for Oaths. Marriage certificate where applicable.", claimIds: ["claim-nis-adult-docs"] },
       { id: "apply-online", text: "Complete the application online on the official portal (passport.immigration.gov.ng): upload your NPC birth certificate or high-court declaration of age and your state of origin certificate, make payment on the portal, and book your appointment.", claimIds: ["claim-nis-fresh-online"] },
@@ -268,6 +301,18 @@ export const GUIDES: Guide[] = [
     author: "Efe (research) / Temi (writing) — HowDoI editorial desk", reviewer: null, humanReviewedAt: null, retrievedAt: "2026-12-03", reviewDueAt: null,
     costOfficial: "Free — NIMC states on its NIN page: 'Enrolling for and obtaining the NIN is FREE.' (Retrieved 2026-12-03; this covers enrolment itself, not later services such as modifications.)", durationText: null,
     aliases: ["nin enrolment", "get nin", "register for nin", "nin registration", "first nin", "how to get my nin", "i never get nin", "national identification number"],
+    requirements: {
+      eligibility: [
+        { text: "All citizens and legal residents in Nigeria, from age zero upwards, are eligible — enrolment is mandatory for every citizen and legal resident.", claimId: "claim-nimc-eligibility" },
+      ],
+      fees: [
+        { text: "Enrolling for the NIN is free — NIMC states this plainly. Enrolment itself should not be paid for.", claimId: "claim-nimc-free" },
+      ],
+      preChecks: [
+        { text: "Enrolment captures your ten fingerprints, a head-to-shoulder photograph and a digital signature, checked against the National Identity Database for a previous entry.", claimId: "claim-nimc-what-enrolment-is" },
+        { text: "Collect your NIN slip yourself after biometric verification — collection is by the individual, not by proxy.", claimId: "claim-nimc-slips" },
+      ],
+    },
     steps: [
       { id: "check-eligibility", text: "Confirm you are eligible: all citizens and legal residents in Nigeria, from age zero (birth) and above, can enrol — and enrolment is mandatory for every citizen and legal resident.", claimIds: ["claim-nimc-eligibility"] },
       { id: "go-to-centre", text: "Go to a NIMC enrolment centre in person. Enrolment cannot be completed by proxy or fully online, because it includes capturing your ten fingerprints, a head-to-shoulder facial picture and your digital signature. Never type your NIN into this site — HowDoI never asks for it.", claimIds: ["claim-nimc-what-enrolment-is"] },
@@ -299,6 +344,14 @@ export const GUIDES: Guide[] = [
     author: "Efe (research) / Temi (writing) — HowDoI editorial desk", reviewer: null, humanReviewedAt: null, retrievedAt: "2026-12-03", reviewDueAt: null,
     costOfficial: null, durationText: null,
     aliases: ["business name registration", "cac business name", "register business name", "biz name", "register my business", "cac registration", "business name for my shop", "register business with cac"],
+    requirements: {
+      documents: [
+        { text: "For each proprietor: an ID, a passport photograph and a signature, uploaded in image format on the portal.", claimId: "claim-cac-bn-steps" },
+      ],
+      preChecks: [
+        { text: "Reserve the name first: on the Company Registration Portal the proposed name is checked and, on payment, approved with an AV Code — the registration itself uses that code.", claimId: "claim-cac-reservation" },
+      ],
+    },
     steps: [
       { id: "create-portal-account", text: "Create an account and log in on CAC's official registration portal (icrp.cac.gov.ng). Keep your login details private — your dashboard is where your application, queries and certificate will live.", claimIds: ["claim-cac-portal"] },
       { id: "reserve-name", text: "Reserve the name first: from your dashboard choose Name Reservation, select the Business Name classification and your business type, enter your proposed name, check availability, and proceed to payment. CAC says name reservation is automated and, once payment succeeds, you receive an AV Code.", claimIds: ["claim-cac-reservation"] },
@@ -410,6 +463,18 @@ export const GUIDES: Guide[] = [
     author: "Efe (research) / Temi (writing) — HowDoI editorial desk", reviewer: null, humanReviewedAt: null, retrievedAt: "2026-12-03", reviewDueAt: null,
     costOfficial: null, durationText: null,
     aliases: ["government loan for business", "fg loan", "federal government grant", "boi loan", "smedan", "lsetf loan", "business loan nigeria", "money for my business", "government money for business", "msme loan", "intervention fund", "fg grant for business"],
+    requirements: {
+      eligibility: [
+        { text: "LSETF loans are for Lagos-resident business owners: a Micro Enterprise Loan of ₦50,000–₦500,000 over 12 months, and an SME Loan of ₦500,000–₦5,000,000 over 24–36 months.", claimId: "claim-lsetf-programme" },
+        { text: "SMEDAN's Select Programme is open to eligible Nigerian citizens who own or manage an MSME.", claimId: "claim-smedan-ssp" },
+      ],
+      documents: [
+        { text: "LSETF lists: a LASRRA ID, an LIRS Tax ID, a valid government-issued ID, BVN, passport photographs, a six-month bank statement, and a business in existence for at least one year; the SME loan additionally requires valid CAC documents.", claimId: "claim-lsetf-requirements" },
+      ],
+      fees: [
+        { text: "LSETF states interest of 9% per annum, with a 5% equity contribution, on its loan programme.", claimId: "claim-lsetf-programme" },
+      ],
+    },
     steps: [
       { id: "register-business-first", text: "Get your business in order first: the Lagos scheme below requires valid CAC documents for its SME loan, and federal lenders will ask about your business. If you have not registered yet, follow this site's guide 'Register a business name with CAC' (cac-business-name-registration) before you apply anywhere.", claimIds: ["claim-lsetf-requirements"] },
       { id: "lagos-lsetf", text: "In Lagos: the Lagos State Employment Trust Fund (LSETF) runs an MSME Loan Programme for business owners operating and resident in Lagos State. Its page states a Micro Enterprise Loan of N50,000-N500,000 over 12 months and an SME Loan of N500,000-N5,000,000 over 24-36 months, both at 9% interest per annum with 5% equity. Requirements listed include a LASRRA ID, an LIRS Tax ID, a valid government-issued ID card, your BVN, passport photographs and 6 months of bank statements, and the business must have existed for at least one year (the SME loan also requires valid CAC documents). Apply only through the Apply link on LSETF's own programme page. This is a Lagos scheme and it differs by state: other states run their own support funds and schemes with their own rules, so if your business is outside Lagos, check your own state's equivalent rather than assuming LSETF's amounts or terms apply to you.", claimIds: ["claim-lsetf-programme", "claim-lsetf-requirements"] },
@@ -440,6 +505,16 @@ export const GUIDES: Guide[] = [
     author: "Efe (research) / Temi (writing) — HowDoI editorial desk", reviewer: null, humanReviewedAt: null, retrievedAt: "2026-12-03", reviewDueAt: null,
     costOfficial: null, durationText: null,
     aliases: ["tin", "tax id", "tax identification number", "get tin", "how to get my tin", "nrs tax", "firs tin", "taxpro max", "rev360", "lirs payer id", "tax id for my business", "i need tin number"],
+    requirements: {
+      documents: [
+        { text: "For a Lagos LIRS PayerID as an individual: your BVN and date of birth, entered at e-Tax sign-up — the PayerID is created and sent by email and SMS.", claimId: "claim-lirs-individual" },
+        { text: "For a corporate LIRS Tax ID: the CAC registration number, then the company name, email, phone, address, LGA/LCDA, preferred tax station and business type; a director's Tax PayerID is needed to complete the registration.", claimId: "claim-lirs-corporate" },
+      ],
+      preChecks: [
+        { text: "An individual's Tax ID is generated automatically when they register with NIMC — retrieve it at taxid.nrs.gov.ng with a NIN or NINAuth Share Code instead of applying afresh.", claimId: "claim-nrs-taxid-individual" },
+        { text: "A company's Tax ID is generated automatically when the entity is incorporated with the CAC — retrieve it with the BN/RC/IT number.", claimId: "claim-nrs-taxid-corporate" },
+      ],
+    },
     steps: [
       { id: "know-the-names", text: "Know the current names first: the federal tax authority is now the Nigeria Revenue Service (NRS) — formerly called FIRS — and its taxpayer platform is called Rev360 (it replaced the old portal formerly called TaxPro Max; if you had a TaxPro Max account, NRS says your records are migrated and new login details are sent to your email — you do not register again). The old Joint Tax Board is now the Joint Revenue Board (JRB). Lagos State's tax authority is still the Lagos Internal Revenue Service (LIRS).", claimIds: ["claim-nrs-rev360"] },
       { id: "individual-tax-id", text: "As an individual: your Tax ID is automatically generated when you register with NIMC. To retrieve it, go to NRS's Tax ID portal (taxid.nrs.gov.ng — type the address yourself), select Individual, and provide your NIN or NINAuth Share Code. Never type your NIN into this site — HowDoI never asks for it.", claimIds: ["claim-nrs-taxid-individual"] },
@@ -497,6 +572,14 @@ export const GUIDES: Guide[] = [
     author: "Efe (research) / Temi (writing) — HowDoI editorial desk", reviewer: null, humanReviewedAt: null, retrievedAt: "2026-12-03", reviewDueAt: null,
     costOfficial: null, durationText: null,
     aliases: ["passport renewal", "renew passport", "expired passport", "renew my pali", "passport don expire", "passport renewal nigeria", "renew international passport"],
+    requirements: {
+      documents: [
+        { text: "An NPC birth certificate or a high-court declaration of age, a state of origin certificate, and your passport data page — uploaded on the portal.", claimId: "claim-nis-renewal-online" },
+      ],
+      preChecks: [
+        { text: "Bring your passport booklet: you must appear at the chosen immigration office for photograph and biometric capture.", claimId: "claim-nis-renewal-capture" },
+      ],
+    },
     steps: [
       { id: "apply-online", text: "Complete the passport application online on the official portal (passport.immigration.gov.ng) and upload: your birth certificate from the National Population Commission (NPC) or a declaration of age from a high court, your state of origin certificate, and your current passport's data page. Make payment on the portal and book your appointment.", claimIds: ["claim-nis-renewal-online"] },
       { id: "attend-with-booklet", text: "On your appointment date, submit your payment and appointment slips in person at the passport office you selected, and appear WITH your passport booklet for photograph and biometric data capturing — renewal cannot be completed by someone else for you.", claimIds: ["claim-nis-renewal-online", "claim-nis-renewal-capture"] },
@@ -523,6 +606,18 @@ export const GUIDES: Guide[] = [
     author: "Efe (research) / Temi (writing) — HowDoI editorial desk", reviewer: null, humanReviewedAt: null, retrievedAt: "2026-12-03", reviewDueAt: null,
     costOfficial: "In person only (NIMC 'Modifications — Adults' page): ₦500 per field, except Change of Date of Birth which is ₦15,000 (processing only, non-refundable), paid through NIMC into the TSA via Remita. The ONLINE self-service page states no amounts — it takes payment during the request (the date-of-birth flow pays via Paystack). Do not assume the two channels charge the same.", durationText: "In person: NIMC's adults page says the applicant is requested to come back for the NIN within 2-5 working days or more, subject to network speed, and a replacement card (where the change affects the card) is issued within three months after re-issuance of the NIN slip. No timeline is stated for the online channel.",
     aliases: ["nin correction", "correct nin details", "change nin name", "nin date of birth correction", "change phone number on nin", "nin modification", "my nin name is wrong", "wrong date of birth on nin", "nin details no correct"],
+    requirements: {
+      documents: [
+        { text: "For an online change, the supporting document for the field: name — court affidavit, newspaper extract, marriage certificate (for marital cases) or another government ID; address — utility bill, tenancy agreement or a community leader's attestation letter; phone number — a police report.", claimId: "claim-nimc-online-docs" },
+        { text: "In person: your original NIN slip from first registration, the Remita RRR payment printout (or the online payment-details printout), a signed application letter stating the fields to change and the reason, and the supporting document for the change.", claimId: "claim-nimc-inperson-requirements" },
+      ],
+      fees: [
+        { text: "In-person modification: ₦500 per field, except change of date of birth at ₦15,000 — NIMC's stated fees, for processing only and non-refundable, paid through NIMC into the TSA before the change is made.", claimId: "claim-nimc-inperson-fees" },
+      ],
+      preChecks: [
+        { text: "Some fields can never be changed — including gender, the NIN itself, state/LGA of registration, fingerprints and signature. Check that your field is changeable before you pay.", claimId: "claim-nimc-nonupdatable" },
+      ],
+    },
     steps: [
       { id: "decide-channel", text: "Choose your channel first — they are different routes with different payment systems. ONLINE (self-service): NIMC's Self-Service Modifications portal handles change of name, phone number, date of birth and address from your phone or computer. IN PERSON: you go to a NIMC enrolment centre with documents and pay via Remita. The steps below keep the two apart — follow only the part for your channel. Never type your NIN into this site — HowDoI never asks for it.", claimIds: ["claim-nimc-online-fields"] },
       { id: "online-dob", text: "ONLINE — date of birth: verify your NIN and log in at selfservicemodification.nimc.gov.ng, open your dashboard and select the date-of-birth modification. Complete the payment via Paystack, then input your NPC certificate number and validate it — your date of birth is filled automatically from the NPC record and cannot be typed in by hand. Upload your NPC certificate and any required supporting documents, tick the attestation box and submit; your transaction slip appears on the modification table, and on approval you are notified and your NIN slip is sent to your email (you can also print it from the dashboard). Documents: a digitised NPC attestation certificate if you were born before 1992, or a digitised NPC birth certificate if born after 1992. If you have lost your birth certificate, NIMC points you to do the birth attestation online at nationalpopulation.gov.ng.", claimIds: ["claim-nimc-online-dob"] },
@@ -557,6 +652,17 @@ export const GUIDES: Guide[] = [
     author: "Efe (research) / Temi (writing) — HowDoI editorial desk", reviewer: null, humanReviewedAt: null, retrievedAt: "2026-12-03", reviewDueAt: null,
     costOfficial: null, durationText: null,
     aliases: ["drivers licence", "driver's licence", "driving licence", "new drivers licence", "renew drivers licence", "licence renewal", "frsc licence", "i wan learn drive get licence", "my licence don expire"],
+    requirements: {
+      eligibility: [
+        { text: "A first-time applicant must be 18 years or older and must have completed driving school.", claimId: "claim-frsc-new-prereq" },
+      ],
+      documents: [
+        { text: "For a replacement licence (illegible, defaced, lost or stolen): a police extract stating the particulars of the loss or damage, a sworn affidavit, and payment of the prescribed fee.", claimId: "claim-frsc-reissue" },
+      ],
+      preChecks: [
+        { text: "Renewal can start from 30 days before the expiry date — you do not have to wait until the licence has expired.", claimId: "claim-frsc-renewal" },
+      ],
+    },
     steps: [
       { id: "first-prerequisites", text: "FIRST LICENCE — before you apply: FRSC's portal states two prerequisites — you must be 18 years or above, and you must have completed driving school. If you have not completed driving school, the portal route is not open to you yet.", claimIds: ["claim-frsc-new-prereq"] },
       { id: "process-overview", text: "The licence process, in FRSC's own order: (1) complete the driver's licence application form online on the licence portal; (2) visit the VIO for a driving test; (3) pay the licence fee online or at the bank; (4) confirm your payment at the State Board of Internal Revenue (BIR) office — this step is handled by YOUR state, so the office and any state-side handling differ by state; (5) proceed to the FRSC officer at the Drivers Licence Centre (DLC) for biometric data capture; (6) collect your original licence card at your DLC/MLA/VIO by presenting your application form or temporary card.", claimIds: ["claim-frsc-process"] },
@@ -587,6 +693,18 @@ export const GUIDES: Guide[] = [
     author: "Efe (research) / Temi (writing) — HowDoI editorial desk", reviewer: null, humanReviewedAt: null, retrievedAt: "2026-12-03", reviewDueAt: null,
     costOfficial: null, durationText: null,
     aliases: ["birth certificate", "npc birth certificate", "birth attestation", "register child birth", "my pikin birth certificate", "proof of birth", "npc certificate", "declaration of age vs birth certificate"],
+    requirements: {
+      eligibility: [
+        { text: "Birth registration is for ages 0 to 17; birth attestation is for people aged 18 and above.", claimId: "claim-npc-age-split" },
+      ],
+      documents: [
+        { text: "Registering a child: the child's NIN and the parent's attestation number. A child who does not have a NIN yet can still be registered if the parent or guardian provides a valid NIN.", claimId: "claim-npc-child" },
+        { text: "Birth attestation: a National Identification Number (NIN) and a court sworn affidavit.", claimId: "claim-npc-attestation" },
+      ],
+      preChecks: [
+        { text: "The name on your NPC account must match the name on your NIN exactly — the account is created with your NIN and facial verification.", claimId: "claim-npc-account" },
+      ],
+    },
     steps: [
       { id: "know-your-document", text: "Know which document is yours first: NPC's FAQ gives the age split — Birth Registration is for individuals aged 0 to 17 years; Birth Attestation is for individuals aged 18 years and above. An adult who was never registered gets an attestation, not a backdated birth certificate.", claimIds: ["claim-npc-age-split"] },
       { id: "create-account", text: "Create your self-service account: visit the NPC website (nationalpopulation.gov.ng), go to the Services section and click any available service (for example Birth Attestation) — you are redirected to the account creation page. Select Sign Up, fill in your name and email, provide your NIN and complete the facial verification; the name you enter must match exactly the name linked to your NIN, and you are then taken to your dashboard. Only individuals aged 18 and above can create an account — a parent or guardian holds the account for a child's registration.", claimIds: ["claim-npc-account"] },
@@ -673,6 +791,18 @@ export const GUIDES: Guide[] = [
     author: "Efe (research) / Temi (writing) — HowDoI editorial desk", reviewer: null, humanReviewedAt: null, retrievedAt: "2026-12-03", reviewDueAt: null,
     costOfficial: null, durationText: null,
     aliases: ["unauthorised debit", "unauthorized debit", "debit i did not do", "somebody removed money from my account", "strange debit alert", "money left my account without my permission", "unauthorised debit on my account"],
+    requirements: {
+      documents: [
+        { text: "CBN's checklist for an effective complaint letter: your name, address, phone and email; the bank's name; your personal banking details (expressly not your PIN or password); the history and date of the disputed transaction; the amount claimed; supporting documents; and evidence that the complaint was first lodged at your bank.", claimId: "claim-debit-letter-contents" },
+      ],
+      fees: [
+        { text: "The CBN does not charge any fee to access its redress mechanism.", claimId: "claim-cbn-no-fee" },
+      ],
+      preChecks: [
+        { text: "Report the complaint first at the bank or branch where the issue originated and allow two weeks for resolution (30 days for excess-charges and loan complaints) before escalating to the CBN.", claimId: "claim-debit-bank-first" },
+        { text: "Submit the written complaint at a branch and obtain an acknowledgement copy for your records.", claimId: "claim-debit-acknowledgement" },
+      ],
+    },
     steps: [
       { id: "note-details", text: "Write down the date, amount and the transaction description from your alert, and your account details. Screenshots of the alert help. If the debit is a card transaction you never made, ask your bank to block the card immediately as well — a compromised card can be debited again.", claimIds: [] },
       { id: "complain-bank-first", text: "Complain to your own bank first — CBN says you MUST first report the complaint at the bank/branch where the issue originated. You can walk into any branch and submit a written complaint; CBN's FAQ advises obtaining an acknowledgement copy of the submitted complaint for your records. This site's unauthorised-debit letter tool can draft the letter for you, on your phone only.", claimIds: ["claim-debit-bank-first", "claim-debit-acknowledgement"] },
@@ -707,6 +837,12 @@ export const GUIDES: Guide[] = [
     author: "Efe (research) / Temi (writing) — HowDoI editorial desk", reviewer: null, humanReviewedAt: null, retrievedAt: "2026-12-03", reviewDueAt: null,
     costOfficial: null, durationText: null,
     aliases: ["jamb registration", "utme registration", "register for jamb", "jamb profile code", "how to register jamb", "jamb form", "i wan write jamb", "jamb 2027", "utme form"],
+    requirements: {
+      preChecks: [
+        { text: "You need a NIN and a phone number that has not been used on the JAMB portal before: text 'NIN' followed by the NIN number to 55019 or 66019 to generate a profile code.", claimId: "claim-jamb-profile-code" },
+        { text: "The phone number used to generate the profile code cannot be changed afterwards — choose the number carefully.", claimId: "claim-jamb-gsm-fixed" },
+      ],
+    },
     steps: [
       { id: "get-nin", text: "Have your NIN ready. JAMB's profile system is built on it: if you do not have a NIN yet, follow this site's NIN enrolment guide first — JAMB registration cannot start without it.", claimIds: ["claim-jamb-profile-code"] },
       { id: "profile-code", text: "Generate your profile code exactly as JAMB's FAQ states: type NIN followed by your NIN number on a GSM line that has not been used on the JAMB portal, and send it to 55019 or 66019. Example in JAMB's own format: 'NIN 01234567891' sent to 55019 or 66019. JAMB states no SMS charge on the page fetched.", claimIds: ["claim-jamb-profile-code"] },
@@ -738,6 +874,23 @@ export const GUIDES: Guide[] = [
     author: "Efe (research) / Temi (writing) — HowDoI editorial desk", reviewer: null, humanReviewedAt: null, retrievedAt: "2026-12-03", reviewDueAt: null,
     costOfficial: "Optional ₦2,786.24 — ONLY if you want your call-up number sent by SMS and your call-up letter printed online (NYSC registration-requirements page, retrieved 2026-12-03). NYSC states that those who do not pay can collect their call-up numbers and letters from their schools instead, and that anyone who paid before but was not mobilised need not pay again. No other NYSC fee is stated in this guide.", durationText: null,
     aliases: ["nysc registration", "nysc mobilisation", "mobilization", "prospective corps member", "pcm", "corper registration", "nysc portal", "i wan serve", "nysc call up letter", "nysc exemption"],
+    requirements: {
+      eligibility: [
+        { text: "Only graduates whose names appear in the Senate/Academic Board approved result lists submitted by their institutions can register on the NYSC portal.", claimId: "claim-nysc-senate-list" },
+        { text: "A person is not called to serve if, at graduation, they are over 30 years old, have served nine months or more in the Armed Forces or Nigeria Police, are staff of the named security organisations, or hold a National Honour.", claimId: "claim-nysc-exemption" },
+      ],
+      documents: [
+        { text: "Married female prospective corps members upload a marriage certificate, evidence of change of name, and evidence of the husband's place of domicile during registration.", claimId: "claim-nysc-special-cases" },
+      ],
+      fees: [
+        { text: "The only stated payment is optional: ₦2,786.24 if you want your call-up number sent by SMS and to print the call-up letter online. If you do not pay, you collect the number and letter from your school.", claimId: "claim-nysc-callup-fee" },
+      ],
+      preChecks: [
+        { text: "Register yourself — never by proxy: the fingers captured at registration are used for verification at the orientation camp, and those who cannot be verified will not be registered.", claimId: "claim-nysc-no-proxy" },
+        { text: "Use a functional email address and a Nigerian phone number you can access — they are used to log in to the NYSC portal afterwards.", claimId: "claim-nysc-email-gsm" },
+        { text: "Locally trained graduates register with their correct matriculation number.", claimId: "claim-nysc-matric" },
+      ],
+    },
     steps: [
       { id: "check-senate-list", text: "If you trained in Nigeria, confirm your institution has submitted your name: NYSC says only graduates whose names appear in the Senate/Academic Board approved result lists submitted by their institutions will have access to register on the NYSC portal. If your name is missing, the fix is at your school, not on the portal.", claimIds: ["claim-nysc-senate-list"] },
       { id: "email-and-gsm", text: "Get a functional email address you can access and a Nigerian GSM telephone number ready — NYSC requires both for registration, and you will log in to the portal afterwards with that email and your password, so keep them safe. Foreign-trained graduates must also use Nigerian phone numbers during online registration.", claimIds: ["claim-nysc-email-gsm"] },
@@ -772,6 +925,11 @@ export const GUIDES: Guide[] = [
     author: "Efe (research) / Temi (writing) — HowDoI editorial desk", reviewer: null, humanReviewedAt: null, retrievedAt: "2026-12-03", reviewDueAt: null,
     costOfficial: null, durationText: null,
     aliases: ["nhia", "nhis", "health insurance", "register for health insurance", "gifship", "hospital card", "hmo registration", "health insurance for self employed", "iler a eko", "lashma"],
+    requirements: {
+      eligibility: [
+        { text: "NHIA describes organised private-sector coverage for the employee, their spouse and four biological children (additional dependants can also enrol), and coverage routes extending to the informal sector and the self-employed and their families.", claimId: "claim-nhia-routes" },
+      ],
+    },
     steps: [
       { id: "know-the-name", text: "Know who you are dealing with: the National Health Insurance Authority (NHIA) is the current authority — its homepage works from both the NHIS Act (2004) and the NHIA Act (2022), so the scheme older relatives call 'NHIS' is the same system now under the NHIA. Anyone collecting money in the name of a scheme they cannot connect to nhia.gov.ng should be treated with suspicion.", claimIds: ["claim-nhia-acts"] },
       { id: "which-route", text: "Work out your route. NHIA says it caters to all Nigerians and legal residents. If you are in organised private sector employment, contributions under those plans cover the employee, their spouse and four biological children — and additional dependants can also enrol. If you are not a civil or public servant — self-employed, trading, or in the informal sector, which NHIA says its coverage extends to — the programme NHIA names for you is GIFSHIP, the Group Individual and Family Social Health Insurance Programme.", claimIds: ["claim-nhia-routes"] },
@@ -804,6 +962,18 @@ export const GUIDES: Guide[] = [
     author: "Efe (research) / Temi (writing) — HowDoI editorial desk", reviewer: null, humanReviewedAt: null, retrievedAt: "2026-12-03", reviewDueAt: null,
     costOfficial: null, durationText: null,
     aliases: ["rsa", "pension account", "open pension account", "retirement savings account", "pfa", "pencom", "pension registration", "micro pension", "how pension work for nigeria"],
+    requirements: {
+      eligibility: [
+        { text: "The Contributory Pension Scheme covers employees in the public service of the Federation, FCT, States and Local Governments, and private-sector organisations with three or more employees.", claimId: "claim-cps-who" },
+      ],
+      documents: [
+        { text: "A letter of employment (an attestation letter for police personnel) and a valid means of identification — PenCom's FAQ lists the staff ID card, National Driver's Licence, Permanent Voter's Card and National Identity Card among the accepted means.", claimId: "claim-rsa-documents" },
+      ],
+      preChecks: [
+        { text: "You are required to open only one RSA, kept for life even if you change jobs, transfer to another PFA, or retire.", claimId: "claim-rsa-one" },
+        { text: "The choice of PFA is the employee's exclusive right — an employer or union cannot compel you to open an RSA with a particular PFA.", claimId: "claim-rsa-choice" },
+      ],
+    },
     steps: [
       { id: "check-covered", text: "Check whether the Contributory Pension Scheme (CPS) covers you. PenCom's FAQ says the CPS covers employees in the public service of the Federation, the FCT, States and Local Governments, and private sector organisations with 3 or more employees. If your organisation has fewer than 3 employees, or you are self-employed, PenCom says you can still participate voluntarily under the Micro Pension Plan.", claimIds: ["claim-cps-who"] },
       { id: "choose-pfa", text: "Choose a Pension Fund Administrator (PFA) yourself. PenCom: 'The choice of a PFA for opening an RSA is the exclusive right of an employee. It is not permissible for an employer or a Union to compel its employees or members to open RSAs with a particular PFA.' Your RSA is an account opened with that PFA, into which all your pension contributions are remitted — PenCom itself only regulates and licenses the operators; it does not hold your account.", claimIds: ["claim-rsa-choice", "claim-pencom-regulator"] },
@@ -835,6 +1005,11 @@ export const GUIDES: Guide[] = [
     author: "Efe (research) / Temi (writing) — HowDoI editorial desk", reviewer: null, humanReviewedAt: null, retrievedAt: "2026-12-03", reviewDueAt: null,
     costOfficial: null, durationText: null,
     aliases: ["neco result", "check neco result", "neco registration", "ssce registration", "neco token", "neco result checker", "my neco result no show", "neco 2027"],
+    requirements: {
+      preChecks: [
+        { text: "Checking a result is account-based on the NECO results portal and requires a token, purchased on the portal — the portal publishes no token price on the pages checked.", claimId: "claim-neco-token" },
+      ],
+    },
     steps: [
       { id: "know-your-ssce", text: "Know which exam you mean. NECO's homepage explains: the SSCE Internal is the examination for candidates at the end of their secondary school education, while the SSCE External is for candidates who have attempted the exam before and have deficiencies to make up. Registration and result routes differ between them — this guide's dates are for the 2027 SSCE Internal, exactly as NECO announced them.", claimIds: ["claim-neco-internal-external"] },
       { id: "registration-window", text: "For the 2027 SSCE Internal, NECO's homepage states: registration commenced, running from Monday 2 November 2026 to Friday 26 February 2027; a late registration period runs from Saturday 27 February 2027 to Friday 5 March 2027 'WITHOUT ANY EXTENSION'; and the examination itself holds from 1 April to 11 May 2027. School candidates register through their schools — NECO also notes that nomination of prospective supervisors by schools is now mandatory during the registration exercise. NECO states no registration fee on the page, so any figure you are quoted should be confirmed with NECO or your school in writing.", claimIds: ["claim-neco-dates"] },
@@ -997,6 +1172,11 @@ export const GUIDES: Guide[] = [
     author: "Efe (research) / Temi (writing) — HowDoI editorial desk", reviewer: null, humanReviewedAt: null, retrievedAt: "2026-12-03", reviewDueAt: null,
     costOfficial: null, durationText: null,
     aliases: ["account restricted", "post no debit", "pnd on my account", "account frozen", "bank block my account", "cannot withdraw restriction", "account placed on lien"],
+    requirements: {
+      preChecks: [
+        { text: "Under the CBN's December 2023 circular, all Tier 2 and Tier 3 accounts and wallets must have BVN and NIN, and Tier 1 accounts and wallets must have either BVN or NIN — account opening retrieves the BVN/NIN electronically from the NIBSS/NIMC databases.", claimId: "claim-cbn-bvn-nin-tiers" },
+      ],
+    },
     steps: [
       { id: "ask-bank-why", text: "Ask your bank directly — branch or official customer-care channel — why the account was restricted, and get the answer in writing or by email. The fix depends entirely on the reason, so do not guess.", claimIds: ["claim-bank-first"] },
       { id: "check-bvn-nin", text: "Check the KYC reason first: under CBN's December 2023 circular, all individual Tier 2 and Tier 3 accounts and wallets must have BVN and NIN, while Tier 1 accounts and wallets must have either BVN or NIN. If yours are missing or mismatched, complete or correct them with your bank (and NIMC for NIN issues).", claimIds: ["claim-cbn-bvn-nin-tiers"] },
@@ -1024,6 +1204,14 @@ export const GUIDES: Guide[] = [
     author: "Efe (research) / Temi (writing) — HowDoI editorial desk", reviewer: null, humanReviewedAt: null, retrievedAt: "2026-12-03", reviewDueAt: null,
     costOfficial: null, durationText: null,
     aliases: ["dormant account", "reactivate account", "my account don sleep", "inactive account", "account dormant for years", "unclaimed balance"],
+    requirements: {
+      eligibility: [
+        { text: "An account is inactive when it has had no customer-initiated transaction for six to twelve months, and dormant when it has remained inactive for one year or more.", claimId: "claim-cbn-dormant-defs" },
+      ],
+      documents: [
+        { text: "Complete the reactivation form in person at the financial institution where the account is held, and provide evidence of ownership, a valid means of identification and proof of residence (the CBN FAQ text also references an affidavit).", claimId: "claim-cbn-reactivation" },
+      ],
+    },
     steps: [
       { id: "know-status", text: "First know which you have: CBN defines an inactive account as one with no customer-initiated transaction for six to twelve months, and a dormant account as one inactive for one year or more. Your bank must notify you when your account becomes inactive or dormant, and quarterly after that.", claimIds: ["claim-cbn-dormant-defs", "claim-cbn-dormant-notify"] },
       { id: "go-in-person", text: "Go in person to the financial institution where the account is domiciled and complete a reactivation form. CBN's FAQ lists what to take: evidence of ownership of the account, a valid means of identification, and proof of residence (the FAQ text also mentions an affidavit — confirm with your bank whether it applies to you, as requirements are being simplified).", claimIds: ["claim-cbn-reactivation"] },
@@ -1080,6 +1268,14 @@ export const GUIDES: Guide[] = [
     author: "Efe (research) / Temi (writing) — HowDoI editorial desk", reviewer: null, humanReviewedAt: null, retrievedAt: "2026-12-03", reviewDueAt: null,
     costOfficial: null, durationText: null,
     aliases: ["bvn enrolment", "how to get bvn", "get bvn", "how to get my bvn", "register for bvn", "link bvn to account", "bvn registration", "i no get bvn", "bank verification number enrol", "bvn number", "bvn expire", "does bvn expire", "check bvn", "bvn na scam"],
+    requirements: {
+      documents: [
+        { text: "An acceptable means of identification, as prescribed for enrolment — capturing of all ten fingers and a facial image is part of enrolment.", claimId: "claim-nibss-id-required" },
+      ],
+      preChecks: [
+        { text: "Enrolment is in person: walk into any branch of your bank, fill and submit the BVN enrolment form, and present yourself for data capturing.", claimId: "claim-nibss-enrol-steps" },
+      ],
+    },
     steps: [
       { id: "go-to-branch", text: "Walk into any branch of your bank (you can enrol at any bank, not only your own). NIBSS's enrolment steps: fill and submit the BVN enrolment form, then present yourself for data capturing — all ten fingerprints and a facial image.", claimIds: ["claim-nibss-enrol-steps"] },
       { id: "take-id", text: "Take an acceptable means of identification as prescribed for enrolment — NIBSS states individuals must submit an acceptable means of identification, and CBN lists the accepted IDs in its BVN framework (for example driver's licence, international passport, national identity card or permanent voter's card).", claimIds: ["claim-nibss-id-required", "claim-cbn-bvn-ids"] },
@@ -1140,6 +1336,12 @@ export const GUIDES: Guide[] = [
     author: "Efe (research) / Temi (writing) — HowDoI editorial desk", reviewer: null, humanReviewedAt: null, retrievedAt: "2026-12-03", reviewDueAt: null,
     costOfficial: null, durationText: null,
     aliases: ["bvn name mismatch", "bvn correction", "wrong name on bvn", "bvn date of birth wrong", "change bvn details", "bvn harmonisation", "bvn name different from nin"],
+    requirements: {
+      preChecks: [
+        { text: "Updates to BVN customer information are done physically at your bank branch — not online or by phone.", claimId: "claim-nibss-updates-branch" },
+        { text: "Expect biometric authentication: people performing banking transactions identify themselves with their biometric features, matched against the central database.", claimId: "claim-nibss-biometric-auth" },
+      ],
+    },
     steps: [
       { id: "identify-source", text: "Work out which record is wrong. If your NIN record is the wrong one, that correction belongs to NIMC (see the NIN guides). If the BVN record is wrong, correct it at your bank.", claimIds: [] },
       { id: "go-to-branch", text: "Go to a branch of your bank in person: NIBSS states that update of customer information shall be done at their bank branches physically. Take documents that prove the correct name/date of birth (for example your NIN slip, birth certificate or a court affidavit/sworn declaration where the bank requires one — ask the bank for its exact list).", claimIds: ["claim-nibss-updates-branch"] },
@@ -1168,6 +1370,17 @@ export const GUIDES: Guide[] = [
     author: "Efe (research) / Temi (writing) — HowDoI editorial desk", reviewer: null, humanReviewedAt: null, retrievedAt: "2026-12-03", reviewDueAt: null,
     costOfficial: null, durationText: null,
     aliases: ["tier 1 account", "tier one account", "tier 2 account", "tier 3 account", "account tiers nigeria", "open bank account", "basic bank account", "account without plenty documents", "open account with only nin", "open account with bvn", "student account requirements", "pos agent account", "how to open account for first time", "why my account get limit", "open account without id", "low kyc account", "account opening requirements"],
+    requirements: {
+      documents: [
+        { text: "Tier 1 basic information: a passport photograph; name, place and date of birth; gender, address and telephone number — submittable electronically or on site at a branch or agent's office.", claimId: "claim-tier1-basic-info" },
+      ],
+      fees: [
+        { text: "In the CBN's Payment Service Bank framework only: no amount is required to open a Tier 1 account; the caps there are a ₦50,000 maximum single deposit and a ₦300,000 maximum cumulative balance.", claimId: "claim-tier1-psb-caps" },
+      ],
+      preChecks: [
+        { text: "Under the December 2023 position, a Tier 1 account or wallet must have a BVN or a NIN, and Tier 2 and Tier 3 accounts must have both BVN and NIN, retrieved electronically when the account is opened.", claimId: "claim-tier1-bvn-or-nin" },
+      ],
+    },
     steps: [
       { id: "why-tiers-exist", text: "Why tiers exist: CBN's Consumer Protection FAQ says the Bank directed all commercial banks to adopt the 3-tiered Know-Your-Customer scheme to simplify account opening and ensure Nigerians without acceptable means of identification are not left out of the formal financial system. CBN designed the tier-one window with simple documentation requirements specifically so low-income and rural people can open and operate accounts.", claimIds: ["claim-cbn-tiered-purpose"] },
       { id: "get-bvn-or-nin", text: "Get a BVN or a NIN first if you do not have one. Since December 2023, CBN requires Tier 1 accounts and wallets to have either BVN or NIN (Tier 2 and 3 accounts must have both). If you need a BVN, follow this site's BVN guide; if you need a NIN, follow the NIN enrolment guide.", claimIds: ["claim-tier1-bvn-or-nin"] },
@@ -1454,6 +1667,11 @@ export const GUIDES: Guide[] = [
     author: "Efe (research) / Temi (writing) — HowDoI editorial desk", reviewer: null, humanReviewedAt: null, retrievedAt: "2026-12-03", reviewDueAt: null,
     costOfficial: null, durationText: null,
     aliases: ["dividend not paid", "my dividend never land", "dividend wahala", "trace my dividend", "company no pay dividend", "claim dividend from registrar"],
+    requirements: {
+      documents: [
+        { text: "Your registrar's e-dividend mandate form, downloaded and filled — SEC publishes the registrars' forms on its website — then submitted through your bank or directly to the registrar.", claimId: "claim-sec-retrieval-steps" },
+      ],
+    },
     steps: [
       { id: "confirm-declared", text: "Confirm two things first: the company actually declared a dividend for that period, and you held the shares on the qualification date the company announced. If either is no, there may be nothing payable — do not let anyone charge you to 'trace' a dividend that was never declared.", claimIds: [] },
       { id: "find-registrar", text: "Find the registrar: use the SEC's unclaimed-dividends search portal — type your name, and note the registrar shown for the company. The SEC's own FAQ sets this out as steps 1 and 2 of the retrieval process.", claimIds: ["claim-sec-retrieval-steps"] },
@@ -1510,6 +1728,11 @@ export const GUIDES: Guide[] = [
     author: "Efe (research) / Temi (writing) — HowDoI editorial desk", reviewer: null, humanReviewedAt: null, retrievedAt: "2026-12-03", reviewDueAt: null,
     costOfficial: null, durationText: null,
     aliases: ["share certificate", "dematerialise shares", "paper shares to cscs", "old shares certificate", "convert share certificate", "shares from 2005 certificate", "cscs account old shares"],
+    requirements: {
+      documents: [
+        { text: "A migration form from the stockbroking firm of your choice — the firm forwards it to the registrar so the shares can be migrated into your CSCS account.", claimId: "claim-cscs-migration" },
+      ],
+    },
     steps: [
       { id: "gather-certificates", text: "Gather the certificates and any old allotment letters/dividend warrants. Note the exact name printed on each certificate — the electronic record will be created in that name, and a different name needs harmonisation first (see the registrar name guide).", claimIds: [] },
       { id: "choose-broker", text: "Choose a stockbroking firm and open an account with it (verify the firm first using the stockbroker verification guide — SEC register plus NGX Trading License Holder status). Shares are migrated into your account with that firm.", claimIds: ["claim-cscs-migration"] },
@@ -1537,6 +1760,11 @@ export const GUIDES: Guide[] = [
     author: "Efe (research) / Temi (writing) — HowDoI editorial desk", reviewer: null, humanReviewedAt: null, retrievedAt: "2026-12-03", reviewDueAt: null,
     costOfficial: null, durationText: null,
     aliases: ["which registrar", "find registrar for my shares", "registrar for zenith dangote mtn shares", "share name mismatch", "harmonisation of names shares", "registrar contact"],
+    requirements: {
+      documents: [
+        { text: "To be paid, fill the registrar's e-dividend mandate form — SEC publishes the forms for download — and submit it through your bank or the registrar.", claimId: "claim-sec-retrieval-steps" },
+      ],
+    },
     steps: [
       { id: "sec-search", text: "Search your name on the SEC's unclaimed-dividends portal: the SEC's own process is to note your registrar's name from the search result — each company you hold appears with the registrar that handles it.", claimIds: ["claim-sec-retrieval-steps"] },
       { id: "get-forms", text: "Get that registrar's forms from an official source: SEC publishes the various registrars' e-dividend mandate forms on its own forms page, so you do not need to trust a form sent to you by a stranger.", claimIds: ["claim-sec-edividend-forms"] },
@@ -1563,6 +1791,11 @@ export const GUIDES: Guide[] = [
     author: "Efe (research) / Temi (writing) — HowDoI editorial desk", reviewer: null, humanReviewedAt: null, retrievedAt: "2026-12-03", reviewDueAt: null,
     costOfficial: null, durationText: null,
     aliases: ["registrar enquiry", "what does registrar need", "dividend enquiry details", "registrar asking for bvn", "is this registrar legit", "dividend claim documents"],
+    requirements: {
+      documents: [
+        { text: "Your registrar's e-dividend mandate form, filled and submitted through your bank or the registrar, so dividends are paid directly into your bank account.", claimId: "claim-sec-retrieval-steps" },
+      ],
+    },
     steps: [
       { id: "start-from-sec", text: "Start from the SEC's official route, not from a contact someone sent you: search your name on the SEC portal, note the registrar it names, and take the registrar's e-dividend form from the SEC portal or SEC's forms page.", claimIds: ["claim-sec-retrieval-steps", "claim-sec-edividend-forms"] },
       { id: "what-is-legitimate", text: "Legitimate identification: the registrar must match you to its register, so expect to provide your full name exactly as registered, the company name, your shareholder account/reference details where you have them, and the completed mandate form — submitted through your bank or the registrar, per the SEC's process.", claimIds: ["claim-sec-retrieval-steps"] },
@@ -1590,6 +1823,18 @@ export const GUIDES: Guide[] = [
     costOfficial: null, durationText: null,
     youWillNeed: ["Your passport (check its expiry date — see step 1)", "Your reason for visiting (tourism, family visit, business, conference…)", "Your host's or hotel's details, if you are visiting someone", "A return or onward ticket for most short-visit classes"],
     aliases: ["nigeria visa", "evisa nigeria", "visa on arrival nigeria", "how to enter nigeria", "foreigner visa nigeria", "visit nigeria visa", "tourist visa nigeria"],
+    requirements: {
+      eligibility: [
+        { text: "Short Visit Visas allow a visit of not more than three months (90 days), for purposes including tourism, business meetings, conferences, seminars, trade fairs and job interviews.", claimId: "claim-nis-short-visit" },
+      ],
+      documents: [
+        { text: "For the Tourism Visa (single entry, 30 days, leisure only): a valid passport, a return ticket, evidence of accommodation, and a bank statement showing sufficient funds.", claimId: "claim-nis-tourism-class" },
+      ],
+      preChecks: [
+        { text: "Short visit visas under the e-Visa classes are not extendable — plan the stay within the visa's limit.", claimId: "claim-nis-evisa-not-extendable" },
+        { text: "The NIS visa-classes page lists no visa class that is applied for or issued on arrival at a Nigerian airport — do not plan to sort out a visa at the airport.", claimId: "claim-nis-no-arrival-class" },
+      ],
+    },
     steps: [
       { id: "check-passport", text: "Check your passport first. For international travel a valid passport is normally required, and for some countries it must be valid for at least six months after your intended return; you may also need a visa. FAAN's advice is to check the destination country's entry requirements before you travel and leave enough time to arrange them.", claimIds: ["claim-faan-passport-validity"] },
       { id: "pick-class", text: "Match your trip to a visa class on the NIS visa page. Short Visit Visas cover visits of up to three months (90 days) for purposes such as tourism, visiting, business meetings, conferences, trade fairs, job interviews, sports and study tours. Tourism and single-entry visiting visas are 30-day classes; a transit class exists for travellers who must briefly enter Nigeria on the way somewhere else.", claimIds: ["claim-nis-short-visit", "claim-nis-tourism-class", "claim-nis-transit"] },
@@ -1653,6 +1898,18 @@ export const GUIDES: Guide[] = [
     costOfficial: null, durationText: null,
     youWillNeed: ["Your international passport", "If you live/work in Nigeria: your residence or work permit (for NIN enrolment)", "The name of the network you want (MTN, Airtel, Glo and 9mobile are the main networks)"],
     aliases: ["sim card nigeria visitor", "foreigner sim card nigeria", "do i need nin for sim", "tourist sim nigeria", "buy sim card nigeria passport"],
+    requirements: {
+      eligibility: [
+        { text: "A foreigner on a tourist or visiting visa is not required to obtain a NIN first — they tender their international passport to acquire a SIM.", claimId: "claim-ncc-visitor-passport-route" },
+        { text: "Legally resident foreigners obtain a NIN like citizens, submitting valid residence or work permits at NIMC enrolment centres.", claimId: "claim-ncc-resident-nin-route" },
+      ],
+      documents: [
+        { text: "Your international passport on the visitor route; valid residence or work permits on the resident route.", claimId: "claim-ncc-visitor-passport-route" },
+      ],
+      preChecks: [
+        { text: "If your status changes from visitor to resident or worker, you will then be required to obtain a NIN and link the registered SIM.", claimId: "claim-ncc-status-change" },
+      ],
+    },
     steps: [
       { id: "know-the-rule", text: "Know the general rule first: the NCC says all persons in Nigeria who use mobile networks are required to register their SIM cards and link them with the NIN database. The next steps explain the exception that applies to short-stay visitors.", claimIds: ["claim-ncc-sim-registration-rule"] },
       { id: "visitor-route", text: "Visiting on a tourist or visiting visa? The NCC says you tender your international passport to acquire a SIM — you do not need to enrol for a NIN first. Go to the network's own shop or an authorised registration point with your passport, and complete the registration in person; your biometrics and passport details are captured as part of registration.", claimIds: ["claim-ncc-visitor-passport-route"] },
@@ -1947,6 +2204,17 @@ export const GUIDES: Guide[] = [
     costOfficial: null, durationText: null,
     youWillNeed: ["Your CAC Certificate of Incorporation (incorporate first — see step 1)", "Memorandum and Articles of Association (MEMART)", "CAC Status Report (or CAC form showing the shareholding structure)", "Power of Attorney / Letter of Authorisation, if a consultant applies for you"],
     aliases: ["foreign company nigeria registration", "nipc registration", "start business nigeria foreigner", "invest in nigeria company", "cac foreign participation"],
+    requirements: {
+      eligibility: [
+        { text: "NIPC registration is for incorporated companies with foreign participation — not business names or simple partnerships — and it comes after CAC incorporation and before the business commences.", claimId: "claim-nipc-scope-and-order" },
+      ],
+      documents: [
+        { text: "Certificate of Incorporation, Memorandum and Articles of Association (MEMART), CAC Status Report (or the CAC form showing the shareholding structure), and a Power of Attorney or Letter of Authorisation if a consultant applies for you.", claimId: "claim-nipc-documents-and-fee" },
+      ],
+      fees: [
+        { text: "NIPC's FAQ states a processing fee for new registration and lists evidence of payment among the documents — confirm the current figure on NIPC's own site before you pay, because older third-party figures conflict.", claimId: "claim-nipc-documents-and-fee" },
+      ],
+    },
     steps: [
       { id: "incorporate-first", text: "Incorporate with the CAC first. NIPC registration is for incorporated companies — NIPC is explicit that it does not cover business names or simple partnerships — and the foreign company must register with NIPC after incorporation and before commencing business. HowDoI's business guides walk through CAC registration itself.", claimIds: ["claim-nipc-scope-and-order"] },
       { id: "nipc-required", text: "Register with NIPC if your company has foreign participation or foreign investment: NIPC states this registration is required under the NIPC Act. It is a registration of the investment, separate from CAC incorporation.", claimIds: ["claim-nipc-foreign-registration-required"] },

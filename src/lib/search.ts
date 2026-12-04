@@ -1,6 +1,7 @@
 import { draftGuides, publishedGuides, SOURCES, type Guide, type SourceRec } from "./data";
 import { COMPLAINT_CONTACTS, CONTACT_SECTORS, type ComplaintContact } from "./contacts";
 import { TOOL_CATALOG, type ToolEntry } from "./site";
+import { classifyIntent, detectEntities, quickAnswerFor, suggestCorrection, type DetectedEntity, type QuickAnswer, type SearchIntent } from "./smart-search";
 // Local search mirrors the Postgres contract in db/migrations/0002_search.sql:
 // weighted title > aliases > steps/category, trigram-style fuzzy tolerance, curated synonyms.
 export const SYNONYMS: Record<string, string[]> = {
@@ -57,6 +58,11 @@ export const SYNONYMS: Record<string, string[]> = {
   "dem debit me": ["failed transfer", "debited"], "bank remove my money": ["failed transfer", "debited"],
   "send money no reach": ["failed transfer", "not received"], "transfer no deliver": ["failed transfer", "not received"],
   "money wey i send": ["failed transfer", "transfer"], "i don send money": ["failed transfer", "transfer"],
+  // Smart-search pass (2026-12-04): the testing panel's real phrasings.
+  // These patterns are comprehension signals only — never displayed back
+  // (owner language rule, 2026-12-04: site copy is plain English).
+  "never reverse": ["reversal", "failed transfer"], "no see am": ["failed transfer", "not received"],
+  "never see am": ["failed transfer", "not received"], "dem never": ["failed transfer"],
 };
 export function normalize(q: string): string { return q.toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim(); }
 export function expandQuery(q: string): string[] {
@@ -79,7 +85,10 @@ export const DISTINCT_PROBLEM_MARKERS = ["unauthorised", "unauthorized", "unauth
 export const FAILED_TRANSFER_CORE_MARKERS = ["failed", "faild", "hanging", "hang", "pending", "pendng", "not received", "no see", "no reach", "not arrived", "never received", "did not receive", "not reach", "reversal"];
 export function isDistinctProblem(q: string): boolean {
   const n = normalize(q);
-  if (!DISTINCT_PROBLEM_MARKERS.some((m) => n.includes(m))) return false;
+  // POS problems are their own journey (POS guides exist as drafts). The
+  // marker is word-boundary matched so "deposit"/"possible" never trip it.
+  const hasPosMarker = /(^|\s)pos(\s|$)/.test(n);
+  if (!hasPosMarker && !DISTINCT_PROBLEM_MARKERS.some((m) => n.includes(m))) return false;
   return !FAILED_TRANSFER_CORE_MARKERS.some((m) => n.includes(m));
 }
 export interface SearchResult { guide: Guide; score: number; reason: string; }
@@ -130,12 +139,21 @@ export function searchDraftGuides(rawQuery: string, opts: { category?: string; s
   const ANCHOR_STOPWORDS = new Set(["how", "the", "and", "for", "with", "can", "get", "got", "want", "need", "from", "what", "when", "where", "who", "why", "does", "did", "will", "would", "should", "into", "your", "yours", "mine", "this", "that", "them", "they", "then", "than", "but", "not", "you", "are", "was", "were", "has", "have", "had", "all", "any", "per", "via", "free"]);
   const ANCHOR_SHORT = new Set(["nin", "bvn", "pos", "atm", "sim", "cac", "tin", "pvc"]);
   const terms = expandQuery(rawQuery).filter((t) => !ANCHOR_STOPWORDS.has(t) && (t.length >= 4 || ANCHOR_SHORT.has(t)));
-  return searchInGuides(draftGuides(), rawQuery, opts, { bodyWeight: 0 }).filter((r) => {
-    if (r.reason !== "Related wording in this guide") return true;
+  // Short anchor terms (pos, atm, nin…) must match as whole words — as
+  // substrings they "anchor" on unrelated words ("pos" inside "deposit"
+  // pulled savings and NDIC guides into a POS query, 2026-12-04).
+  const anchored = (r: SearchResult): boolean => {
     const title = normalize(r.guide.title);
     const aliases = r.guide.aliases.map((a) => normalize(a));
-    return terms.some((t) => title.includes(t) || aliases.some((a) => a.includes(t)));
-  });
+    return terms.some((t) => {
+      if (ANCHOR_SHORT.has(t)) {
+        const re = new RegExp(`(^|\\s)${t}(\\s|$)`);
+        return re.test(title) || aliases.some((a) => re.test(a));
+      }
+      return title.includes(t) || aliases.some((a) => a.includes(t));
+    });
+  };
+  return searchInGuides(draftGuides(), rawQuery, opts, { bodyWeight: 0 }).filter(anchored);
 }
 
 /* --- Unified site search (polish round, 2026-12-04) -----------------------
@@ -159,21 +177,49 @@ function scoreText(q: string, terms: string[], title: string, body: string, alia
 export interface ToolResult { tool: ToolEntry; score: number }
 export interface ContactResult { contact: ComplaintContact; sectorLabel: string; score: number }
 export interface SourceResult { source: SourceRec; score: number }
-export interface SiteSearchResults { guides: SearchResult[]; draftGuides: SearchResult[]; tools: ToolResult[]; contacts: ContactResult[]; sources: SourceResult[]; total: number }
+export interface SiteSearchResults {
+  guides: SearchResult[]; draftGuides: SearchResult[]; tools: ToolResult[]; contacts: ContactResult[]; sources: SourceResult[]; total: number;
+  /** Smart layer (smart-search.ts): deterministic intent + entities, a
+   *  genuine-verified-only quick answer, and a did-you-mean correction.
+   *  All are ranking/display aids — none of them invents content. */
+  intent: SearchIntent; entities: DetectedEntity[]; quickAnswer: QuickAnswer | null; suggestion: string | null;
+}
 export function searchSite(rawQuery: string, opts: { category?: string; state?: string } = {}): SiteSearchResults {
   const q = normalize(rawQuery);
   const guides = searchGuides(rawQuery, opts);
   const draftGuides = searchDraftGuides(rawQuery, opts);
-  if (!q) return { guides, draftGuides, tools: [], contacts: [], sources: [], total: guides.length };
+  const { primary: intent } = classifyIntent(rawQuery);
+  const entities = detectEntities(rawQuery);
+  if (!q) return { guides, draftGuides, tools: [], contacts: [], sources: [], total: guides.length, intent, entities, quickAnswer: null, suggestion: null };
   const terms = expandQuery(rawQuery);
   const tools = TOOL_CATALOG.map((tool) => ({ tool, score: scoreText(q, terms, tool.title, `${tool.desc} ${tool.keywords}`) }))
     .filter((r) => r.score >= 18).sort((a, b) => b.score - a.score).slice(0, 5);
   const contacts = COMPLAINT_CONTACTS.map((contact) => {
     const sectorLabel = CONTACT_SECTORS.find((s) => s.key === contact.sector)?.label ?? contact.sector;
     const aliases = [...contact.matchNames, ...(contact.formerlyCalled ? [contact.formerlyCalled] : [])];
-    return { contact, sectorLabel, score: scoreText(q, terms, contact.name, `${sectorLabel} ${contact.officialDomain} complaint`, aliases) };
+    let score = scoreText(q, terms, contact.name, `${sectorLabel} ${contact.officialDomain} complaint`, aliases);
+    // Entity boost: the visitor named this institution — its contact leads.
+    if (entities.some((e) => e.contact?.id === contact.id)) score += 30;
+    if (intent === "find-contact" && entities.some((e) => e.contact?.id === contact.id)) score += 10;
+    return { contact, sectorLabel, score };
   }).filter((r) => r.score >= 22).sort((a, b) => b.score - a.score).slice(0, 5);
   const sources = SOURCES.map((source) => ({ source, score: scoreText(q, terms, `${source.publisher} ${source.title}`, `${source.domain} ${source.scope}`) }))
     .filter((r) => r.score >= 22).sort((a, b) => b.score - a.score).slice(0, 5);
-  return { guides, draftGuides, tools, contacts, sources, total: guides.length + tools.length + contacts.length + sources.length };
+  // Entity boost for guides: a guide that actually deals with the named
+  // institution (in its title, summary or aliases) outranks a generic one.
+  const boostGuides = (list: SearchResult[]): SearchResult[] => {
+    if (!entities.length) return list;
+    return list.map((r) => {
+      const hay = normalize(`${r.guide.title} ${r.guide.summary} ${r.guide.aliases.join(" ")}`);
+      const hit = entities.some((e) => hay.includes(normalize(e.label)) || (e.contact?.matchNames ?? []).some((m) => hay.includes(normalize(m))));
+      return hit ? { ...r, score: r.score + 25 } : r;
+    }).sort((a, b) => b.score - a.score || a.guide.title.localeCompare(b.guide.title));
+  };
+  const boostedGuides = boostGuides(guides);
+  const boostedDrafts = boostGuides(draftGuides);
+  const total = boostedGuides.length + tools.length + contacts.length + sources.length;
+  const quickAnswer = quickAnswerFor(rawQuery, intent, entities);
+  // Did-you-mean only where it helps: nothing (or almost nothing) was found.
+  const suggestion = total === 0 && !boostedDrafts.length ? suggestCorrection(rawQuery) : null;
+  return { guides: boostedGuides, draftGuides: boostedDrafts, tools, contacts, sources, total, intent, entities, quickAnswer, suggestion };
 }

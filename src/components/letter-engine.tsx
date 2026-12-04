@@ -127,6 +127,12 @@ export function TemplateForm({ slug }: { slug: string }) {
   return (<div>
     <PrivacyAssurance />
     <p className="mt-3 text-sm text-ink-soft">Template status: <strong>Draft</strong> — {template.reviewNote}</p>
+    {template.haveReady?.length ? (
+      <div className="mt-4 rounded-md border border-line bg-white p-4">
+        <p className="font-semibold">What to have ready</p>
+        <ul className="mt-1 list-disc space-y-1 pl-6">{template.haveReady.map((h) => <li key={h}>{h}</li>)}</ul>
+      </div>
+    ) : null}
     <form className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2" onSubmit={generate}>
       {mainFields.map(renderField)}
       {priorFields.length ? (

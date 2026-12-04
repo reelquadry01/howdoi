@@ -17,6 +17,7 @@ const detailField: FieldSchema = { id: "detail", label: "One short line — anyt
 export const FAILED_TRANSFER: TemplateDef = {
   ...REVIEW,
   slug: "failed-transfer-letter",
+  haveReady: ["The date, amount and transaction reference of the transfer (from your receipt or bank app)", "Your bank's complaint tracking reference, if you already complained", "Never your PIN, OTP, password or account number — this letter never needs them"],
   title: "Failed bank transfer complaint letter",
   institutionLabel: "Customer Service Team",
   guideSlug: "failed-bank-transfer",
@@ -77,6 +78,7 @@ function resolutionText(v: Record<string, string>): string {
 export const ELECTRICITY_BILLING: TemplateDef = {
   ...REVIEW,
   slug: "electricity-billing-letter",
+  haveReady: ["Your meter number, and the bill or token you are disputing", "The amount, and the month the bill covers", "Any reference from an earlier complaint to your DisCo, if you have one"],
   title: "Electricity billing dispute letter",
   institutionLabel: "Customer Care Unit",
   guideSlug: "electricity-estimated-billing-complaint",
@@ -138,6 +140,7 @@ function elecAsk(v: Record<string, string>, bare = false): string {
 export const TELECOM: TemplateDef = {
   ...REVIEW,
   slug: "telecom-complaint-letter",
+  haveReady: ["The phone number affected, and the date the problem started", "Your network's ticket or complaint reference, if you have one"],
   title: "Telecommunications complaint letter",
   institutionLabel: "Customer Care Team",
   guideSlug: "telecom-complaint-escalation",
@@ -201,6 +204,7 @@ function telecomAsk(v: Record<string, string>): string {
 export const UNAUTHORISED_DEBIT: TemplateDef = {
   ...REVIEW,
   slug: "unauthorised-debit-letter",
+  haveReady: ["The date and amount of the debit you did not approve", "The bank statement or alert showing the debit (keep the original safe)", "Your bank's complaint reference, if you already reported it"],
   title: "Unauthorised debit notification letter",
   institutionLabel: "Customer Service / Fraud Team",
   guideSlug: "failed-bank-transfer",
@@ -249,6 +253,7 @@ export const UNAUTHORISED_DEBIT: TemplateDef = {
 export const REFUND_REQUEST: TemplateDef = {
   ...REVIEW,
   slug: "consumer-refund-letter",
+  haveReady: ["The receipt or order confirmation for the purchase", "The date, the amount paid, and how you paid", "Photos or messages that show the problem, if you have them"],
   title: "Consumer refund request letter",
   institutionLabel: "Customer Service Team",
   guideSlug: null,
@@ -300,6 +305,7 @@ function refundAsk(v: Record<string, string>): string {
 export const GENERAL_REQUEST: TemplateDef = {
   ...REVIEW,
   slug: "general-request-letter",
+  haveReady: ["The name of the office you are writing to", "The reference number of anything you filed with that office before, if any", "Copies of any documents the office asked for"],
   title: "General request letter",
   institutionLabel: "The Officer in Charge",
   guideSlug: null,
