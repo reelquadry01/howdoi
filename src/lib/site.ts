@@ -45,6 +45,7 @@ export function isNavActive(item: NavItem, pathname: string): boolean {
 export interface ToolEntry { href: string; title: string; desc: string; keywords: string }
 /** Every public tool, for search grouping + the tools hub cross-checks. */
 export const TOOL_CATALOG: ToolEntry[] = [
+  {"href":"/tools/affidavit","title":"Affidavit and sworn declaration","desc":"Find official affidavit services and prepare for the correct type of declaration.","keywords":"affidavit affidavits e-affidavit sworn affidavit court oath sworn declaration declaration of age age declaration change of name lost documents loss of sim card marriage affidavit commissioner for oaths notarisation notary"},
   {href:"/tools/evidence-checklist",title:"Complaint evidence checklist",desc:"Prepare receipts, correspondence and supporting evidence for your complaint.",keywords:"evidence receipt proof documents complaint checklist dispute attachments"},
   ...CALCULATORS.map(c=>({href:"/tools/"+c.slug,title:c.title,desc:c.desc,keywords:c.keywords})),
   { href: "/tools/document-checklist", title: "Document & eligibility checklist", desc: "Prepare for a service using its recorded requirements and sources.", keywords: "documents requirements eligibility checklist prepare application" },
@@ -69,6 +70,7 @@ export const TOOL_CATALOG: ToolEntry[] = [
 
 /** Popular searches — honest editorial picks (no usage data exists yet). */
 export const POPULAR_SEARCHES: { label: string; q: string }[] = [
+  {label:"Get an affidavit",q:"affidavit"},
   { label: "Failed bank transfer", q: "failed bank transfer" },
   { label: "Bank debited me, but the money never arrived", q: "bank debited me but person no see money" },
   { label: "Money hanging in my bank app", q: "money hanging" },

@@ -1,0 +1,5 @@
+import type {Metadata} from "next";
+import Link from "next/link";
+import {AffidavitFinder} from "@/components/affidavit-finder";
+export const metadata:Metadata={title:"How to get an affidavit in Nigeria",description:"Find official affidavit and sworn declaration services for Lagos, Abuja, Enugu and the Federal High Court."};
+export default function Page(){return <div className="ui-page"><div className="ui-page-header"><p className="ui-page-kicker"><Link href="/topics/identity-documents" className="underline">Identity &amp; documents</Link> / Affidavits</p><h1 className="ui-page-title">Get an affidavit in Nigeria</h1><p className="ui-page-description">Find an official route for change of name, declaration of age, loss of documents and other sworn statements.</p></div><AffidavitFinder/><p className="mt-5 text-sm text-ink-soft">Source pages researched 4 December 2026. Independent legal editorial review pending. Confirm requirements directly with the issuing authority and the receiving organisation.</p><p className="mt-3"><Link className="underline" href="/request-guide">Request another legal or public service guide</Link></p></div>;}

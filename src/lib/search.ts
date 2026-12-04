@@ -205,7 +205,7 @@ export function searchSite(rawQuery: string, opts: SiteSearchOptions = {}): Site
   const entities = detectEntities(rawQuery);
   if (!q) return { guides, draftGuides, tools: [], contacts: [], sources: [], total: guides.length, intent, entities, quickAnswer: null, suggestion: null };
   const terms = expandQuery(rawQuery);
-  const tools = TOOL_CATALOG.map((tool) => ({ tool, score: scoreText(q, terms, tool.title, `${tool.desc} ${tool.keywords}`) }))
+  const tools = TOOL_CATALOG.map((tool) => ({ tool, score: scoreText(q, terms, tool.title, `${tool.desc} ${tool.keywords}`) + (tool.href === "/tools/affidavit" && /\b(?:affidavits?|affidvit|affadavit|sworn declaration|declaration of age|age declaration|commissioner for oaths)\b/i.test(q) ? 85 : 0) }))
     .filter((r) => r.score >= 18).sort((a, b) => b.score - a.score).slice(0, 5);
   const contacts = COMPLAINT_CONTACTS.map((contact) => {
     const sectorLabel = CONTACT_SECTORS.find((s) => s.key === contact.sector)?.label ?? contact.sector;

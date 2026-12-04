@@ -6,7 +6,7 @@ import { TOOL_CATALOG } from "@/lib/site";
 
 const QUICK_TASKS = [
  ["My transfer failed","failed bank transfer"],["Correct my NIN","nin correction"],
- ["Dispute my electricity bill","nepa estimated billing"],["Register a business","cac registration"]
+ ["Dispute my electricity bill","nepa estimated billing"],["Register a business","cac registration"],["Get an affidavit","affidavit"]
 ];
 const ACTIONS = [
  {slug:"smart-assist",title:"Solve a problem",desc:"Get a practical action plan for your situation.",Icon:IconLifebuoy},

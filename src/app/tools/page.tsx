@@ -9,6 +9,7 @@ type ToolGroup = { heading: string; blurb: string; tools: ToolCard[] };
 
 const GROUPS: ToolGroup[] = [
   { heading: "Solve & track", blurb: "Find your next step, check official fees and keep track of your complaint.", tools: [
+    {href:"/tools/affidavit",title:"Affidavit and sworn declaration",desc:"Find the appropriate judiciary service and prepare your facts before applying.",doesNot:"HowDoI does not issue, swear or notarise affidavits.",Icon:IconLetter},
     {href:"/tools/evidence-checklist",title:"Complaint evidence checklist",desc:"Prepare supporting records before complaining or following up.",doesNot:"No documents are uploaded; requirements vary by case.",Icon:IconChecklist},
     { href: "/tools/document-checklist", title: "Document & eligibility checklist", desc: "See source-backed requirements and tick what you have ready.", doesNot: "It does not determine eligibility or approve an application.", Icon: IconChecklist },
     { href: "/tools/deadline-calculator", title: "Date and deadline calculator", desc: "Count or add calendar days for personal planning.", doesNot: "It does not determine legal deadlines, business days or holidays.", Icon: IconChart },
