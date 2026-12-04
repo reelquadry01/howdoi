@@ -167,3 +167,14 @@ seller) remain in the honest no-contact state with manual entry.
   the "Listed by the institution — not yet verified" block with
   info@nelf.gov.ng; document scrollWidth = innerWidth = 390 — no
   horizontal overflow.
+- Shipped as commit 69d2690; CI run 47378000756 SUCCESS (auto-deploy).
+- Live verification on https://howdoi-b97.pages.dev: /complaint-contacts
+  and the Studio return 200; the contacts page serves the new verified
+  mailboxes (complaints@ptad.gov.ng, customercare@boi.ng,
+  info@servicom.gov.ng, info@lsetf.ng) and the new postal addresses
+  (PTAD Katsina Ala Crescent; LSETF 16 Billings Way); the Studio page
+  serves the NELFUND institution entry and its JS bundles carry the new
+  suggestion UI. The sandbox headless browser could not tunnel to the
+  live host (proxy limitation of this VM), so the end-to-end drive was
+  executed against the identical local export build, and the live
+  surface was verified by served-HTML/bundle markers.
