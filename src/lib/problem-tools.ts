@@ -1,5 +1,6 @@
 import type { Guide, SourceRec } from "@/lib/data";
 import { getLinkVerification } from "@/lib/verification";
+import { evidenceStatusLabel } from "@/lib/public-notes";
 
 export const CASE_KEY = "howdoi-complaints-v1";
 export const ISSUES = [
@@ -43,7 +44,7 @@ export function feeRecords(guides: Guide[], sources: SourceRec[]): FeeRecord[] {
   const byCode = new Map(sources.map(s => [s.registryCode,s]));
   return guides.filter(g => g.status !== "preview").map(g => {
     const claims = g.claims.filter(c => c.kind === "fee" || g.requirements?.fees?.some(f => f.claimId === c.id));
-    const evidence = claims.flatMap(c => c.sourceCodes.flatMap(code => { const s = byCode.get(code); if (!s) return []; const v = getLinkVerification(s); return [{ title: s.title, publisher: s.publisher, url: v.verdict === "genuine_verified" ? s.url : null, checked: v.lastChecked, claim: c.statement, evidenceStatus: c.evidenceStatus }]; }));
+    const evidence = claims.flatMap(c => c.sourceCodes.flatMap(code => { const s = byCode.get(code); if (!s) return []; const v = getLinkVerification(s); return [{ title: s.title, publisher: s.publisher, url: v.verdict === "genuine_verified" ? s.url : null, checked: v.lastChecked, claim: c.statement, evidenceStatus: evidenceStatusLabel(c.evidenceStatus) }]; }));
     const conflict = claims.some(c => c.evidenceStatus === "conflict") || /\bconflict\b|internally inconsistent/i.test(g.costOfficial ?? "");
     const status = conflict ? "conflict" : g.costOfficial && evidence.some(e => e.url) ? "source-reported" : "unknown";
     return { slug:g.slug, title:g.title, scope:g.jurisdiction, category:g.categorySlug, aliases:g.aliases, cost:status === "unknown" ? null : g.costOfficial, duration:g.durationText, status, reviewed:Boolean(g.humanReviewedAt && g.reviewer && claims.length && claims.every(c => c.evidenceStatus === "human_reviewed")), evidence } as FeeRecord;

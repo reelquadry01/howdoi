@@ -280,3 +280,19 @@ export function contactPublicNote(contact: ComplaintContact): string | null {
 export function historyPublicNote(guideSlug: string, index: number): string | null {
   return HISTORY_PUBLIC_NOTES[`${guideSlug}|${index}`] ?? null;
 }
+
+/**
+ * The ONLY public wording for a claim's internal evidence status.
+ * Record builders that ship claim data to the browser (fee checker,
+ * document checklist) must pass statuses through this mapper — the raw
+ * enum (needs_review, conflict, …) is workshop language and must never
+ * reach a page, not even inside a data payload.
+ */
+export function evidenceStatusLabel(status: string): string {
+  switch (status) {
+    case "human_reviewed": return "Checked by a human reviewer";
+    case "conflict": return "Sources disagree — not confirmed";
+    case "needs_review": return "Taken from the official source — not yet human-reviewed";
+    default: return "Not yet human-reviewed";
+  }
+}
