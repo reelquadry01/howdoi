@@ -53,13 +53,31 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          curl --fail --silent --show-error --retry 4 --retry-delay 5 https://howdoi-b97.pages.dev/ -o /tmp/howdoi-home.html
+          # A fresh Pages deployment can take a couple of minutes to reach
+          # the production alias everywhere; the first proof run (merge of
+          # PR #2, 2026-12-04) deployed successfully but failed here on a
+          # transient 404. Each route is therefore retried for up to ~3
+          # minutes before the step gives up — a route that is still not
+          # serving after that is a real failure.
+          fetch_route() {
+            local url="$1" out="$2" attempt
+            for attempt in $(seq 1 18); do
+              if curl --fail --silent --show-error "$url" -o "$out"; then
+                return 0
+              fi
+              echo "Route not serving yet (attempt $attempt): $url — waiting 10s"
+              sleep 10
+            done
+            echo "::error::Route did not serve after ~3 minutes: $url"
+            return 1
+          }
+          fetch_route https://howdoi-b97.pages.dev/ /tmp/howdoi-home.html
           grep -q 'landing-hero' /tmp/howdoi-home.html
-          curl --fail --silent --show-error --retry 4 --retry-delay 5 https://howdoi-b97.pages.dev/tools/affidavit -o /tmp/howdoi-affidavit.html
+          fetch_route https://howdoi-b97.pages.dev/tools/affidavit /tmp/howdoi-affidavit.html
           grep -qi 'affidavit' /tmp/howdoi-affidavit.html
-          curl --fail --silent --show-error --retry 4 --retry-delay 5 https://howdoi-b97.pages.dev/tools/dynamic-letter-studio -o /tmp/howdoi-letter.html
+          fetch_route https://howdoi-b97.pages.dev/tools/dynamic-letter-studio /tmp/howdoi-letter.html
           grep -qi 'letter' /tmp/howdoi-letter.html
-          curl --fail --silent --show-error --retry 4 --retry-delay 5 https://howdoi-b97.pages.dev/tools/service-hubs/students -o /tmp/howdoi-students.html
+          fetch_route https://howdoi-b97.pages.dev/tools/service-hubs/students /tmp/howdoi-students.html
           grep -qi 'NELFUND' /tmp/howdoi-students.html
-          curl --fail --silent --show-error --retry 4 --retry-delay 5 https://howdoi-b97.pages.dev/tools/service-hubs/retirees -o /tmp/howdoi-retirees.html
+          fetch_route https://howdoi-b97.pages.dev/tools/service-hubs/retirees /tmp/howdoi-retirees.html
           grep -qi 'PTAD' /tmp/howdoi-retirees.html
