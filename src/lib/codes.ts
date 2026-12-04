@@ -27,6 +27,12 @@ import type { SourceRec } from "@/lib/data";
 
 export const CODES_CHECKED_AT = "2026-12-03";
 
+/** Anchor slug for a network/bank name, shared by the section ids and
+ *  the drop-down option hrefs in lib/dropdowns — one function so the
+ *  two can never drift apart. */
+export const codesAnchorSlug = (name: string): string =>
+  name.toLowerCase().replace(/\([^)]*\)/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
 export type DirectoryStatus = "listed" | "not_confirmed" | "needs_review";
 
 export interface CodeEntry {

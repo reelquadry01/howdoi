@@ -29,7 +29,7 @@ export function SourcePanel({ sources }: { sources: SourceRec[] }) {
           <div><dt className="inline font-medium">Scope: </dt><dd className="inline">{s.scope}</dd></div>
           <div><dt className="inline font-medium">Published/effective date: </dt><dd className="inline">{s.publicationDate ?? "not confirmed"}</dd></div>
         </dl>
-        {sourcePublicNote(s) ? <details className="mt-2 text-sm text-ink-soft"><summary className="cursor-pointer">Additional source information</summary><p className="mt-2">{sourcePublicNote(s)}</p></details> : null}
+        {sourcePublicNote(s) ? <details className="mt-2 text-sm text-ink-soft"><summary className="cursor-pointer">Additional source information</summary><p className="mt-2 [overflow-wrap:anywhere]">{sourcePublicNote(s)}</p></details> : null}
         <VerificationNote source={s} />
       </li>))}</ul>
     <p className="mt-5 border-t border-line pt-3 font-mono text-[0.85rem] text-ink-soft">

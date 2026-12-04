@@ -8,7 +8,7 @@ export const emptyLetterInput:LetterInput={institution:"",sender:"",facts:"",dat
 export function buildDynamicLetter(issue:LetterIssue,v:LetterInput,stage:"initial"|"followup",format:"email"|"letter"){
  const clean=(s:string)=>s.trim().replace(/\r\n/g,"\n");const vals=Object.fromEntries(Object.entries(v).map(([k,s])=>[k,clean(s)])) as LetterInput;
  if(!vals.institution||!vals.facts||!vals.sender||(issue.id==="custom"&&!vals.customTitle))throw Error("Enter the organisation, facts, your name and a subject if using a custom issue.");
- if(findSensitiveValues({...vals,reference:""}).length||findSensitiveValues({reference:vals.reference}).length)throw Error("Remove sensitive information such as PINs, passwords, OTPs, or full identification and account numbers.");
+ if(findSensitiveValues({...vals,reference:""}).length||findSensitiveValues({referenceText:vals.reference}).length)throw Error("Remove sensitive information such as PINs, passwords, OTPs, or full identification and account numbers.");
  if(stage==="followup"&&!vals.prior)throw Error("Add the date or details of your earlier correspondence.");
  const title=(issue.id==="custom"?vals.customTitle:issue.title).replace(/[\r\n]+/g," ");
  const subject=(stage==="followup"?"Follow-up: ":"")+title;

@@ -186,9 +186,9 @@ describe("tools make no network calls and store nothing", () => {
     expect(fetchSpy).not.toHaveBeenCalled();
     vi.unstubAllGlobals();
   });
-  it("every tool client component renders the shared PrivacyAssurance", () => {
+  it("every tool client component renders the shared ToolPrivacyNote", () => {
     const src = readFileSync("src/components/tools-client.tsx", "utf8");
-    expect(src).toContain("PrivacyAssurance");
-    expect((src.match(/<PrivacyAssurance \/>/g) ?? []).length).toBe(5);
+    expect(src).toContain("ToolPrivacyNote");
+    expect((src.match(/<ToolPrivacyNote \/>/g) ?? []).length).toBe(5);
   });
 });

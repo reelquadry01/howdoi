@@ -66,7 +66,7 @@ describe("B1/M3/M4/M5 — draft guides discoverable, honestly labelled, never mi
     expect(client).toContain("Guides in preparation");
     expect(client).toContain("still being checked");
     const ui = read("src/components/ui.tsx");
-    expect(ui).toContain("In preparation — short answer only");
+    expect(ui).toContain("Short answer available");
   });
   it("combobox suggestions label drafts as in preparation", () => {
     const box = read("src/components/search-box.tsx");

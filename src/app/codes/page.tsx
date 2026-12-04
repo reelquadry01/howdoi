@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CODES_CHECKED_AT, NETWORK_CODES, BANK_USSD_CODES } from "@/lib/codes";
 import { CodesSubNav, EmergencySection } from "@/components/codes-sections";
+import { EmergencyStateSelect } from "@/components/codes-selectors";
 
 export const metadata: Metadata = {
   title: "Codes directory — emergency numbers, network codes and bank USSD",
@@ -33,6 +34,8 @@ export default function CodesDirectory() {
       </p>
 
       <CodesSubNav current="overview" />
+
+      <EmergencyStateSelect />
 
       <div className="mt-10">
         <EmergencySection />

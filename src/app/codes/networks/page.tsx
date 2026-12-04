@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CODES_CHECKED_AT } from "@/lib/codes";
 import { CodesSubNav, NetworkCodesSection } from "@/components/codes-sections";
+import { NetworkCodeSelect } from "@/components/codes-selectors";
 
 export const metadata: Metadata = {
   title: "Network codes — MTN, Airtel, Glo and 9mobile",
@@ -18,6 +19,7 @@ export default function NetworkCodesPage() {
         code, the row says so plainly — we never copy codes from blogs.
       </p>
       <CodesSubNav current="networks" />
+      <NetworkCodeSelect />
       <div className="mt-10">
         <NetworkCodesSection />
       </div>

@@ -98,7 +98,7 @@ export interface StepView { id: string; text: string; evidence: StepEvidence[] }
 
 function EvidenceLine({ evidence }: { evidence: StepEvidence[] }) {
   if (!evidence.length) return null;
-  return <details className="mt-3 text-sm text-ink-soft"><summary className="cursor-pointer font-medium">Sources for this step</summary>{evidence.map((e,i)=><p key={i} className="mt-2">{e.url?<a className="underline" href={e.url} target="_blank" rel="noopener noreferrer">{e.publisher}</a>:<span>{e.publisher} — use its official website directly</span>}{e.status?<> · {e.status}</>:null}{e.checked?<> · Checked {e.checked}</>:null}</p>)}</details>;
+  return <details className="mt-3 text-sm text-ink-soft [overflow-wrap:anywhere]"><summary className="cursor-pointer font-medium">Sources for this step</summary>{evidence.map((e,i)=><p key={i} className="mt-2">{e.url?<a className="underline" href={e.url} target="_blank" rel="noopener noreferrer">{e.publisher}</a>:<span>{e.publisher} — use its official website directly</span>}{e.status?<> · {e.status}</>:null}{e.checked?<> · Checked {e.checked}</>:null}</p>)}</details>;
 }
 
 export function GuideSteps({

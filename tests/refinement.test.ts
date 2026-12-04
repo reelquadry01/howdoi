@@ -27,12 +27,12 @@ describe("refinement — states presentation", () => {
 
 describe("refinement — colour tokens (Lola)", () => {
   const css = read("src/app/globals.css");
-  it("focus colour is pine-dark, not the removed foreign blue", () => {
-    expect(css).toContain("--color-focus: #0b2c24");
+  it("focus colour is primary pine, not the removed foreign blue", () => {
+    expect(css).toContain("--color-focus: #16483c");
     expect(css).not.toMatch(/--color-focus:\s*#0b5fff/);
   });
   it("gold/ochre duplication is consolidated to one token", () => {
-    expect(css).toContain("--color-gold: #c98f1b");
+    expect(css).toContain("--color-gold: #b88936");
     expect(css).not.toMatch(/--color-ochre:/);
   });
   it("no component uses Tailwind's default amber palette (brand tokens only)", () => {
