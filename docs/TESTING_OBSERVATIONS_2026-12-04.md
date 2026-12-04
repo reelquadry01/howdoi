@@ -1,0 +1,188 @@
+# Testing observations — persona panel, 2026-12-04
+
+**Panel hired (owner's order, 2026-12-04):** Bisi (first-time visitor, low digital
+confidence) · Emeka (Nigerian in distress, Pidgin-first) · Yetunde (diaspora) ·
+Jonas (foreign visitor) · Mama Ronke (elderly) · Tobi (accessibility) ·
+Farouk (security skeptic) · Risi (trader / market woman). Skills:
+`~/workspace/custom-skills/local-howdoi-tester-*/`; roster updated in
+`~/workspace/skills/STAFF_ROSTER.md`, `ROSTER.md`, `NAMES.md`.
+Coordinated by Jide (CTO). Kamsi keeps WCAG sign-off; Tobi is the persona chair.
+
+## Method — honest notes
+
+- **Front-door only.** Every journey ran in a real (headless) Chromium against the
+  **live site** https://howdoi-b97.pages.dev — real taps, real form fills, real
+  searches. No API replays (front-door doctrine).
+- Headless Chromium was driven over CDP through the sandbox egress proxy. Method
+  limits, stated plainly: **no real screen reader was used** — Tobi's findings rest
+  on the accessibility tree, DOM semantics, axe-core and keyboard walks, which is
+  NOT a substitute for a VoiceOver/TalkBack session (standing limitation).
+- 200% zoom was emulated as ~195 CSS px viewport width; WCAG reflow was also
+  checked at the standard 320 CSS px width. Both are reported separately.
+- Two early "failures" were **test-method artefacts, caught and corrected during
+  the panel's own work** (see §4): the letter-secrets test first filled the wrong
+  fields, and the guide done-mark test clicked a label's text instead of its
+  checkbox. Corrected re-runs are the evidence of record.
+- Screenshots: `docs/audit-evidence/testing-2026-12-04/`.
+
+## Severity counts
+
+| Severity | Count |
+|---|---|
+| Blocker | 1 |
+| Major | 6 |
+| Minor | 7 |
+| Delight | 8 (recorded, §3) |
+
+---
+
+## 1. Blocker
+
+### B1 — Risi (trader): her exact problem has no tappable guide
+- **Tried:** searched `pos no give me my money` from the homepage, then the full
+  search page.
+- **Happened:** suggestions and results offer only *Fix a failed bank transfer*
+  ("Related wording in this guide"). The POS guides exist in the library as
+  **drafts**, and search never surfaces drafts — so the trader whose POS debited a
+  customer gets no guide, no short answer, nothing POS-specific to tap.
+- **Quote:** suggestions were exactly `["Fix a failed bank transfer — Related
+  wording in this guide", "See all results…"]`.
+- **Why it matters:** POS settlement failure is one of the most common money
+  problems in Nigerian markets. For this persona the site's core promise fails on
+  her core journey.
+- **Disposition:** see §5 (root cause is the publication gate — DEFERRED in part;
+  search-discovery part FIXED).
+
+## 2. Major
+
+### M1 — Mama Ronke / Tobi: horizontal scrolling at 320px on guide pages (WCAG 1.4.10 Reflow)
+- **Tried:** opened the failed-transfer guide at 320 CSS px (the WCAG reflow test
+  width) and at ~195 CSS px (200% zoom on a small phone).
+- **Happened:** page scrolls sideways at 320px (`scrollWidth 335 > clientWidth
+  320`). Culprit isolated: the **mobile bottom nav** — its 5 grid items have a
+  combined min-content width of ~335px and cannot shrink. Homepage passes at
+  320px but also overflows at 195px (213px).
+- **Disposition:** §5.
+
+### M2 — Emeka: the only published guide calls itself a test
+- **Tried:** landed on *Fix a failed bank transfer* mid-panic from a Pidgin search.
+- **Happened:** the page carries the banner **"Test guide — published for checking
+  this service"**. The content is exactly what he needs; the label tells a
+  panicking user not to trust it.
+- **Disposition:** §5 (owner-gated).
+
+### M3 — Bisi: "how to get nin number" answers with a TIN result
+- **Tried:** typed her plain question into homepage search and the full search page.
+- **Happened:** the **top suggestion and top result** is "Nigeria Revenue Service
+  (NRS) — Get a Tax Identification Number (TIN)". Nothing about NIN appears,
+  because NIN guides are drafts and search is published-only. To a low-confidence
+  user, NIN and TIN are near-identical strings — she would follow the wrong one.
+- **Disposition:** §5.
+
+### M4 — Yetunde (diaspora): remittance guide is a stub
+- **Tried:** deep-landed on *Receive money from abroad safely* (the guide her
+  audience tag points to).
+- **Happened:** page shows a sourced short answer, then: *"This guide is not
+  published yet, so there are no steps to follow here."* Her "bvn from abroad"
+  search likewise finds no guide that answers the abroad question.
+- **Disposition:** §5 (publication gate — DEFERRED; discovery part FIXED under M3's fix).
+
+### M5 — Jonas (visitor): the SIM guide he needs most is a stub
+- **Tried:** New to Nigeria collection → *Getting a Nigerian SIM card as a visitor*.
+- **Happened:** same pattern — a genuinely useful sourced short answer (NCC:
+  tourists show a passport, no NIN first), then no steps. The collection itself is
+  well built (7 guides + glossary, all honestly labelled), but every guide in it
+  is unpublished.
+- **Disposition:** §5 (publication gate — DEFERRED; the short answer + official
+  route means this is a partial answer, not a dead end).
+
+### M6 — Farouk: Check-a-Link names the wrong institution in its explanation
+- **Tried:** adversarial input `https://nimc-gov.ng/enrol`.
+- **Happened:** verdict is correct — *"Do not use this link — it looks like a copy
+  of an official address"* — but the explanation says the address is *"spelled
+  almost like **ncc.gov.ng**"*. It is a copy of **nimc.gov.ng**. In a trust tool,
+  a wrong fact inside a correct verdict teaches the user to doubt the verdict.
+  (Root cause found in code: the matcher returns the *first* known domain within
+  edit distance ≤2 in registry order, and the punctuation-only twin scores 0 on
+  the joined-letters candidate, which the `dist > 0` rule skips.)
+- **Disposition:** §5.
+
+## 3. What delighted the panel (keep, and protect in regressions)
+
+- **D1 — Emeka:** Pidgin search works. `money no land` and `bank chop my money`
+  both surface *Fix a failed bank transfer* as the first suggestion, with the
+  reason shown ("Matches 'bank chop my money'").
+- **D2 — Emeka/Risi:** step-by-step mode is calm under panic: "Step 1 of 6", one
+  action per screen, progress bar, and a resume banner on return — *"You left off
+  at Step 2 of 6"* (verified with the corrected done-mark method in §4).
+- **D3 — Farouk:** Check-a-Link went **6/6** on adversarial inputs (genuine CBN,
+  subdomain trick `cbn.gov.ng.evil.com`, typosquat `cbnng.com`, shortener,
+  lookalike, IP host) — and **zero external network requests** fired during
+  checks. The "stays on your phone" claim survived an attempt to falsify it.
+- **D4 — Farouk:** Check-a-Message flagged the BVN-block/PIN/OTP lure with **4 red
+  flags, each explained**, and gave the innocent family message the honest best
+  verdict: *"No red flags found — still be careful."* The word "safe" is never used.
+- **D5 — Farouk:** the letter tool (current live build) has **no DELETE markers**:
+  clean `____________` blanks, a "Still to fill in" list, a before-you-send
+  checklist, and optional paragraphs as form checkboxes. Typing
+  *"My PIN is 1234 and my account number is 0123456789"* into the free-text field
+  **hard-blocks generation**: *"Please remove sensitive information from: detail.
+  Never put your PIN, OTP, password, BVN, NIN or full account number…"* — the
+  secret appears nowhere in the output.
+- **D6 — Tobi:** axe-core: **0 violations** on /, the guide, /tools, /search,
+  /codes, /complaint-contacts. Focus is visible at 14/14 sampled tab stops;
+  combobox ARIA is correct (`aria-expanded`, `aria-controls`,
+  `aria-activedescendant` follows ArrowDown); guide headings are a clean
+  H1→H2 sequence.
+- **D7 — Panel-wide:** draft pages are **not dead ends** — each carries a sourced
+  short answer, an honest "not published yet" notice, and a route to the official
+  source. The honesty is visible; the cost is M4/M5, not deception.
+- **D8 — Bisi:** the homepage speaks plainly at first contact — *"What do you need
+  to do today? Free guides for everyday wahala in Nigeria"* — and the hero search
+  accepts her own words.
+
+## 4. Method artefacts (corrected during the panel — recorded for honesty)
+
+- **A1 — Letter secrets (Farouk):** the first run reported "no hard-block shown".
+  Wrong: the script filled fields by wrapping-label lookup, but the form's labels
+  are `for`-linked, so most fields (including the free-text line) never received
+  input. Re-run with correct field resolution → hard-block confirmed (D5).
+- **A2 — Resume done-count (Emeka):** the first run reported "no resume banner"
+  and "0 of 6 marked done". The script clicked a `<label>`'s text node region
+  instead of the checkbox input, so no done-mark was ever saved; position-only
+  progress correctly produced the banner in the second run. A proper
+  checkbox-click retest is in §6.
+- **A3 — Search Enter (Bisi/Emeka):** pressing Enter in the homepage combobox
+  with no highlighted suggestion appeared to "do nothing" (page stayed home).
+  Kept as a minor finding (m1) pending the fix-phase reproduction, because a
+  low-confidence user cannot tell an un-submitted form from a slow one.
+
+## 5. Minor findings
+
+- **m1 — Bisi/Emeka:** Enter with no highlighted suggestion gives no visible
+  response in the homepage search (see A3).
+- **m2 — Tobi:** the `/` keyboard shortcut focuses search on /search but does
+  nothing on the homepage (the hero box doesn't opt in; the header box exists
+  only when its panel is open).
+- **m3 — Tobi:** the guide has two near-identical H2s — "Share this" (share
+  buttons) and "Share this guide" (WhatsApp summary card) — a screen-reader user
+  hears the same heading twice with different content under each.
+- **m4 — Mama Ronke:** several homepage list links (topic sub-sections) are
+  19–20px tall — below the WCAG 2.5.8 minimum of 24px for standalone targets,
+  and some homepage small print renders at 14px.
+- **m5 — Mama Ronke:** the failed-transfer guide offers **no `tel:` link**
+  anywhere; the CBN escalation is email/portal. (Registry check: the verified
+  CBN contact record carries emails and the portal but **no published phone** —
+  the site cannot invent one. See disposition.)
+- **m6 — Risi:** `/codes` is the heaviest page on the site (~156KB HTML
+  transfer) — real data cost on a cheap phone with a small bundle.
+- **m7 — Panel:** the /search refine form's State dropdown lists all 37
+  jurisdictions in a native select — usable, but a long scroll on a small phone;
+  noted, no action proposed this round.
+
+## 6. Dispositions and retest
+
+Filled in during the fix phase (Step 3 of the owner's order). Each finding:
+FIXED (how) / DEFERRED (why) / REJECTED (why), with the retest result.
+
+_Pending — updated in the fix commit._
