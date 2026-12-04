@@ -2,8 +2,6 @@ name: Deploy HowDoI to Cloudflare Pages
 on:
   push:
     branches: [master]
-    paths:
-      - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -61,3 +59,7 @@ jobs:
           grep -qi 'affidavit' /tmp/howdoi-affidavit.html
           curl --fail --silent --show-error --retry 4 --retry-delay 5 https://howdoi-b97.pages.dev/tools/dynamic-letter-studio -o /tmp/howdoi-letter.html
           grep -qi 'letter' /tmp/howdoi-letter.html
+          curl --fail --silent --show-error --retry 4 --retry-delay 5 https://howdoi-b97.pages.dev/tools/service-hubs/students -o /tmp/howdoi-students.html
+          grep -qi 'NELFUND' /tmp/howdoi-students.html
+          curl --fail --silent --show-error --retry 4 --retry-delay 5 https://howdoi-b97.pages.dev/tools/service-hubs/retirees -o /tmp/howdoi-retirees.html
+          grep -qi 'PTAD' /tmp/howdoi-retirees.html

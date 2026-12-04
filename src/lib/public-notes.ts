@@ -178,6 +178,15 @@ export const CONTACT_PUBLIC_NOTES: Record<string, string> = {
 /** Keyed `${guideSlug}|${index}` — the entry's position in the guide's
  *  history array. The coverage test pins every entry. */
 export const HISTORY_PUBLIC_NOTES: Record<string, string> = {
+  "get-an-affidavit|0": "First edition, prepared from the institution’s published service information.",
+  "authenticate-documents-for-use-abroad|0": "First edition, prepared from the institution’s published service information.",
+  "print-jamb-admission-letter|0": "First edition, prepared from the institution’s published service information.",
+  "verify-nepc-exporter-certificate|0": "First edition, prepared from the institution’s published service information.",
+  "renew-nepc-exporter-certificate|0": "First edition, prepared from the institution’s published service information.",
+  "find-lagos-probate-services|0": "First edition, prepared from the institution’s published service information.",
+  "verify-a-registered-company|0": "First edition, prepared from the institution’s published service information.",
+  "verify-a-nafdac-registration|0": "First edition, prepared from the institution’s published service information.",
+  "validate-police-character-certificate|0": "First edition, prepared from the institution’s published service information.",
   "failed-bank-transfer|0": "Test version published so the guide could be checked end to end. No fee or deadline is stated in it.",
   "first-passport-application|0": "First version, prepared from the Nigeria Immigration Service's own pages.",
   "nin-first-enrolment|0": "First version, prepared from NIMC's NIN page. Enrolment is free — that is stated on NIMC's own page.",
@@ -279,7 +288,6 @@ export function contactPublicNote(contact: ComplaintContact): string | null {
 }
 
 export function historyPublicNote(guideSlug: string, index: number): string | null {
-  if (index===0 && ["get-an-affidavit","authenticate-documents-for-use-abroad","print-jamb-admission-letter","verify-nepc-exporter-certificate","renew-nepc-exporter-certificate","find-lagos-probate-services","verify-a-registered-company","verify-a-nafdac-registration","validate-police-character-certificate"].includes(guideSlug)) return "First edition, prepared from the institution’s published service information.";
   return HISTORY_PUBLIC_NOTES[`${guideSlug}|${index}`] ?? null;
 }
 

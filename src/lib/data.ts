@@ -154,6 +154,7 @@ export const CATEGORIES: Category[] = [
  */
 export interface GuideSection { slug: string; categorySlug: string; title: string; blurb: string; }
 export const SECTIONS: GuideSection[] = [
+  { slug: "registration", categorySlug: "business", title: "Business registration & verification", blurb: "Register and verify businesses using CAC services." },
   { slug: "transfers-payments", categorySlug: "banking-money", title: "Transfers & payments problems", blurb: "Money you sent did not arrive, is hanging, or went to the wrong place." },
   { slug: "atm-cards-pos", categorySlug: "banking-money", title: "ATM, cards & POS", blurb: "ATM swallowed your card, POS debited you, card blocked or PIN problems." },
   { slug: "accounts-bvn", categorySlug: "banking-money", title: "Accounts & BVN", blurb: "Opening an account, BVN enrolment and BVN mistakes, dormant accounts." },
