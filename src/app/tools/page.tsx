@@ -1,4 +1,5 @@
 import Link from "next/link"; import type { Metadata } from "next";
+import { CALCULATORS } from "@/lib/everyday-calculators";
 import { IconBank, IconChart, IconChecklist, IconLetter, IconLifebuoy, IconPiggy, IconShieldCheck, IconWarning } from "@/components/icons";
 export const metadata: Metadata = { title: "Free tools" };
 
@@ -34,10 +35,12 @@ const GROUPS: ToolGroup[] = [
       { href: "/tools/check-a-message", title: "Check a suspicious message", desc: "Paste a strange message and see its red flags explained in plain words — threats, rushing, OTP requests, fake grants.", doesNot: "It never declares a message safe. No red flags found still means: be careful.", Icon: IconWarning },
     ],
   },
+  { heading: "Household calculators", blurb: "Plan electricity and data usage with your own figures.", tools: CALCULATORS.filter(d=>d.group==="Household").map(d=>({href:"/tools/"+d.slug,title:d.title,desc:d.desc,doesNot:d.note,Icon:IconChart})) },
   {
     heading: "Money calculators",
     blurb: "Simple maths, done on your device. Education only — not financial advice, and no product is recommended.",
     tools: [
+      ...CALCULATORS.filter(d=>d.group==="Money").map(d=>({href:"/tools/"+d.slug,title:d.title,desc:d.desc,doesNot:d.note,Icon:IconChart})),
       { href: "/tools/loan-cost-calculator", title: "Loan cost calculator", desc: "See what a loan really costs — monthly payment, total repaid and total interest — for flat and reducing-balance loans.", doesNot: "It does not include lender fees or penalties. Check your lender's own figures in writing.", Icon: IconChart },
       { href: "/tools/savings-goal-calculator", title: "Savings goal calculator", desc: "Work out what to save every month to reach a target in the time you have.", doesNot: "It does not open a savings account or guarantee any interest.", Icon: IconPiggy },
     ],
@@ -47,8 +50,8 @@ const GROUPS: ToolGroup[] = [
     blurb: "The right place to complain, from our verified registries.",
     tools: [
       { href: "/tools/find-your-registrar", title: "Find your registrar", desc: "Name the company, and where an official source publishes it, we name the registrar that handles its dividends and share certificates.", doesNot: "It never guesses a registrar. If a mapping is not officially published, it shows you how to find out.", Icon: IconChecklist },
-      { href: "/complaint-contacts", title: "Complaint contacts directory", desc: "Official complaint emails, phones and portals for banks, telcos, DisCos, insurers, pension funds, registrars and agencies — grouped by sector.", doesNot: "Contacts not yet verified are labelled as such — confirm on the institution's own site before sending anything sensitive.", Icon: IconBank },
-      { href: "/official-links", title: "Official links directory", desc: "Verified genuine links to official services, grouped by category, with the date each was last checked.", doesNot: "A link we have not verified yet is labelled 'Not yet verified' — check carefully before using it.", Icon: IconLifebuoy },
+      { href: "/complaint-contacts", title: "Complaint contacts directory", desc: "Official complaint emails, phones and portals for banks, telcos, DisCos, insurers, pension funds, registrars and agencies — grouped by sector.", doesNot: "Use the institution’s own channels when direct contact information is unavailable.", Icon: IconBank },
+      { href: "/official-links", title: "Official links directory", desc: "Verified genuine links to official services, grouped by category, with the date each was last checked.", doesNot: "The directory lists corroborated destinations; always check the page before entering information.", Icon: IconLifebuoy },
     ],
   },
 ];
