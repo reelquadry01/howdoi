@@ -6,6 +6,12 @@ type ToolCard = { href: string; title: string; desc: string; doesNot: string; Ic
 type ToolGroup = { heading: string; blurb: string; tools: ToolCard[] };
 
 const GROUPS: ToolGroup[] = [
+  { heading: "Solve & track", blurb: "Find your next step, check official fees and keep track of your complaint.", tools: [
+    { href: "/tools/complaint-centre", title: "Complaint Resolution Centre", desc: "Track complaints, follow-up dates and progress on this device.", doesNot: "It does not submit complaints or notify you automatically.", Icon: IconChecklist },
+    { href: "/tools/smart-assist", title: "Smart Problem Solver", desc: "Find a practical next step for your situation and the right guide or tool.", doesNot: "It does not decide your legal rights or guarantee resolution.", Icon: IconLifebuoy },
+    { href: "/tools/official-fees", title: "Official Fee Checker", desc: "Find published fee evidence, conflicts and unconfirmed costs.", doesNot: "It does not guarantee that a quoted fee is current.", Icon: IconChart },
+    { href: "/tools/institution-finder", title: "Institution Finder", desc: "Find the relevant provider or regulator by issue and sector.", doesNot: "It does not establish jurisdiction or verify every contact live.", Icon: IconBank },
+  ] },
   {
     heading: "Write & complain",
     blurb: "Answer a few questions and get a complete letter, made on your device. You send it yourself, through the institution's own channel — HowDoI never submits anything for you.",
@@ -50,7 +56,7 @@ export default function ToolsPage() {
     <div className="reading">
       <h1 className="font-serif text-3xl font-bold">Free tools</h1>
       <div className="danfo-rule mt-3 w-24" aria-hidden="true" />
-      <p className="mt-2 text-ink-soft">Every tool runs on your device. Nothing you type is sent to HowDoI or stored anywhere, and HowDoI never submits anything to a bank or agency for you.</p>
+      <p className="mt-2 text-ink-soft">Tools run on your device. The Complaint Resolution Centre saves only your chosen case details in this browser; other tool inputs are not automatically saved. HowDoI never submits a complaint for you.</p>
       {GROUPS.map((g) => (
         <section key={g.heading} className="mt-10" aria-labelledby={`tools-${g.heading.replace(/[^a-z]+/gi, "-").toLowerCase()}`}>
           <h2 id={`tools-${g.heading.replace(/[^a-z]+/gi, "-").toLowerCase()}`} className="font-serif text-2xl font-bold">{g.heading}</h2>

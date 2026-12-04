@@ -43,6 +43,13 @@ export default function Home() {
       <div className="danfo-rule" aria-hidden="true" />
     </section>
 
+    <section aria-labelledby="act-h" className="mt-8">
+      <h2 id="act-h" className="font-serif text-2xl font-bold">Get things done</h2>
+      <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+        {[{"href":"/tools/complaint-centre","title":"Complaint Resolution Centre","desc":"Track complaints, follow-up dates and progress on this device."},{"href":"/tools/smart-assist","title":"Smart Problem Solver","desc":"Find a practical next step for your situation and the right guide or tool."},{"href":"/tools/official-fees","title":"Official Fee Checker","desc":"Find published fee evidence, conflicts and unconfirmed costs."},{"href":"/tools/institution-finder","title":"Institution Finder","desc":"Find the relevant provider or regulator by issue and sector."}].map((item) => <li key={item.href} className="rounded-md border border-line bg-white p-4"><Link className="touch inline-flex items-center gap-2 font-semibold text-pine underline" href={item.href}>{item.title}<IconArrow className="h-4 w-4" /></Link><p className="mt-1 text-sm text-ink-soft">{item.desc}</p></li>)}
+      </ul>
+    </section>
+
     {/* Concept C hero wall: small uli-line scenes of the reader's moment. */}
     <section aria-labelledby="wall-h" className="mt-10">
       <h2 id="wall-h" className="font-serif text-2xl font-bold">Start from the moment you are in</h2>

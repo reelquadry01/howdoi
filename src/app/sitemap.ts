@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next"; import { publishedGuides, CATEGORIES,
 export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
-  const statics = ["", "/topics", "/life-events", "/tools", "/official-links", "/complaint-contacts", "/codes", "/codes/networks", "/codes/banks", "/states", "/new-to-nigeria", "/about", "/support", "/methodology", "/corrections", "/privacy", "/terms", "/accessibility"].map((p) => ({ url: `${base}${p}`, changeFrequency: "weekly" as const }));
+  const statics = ["", "/topics", "/life-events", "/tools", "/tools/smart-assist", "/tools/official-fees", "/tools/institution-finder", "/official-links", "/complaint-contacts", "/codes", "/codes/networks", "/codes/banks", "/states", "/new-to-nigeria", "/about", "/support", "/methodology", "/corrections", "/privacy", "/terms", "/accessibility"].map((p) => ({ url: `${base}${p}`, changeFrequency: "weekly" as const }));
   return [...statics,
-    ...publishedGuides().map((g) => ({ url: `${base}/guides/${g.slug}`, changeFrequency: "weekly" as const, ...(g.history.length ? { lastModified: new Date(g.history[g.history.length - 1].date) } : {}) })),
+    ...publishedGuides().filter((g) => Boolean(g.humanReviewedAt && g.reviewer)).map((g) => ({ url: `${base}/guides/${g.slug}`, changeFrequency: "weekly" as const, ...(g.history.length ? { lastModified: new Date(g.history[g.history.length - 1].date) } : {}) })),
     ...CATEGORIES.map((c) => ({ url: `${base}/topics/${c.slug}`, changeFrequency: "weekly" as const })),
     ...LIFE_EVENTS.map((e) => ({ url: `${base}/life-events/${e.slug}`, changeFrequency: "weekly" as const }))];
 }

@@ -187,6 +187,7 @@ export function TemplateForm({ slug }: { slug: string }) {
       <p role="status" className="text-sm text-ink-soft">{note}</p>
       <p className="mt-1 text-sm font-medium">{PRIVACY_REPEAT}</p>
       <BeforeYouSendChecklist />
+      <p className="mt-3 text-sm"><a className="font-semibold underline" href="/tools/complaint-centre" target="_blank" rel="noopener noreferrer">Track this complaint after you submit it (opens in a new tab)</a></p>
       <StillToFillIn slug={slug} values={displayValues} />
       <LetterRecipients key={recipientContext.generation} slug={slug} institution={recipientContext.institution} priorComplaint={recipientContext.priorComplaint} subject={subject} body={letter} />
       <p className="mt-4 text-sm"><strong>Subject:</strong> <LetterText text={subject} /></p>

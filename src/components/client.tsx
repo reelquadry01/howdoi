@@ -88,7 +88,7 @@ export function SavedList() {
   return (<div><ul className="space-y-3">{list.map((x) => (<li key={x.slug} className="rounded-md border border-line bg-white p-4">
     <a className="font-semibold text-pine underline" href={`/guides/${x.slug}`}>{x.title}</a>
     <p className="text-sm text-ink-soft">Saved {new Date(x.savedAt).toLocaleString("en-GB", { timeZone: "Africa/Lagos" })}. If you saved it for offline use, the copy on this device is from that date — check online for updates. Checklist progress is on the guide page.</p></li>))}</ul>
-    <button type="button" className="touch mt-5 rounded-md border border-pine px-4 py-2 font-semibold text-pine" onClick={() => { localStorage.removeItem("howdoi-saved"); Object.keys(localStorage).filter((k) => k.startsWith("howdoi-checklist-")).forEach((k) => localStorage.removeItem(k)); setList([]); }}>Clear all saved data on this device</button></div>);
+    <button type="button" className="touch mt-5 rounded-md border border-pine px-4 py-2 font-semibold text-pine" onClick={() => { localStorage.removeItem("howdoi-saved"); localStorage.removeItem("howdoi-complaints-v1"); Object.keys(localStorage).filter((k) => k.startsWith("howdoi-checklist-") || k.startsWith("howdoi-progress-")).forEach((k) => localStorage.removeItem(k)); setList([]); }}>Clear all saved data on this device</button></div>);
 }
 
 export function RequestGuideForm() {
