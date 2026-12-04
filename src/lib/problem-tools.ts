@@ -25,7 +25,11 @@ export function parseCases(raw: string | null): ComplaintCase[] {
     return list.filter((v): v is ComplaintCase => Boolean(v && typeof v.id === "string" && issueById(v.issue) && typeof v.institution === "string" && v.institution.length <= 100 && STAGES.some(s => s.id === v.stage) && validDate(v.opened) && (v.followUp === "" || validDate(v.followUp)) && validDate(v.updated) && typeof v.hasReference === "boolean")).slice(0,100);
   } catch { return []; }
 }
-export const dateKey = (date = new Date()) => new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Lagos", year: "numeric", month: "2-digit", day: "2-digit" }).format(date);
+export const dateKey = (date = new Date()) => {
+  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Lagos", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(date);
+  const part = (type: string) => parts.find(p => p.type === type)?.value ?? "";
+  return [part("year"),part("month"),part("day")].join("-");
+};
 export const dueForFollowUp = (c: ComplaintCase, today: string) => c.stage !== "resolved" && Boolean(c.followUp && c.followUp <= today);
 export function actionPlan(id: IssueId, prior: boolean, state: string) {
   const issue = issueById(id)!;

@@ -4,6 +4,7 @@ import { renderLetter, missingFields, BLANK, BEFORE_YOU_SEND, BEFORE_YOU_SEND_RE
 import { letterInstitutionGroups } from "@/lib/dropdowns";
 import { useLanguage } from "@/components/language";
 import { LetterRecipients } from "@/components/letter-recipients";
+import { letterRtf } from "@/lib/letter-export";
 
 /** Privacy assurance — shown on EVERY tool, before the form.
  *  Tool-scoped and literally true for these tools: generation is in-browser
@@ -204,8 +205,9 @@ export function TemplateForm({ slug }: { slug: string }) {
       <div className="no-print mt-3 flex flex-wrap gap-3">
         <button type="button" className="touch rounded-md bg-pine px-4 py-2 font-semibold text-white" onClick={async () => { await navigator.clipboard.writeText(`Subject: ${subject}\n\n${letter}`).catch(() => {}); setNote("Letter copied. Read it once before you send it."); }}>Copy letter</button>
         <button type="button" className="touch rounded-md border border-pine px-4 py-2 font-semibold text-pine" onClick={() => setEditing(!editing)}>{editing ? "Done editing — back to reading view" : "Edit the letter"}</button>
-        <button type="button" className="touch rounded-md border border-pine px-4 py-2 font-semibold text-pine" onClick={() => window.print()}>Print letter</button>
-        <a className="touch inline-flex items-center rounded-md border border-line px-4 py-2 font-semibold" href={`data:text/plain;charset=utf-8,${encodeURIComponent(`Subject: ${subject}\n\n${letter}`)}`} download={`${template.slug}.txt`}>Download letter</a>
+        <button type="button" className="touch rounded-md border border-pine px-4 py-2 font-semibold text-pine" onClick={() => window.print()}>Print / Save as PDF</button>
+        <a className="touch inline-flex items-center rounded-md border border-line px-4 py-2 font-semibold" href={`data:text/plain;charset=utf-8,${encodeURIComponent(`Subject: ${subject}\n\n${letter}`)}`} download={`${template.slug}.txt`}>Download text</a>
+        <a className="touch inline-flex items-center rounded-md border border-line px-4 py-2 font-semibold" href={`data:application/rtf;charset=utf-8,${encodeURIComponent(letterRtf(letter))}`} download={`${template.slug}.rtf`}>Download for Word (.rtf)</a>
       </div>
       <div className="mt-4 rounded-md border border-pine/40 bg-mint-soft p-4 text-sm" role="note" aria-label="A note for you">
         <p><strong>A note for you</strong> — this is not part of the letter:</p>

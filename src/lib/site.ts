@@ -44,6 +44,8 @@ export function isNavActive(item: NavItem, pathname: string): boolean {
 export interface ToolEntry { href: string; title: string; desc: string; keywords: string }
 /** Every public tool, for search grouping + the tools hub cross-checks. */
 export const TOOL_CATALOG: ToolEntry[] = [
+  { href: "/tools/document-checklist", title: "Document & eligibility checklist", desc: "Prepare for a service using its recorded requirements and sources.", keywords: "documents requirements eligibility checklist prepare application" },
+  { href: "/tools/deadline-calculator", title: "Date and deadline calculator", desc: "Count calendar days between dates or add days to a date.", keywords: "deadline date calculator days followup calendar" },
   {"href":"/tools/complaint-centre","title":"Complaint Resolution Centre","desc":"Track complaints, follow-up dates and progress on this device.","keywords":"track complaint case follow up reminder resolution"},
   {"href":"/tools/smart-assist","title":"Smart Problem Solver","desc":"Find a practical next step for your situation and the right guide or tool.","keywords":"problem solver what to do help action plan checklist"},
   {"href":"/tools/official-fees","title":"Official Fee Checker","desc":"Find published fee evidence, conflicts and unconfirmed costs.","keywords":"official fee cost price charges passport nin cac payment"},

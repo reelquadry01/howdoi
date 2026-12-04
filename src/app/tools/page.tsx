@@ -7,6 +7,8 @@ type ToolGroup = { heading: string; blurb: string; tools: ToolCard[] };
 
 const GROUPS: ToolGroup[] = [
   { heading: "Solve & track", blurb: "Find your next step, check official fees and keep track of your complaint.", tools: [
+    { href: "/tools/document-checklist", title: "Document & eligibility checklist", desc: "See source-backed requirements and tick what you have ready.", doesNot: "It does not determine eligibility or approve an application.", Icon: IconChecklist },
+    { href: "/tools/deadline-calculator", title: "Date and deadline calculator", desc: "Count or add calendar days for personal planning.", doesNot: "It does not determine legal deadlines, business days or holidays.", Icon: IconChart },
     { href: "/tools/complaint-centre", title: "Complaint Resolution Centre", desc: "Track complaints, follow-up dates and progress on this device.", doesNot: "It does not submit complaints or notify you automatically.", Icon: IconChecklist },
     { href: "/tools/smart-assist", title: "Smart Problem Solver", desc: "Find a practical next step for your situation and the right guide or tool.", doesNot: "It does not decide your legal rights or guarantee resolution.", Icon: IconLifebuoy },
     { href: "/tools/official-fees", title: "Official Fee Checker", desc: "Find published fee evidence, conflicts and unconfirmed costs.", doesNot: "It does not guarantee that a quoted fee is current.", Icon: IconChart },
