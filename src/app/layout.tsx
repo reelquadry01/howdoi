@@ -6,6 +6,7 @@ import { MobileBottomNav, SiteFooter, SiteHeader } from "@/components/chrome";
 import { LanguageProvider, SkipLink } from "@/components/language";
 import { GoogleTranslateLoader } from "@/components/google-translate-loader";
 import { SITE_URL } from "@/lib/site";
+import {topicsMenu,toolsMenu,contactsMenu,stateJumpGroups} from "@/lib/dropdowns";
 
 /* The product's real faces (Concept B §3) — bound properly, not left to
    Georgia/system fallbacks: Newsreader (display), Libre Franklin (UI/body),
@@ -40,7 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (<html lang="en" className={`${newsreader.variable} ${libreFranklin.variable} ${courierPrime.variable} font-sans`}><body className="flex min-h-screen flex-col">
     <LanguageProvider>
     <SkipLink />
-    <SiteHeader />
+    <SiteHeader menus={{topics:topicsMenu(),tools:toolsMenu().map(g=>({heading:g.heading,tools:g.tools.map(({href,title})=>({href,title}))})),contacts:contactsMenu(),states:stateJumpGroups()}} />
     <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">{children}</main>
     <div className="pine-rule" aria-hidden="true" />
     <SiteFooter />

@@ -5,7 +5,7 @@ import { useState } from "react";
 import { BOTTOM_NAV, PRIMARY_NAV, SECONDARY_NAV, isNavActive } from "@/lib/site";
 import { IconBook, IconCard, IconClose, IconHome, IconLetter, IconMapPin, IconMenu, IconPhone, IconSearch } from "@/components/icons";
 import { SearchBox } from "@/components/search-box";
-import { ContactsMenu, MobileNavExtras, ToolsMenu, TopicsMenu } from "@/components/nav-menus";
+import { ContactsMenu, MobileNavExtras, ToolsMenu, TopicsMenu, type HeaderMenus } from "@/components/header-menus";
 import { LanguageSwitcher, useLanguage } from "@/components/language";
 import { GoogleTranslateControl } from "@/components/google-translate";
 import type { DictKey } from "@/lib/i18n";
@@ -38,7 +38,7 @@ const BOTTOM_ICONS: Record<string, (p: { className?: string }) => React.ReactNod
  * first fold; now the bar is 56px, search opens as a panel below it,
  * and the current section is marked with a danfo underline + aria-current.
  */
-export function SiteHeader() {
+export function SiteHeader({menus}:{menus:HeaderMenus}) {
   const pathname = usePathname() ?? "/";
   const { t } = useLanguage();
   const [searchOpen, setSearchOpen] = useState(false);
@@ -51,7 +51,7 @@ export function SiteHeader() {
        only (division of labour, src/lib/google-translate.ts). */
     <header translate="no" className="site-chrome notranslate sticky top-0 z-50 border-b border-line bg-white text-ink">
       <div className="mx-auto flex h-14 w-full max-w-6xl items-center gap-2 px-2 min-[260px]:px-4">
-        <Link href="/" className="touch inline-flex items-center gap-2 font-sans text-xl font-bold leading-none tracking-tight text-pine" aria-label="HowDoI home">
+        <Link prefetch={false} href="/" className="touch inline-flex items-center gap-2 font-sans text-xl font-bold leading-none tracking-tight text-pine" aria-label="HowDoI home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/question-path/mark.svg" alt="" width="26" height="26" className="shrink-0" />
           HowDoI
@@ -59,8 +59,8 @@ export function SiteHeader() {
         <nav aria-label="Main" className="ml-2 hidden items-center gap-0.5 xl:flex">
           {PRIMARY_NAV.map((item) => { const active = isNavActive(item, pathname); return (
             <span key={item.href} className="inline-flex items-center">
-              <Link href={item.href} aria-current={active ? "page" : undefined} className={linkCls(active)}>{t(NAV_KEYS[item.href] ?? "home")}</Link>
-              {item.href === "/topics" ? <TopicsMenu /> : item.href === "/tools" ? <ToolsMenu /> : item.href === "/complaint-contacts" ? <ContactsMenu /> : null}
+              <Link prefetch={false} href={item.href} aria-current={active ? "page" : undefined} className={linkCls(active)}>{t(NAV_KEYS[item.href] ?? "home")}</Link>
+              {item.href === "/topics" ? <TopicsMenu sections={menus.topics} /> : item.href === "/tools" ? <ToolsMenu groups={menus.tools} /> : item.href === "/complaint-contacts" ? <ContactsMenu sectors={menus.contacts} /> : null}
             </span>); })}
         </nav>
         <div className="ml-auto flex items-center gap-1">
@@ -83,12 +83,12 @@ export function SiteHeader() {
         <nav id="header-menu-panel" aria-label="Menu" className="border-t border-white/15 bg-pine px-4 py-2 text-white xl:hidden">
           <ul className="mx-auto grid w-full max-w-6xl gap-0.5 sm:grid-cols-2">
             {[...PRIMARY_NAV, ...SECONDARY_NAV].map((item) => { const active = isNavActive(item, pathname); return (
-              <li key={item.href}><Link href={item.href} aria-current={active ? "page" : undefined} onClick={() => setMenuOpen(false)}
+              <li key={item.href}><Link prefetch={false} href={item.href} aria-current={active ? "page" : undefined} onClick={() => setMenuOpen(false)}
                 className={`touch flex items-center rounded px-3 font-medium hover:bg-pine-dark ${active ? "bg-pine-dark text-white" : "text-mint-soft"}`}>{t(NAV_KEYS[item.href] ?? "home")}{active ? <span className="ml-2 h-2 w-2 rounded-full bg-danfo" aria-hidden="true" /> : null}</Link></li>); })}
           </ul>
           <p className="mx-auto mt-2 w-full max-w-6xl px-3 pb-1 md:hidden"><LanguageSwitcher /></p>
           <div className="mx-auto w-full max-w-6xl px-3 pb-2 2xl:hidden"><GoogleTranslateControl id="google-translate-menu" /></div>
-          <MobileNavExtras />
+          <MobileNavExtras sections={menus.topics} groups={menus.states} />
         </nav>
       ) : null}
     </header>
@@ -114,7 +114,7 @@ export function MobileBottomNav() {
       <ul className="grid grid-cols-5">
         {BOTTOM_NAV.map((item) => { const active = isNavActive(item, pathname); const Icon = BOTTOM_ICONS[item.href] ?? IconMapPin; return (
           <li key={item.href} className="min-w-0">
-            <Link href={item.href} aria-current={active ? "page" : undefined}
+            <Link prefetch={false} href={item.href} aria-current={active ? "page" : undefined}
               className={`flex min-h-14 w-full flex-col items-center justify-center gap-0.5 px-0.5 py-1.5 text-[0.78rem] font-semibold ${active ? "text-pine" : "text-ink-soft"}`}>
               <span className={`flex h-7 w-8 items-center justify-center rounded-full min-[360px]:w-10 ${active ? "bg-pine text-white" : ""}`}><Icon className="h-5 w-5" /></span>
               <span className="max-w-full truncate">{t(NAV_KEYS[item.href] ?? "home")}</span>
@@ -153,7 +153,7 @@ export function SiteFooter() {
         {FOOTER_GROUPS.map((g) => (
           <nav key={g.headingKey} aria-label={t(g.headingKey)}><p className="font-semibold">{t(g.headingKey)}</p>
             <ul className="mt-2 space-y-0.5">{g.links.map((href) => (
-              <li key={href}><Link className="touch inline-flex items-center text-pine underline-offset-4 hover:underline" href={href}>{t(FOOTER_LINK_KEYS[href] ?? "home")}</Link></li>))}</ul></nav>
+              <li key={href}><Link prefetch={false} className="touch inline-flex items-center text-pine underline-offset-4 hover:underline" href={href}>{t(FOOTER_LINK_KEYS[href] ?? "home")}</Link></li>))}</ul></nav>
         ))}
       </div></footer>
   );

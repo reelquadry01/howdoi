@@ -6,3 +6,6 @@
 - Service worker handles same-origin guide navigations only and explicit saved-guide cache messages. Static hashed assets get immutable cache headers; service worker gets no-cache. No stale caching of complaint or tool data.
 - White header, restrained light hero, compact grouped actions and fewer card outlines.
 - Added regression assertions. Source-level implementation only: no installed Next.js dependencies, browser, CI or production build available in this connector environment. No measured latency, bundle-size or Core Web Vitals improvement claimed. Validate npm test, npm run typecheck, npm run lint, npm run build:static and before/after mobile Lighthouse before release. Verify translation opt-in and cached guide behavior.
+
+## Further reduction
+Header menus now receive compact server-derived metadata instead of importing the full guide and contacts registry on every client page. Broad navigation, homepage and result-list links disable automatic prefetch so dozens of unrelated routes are not requested on initial view. The tool directory uses a single filtered list and a memoised normalised index rather than duplicating search results plus the complete card catalogue. Calculators use clear input/result workspaces. Mobile and keyboard interaction still require rendered tests.

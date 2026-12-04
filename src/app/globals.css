@@ -370,3 +370,40 @@ main .signboard [role=listbox] :focus-visible { outline-color: var(--color-focus
 .landing-utilities > li + li { border-inline-start:1px solid var(--color-line); }
 @media(max-width:960px){.landing-actions > li:nth-last-child(-n+3){border-bottom:1px solid var(--color-line);}.landing-actions > li:nth-last-child(-n+2){border-bottom:0;}.landing-utilities > li:nth-child(3){border-inline-start:0;}.landing-utilities > li:nth-child(n+3){border-top:1px solid var(--color-line);}}
 @media(max-width:520px){.landing-actions > li:nth-last-child(-n+2){border-bottom:1px solid var(--color-line);}.landing-actions > li:last-child{border-bottom:0;}}
+
+/* Tool directory: one result list, not a second copy of every card. */
+.directory-page { max-width:68rem; margin-inline:auto; width:100%; }
+.directory-layout { display:grid; grid-template-columns:minmax(12rem,15rem) minmax(0,1fr); gap:clamp(1rem,4vw,2.5rem); align-items:start; }
+.directory-filter { min-width:0; padding:1rem; background:#fff; border:1px solid var(--color-line); border-radius:.75rem; }
+.directory-search { position:relative; color:var(--color-ink-soft); }
+.directory-search > svg { position:absolute; inset-inline-start:.75rem; top:.85rem; pointer-events:none; }
+.directory-search input { padding-inline-start:2.4rem; }
+.directory-groups { margin-top:1rem; display:grid; gap:.15rem; }
+.directory-groups legend { color:var(--color-ink-soft); font-size:.8rem; font-weight:600; margin-bottom:.5rem; }
+.directory-choice { display:flex; align-items:center; gap:.55rem; min-height:44px; padding:.5rem .4rem; border-radius:.4rem; cursor:pointer; }
+.directory-choice:has(input:checked) { background:var(--color-surface-soft); color:var(--color-pine); }
+.directory-count { margin-inline-start:auto; font-size:.75rem; color:var(--color-ink-soft); }
+.directory-results-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem; margin-bottom:1rem; }
+.directory-results-head h2 { font-size:1.3rem; font-weight:600; }
+.directory-results-head p { font-size:.85rem; color:var(--color-ink-soft); }
+.directory-section { margin-bottom:1.5rem; }
+.directory-section h3 { font-weight:600; font-size:.85rem; color:var(--color-ink-soft); margin-bottom:.5rem; }
+.directory-list { background:white; border:1px solid var(--color-line); border-radius:.75rem; }
+.directory-list > li + li { border-top:1px solid var(--color-line); }
+.directory-item { display:flex; align-items:center; gap:.8rem; padding:.9rem; text-decoration:none; color:var(--color-ink); min-width:0; }
+.directory-item strong { color:var(--color-pine); font-size:1rem; font-weight:600; }
+.directory-item:hover strong { text-decoration:underline; text-underline-offset:.18em; }
+.directory-item:hover { background:var(--color-surface-soft); }
+.directory-icon { width:2.5rem; height:2.5rem; flex:none; border-radius:.55rem; display:grid; place-items:center; background:var(--color-surface-soft); color:var(--color-pine); }
+.directory-desc { display:block; font-size:.85rem; color:var(--color-ink-soft); line-height:1.5; margin-top:.2rem; }
+.directory-note { margin:0 .9rem .7rem 4.2rem; color:var(--color-ink-soft); font-size:.8rem; }
+.directory-note summary { cursor:pointer; min-height:32px; }
+.directory-note p { padding:.4rem 0; }
+.workspace-grid { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:1rem; align-items:start; }
+.workspace-heading h2 { font-size:1.15rem; font-weight:600; }
+.workspace-heading p { color:var(--color-ink-soft); font-size:.85rem; margin-top:.2rem; }
+.workspace-result { background:var(--landing-canvas,#f0f4ed); border:1px solid var(--color-line); border-radius:var(--ui-radius); padding:clamp(1rem,3vw,1.5rem); min-width:0; }
+.workspace-empty { border-top:1px solid var(--color-line); padding-top:1rem; margin-top:1rem; }
+.workspace-result .ui-kpi-value { font-size:clamp(1.25rem,3.5vw,2.15rem); }
+@media(max-width:767px){.directory-layout,.workspace-grid{grid-template-columns:minmax(0,1fr);}.directory-groups{grid-template-columns:repeat(2,minmax(0,1fr));}.directory-choice{font-size:.8rem;}.directory-groups legend{grid-column:1/-1;}.directory-note{margin-inline-start:.9rem;}}
+@media(max-width:360px){.directory-groups{grid-template-columns:minmax(0,1fr);}.directory-item{gap:.6rem;padding:.75rem;}.directory-icon{width:2rem;height:2rem;}}

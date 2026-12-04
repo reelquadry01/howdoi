@@ -1,4 +1,4 @@
-import Link from "next/link"; import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { CALCULATORS } from "@/lib/everyday-calculators";
 import { ToolFinder } from "@/components/tool-finder";
 import { IconBank, IconChart, IconChecklist, IconLetter, IconLifebuoy, IconPiggy, IconShieldCheck, IconWarning } from "@/components/icons";
@@ -59,26 +59,9 @@ const GROUPS: ToolGroup[] = [
 ];
 
 export default function ToolsPage() {
-  return (
-    <div className="ui-page">
-      <h1 className="ui-page-title">Free tools</h1>
-      <p className="mt-2 text-ink-soft">Tools run on your device. The Complaint Resolution Centre saves only your chosen case details in this browser; other tool inputs are not automatically saved. HowDoI never submits a complaint for you.</p>
-      <ToolFinder entries={GROUPS.flatMap(g=>g.tools.map(t=>({href:t.href,title:t.title,desc:t.desc,group:g.heading})))}/>
-      {GROUPS.map((g) => (
-        <section key={g.heading} className="mt-10" aria-labelledby={`tools-${g.heading.replace(/[^a-z]+/gi, "-").toLowerCase()}`}>
-          <h2 id={`tools-${g.heading.replace(/[^a-z]+/gi, "-").toLowerCase()}`} className="font-serif text-2xl font-bold">{g.heading}</h2>
-          <p className="mt-1 text-ink-soft">{g.blurb}</p>
-          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-            {g.tools.map(({ href, title, desc, doesNot, Icon }) => (
-              <li key={href} className="ui-panel flex flex-col">
-                <span className="ui-action-icon" aria-hidden="true"><Icon className="h-5 w-5" /></span><h3 className="mt-3 text-base font-semibold"><Link className="text-pine underline" href={href}>{title}</Link></h3>
-                <p className="mt-1 text-ink-soft">{desc}</p>
-                <p className="mt-3 border-t border-line pt-3 text-sm text-ink-soft">{doesNot}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-    </div>
-  );
+ return <div className="directory-page">
+   <div className="ui-page-header"><p className="ui-page-kicker">HOWDOI / TOOLS</p><h1 className="ui-page-title">Tools for everyday life</h1><p className="ui-page-description">Solve a problem, prepare a document or work out your costs. Free tools, without an account.</p></div>
+   <ToolFinder entries={GROUPS.flatMap(g=>g.tools.map(t=>({href:t.href,title:t.title,desc:t.desc,group:g.heading,note:t.doesNot})))}/>
+   <p className="mt-6 text-sm text-ink-soft">Tools run on your device. Complaint cases are saved only when you choose to save them. HowDoI does not submit complaints on your behalf.</p>
+ </div>;
 }
