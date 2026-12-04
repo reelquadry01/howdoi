@@ -92,6 +92,15 @@ header :focus-visible, .bg-pine :focus-visible, .signboard :focus-visible { outl
 /* Contents-page dotted leaders (B homepage contents treatment). */
 .leader { display: flex; align-items: baseline; gap: .5rem; }
 .leader .dots { flex: 1; border-bottom: 2px dotted var(--color-line); transform: translateY(-4px); }
+/* Letter blank: an unfilled value in the on-screen letter draft. The plain
+   text carries a clean underscore line (____________); on screen it renders
+   as a quiet writing line — dotted bottom rule, pale mint wash, fixed
+   minimum width — so the eye finds what is still missing without any
+   bracketed instruction inside the letter. Print keeps the rule visible. */
+.letter-blank { display: inline-block; min-width: 8rem; padding: 0 .35rem; color: transparent;
+  background: var(--color-mint-soft); border-bottom: 2px dotted var(--color-pine);
+  border-radius: 3px 3px 0 0; user-select: none; }
+
 /* Step signposts (A): the step numeral sits in a danfo chip — graphic field,
    ink numeral (ink-on-danfo ≈ 7.9:1, measured). Text remains ink on white. */
 .signpost-num { display: inline-flex; align-items: center; justify-content: center; min-width: 2.4rem; height: 2.4rem;

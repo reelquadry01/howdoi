@@ -1,4 +1,4 @@
-import type { Helpers, RenderedLetter, TemplateDef, Values } from "./types";
+import type { FieldSchema, Helpers, RenderedLetter, TemplateDef, Values } from "./types";
 import { redactSensitive } from "../redact";
 
 // --- Sensitive-data guard -------------------------------------------------
@@ -39,64 +39,51 @@ export function validateValues(t: TemplateDef, v: Values): string[] {
   return warnings;
 }
 
-// --- "Delete this" markers (owner instruction, 2026-12-03) ----------------
-// A generated draft is a WORKING draft. Anything in it that is guidance for
-// the visitor — not words for the institution — is marked so plainly that a
-// first-time user cannot miss it, and the clean version (below) strips every
-// marker automatically. Marker wording reviewed by Yewande (clarity pass):
-// each marker says DELETE, says when (before sending / if it does not apply),
-// and the guidance block says why.
-export const DELETE_PARAGRAPH_NOTE = "[DELETE THIS PARAGRAPH IF IT DOES NOT APPLY TO YOU]";
-export const deleteLine = (text: string) => `[DELETE THIS LINE BEFORE SENDING — ${text}]`;
-/** The "Before you send" checklist — rendered above the draft in the tool UI
- *  AND as the draft's first DELETE-marked block in the text itself. */
+// --- No editorial machinery in the letter (owner instruction, 2026-12-04) --
+// The 2026-12-03 DELETE-marker system (commit 4af7daf) is SUPERSEDED: the
+// owner ruled the markers make the letter look dirty ("Do it properly").
+// Now NOTHING instructional lives inside the letter text — no "[DELETE …]"
+// lines, no bracketed placeholders, no guidance blocks. The letter reads
+// like a letter a person would actually send. All guidance lives in the
+// tool UI beside the letter: the "Before you send" checklist above it and
+// the "Still to fill in" panel (see letter-engine.tsx), neither of which is
+// ever part of copy / download / mailto output.
+/** The "Before you send" checklist — UI chrome only, rendered above the
+ *  letter in the tool. Never inserted into the letter text. */
 export const BEFORE_YOU_SEND: string[] = [
-  "Delete every line marked DELETE — those lines are instructions for you, not part of the letter.",
-  "Check names, dates and amounts are correct.",
+  "Fill in every blank line in the letter — the “Still to fill in” list above the letter shows what is missing.",
+  "Read it once and check that names, dates and amounts are correct.",
   "Never add your PIN, OTP, password or full BVN.",
 ];
-export const BEFORE_YOU_SEND_PIDGIN = "Before you send am: delete every line wey dem mark DELETE, check the names, dates and amounts well-well, and no ever add your PIN, OTP, password or full BVN.";
-export const BEFORE_YOU_SEND_BLOCK = [
-  "[DELETE THIS BLOCK BEFORE SENDING — BEFORE YOU SEND:",
-  ...BEFORE_YOU_SEND.map((item, i) => `${i + 1}) ${item}`),
-  "These marked lines are instructions for you only — the institution should never see them.]",
-].join("\n");
+export const BEFORE_YOU_SEND_PIDGIN = "Before you send am: fill every blank space for the letter, check the names, dates and amounts well-well, and no ever add your PIN, OTP, password or full BVN.";
 
-/** Strip every DELETE-marked line/block and every bracketed placeholder from
- *  a draft, returning the clean version for sending. A DELETE block runs from
- *  a line that STARTS with "[DELETE" until the first line containing "]"
- *  (blocks may span lines). A [DELETE OR REPLACE: …] placeholder in the
- *  middle of a sentence is NOT a marker line — only the bracketed token is
- *  removed and the sentence stays. Remaining bracketed tokens are unfilled
- *  placeholders and are removed; spacing and blank lines are tidied.
- *  Pure and deterministic — no network, no storage. */
-export function cleanLetterText(text: string): string {
-  const kept: string[] = [];
-  let inDeleteBlock = false;
-  for (const rawLine of text.split("\n")) {
-    if (inDeleteBlock) { if (rawLine.includes("]")) inDeleteBlock = false; continue; }
-    if (rawLine.trimStart().startsWith("[DELETE")) { if (!rawLine.includes("]", rawLine.indexOf("[DELETE"))) inDeleteBlock = true; continue; }
-    kept.push(rawLine.replace(/\[[^\]\n]*\]/g, ""));
-  }
-  return kept.join("\n")
-    .replace(/[ \t]{2,}/g, " ")
-    .replace(/ ([.,;:!?])/g, "$1")
-    .replace(/\n{3,}/g, "\n\n")
-    .trim();
+/** How an unfilled value appears in plain text (copy / download / mailto):
+ *  a clean underscore blank, the way a paper form leaves a line to write on.
+ *  On screen the tool styles this same blank (see .letter-blank in
+ *  globals.css) — the text itself never carries brackets or instructions. */
+export const BLANK = "____________";
+
+/** Fields whose absence leaves a visible blank in the letter (flagged with
+ *  `showsBlankWhenEmpty` in the definitions). The "Still to fill in" panel
+ *  lists exactly these, by their friendly form labels; optional fields whose
+ *  paragraphs simply stay out of the letter are NOT listed. */
+export function missingFields(t: TemplateDef, v: Values): FieldSchema[] {
+  return t.fields.filter((f) => f.showsBlankWhenEmpty && !v[f.id]?.trim());
 }
 
 // --- Formatting helpers ---------------------------------------------------
-// Unfilled values render as [DELETE OR REPLACE: …] placeholders in the marked
-// draft — unmistakable, and stripped automatically from the clean version.
+// Unfilled values render as the plain underscore BLANK — a clean line to
+// fill in, never a bracketed instruction. (The `label` argument to `ph` is
+// kept for call-site readability; it no longer appears in the output.)
 export const helpers: Helpers = {
-  ph: (value, label) => (value?.trim() ? value.trim() : `[DELETE OR REPLACE: ${label}]`),
+  ph: (value) => (value?.trim() ? value.trim() : BLANK),
   date: (iso) => {
-    if (!iso?.trim()) return "[DELETE OR REPLACE: date]";
+    if (!iso?.trim()) return BLANK;
     const d = new Date(`${iso.trim()}T12:00:00`);
     return Number.isNaN(d.getTime()) ? iso.trim() : d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Africa/Lagos" });
   },
   amount: (raw) => {
-    const s = raw?.trim(); if (!s) return "[DELETE OR REPLACE: amount]";
+    const s = raw?.trim(); if (!s) return BLANK;
     if (/^₦/.test(s) || /[a-z]/i.test(s)) return s;
     const n = Number(s.replace(/[,\s]/g, ""));
     return Number.isFinite(n) ? `₦${n.toLocaleString("en-NG")}` : s;
@@ -118,21 +105,20 @@ export function renderLetter(t: TemplateDef, v: Values): RenderedLetter {
   const parts: string[] = [];
   const chosen: string[] = [];
   for (const p of t.paragraphs) {
+    // Conditional paragraphs are controlled by the form (a select, a typed
+    // reference, the "I already complained" toggle) — the paragraph is in
+    // the letter only when the visitor's answers say it applies. Nothing
+    // about that choice is written into the letter itself.
     if (p.when && !p.when(v)) continue;
     const idx = p.variants.length ? hash(`${key}#${p.id}`) % p.variants.length : 0;
     chosen.push(`${p.id}:${idx}`);
-    const text = p.variants[idx](v, helpers);
-    // Conditional paragraphs (they exist only in some situations) and any
-    // paragraph flagged optional carry the delete-if-not-applicable note in
-    // the marked draft. The clean version strips the note, keeps the text.
-    parts.push(p.when || p.optional ? `${DELETE_PARAGRAPH_NOTE}\n${text}` : text);
+    parts.push(p.variants[idx](v, helpers));
   }
   const subject = t.subject(v, helpers);
-  const signOff = v.fullName?.trim() ? v.fullName.trim() : "[DELETE OR REPLACE: your full name]";
+  // An unfilled name leaves a signature blank — the way a paper letter does.
+  const signOff = v.fullName?.trim() ? v.fullName.trim() : BLANK;
   const contact = v.contact?.trim() ? `\n${v.contact.trim()}` : "";
   const body = [
-    BEFORE_YOU_SEND_BLOCK,
-    ``,
     `To: ${t.institutionLabel}${v.institution?.trim() ? `, ${v.institution.trim()}` : ""}`,
     `Date: ${helpers.today()}`,
     `Subject: ${subject}`,
@@ -144,23 +130,20 @@ export function renderLetter(t: TemplateDef, v: Values): RenderedLetter {
     `Thank you.`,
     ``,
     signOff + contact,
-    ``,
-    // The closing note and the safety reminder are instructions TO the
-    // visitor, not letter content — DELETE-marked, stripped from clean copy.
-    deleteLine(`NOTE TO YOU, NOT TO THE INSTITUTION: ${t.closingNote}`),
-    deleteLine(`REMINDER: check you have NOT included your PIN, password, OTP, BVN, NIN or full account/card number anywhere in this letter.`),
   ].join("\n");
-  const cleanBody = cleanLetterText(body);
-  const cleanSubject = cleanLetterText(subject);
+  // ONE version only: this letter. There is no marked/clean split — the
+  // template's closing note is guidance for the visitor and is shown in the
+  // UI beside the letter, never inside it.
   return {
     subject, body, fullText: `Subject: ${subject}\n\n${body}`,
-    markedBody: body, markedFullText: `Subject: ${subject}\n\n${body}`,
-    cleanSubject, cleanBody, cleanFullText: `Subject: ${cleanSubject}\n\n${cleanBody}`,
     variantKey: chosen.join(","), warnings,
+    missing: missingFields(t, v).map((f) => f.id),
   };
 }
 
-/** Blank, fill-in-by-hand version for the no-JavaScript path. Honestly labelled. */
+/** Blank, fill-in-by-hand version for the no-JavaScript path. Honestly labelled.
+ *  Its instruction header is part of the hand-copy form itself (it tells the
+ *  copier not to copy it) — it is not generated letter output. */
 export function blankTemplateText(t: TemplateDef): string {
   const lines = t.fields.filter((f) => f.kind !== "select").map((f) => `${f.label}: __________`);
   return [`${t.title} — blank template (copy and fill in by hand)`, ``, `BEFORE YOU SEND (instructions for you — do not copy this part into your letter):`, ...BEFORE_YOU_SEND.map((item, i) => `${i + 1}) ${item}`), ``, `Subject: ${t.title}`, ``, ...lines, ``, `What happened, in your own words:`, `________________________________________`, ``, `What you are asking for:`, t.resolutions.map((r) => `- ${r.label}`).join("\n"), ``, `Never include your PIN, password, OTP, BVN, NIN or full account/card number.`].join("\n");

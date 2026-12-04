@@ -6,7 +6,7 @@ const REVIEW = {
   reviewedBy: "Yewande — HowDoI fact-check reviewer (AI reviewer), 2026-12-03",
   reviewNote: "Variants checked 2026-12-03: no invented fees, deadlines, laws or promised outcomes; no template asks for PIN/OTP/BVN/NIN/account numbers. Status stays DRAFT until a named human reviewer signs off.",
 };
-const nameField: FieldSchema = { id: "fullName", label: "Your name (optional)", kind: "text", autoComplete: "name" };
+const nameField: FieldSchema = { id: "fullName", label: "Your name (optional)", kind: "text", autoComplete: "name", showsBlankWhenEmpty: true };
 const contactField: FieldSchema = { id: "contact", label: "Phone or email for the reply (optional, only if you want it in the letter)", kind: "text", autoComplete: "email", maxLength: 80 };
 const priorFields: FieldSchema[] = [
   { id: "priorComplaintDate", label: "Date you first complained (optional)", kind: "date", hint: "Fill this only if you already complained and it was not resolved — it adds an escalation paragraph." },
@@ -23,9 +23,9 @@ export const FAILED_TRANSFER: TemplateDef = {
   guideLabel: "failed bank transfer guide",
   fields: [
     nameField,
-    { id: "institution", label: "Your bank's name", kind: "text", autoComplete: "organization", listGroup: "banks" },
-    { id: "amount", label: "Amount", kind: "amount", hint: "Example: ₦25,000" },
-    { id: "date", label: "Date of transfer", kind: "date" },
+    { id: "institution", label: "Your bank's name", kind: "text", autoComplete: "organization", listGroup: "banks", showsBlankWhenEmpty: true },
+    { id: "amount", label: "Amount", kind: "amount", hint: "Example: ₦25,000", showsBlankWhenEmpty: true },
+    { id: "date", label: "Date of transfer", kind: "date", showsBlankWhenEmpty: true },
     { id: "reference", label: "Transaction reference (optional)", kind: "text", maxLength: 60, hint: "From your receipt or app — this is not your account number." },
     { id: "situation", label: "What happened?", kind: "select", options: TOOL_PICK_LISTS["failed-transfer-letter"].situations },
     ...priorFields, detailField, contactField,
@@ -52,7 +52,7 @@ export const FAILED_TRANSFER: TemplateDef = {
     ] },
     { id: "detail", when: (v) => !!v.detail?.trim(), variants: [(v) => v.detail.trim(), (v) => `Please also note: ${v.detail.trim()}`] },
     { id: "prior", when: (v) => !!v.priorComplaintDate?.trim() || !!v.priorRef?.trim(), variants: [
-      (v, h) => `I first reported this on ${h.date(v.priorComplaintDate ?? "")}${v.priorRef?.trim() ? ` (complaint reference: ${v.priorRef.trim()})` : ""}, and it has not been resolved. I am writing again so there is a clear written record.`,
+      (v, h) => `${v.priorComplaintDate?.trim() ? `I first reported this on ${h.date(v.priorComplaintDate)}` : `I first reported this to the bank earlier`}${v.priorRef?.trim() ? ` (complaint reference: ${v.priorRef.trim()})` : ""}, and it has not been resolved. I am writing again so there is a clear written record.`,
       (v, h) => `This is a follow-up to my earlier complaint${v.priorComplaintDate?.trim() ? ` of ${h.date(v.priorComplaintDate)}` : ""}${v.priorRef?.trim() ? `, reference ${v.priorRef.trim()}` : ""}, which remains unresolved.`,
     ] },
     { id: "escalation", when: (v) => !!v.priorComplaintDate?.trim() || !!v.priorRef?.trim(), variants: [
@@ -83,9 +83,9 @@ export const ELECTRICITY_BILLING: TemplateDef = {
   guideLabel: "electricity estimated billing guide",
   fields: [
     nameField,
-    { id: "institution", label: "Your electricity company (DisCo) name", kind: "text", hint: "Pick your DisCo or type it exactly as it is on your bill.", listGroup: "discos" },
-    { id: "amount", label: "Amount on the bill you are disputing", kind: "amount", hint: "Example: ₦48,000" },
-    { id: "date", label: "Bill month / date on the bill", kind: "date" },
+    { id: "institution", label: "Your electricity company (DisCo) name", kind: "text", hint: "Pick your DisCo or type it exactly as it is on your bill.", listGroup: "discos", showsBlankWhenEmpty: true },
+    { id: "amount", label: "Amount on the bill you are disputing", kind: "amount", hint: "Example: ₦48,000", showsBlankWhenEmpty: true },
+    { id: "date", label: "Bill month / date on the bill", kind: "date", showsBlankWhenEmpty: true },
     { id: "reference", label: "Meter or account reference on the bill (optional)", kind: "text", maxLength: 60, hint: "The meter/account number printed on your bill is fine to quote to your DisCo — never share passwords or OTPs." },
     { id: "situation", label: "What is wrong with the bill?", kind: "select", options: TOOL_PICK_LISTS["electricity-billing-letter"].situations },
     ...priorFields, detailField, contactField,
@@ -112,7 +112,7 @@ export const ELECTRICITY_BILLING: TemplateDef = {
     { id: "reference", when: (v) => !!v.reference?.trim(), variants: [(v) => `The meter/account reference on the bill is ${v.reference.trim()}.`] },
     { id: "detail", when: (v) => !!v.detail?.trim(), variants: [(v) => v.detail.trim(), (v) => `Please also note: ${v.detail.trim()}`] },
     { id: "prior", when: (v) => !!v.priorComplaintDate?.trim() || !!v.priorRef?.trim(), variants: [
-      (v, h) => `I first raised this on ${h.date(v.priorComplaintDate ?? "")}${v.priorRef?.trim() ? ` (reference: ${v.priorRef.trim()})` : ""} and it has not been resolved, so I am putting it in writing.`,
+      (v, h) => `${v.priorComplaintDate?.trim() ? `I first raised this on ${h.date(v.priorComplaintDate)}` : `I first raised this with you before`}${v.priorRef?.trim() ? ` (reference: ${v.priorRef.trim()})` : ""} and it has not been resolved, so I am putting it in writing.`,
       (v) => `This follows my earlier complaint${v.priorRef?.trim() ? `, reference ${v.priorRef.trim()}` : ""}, which is still unresolved.`,
     ] },
     { id: "escalation", when: (v) => !!v.priorComplaintDate?.trim() || !!v.priorRef?.trim(), variants: [
@@ -144,9 +144,9 @@ export const TELECOM: TemplateDef = {
   guideLabel: "telecom complaint and NCC escalation guide",
   fields: [
     nameField,
-    { id: "institution", label: "Your network provider's name", kind: "text", listGroup: "telcos" },
+    { id: "institution", label: "Your network provider's name", kind: "text", listGroup: "telcos", showsBlankWhenEmpty: true },
     { id: "amount", label: "Amount involved, if money was taken (optional)", kind: "amount" },
-    { id: "date", label: "Date the problem started", kind: "date" },
+    { id: "date", label: "Date the problem started", kind: "date", showsBlankWhenEmpty: true },
     { id: "reference", label: "Earlier complaint / ticket reference (optional)", kind: "text", maxLength: 60 },
     { id: "situation", label: "What is the problem?", kind: "select", options: TOOL_PICK_LISTS["telecom-complaint-letter"].situations },
     ...priorFields, detailField, contactField,
@@ -177,7 +177,7 @@ export const TELECOM: TemplateDef = {
     { id: "reference", when: (v) => !!v.reference?.trim(), variants: [(v) => `The ticket/complaint reference I was given is ${v.reference.trim()}.`] },
     { id: "detail", when: (v) => !!v.detail?.trim(), variants: [(v) => v.detail.trim(), (v) => `Please also note: ${v.detail.trim()}`] },
     { id: "prior", when: (v) => !!v.priorComplaintDate?.trim() || !!v.priorRef?.trim(), variants: [
-      (v, h) => `I first reported this on ${h.date(v.priorComplaintDate ?? "")}${v.priorRef?.trim() ? ` (reference: ${v.priorRef.trim()})` : ""}, and it is still not resolved.`,
+      (v, h) => `${v.priorComplaintDate?.trim() ? `I first reported this on ${h.date(v.priorComplaintDate)}` : `I first reported this to you earlier`}${v.priorRef?.trim() ? ` (reference: ${v.priorRef.trim()})` : ""}, and it is still not resolved.`,
       (v) => `This is a follow-up to my complaint${v.priorRef?.trim() ? `, reference ${v.priorRef.trim()}` : ""}, which remains unresolved.`,
     ] },
     { id: "escalation", when: (v) => !!v.priorComplaintDate?.trim() || !!v.priorRef?.trim(), variants: [
@@ -207,9 +207,9 @@ export const UNAUTHORISED_DEBIT: TemplateDef = {
   guideLabel: "banking guides — act urgently through your bank's official channel first",
   fields: [
     nameField,
-    { id: "institution", label: "Your bank's name", kind: "text", autoComplete: "organization", listGroup: "banks" },
-    { id: "amount", label: "Amount of the debit you did not authorise", kind: "amount" },
-    { id: "date", label: "Date of the debit", kind: "date" },
+    { id: "institution", label: "Your bank's name", kind: "text", autoComplete: "organization", listGroup: "banks", showsBlankWhenEmpty: true },
+    { id: "amount", label: "Amount of the debit you did not authorise", kind: "amount", showsBlankWhenEmpty: true },
+    { id: "date", label: "Date of the debit", kind: "date", showsBlankWhenEmpty: true },
     { id: "reference", label: "Transaction reference (optional)", kind: "text", maxLength: 60 },
     { id: "situation", label: "What best describes it?", kind: "select", options: TOOL_PICK_LISTS["unauthorised-debit-letter"].situations },
     ...priorFields, detailField, contactField,
@@ -236,7 +236,7 @@ export const UNAUTHORISED_DEBIT: TemplateDef = {
     { id: "reference", when: (v) => !!v.reference?.trim(), variants: [(v) => `The transaction reference is ${v.reference.trim()}.`] },
     { id: "detail", when: (v) => !!v.detail?.trim(), variants: [(v) => v.detail.trim()] },
     { id: "prior", when: (v) => !!v.priorComplaintDate?.trim() || !!v.priorRef?.trim(), variants: [
-      (v, h) => `I reported this on ${h.date(v.priorComplaintDate ?? "")}${v.priorRef?.trim() ? ` (reference: ${v.priorRef.trim()})` : ""} and it has not been resolved.`,
+      (v, h) => `${v.priorComplaintDate?.trim() ? `I reported this on ${h.date(v.priorComplaintDate)}` : `I reported this to the bank earlier`}${v.priorRef?.trim() ? ` (reference: ${v.priorRef.trim()})` : ""} and it has not been resolved.`,
     ] },
     { id: "ask", variants: [
       (v) => `Please ${v.resolution === "explain" ? "investigate urgently and tell me in writing who took this money and on what authority." : "investigate urgently and, if the debit was not authorised, reverse it."} Please give me a complaint tracking reference and secure my account as needed.`,
@@ -255,9 +255,9 @@ export const REFUND_REQUEST: TemplateDef = {
   guideLabel: null,
   fields: [
     nameField,
-    { id: "institution", label: "Seller / company name", kind: "text", autoComplete: "organization" },
-    { id: "amount", label: "Amount you paid", kind: "amount" },
-    { id: "date", label: "Date of purchase", kind: "date" },
+    { id: "institution", label: "Seller / company name", kind: "text", autoComplete: "organization", showsBlankWhenEmpty: true },
+    { id: "amount", label: "Amount you paid", kind: "amount", showsBlankWhenEmpty: true },
+    { id: "date", label: "Date of purchase", kind: "date", showsBlankWhenEmpty: true },
     { id: "reference", label: "Order / receipt reference (optional)", kind: "text", maxLength: 60 },
     { id: "situation", label: "Why are you asking for a refund?", kind: "select", options: TOOL_PICK_LISTS["consumer-refund-letter"].situations },
     ...priorFields, detailField, contactField,
@@ -284,7 +284,7 @@ export const REFUND_REQUEST: TemplateDef = {
     { id: "reference", when: (v) => !!v.reference?.trim(), variants: [(v) => `My order/receipt reference is ${v.reference.trim()}.`] },
     { id: "detail", when: (v) => !!v.detail?.trim(), variants: [(v) => v.detail.trim()] },
     { id: "prior", when: (v) => !!v.priorComplaintDate?.trim() || !!v.priorRef?.trim(), variants: [
-      (v, h) => `I raised this with you on ${h.date(v.priorComplaintDate ?? "")}${v.priorRef?.trim() ? ` (reference: ${v.priorRef.trim()})` : ""} and it has not been resolved. If we cannot resolve it, I may take the matter to the Federal Competition and Consumer Protection Commission (FCCPC).`,
+      (v, h) => `${v.priorComplaintDate?.trim() ? `I raised this with you on ${h.date(v.priorComplaintDate)}` : `I raised this with you before`}${v.priorRef?.trim() ? ` (reference: ${v.priorRef.trim()})` : ""} and it has not been resolved. If we cannot resolve it, I may take the matter to the Federal Competition and Consumer Protection Commission (FCCPC).`,
     ] },
     { id: "ask", variants: [
       (v) => `Please ${refundAsk(v)} I can provide the receipt and photos through your official channel.`,
@@ -306,7 +306,7 @@ export const GENERAL_REQUEST: TemplateDef = {
   guideLabel: null,
   fields: [
     nameField,
-    { id: "institution", label: "Office / organisation you are writing to", kind: "text", listGroup: "offices" },
+    { id: "institution", label: "Office / organisation you are writing to", kind: "text", listGroup: "offices", showsBlankWhenEmpty: true },
     { id: "date", label: "Date of the matter this is about (optional)", kind: "date" },
     { id: "reference", label: "Reference, if you were given one (optional)", kind: "text", maxLength: 60 },
     { id: "situation", label: "What is this letter about?", kind: "select", options: TOOL_PICK_LISTS["general-request-letter"].situations },
@@ -324,7 +324,7 @@ export const GENERAL_REQUEST: TemplateDef = {
     { id: "detail", when: (v) => !!v.detail?.trim(), variants: [(v) => v.detail.trim(), (v) => `In short: ${v.detail.trim()}`] },
     { id: "reference", when: (v) => !!v.reference?.trim(), variants: [(v) => `The reference I was given is ${v.reference.trim()}.`] },
     { id: "prior", when: (v) => !!v.priorComplaintDate?.trim() || !!v.priorRef?.trim(), variants: [
-      (v, h) => `I first contacted your office on ${h.date(v.priorComplaintDate ?? "")}${v.priorRef?.trim() ? ` (reference: ${v.priorRef.trim()})` : ""} and I have not received a resolution.`,
+      (v, h) => `${v.priorComplaintDate?.trim() ? `I first contacted your office on ${h.date(v.priorComplaintDate)}` : `I first contacted your office about this earlier`}${v.priorRef?.trim() ? ` (reference: ${v.priorRef.trim()})` : ""} and I have not received a resolution.`,
     ] },
     { id: "ask", variants: [
       (v) => `Please ${v.resolution === "respond" ? "give me a written response I can rely on, with a reference for this letter." : "attend to this request and tell me, in writing, the next step and what you need from me."}`,

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { TEMPLATES, templateBySlug, renderLetter, blankTemplateText, cleanLetterText, findSensitiveValues, BEFORE_YOU_SEND, DELETE_PARAGRAPH_NOTE, type Values } from "@/lib/templates";
+import { TEMPLATES, templateBySlug, renderLetter, blankTemplateText, missingFields, findSensitiveValues, BEFORE_YOU_SEND, BLANK, type Values } from "@/lib/templates";
 
 const base: Values = { fullName: "Ada Example", institution: "Example Bank", amount: "25000", date: "2026-12-01", reference: "TRX123", situation: "not-received", resolution: "reverse", contact: "" };
 const ft = templateBySlug("failed-transfer-letter")!;
@@ -49,62 +49,92 @@ describe("situation toggles change the letter appropriately", () => {
   });
 });
 
-describe("DELETE markers and the clean version (owner instruction 2026-12-03)", () => {
-  it("every template's marked draft opens with the Before-you-send DELETE block and carries DELETE-marked instruction lines", () => {
+describe("no editorial machinery in the letter (owner instruction 2026-12-04 — supersedes the DELETE markers)", () => {
+  const filledFor = (t: (typeof TEMPLATES)[number]): Values => ({ fullName: "Ada Example", institution: "Example Org", amount: "10000", date: "2026-11-02", reference: "REF-1", situation: t.fields.find((f) => f.id === "situation")?.options?.[0]?.value ?? "", resolution: t.resolutions[0].value, priorComplaintDate: "2026-10-01", priorRef: "P-1", contact: "ada@example.com" });
+  it("the letter contains no DELETE text and no bracketed instructions — every template, filled and unfilled", () => {
     for (const t of TEMPLATES) {
-      const v: Values = { institution: "Example Org", amount: "10000", date: "2026-11-02", situation: t.fields.find((f) => f.id === "situation")?.options?.[0]?.value ?? "", resolution: t.resolutions[0].value };
-      const r = renderLetter(t, v);
-      expect(r.body.startsWith("[DELETE THIS BLOCK BEFORE SENDING"), t.slug).toBe(true);
-      for (const item of BEFORE_YOU_SEND) expect(r.body, t.slug).toContain(item);
-      expect(r.body, t.slug).toContain("[DELETE THIS LINE BEFORE SENDING — NOTE TO YOU, NOT TO THE INSTITUTION:");
-      expect(r.body, t.slug).toContain("[DELETE THIS LINE BEFORE SENDING — REMINDER:");
-      expect(r.markedBody, t.slug).toBe(r.body); expect(r.markedFullText, t.slug).toBe(r.fullText);
-    }
-  });
-  it("unfilled values are [DELETE OR REPLACE: …] placeholders in the marked draft", () => {
-    const r = renderLetter(ft, { ...base, institution: "", amount: "", date: "", reference: "" });
-    expect(r.body).toContain("[DELETE OR REPLACE: your bank name]");
-    expect(r.subject).toContain("[DELETE OR REPLACE: amount]");
-    expect(r.subject).toContain("[DELETE OR REPLACE: date]");
-  });
-  it("conditional paragraphs carry the delete-if-not-applicable note in the marked draft, and only there", () => {
-    const follow = renderLetter(ft, { ...base, priorComplaintDate: "2026-11-20", priorRef: "CMP-9" });
-    expect(follow.body).toContain(DELETE_PARAGRAPH_NOTE);
-    expect(follow.cleanBody).not.toContain(DELETE_PARAGRAPH_NOTE);
-    expect(follow.cleanBody).toContain("CMP-9");
-  });
-  it("clean version contains no DELETE text and no unfilled placeholders — for every template, filled and unfilled", () => {
-    for (const t of TEMPLATES) {
-      const filled: Values = { fullName: "Ada Example", institution: "Example Org", amount: "10000", date: "2026-11-02", reference: "REF-1", situation: t.fields.find((f) => f.id === "situation")?.options?.[0]?.value ?? "", resolution: t.resolutions[0].value, priorComplaintDate: "2026-10-01", priorRef: "P-1", contact: "ada@example.com" };
-      for (const v of [filled, {} as Values]) {
+      for (const v of [filledFor(t), {} as Values]) {
         const r = renderLetter(t, v);
-        expect(r.cleanBody, t.slug).not.toContain("[DELETE");
-        expect(r.cleanBody, t.slug).not.toContain("[");
-        expect(r.cleanFullText, t.slug).not.toContain("[DELETE");
-        expect(r.cleanSubject, t.slug).not.toContain("[");
-        expect(r.cleanBody.length, t.slug).toBeGreaterThan(100);
-        expect(r.body, t.slug).toContain("[DELETE");
+        for (const text of [r.subject, r.body, r.fullText]) {
+          expect(text, t.slug).not.toContain("DELETE");
+          expect(text, t.slug).not.toContain("[");
+          expect(text, t.slug).not.toContain("]");
+        }
+        expect(r.body.length, t.slug).toBeGreaterThan(100);
       }
     }
   });
-  it("cleanLetterText strips multi-line DELETE blocks, single DELETE lines and placeholders, and keeps real content", () => {
-    const messy = ["[DELETE THIS BLOCK BEFORE SENDING — BEFORE YOU SEND:", "1) Delete every line marked DELETE.]", "Dear Sir/Madam,", "[DELETE THIS LINE BEFORE SENDING — a note]", "I paid [DELETE OR REPLACE: amount] to [DELETE OR REPLACE: the seller] yesterday.", "[DELETE THIS PARAGRAPH IF IT DOES NOT APPLY TO YOU]", "This paragraph stays."].join("\n");
-    const clean = cleanLetterText(messy);
-    expect(clean).not.toContain("[DELETE"); expect(clean).not.toContain("[");
-    expect(clean).toContain("Dear Sir/Madam,"); expect(clean).toContain("This paragraph stays.");
-    expect(clean).toContain("I paid to yesterday.");
+  it("there is ONE version of the letter — no marked/clean split remains", () => {
+    const r = renderLetter(ft, base) as unknown as Record<string, unknown>;
+    expect(r.cleanBody).toBeUndefined(); expect(r.cleanSubject).toBeUndefined(); expect(r.cleanFullText).toBeUndefined();
+    expect(r.markedBody).toBeUndefined(); expect(r.markedFullText).toBeUndefined();
   });
-  it("the marked draft stays deterministic, markers included", () => {
-    const a = renderLetter(ft, base); const b = renderLetter(ft, { ...base });
-    expect(a.markedFullText).toBe(b.markedFullText); expect(a.cleanFullText).toBe(b.cleanFullText);
+  it("unfilled values render as the clean underscore blank, in body and subject", () => {
+    const r = renderLetter(ft, { ...base, institution: "", amount: "", date: "", reference: "" });
+    expect(r.body).toContain(BLANK);
+    expect(r.subject).toContain(BLANK);
+    const empty = renderLetter(ft, {});
+    expect(empty.body.trimEnd().endsWith(BLANK)).toBe(true); // the signature line is a blank
+    expect(BLANK).toBe("____________");
   });
-  it("the tool UI shows the Before-you-send checklist above the draft and defaults mail/clean buttons to the clean version", () => {
+  it("filled values appear in the letter and leave no blank behind", () => {
+    for (const t of TEMPLATES) {
+      const r = renderLetter(t, filledFor(t));
+      expect(r.body, t.slug).not.toContain(BLANK);
+      expect(r.subject, t.slug).not.toContain(BLANK);
+      expect(r.body, t.slug).toContain("Example Org");
+      expect(r.body, t.slug).toContain("Ada Example");
+    }
+    expect(renderLetter(ft, base).body).toContain("₦25,000");
+  });
+  it("the Still-to-fill-in list matches exactly the unfilled blank-leaving fields, per template", () => {
+    const expected: Record<string, string[]> = {
+      "failed-transfer-letter": ["fullName", "institution", "amount", "date"],
+      "electricity-billing-letter": ["fullName", "institution", "amount", "date"],
+      "telecom-complaint-letter": ["fullName", "institution", "date"],
+      "unauthorised-debit-letter": ["fullName", "institution", "amount", "date"],
+      "consumer-refund-letter": ["fullName", "institution", "amount", "date"],
+      "general-request-letter": ["fullName", "institution"],
+    };
+    for (const t of TEMPLATES) {
+      expect(missingFields(t, {}).map((f) => f.id), t.slug).toEqual(expected[t.slug]);
+      expect(renderLetter(t, {}).missing, t.slug).toEqual(expected[t.slug]);
+      expect(missingFields(t, filledFor(t)), t.slug).toEqual([]);
+      expect(renderLetter(t, filledFor(t)).missing, t.slug).toEqual([]);
+      // Filling one field shrinks the list by exactly that field.
+      const one = missingFields(t, { [expected[t.slug][0]]: "x" }).map((f) => f.id);
+      expect(one, t.slug).toEqual(expected[t.slug].slice(1));
+    }
+  });
+  it("optional paragraphs are present if and only if their form control is on", () => {
+    // The prior-complaint control = the prior date / reference answers.
+    const off = renderLetter(ft, base);
+    expect(off.body).not.toContain("first reported this"); expect(off.body.toLowerCase()).not.toContain("escalat");
+    const on = renderLetter(ft, { ...base, priorComplaintDate: "2026-11-20" });
+    expect(on.body).toContain("20 November 2026"); // either approved prior-paragraph variant
+    expect(on.body.toLowerCase()).toContain("escalat");
+    expect(on.body).not.toContain(BLANK); // a ref-only or date-only prior answer never leaves a mid-sentence blank
+    const refOnly = renderLetter(ft, { ...base, priorRef: "CMP-9" });
+    expect(refOnly.body).toContain("CMP-9"); expect(refOnly.body).not.toContain(BLANK);
+    // Situation paragraphs follow the situation select, nothing else.
+    expect(renderLetter(ft, { ...base, situation: "pending" }).body.toLowerCase()).toContain("pending");
+    expect(off.body).not.toContain("still showing as pending");
+  });
+  it("the checklist wording no longer mentions DELETE, and guidance lives in the UI source, not the letter", () => {
+    for (const item of BEFORE_YOU_SEND) expect(item).not.toContain("DELETE");
     const src = readFileSync("src/components/letter-engine.tsx", "utf8");
+    expect(src).not.toContain("DELETE");
+    expect(src).not.toContain("cleanLetterText");
     expect(src).toContain("BeforeYouSendChecklist");
     expect(src.indexOf("<BeforeYouSendChecklist />")).toBeGreaterThan(src.indexOf("Your letter"));
-    expect(src).toContain("Copy clean version");
-    expect(src).toContain("cleanLetterText(letter)");
-    expect(src).toContain("body=${encodeURIComponent(cleanBody)}");
+    expect(src).toContain("StillToFillIn");
+    expect(src).toContain("Still to fill in");
+    expect(src).toContain("Your letter is complete");
+    expect(src).toContain("letter-blank");
+    expect(src).toContain("Copy letter");
+    // Mailto uses the one letter text directly — no derived second version.
+    expect(src).toContain("body=${encodeURIComponent(letter)}");
+    expect(src).toContain("subject=${encodeURIComponent(subject)}");
   });
 });
 

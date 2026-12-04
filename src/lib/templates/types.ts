@@ -13,16 +13,22 @@ export interface FieldSchema {
   /** Key into INSTITUTION_GROUPS in the data layer — renders pick-or-type suggestions. */
   listGroup?: string;
   maxLength?: number;
+  /** True when leaving this field empty leaves a visible blank line in the
+   *  letter (the value is written into the letter wherever it appears).
+   *  These fields — and only these — are listed by the tool's
+   *  "Still to fill in" panel while they are empty. Optional fields whose
+   *  paragraphs simply stay out of the letter are NOT flagged. */
+  showsBlankWhenEmpty?: boolean;
 }
 export type Values = Record<string, string>;
 export interface Paragraph {
   id: string;
   /** Return false to omit the paragraph entirely (conditional paragraphs). */
   when?: (v: Values) => boolean;
-  /** True when the paragraph only applies in some situations even though it is
-   *  not conditional in code. Conditional (`when`) paragraphs are treated as
-   *  optional too: in the marked working draft they carry the header note
-   *  "[DELETE THIS PARAGRAPH IF IT DOES NOT APPLY TO YOU]" (see engine). */
+  /** True when the paragraph only applies in some situations even though it
+   *  is not conditional in code. Optionality is expressed through the FORM
+   *  (a select, a field, the "I already complained" toggle) — since
+   *  2026-12-04 nothing about it is ever written into the letter text. */
   optional?: boolean;
   /** 2–3 APPROVED variants. Engine picks one deterministically from the situation inputs. */
   variants: ((v: Values, h: Helpers) => string)[];
@@ -50,20 +56,17 @@ export interface TemplateDef {
   closingNote: string;
 }
 export interface RenderedLetter {
-  /** Subject of the MARKED working draft (may contain [DELETE OR REPLACE: …] placeholders). */
+  /** The letter's subject. Unfilled values appear as the plain underscore
+   *  blank — never as bracketed instructions. */
   subject: string;
-  /** The MARKED working draft: guidance block, DELETE-marked lines and
-   *  [DELETE OR REPLACE: …] placeholders are visible so the visitor can edit. */
+  /** THE letter — the only version there is. It contains no guidance, no
+   *  markers and no editorial machinery: copy, download and mailto all use
+   *  exactly this text. Unfilled values are underscore blanks. */
   body: string;
   fullText: string;
-  /** Same as `body` / `fullText`, named explicitly. */
-  markedBody: string;
-  markedFullText: string;
-  /** The CLEAN version for sending: every DELETE-marked line/block and every
-   *  bracketed placeholder stripped (see cleanLetterText in the engine). */
-  cleanSubject: string;
-  cleanBody: string;
-  cleanFullText: string;
   variantKey: string;
   warnings: string[];
+  /** Ids of the `showsBlankWhenEmpty` fields still empty for these values —
+   *  the data behind the tool's "Still to fill in" panel (UI only). */
+  missing: string[];
 }
