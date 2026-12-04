@@ -24,7 +24,7 @@ function SectionHead({id,title,desc,href,label}:{id:string;title:string;desc:str
 }
 export default function Home(){
  const topics=TOPICS.flatMap(slug=>CATEGORIES.filter(c=>c.slug===slug));
- const featured=publishedGuides().slice(0,3);
+ const featured=publishedGuides().filter(g=>g.status==="service-guide").slice(0,3);
  return <div className="landing">
  <section className="landing-hero" aria-labelledby="home-h">
    <div className="min-w-0">

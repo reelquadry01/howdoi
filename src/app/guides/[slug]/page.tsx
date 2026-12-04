@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import { ServiceGuidePage } from "@/components/service-guide-page";
 import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -21,7 +22,7 @@ import { requirementsCount } from "@/lib/data";
 export function generateStaticParams() { return GUIDES.map((g) => ({ slug: g.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params; const g = guideBySlug(slug); if (!g) return {};
-  return { title: g.title, description: g.summary.slice(0, 155), alternates: { canonical: `/guides/${g.slug}` }, robots: { index: false },
+  return { title: g.title, description: g.summary.slice(0, 155), alternates: { canonical: `/guides/${g.slug}` }, robots: { index: g.status === "service-guide" },
     openGraph: g.status === "published-test" ? { title: g.title, description: g.summary.slice(0, 200), type: "article", url: `/guides/${g.slug}`, siteName: "HowDoI", locale: "en_NG", images: [{ url: "/brand/og.png", width: 1200, height: 630, alt: `HowDoI — ${g.title}` }] } : undefined,
     twitter: g.status === "published-test" ? { card: "summary_large_image", title: g.title, description: g.summary.slice(0, 200), images: ["/brand/og.png"] } : undefined };
 }
@@ -29,6 +30,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const { slug } = await params; const g = guideBySlug(slug);
   if (!g) { const target = retiredGuideTarget(slug); if (target) redirect(`/guides/${target}`); notFound(); }
   const sources = [...new Set(g.claims.flatMap((c) => c.sourceCodes))].map((c) => sourceByCode(c)!).filter(Boolean);
+  if (g.status === "service-guide") return <ServiceGuidePage guide={g} sources={sources}/>;
   const claimById = new Map(g.claims.map((c) => [c.id, c]));
   if (g.status !== "published-test") return (<div className="reading"><Breadcrumbs items={[{ label: "Home", href: "/" }, { label: CATEGORIES.find((c) => c.slug === g.categorySlug)?.title ?? "Topics", href: `/topics/${g.categorySlug}` }, { label: g.title }]} /><p><StatusLabel status={g.status} /></p>
     <h1 className="mt-3 font-serif text-3xl font-bold">{g.title}</h1><p className="mt-3">{g.summary}</p>

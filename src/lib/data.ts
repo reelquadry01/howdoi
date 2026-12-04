@@ -1,3 +1,4 @@
+import { SERVICE_GUIDES, SERVICE_SOURCES } from './service-guides';
 // Data layer (ADR-002): typed in-code repository mirroring db/migrations schema.
 // Production cutover swaps these arrays for Postgres queries against the same shapes.
 export type VerificationStatus = "needs_review" | "link_checked" | "content_retrieved" | "human_reviewed" | "conflict" | "quarantined";
@@ -16,6 +17,7 @@ export interface SourceRec { registryCode: string; publisher: string; authorityT
    *  set `linkVerdict: "genuine_verified"` without a corroborating source. */
   linkVerdict?: LinkVerdict; lastCheckedAt?: string | null; corroboratingSource?: CorroboratingSource | null; }
 export const SOURCES: SourceRec[] = [
+  ...SERVICE_SOURCES,
   { registryCode: "NG-CBN-01", publisher: "Central Bank of Nigeria (CBN)", authorityType: "Regulator", title: "Lodge a complaint — consumer protection guidance", url: "https://www.cbn.gov.ng/FinInc/FinLit/LodgeComplaint.html", domain: "cbn.gov.ng", scope: "Nigeria — federal", verificationStatus: "needs_review", caveat: "Older general guidance; compare current rules and complaint category before stating any deadline.", retrievedAt: null, humanReviewedAt: null, publicationDate: null, linkVerdict: "genuine_verified", lastCheckedAt: "2026-12-03", corroboratingSource: { label: "CBN — Complaints Management (Consumer Protection) page, cbn.gov.ng", publisher: "Central Bank of Nigeria (CBN)", url: "https://www.cbn.gov.ng/supervision/cpdcomgt.html" } },
   { registryCode: "NG-CBN-02", publisher: "Central Bank of Nigeria (CBN)", authorityType: "Regulator portal", title: "CBN Complaint Management Portal", url: "https://complaintsportal.cbn.gov.ng/", domain: "complaintsportal.cbn.gov.ng", scope: "Nigeria — federal", verificationStatus: "needs_review", caveat: "Portal access/tracking is distinct from formal escalation eligibility. PASS 2 (2026-12-03, Sule): re-attempted — complaintsportal.cbn.gov.ng still returns HTTP 403 to automated checks and no page on cbn.gov.ng linking to this portal has been found. PASS 3 (2026-12-04, Sule): fresh-angle search of cbn.gov.ng complaint pages found NO link to complaintsportal — CBN's own Complaints Management page directs complainants to email cpd@cbn.gov.ng, letter, or phone, not to the portal. It stays UNVERIFIED and must not be shown with a verified badge; a check from a Nigerian IP / real browser is still owed.", retrievedAt: null, humanReviewedAt: null, publicationDate: null, linkVerdict: "unverified", lastCheckedAt: "2026-12-04", corroboratingSource: null },
   { registryCode: "NG-FCCPC-01", publisher: "Federal Competition & Consumer Protection Commission (FCCPC)", authorityType: "Regulator", title: "Complaint handling", url: "https://fccpc.gov.ng/consumers/complaint-handling/", domain: "fccpc.gov.ng", scope: "Nigeria — federal", verificationStatus: "content_retrieved", caveat: "Fetched 2026-12-04 (enriched in the Populate Guides wave; this record previously carried only a summary caveat): FCCPC's complaint-handling page describes its web-based automated complaint resolution portal under sections 17(h) and (s) of the FCCPA 2018 — sign up via the FCCPC website or the FCCPC Consumer Complaint App (Google Play / iOS App Store), create a complaint account, submit with documents attached (receipts, agreements, correspondences), and receive a tracking code by email to monitor the case; the account persists for future complaints. Complaints can also be submitted by email, walk-in or letter; the page publishes contact@fccpc.gov.ng and 23 Jimmy Carter Street, Asokoro, Abuja. FCCPC states redress takes between one (1) day and forty-five (45) days, with exceptions; accurate information and documentation reduces timelines; some complaints require collaboration with sector regulators. No filing fee is stated on the page.", retrievedAt: "2026-12-04", humanReviewedAt: null, publicationDate: null, linkVerdict: "genuine_verified", lastCheckedAt: "2026-12-03", corroboratingSource: { label: "FCCPC — FAQs page, fccpc.gov.ng (describes filing via the FCCPC website portal)", publisher: "Federal Competition & Consumer Protection Commission (FCCPC)", url: "https://fccpc.gov.ng/about-us/faqs/" } },
@@ -256,7 +258,7 @@ export const requirementsCount = (g: Guide): number => {
  *  ["resident"] via guideAudiences(). */
 export type AudienceTag = "resident" | "diaspora" | "visitor";
 export interface Guide {
-  slug: string; title: string; summary: string; categorySlug: string; status: "published-test" | "preview" | "draft";
+  slug: string; title: string; summary: string; categorySlug: string; status: "published-test" | "preview" | "draft" | "service-guide";
   version: number; jurisdiction: string; jurisdictionCode: string | null; audience: string; riskTier: "low" | "medium" | "high";
   author: string; reviewer: string | null; humanReviewedAt: string | null; retrievedAt: string | null; reviewDueAt: string | null;
   costOfficial: string | null; durationText: string | null; aliases: string[];
@@ -288,6 +290,7 @@ export interface Guide {
   steps: GuideStep[]; claims: Claim[]; failureAdvice: string[]; scamWarning: string; history: { date: string; note: string }[];
 }
 export const GUIDES: Guide[] = [
+  ...SERVICE_GUIDES,
   {
     slug: "failed-bank-transfer", title: "Fix a failed bank transfer",
     summary: "Your bank debited you but the person you sent money to has not received it. Start by complaining to your own bank and getting a complaint tracking reference, then escalate to the Central Bank of Nigeria only if your bank does not resolve it.",
@@ -3254,7 +3257,7 @@ export const RETIRED_GUIDE_SLUGS: Record<string, string> = {
   "unauthorised-debit-and-atm-dispense-error": "unauthorised-debit",
 };
 export const retiredGuideTarget = (slug: string) => RETIRED_GUIDE_SLUGS[slug];
-export const publishedGuides = () => GUIDES.filter((g) => g.status === "published-test");
+export const publishedGuides = () => GUIDES.filter((g) => g.status === "published-test" || g.status === "service-guide");
 /** Real guides still in review (status "draft") — their pages are public and
  *  carry a sourced short answer, so search may surface them in a clearly
  *  labelled "in preparation" group (testing panel 2026-12-04, findings

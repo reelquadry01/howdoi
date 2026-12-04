@@ -164,7 +164,7 @@ export function sectionPathLabel(guideSlug: string): string | null {
 export const guidesInSubSection = (subSlug: string) => GUIDES.filter((g) => primarySubSectionOf(g) === subSlug);
 export const subSectionCounts = (subSlug: string) => {
   const gs = guidesInSubSection(subSlug);
-  return { total: gs.length, published: gs.filter((g) => g.status === "published-test").length, draft: gs.filter((g) => g.status !== "published-test").length };
+  return { total: gs.length, published: gs.filter((g) => g.status === "published-test" || g.status === "service-guide").length, draft: gs.filter((g) => g.status === "draft" || g.status === "preview").length };
 };
 
 // ── Institution layer ────────────────────────────────────────────────────────
