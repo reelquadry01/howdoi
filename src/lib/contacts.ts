@@ -29,6 +29,15 @@ import type { CorroboratingSource, LinkVerdict } from "@/lib/data";
  * a regulator/NGX official publication). The rest stay `unverified` with
  * the reason in their `notes`. Full per-entry table:
  * docs/COMPLAINT_CONTACTS_2026-12-03.md (Sule pass section).
+ *
+ * Newer-categories pass 2026-12-04 (docs/CONTACTS_COVERAGE_2026-12-04.md):
+ * 15 entries added for the Correspondence Studio's newer categories —
+ * PTAD, SERVICOM, BOI, NDE, NEPC, LSETF, MFA, Lagos State Judiciary
+ * corroborated to `genuine_verified` (54 verified of 81 entries); NELFUND,
+ * the Education Ministry's scholarship department, ITF, OHCSF, OAGF,
+ * NECO and JAMB listed `unverified` from a single official source each,
+ * honestly flagged. FCSC, FHC email, WAEC and NECO phones remain gaps —
+ * recorded in the coverage doc, never guessed.
  */
 
 export type ContactSector =
@@ -73,6 +82,10 @@ export interface ComplaintContact {
   additionalEmailDomains?: string[];
   emails: ContactEmail[];
   phones: string[];
+  /** Postal/head-office address as published by the institution, where captured. */
+  address?: string;
+  /** Named departments/units a letter may be addressed to, as published by the institution. */
+  departments?: string[];
   /** Official complaint page / portal URL, or null if none was found. */
   complaintPageUrl: string | null;
   /** The official page where the email/contact is published. Required when emails are listed. */
@@ -261,6 +274,14 @@ export const COMPLAINT_CONTACTS: ComplaintContact[] = [
     sourcePageUrl: null, lastCheckedAt: CHECKED, verdict: U, corroboratingSource: null,
     matchNames: ["palmpay"],
     notes: "Gap: no consumer complaint email or phone was found published on palmpay.com in this pass (only developer documentation). Use the in-app support, then the CBN." },
+  { id: "boi", name: "Bank of Industry (BOI)", sector: "banks", officialDomain: "boi.ng",
+    emails: [{ address: "customercare@boi.ng", label: "Customer Care — complaints and enquiries" }],
+    phones: ["0700 225 5264 (0700-CALL-BOI)"], complaintPageUrl: "https://boi.ng/customer-support/",
+    address: "BOI Building, 23 Marina, Lagos",
+    departments: ["Customer Care Department"],
+    sourcePageUrl: "https://boi.ng/customer-support/", lastCheckedAt: "2026-12-04", verdict: "genuine_verified", corroboratingSource: { label: "BOI — Privacy Policy, boi.ng (Customer Care Dept., BOI Building 23 Marina Lagos, customercare@boi.ng, 0700-CALL-BOI)", publisher: "Bank of Industry (BOI)", url: "https://boi.ng/privacy-policy/" },
+    matchNames: ["bank of industry (boi)", "bank of industry", "boi"],
+    notes: "Added 2026-12-04 (newer-categories round): BOI's own customer-support page and its privacy policy publish the same Customer Care mailbox, phone and Marina head-office address. BOI is the federal development-finance bank; business-financing enquiries and complaints start with Customer Care." },
 
   // ─── TELCOS (per network, each from that network's own site) ─────────
   { id: "mtn-nigeria", name: "MTN Nigeria", sector: "telcos", officialDomain: "mtn.ng",
@@ -388,6 +409,14 @@ export const COMPLAINT_CONTACTS: ComplaintContact[] = [
     sourcePageUrl: "https://www.pencom.gov.ng/1317-2/", lastCheckedAt: CHECKED, verdict: U, corroboratingSource: null,
     matchNames: ["premium pension limited", "premium pension"],
     notes: "Gap: Premium Pension is listed by PenCom as a licensed PFA with this website, but no customer email/phone could be read from premiumpension.com itself in this pass. Nothing is listed rather than copying a directory site. Sule note 2026-12-03: PenCom's own PFA listing confirms premiumpension.com as Premium Pension's website; the gap is only that no contact email could be read from it." },
+  { id: "ptad", name: "Pension Transitional Arrangement Directorate (PTAD)", sector: "pensions", officialDomain: "ptad.gov.ng",
+    emails: [{ address: "info@ptad.gov.ng", label: "Enquiries" }, { address: "complaints@ptad.gov.ng", label: "Pension complaints" }],
+    phones: ["0800-2255-7823 (0800-CALL-PTAD, toll-free)", "+234 9 462 1700"], complaintPageUrl: null,
+    address: "22 Katsina Ala Crescent, Off Yedseram Street, Maitama, Abuja",
+    departments: ["Pensioner Support Services Department"],
+    sourcePageUrl: "https://www.pencom.gov.ng/pension-transitional-arrangement-directorate/", lastCheckedAt: "2026-12-04", verdict: "genuine_verified", corroboratingSource: { label: "PTAD — Contact Us page on PTAD's own site mirror (same info@ and complaints@ mailboxes, toll-free line and state liaison offices)", publisher: "Pension Transitional Arrangement Directorate (PTAD)", url: "https://ptad.tsesltd.com.ng/contact-us" },
+    matchNames: ["pension transitional arrangement directorate (ptad)", "pension transitional arrangement directorate", "ptad"],
+    notes: "Added 2026-12-04 (newer-categories round): PTAD's own website blocks automated reading, so the listing source is PenCom — PTAD's regulator under s.48 of the Pension Reform Act 2014 — whose PTAD profile publishes both mailboxes, the toll-free line and the Maitama head-office address. PTAD's own contact page carries the same mailboxes (plus foi@, iamalivesupport@ and nokcomplaints@ for next-of-kin, not listed here). PTAD covers the older defined-benefit pensions only, not contributory RSA pensions." },
 
   // ─── INVESTING — registrars & market (Banking & Money) ───────────────
   { id: "veritas-registrars", name: "Veritas Registrars", sector: "investing", officialDomain: "veritasregistrars.com",
@@ -521,6 +550,106 @@ export const COMPLAINT_CONTACTS: ComplaintContact[] = [
     sourcePageUrl: "https://nimc.gov.ng/pdfs/nimc-service-charter-february-2026.pdf", lastCheckedAt: CHECKED, verdict: U, corroboratingSource: null,
     matchNames: ["national identity management commission (nimc)", "national identity management commission", "nimc"],
     notes: "Added 2026-12-03 (Sule pass). Both mailboxes and the hotline are published in §5.0 of NIMC's own Service Charter (Feb 2026) on nimc.gov.ng, and the Charter names nimc.esupport.ng as the complaint portal. Stays unverified: no second NIMC publication carrying these addresses could be retrieved in this pass (press reports quoting NIMC statements do not count)." },
+
+  // ─── NEWER CATEGORIES (2026-12-04) — education, schemes, civil service ──
+  { id: "servicom", name: "SERVICOM Office (Service Compact with All Nigerians)", sector: "government", officialDomain: "servicom.gov.ng",
+    emails: [{ address: "info@servicom.gov.ng", label: "Complaints about service failure in federal ministries, departments and agencies" }],
+    phones: ["08106419581", "08153566084"], complaintPageUrl: "https://servicom.gov.ng/complaints-procedure/",
+    address: "1st Floor, Phase 3, Federal Secretariat, Shehu Shagari Way, Abuja (P.M.B 622, Garki, Abuja)",
+    sourcePageUrl: "https://servicom.gov.ng/complaints-procedure/", lastCheckedAt: "2026-12-04", verdict: "genuine_verified", corroboratingSource: { label: "SERVICOM — Contact page, servicom.gov.ng (same helpdesk numbers, email and head-office address)", publisher: "SERVICOM Office (Service Compact with All Nigerians)", url: "https://servicom.gov.ng/contact/" },
+    matchNames: ["servicom office (service compact with all nigerians)", "servicom office", "servicom", "service compact with all nigerians"],
+    notes: "Added 2026-12-04 (newer-categories round): SERVICOM's own complaints-procedure page directs complaints about service failure in federal MDAs to info@servicom.gov.ng, and its contact page repeats the mailbox, both helpdesk lines and the Federal Secretariat address. SERVICOM is the escalation destination for federal agencies — not for state agencies or private companies." },
+  { id: "nelfund", name: "Nigerian Education Loan Fund (NELFUND)", sector: "government", officialDomain: "nelf.gov.ng",
+    emails: [{ address: "info@nelf.gov.ng", label: "Enquiries and reports of suspicious messages (per NELFUND's official statements)" }],
+    phones: [], complaintPageUrl: null,
+    address: "House 12, Plot 103/104, Monrovia Street, Wuse 2, Abuja",
+    sourcePageUrl: "https://www.nuc.edu.ng/nelfund-clarifies-on-loan-disbursement-guidelines-amid-public-concerns/", lastCheckedAt: "2026-12-04", verdict: U, corroboratingSource: null,
+    matchNames: ["nigerian education loan fund (nelfund)", "nigerian education loan fund", "nelfund"],
+    notes: "Added 2026-12-04 (newer-categories round), Meristem pattern: NELFUND's own website is a script-driven app whose pages do not expose the mailbox to reading tools, so the address is listed from NELFUND's own official statement published by the National Universities Commission (nuc.edu.ng), which directs enquiries to info@nelf.gov.ng; the same mailbox appears in NELFUND statements carried by the Voice of Nigeria. Stays unverified until the address can be read on nelf.gov.ng itself. support@nelf.gov.ng and data@nelf.gov.ng appear in some reproduced announcements for institution-side technical support — not listed for student letters." },
+  { id: "fsb", name: "Department of Scholarship Awards, Federal Ministry of Education", formerlyCalled: "Federal Scholarship Board", sector: "government", officialDomain: "education.gov.ng",
+    emails: [{ address: "fsb@education.gov.ng", label: "Scholarship award enquiries (per the Ministry's scholarship department page)" }],
+    phones: ["+234 816 3653 484"], complaintPageUrl: null,
+    address: "Federal Ministry of Education, Federal Secretariat, Shehu Shagari Way, Abuja (P.M.B 146, Garki)",
+    departments: ["Department of Scholarship Awards"],
+    sourcePageUrl: "https://education.gov.ng/scholarship-award-department/", lastCheckedAt: "2026-12-04", verdict: U, corroboratingSource: null,
+    matchNames: ["department of scholarship awards, federal ministry of education", "department of scholarship awards", "federal scholarship board", "federal ministry of education", "fsb"],
+    notes: "Added 2026-12-04 (newer-categories round): the Ministry of Education's own scholarship page publishes fsb@education.gov.ng, the phone above and the Federal Secretariat address, under the department's current name — Department of Scholarship Awards (the office long known as the Federal Scholarship Board). Single official page retrieved, so the entry stays unverified." },
+  { id: "itf", name: "Industrial Training Fund (ITF)", sector: "government", officialDomain: "itf.gov.ng",
+    emails: [{ address: "servicom@itf.gov.ng", label: "SERVICOM — service complaints and enquiries (per ITF's Service Charter)" }],
+    phones: ["08037014684"], complaintPageUrl: null,
+    address: "P.M.B. 2199, Miango Road, Jos, Plateau State",
+    departments: ["SERVICOM Unit"],
+    sourcePageUrl: "https://www.itf.gov.ng/ftp/ITF_Charter.pdf", lastCheckedAt: "2026-12-04", verdict: U, corroboratingSource: null,
+    matchNames: ["industrial training fund (itf)", "industrial training fund", "itf", "siwes"],
+    notes: "Added 2026-12-04 (newer-categories round): ITF's own Service Charter names its SERVICOM nodal officer with servicom@itf.gov.ng and the phone above, and gives the Jos head-office address. ITF runs SIWES; the SIWES portal publishes area-office mailboxes, but no second ITF publication carrying the SERVICOM mailbox was retrieved, so the entry stays unverified. SIWES placement application letters are normally addressed to the employer, not to ITF." },
+  { id: "ohcsf", name: "Office of the Head of the Civil Service of the Federation (OHCSF)", sector: "government", officialDomain: "ohcsf.gov.ng",
+    emails: [{ address: "info@ohcsf.gov.ng", label: "General enquiries" }],
+    phones: [], complaintPageUrl: null,
+    address: "Block A, Federal Secretariat Complex, Phase II, Shehu Shagari Way, Three Arms Zone, Abuja",
+    departments: ["Service Delivery Department"],
+    sourcePageUrl: "https://ohcsf.gov.ng/contact/", lastCheckedAt: "2026-12-04", verdict: U, corroboratingSource: null,
+    matchNames: ["office of the head of the civil service of the federation (ohcsf)", "office of the head of the civil service of the federation", "ohcsf", "head of the civil service"],
+    notes: "Added 2026-12-04 (newer-categories round): OHCSF's own contact page publishes info@ohcsf.gov.ng, its registry mailboxes and the Federal Secretariat address; its departments pages describe a Service Delivery Department with a SERVICOM Unit but publish no SERVICOM mailbox, so only the general mailbox is listed. Single official page retrieved, so the entry stays unverified." },
+  { id: "oagf", name: "Office of the Accountant-General of the Federation (OAGF)", sector: "government", officialDomain: "oagf.gov.ng",
+    additionalEmailDomains: ["oagf.ng"],
+    emails: [{ address: "info@oagf.ng", label: "General enquiries (per OAGF's published circulars)" }],
+    phones: [], complaintPageUrl: null,
+    address: "Treasury House, Samuel Ladoke Akintola Boulevard, Garki, Abuja (P.M.B. 7015)",
+    departments: ["Integrated Personnel and Payroll Information System (IPPIS) Department"],
+    sourcePageUrl: "https://oagf.gov.ng/wp-content/uploads/2026/10/COMMENCEMENT-OF-THE-YEAR-2026-PROMOTION-EXERCISE-FOR-OFFICERS-ON-SALARY-GRADE-LEVELS-06-13-UNDER-THE-COMMON-POOL-OF-THE-OFFICE-OF-THE-ACCOUNTANT-GENERAL-OF-THE-FEDERATION.pdf", lastCheckedAt: "2026-12-04", verdict: U, corroboratingSource: null,
+    matchNames: ["office of the accountant-general of the federation (oagf)", "office of the accountant-general of the federation", "oagf", "ippis"],
+    notes: "Added 2026-12-04 (newer-categories round): OAGF runs the IPPIS payroll; its own published circulars print 'Email: info@oagf.ng' with the Treasury House address — the mailbox sits on the oagf.ng domain the office itself prints, recorded exactly as published. No IPPIS-specific public mailbox was found on ippis.gov.ng or oagf.gov.ng (the IPPIS registration portal tells staff to contact their MDA's HR), so payroll letters route here or to the officer's own MDA. Single official publication retrieved, so the entry stays unverified." },
+  { id: "nde", name: "National Directorate of Employment (NDE)", sector: "government", officialDomain: "nde.gov.ng",
+    emails: [{ address: "info@nde.gov.ng", label: "Enquiries (published site-wide by NDE)" }],
+    phones: ["+2349086672349"], complaintPageUrl: null,
+    address: "Plot 1076, Cadastral Zone, Sector B18, Gudu District, Abuja (P.M.B 104)",
+    sourcePageUrl: "https://nde.gov.ng/emqa-ask-question/", lastCheckedAt: "2026-12-04", verdict: "genuine_verified", corroboratingSource: { label: "NDE — Certificate Verification page, nde.gov.ng (same site-wide header: info@nde.gov.ng, +2349086672349)", publisher: "National Directorate of Employment (NDE)", url: "https://nde.gov.ng/certificate-verification/" },
+    matchNames: ["national directorate of employment (nde)", "national directorate of employment", "nde"],
+    notes: "Added 2026-12-04 (newer-categories round): NDE publishes info@nde.gov.ng and +2349086672349 in the header of its own site, and its tender notices give the Gudu District head-office address. NDE's contact page also carries a state-coordinator block filled with placeholder values (info@example.com, +234xxxxxxxxxx) — those placeholders are not contacts and are not listed." },
+  { id: "nepc", name: "Nigerian Export Promotion Council (NEPC)", sector: "government", officialDomain: "nepc.gov.ng",
+    emails: [{ address: "enquiry@nepc.gov.ng", label: "Enquiries" }, { address: "info@nepc.gov.ng", label: "General enquiries" }],
+    phones: ["+2347019460996", "+2347051621328"], complaintPageUrl: null,
+    address: "Plot 424, Aguiyi Ironsi Street, Maitama, Abuja (P.M.B. 133, Garki, Abuja)",
+    sourcePageUrl: "https://nepc.gov.ng/blog/strategic-partner/", lastCheckedAt: "2026-12-04", verdict: "genuine_verified", corroboratingSource: { label: "NEPC — IATF 2018 event page, nepc.gov.ng (same footer: enquiry@nepc.gov.ng, info@nepc.gov.ng, both phone lines, Maitama address)", publisher: "Nigerian Export Promotion Council (NEPC)", url: "https://nepc.gov.ng/blog/event/iatf-intra-african-trade-fair-2018/" },
+    matchNames: ["nigerian export promotion council (nepc)", "nigerian export promotion council", "nepc"],
+    notes: "Added 2026-12-04 (newer-categories round): NEPC's site footer publishes enquiry@nepc.gov.ng and info@nepc.gov.ng with both phone lines (Monday–Friday, 8am–4pm) and the Maitama address. NEPC's importer FAQ instead gives enquiries@nepc.gov.ng (with an 's') for manual exporter verification — the two spellings both appear on NEPC's own pages; the footer spelling is the one listed here." },
+  { id: "mfa", name: "Ministry of Foreign Affairs (MFA)", sector: "government", officialDomain: "foreignaffairs.gov.ng",
+    emails: [{ address: "info@foreignaffairs.gov.ng", label: "General enquiries" }],
+    phones: ["+234952365223"], complaintPageUrl: null,
+    address: "Tafawa Balewa House, Central Business District, Abuja",
+    departments: ["Consular and Legal Department"],
+    sourcePageUrl: "http://rabat.foreignaffairs.gov.ng/nigeria/investment/", lastCheckedAt: "2026-12-04", verdict: "genuine_verified", corroboratingSource: { label: "Nigerian Embassy, Beirut — Contact page, beirut.foreignaffairs.gov.ng (same headquarters block: Tafawa Balewa House, Abuja, +234 952365223, info@foreignaffairs.gov.ng)", publisher: "Ministry of Foreign Affairs (MFA)", url: "http://beirut.foreignaffairs.gov.ng/nigeria/natural-resources/" },
+    matchNames: ["ministry of foreign affairs (mfa)", "ministry of foreign affairs", "mfa", "foreign affairs"],
+    notes: "Added 2026-12-04 (newer-categories round): the Ministry's mission websites publish the headquarters contact block (Tafawa Balewa House, the phone above, info@foreignaffairs.gov.ng). Document authentication and legalisation sit with the Ministry's Consular and Legal Department, per its own departments page. No authentication-specific mailbox is published — letters go to the general mailbox, addressed to that department." },
+  { id: "lagos-judiciary", name: "Lagos State Judiciary (High Court of Lagos State)", sector: "government", officialDomain: "lagosjudiciary.gov.ng",
+    emails: [{ address: "support@lagosjudiciary.gov.ng", label: "Support — enquiries (published site-wide by the Lagos State Judiciary)" }],
+    phones: ["+2348164633298"], complaintPageUrl: null,
+    address: "Oba Akinjobi Way, Ikeja, Lagos",
+    departments: ["Probate Registry"],
+    sourcePageUrl: "https://www.lagosjudiciary.gov.ng/ProbatePub", lastCheckedAt: "2026-12-04", verdict: "genuine_verified", corroboratingSource: { label: "Lagos State Judiciary — Frequently Asked Questions page, lagosjudiciary.gov.ng (same phone, email and Ikeja address)", publisher: "Lagos State Judiciary (High Court of Lagos State)", url: "https://lagosjudiciary.gov.ng/frequently-asked-questions.html" },
+    matchNames: ["lagos state judiciary (high court of lagos state)", "lagos state judiciary", "lagos judiciary", "high court of lagos state", "lagos probate registry", "probate registry, lagos"],
+    notes: "Added 2026-12-04 (newer-categories round): the Judiciary's own pages publish the phone, support mailbox (printed 'Support@lagosjudiciary.gov.ng'; recorded lower-case) and the Ikeja address site-wide. Probate matters — letters of administration and grants of probate for people who lived in Lagos — sit with the Probate Registry, which runs the LAPRS portal at probate.lagosjudiciary.gov.ng for the Ikeja and Lagos divisions. Lagos State only." },
+  { id: "lsetf", name: "Lagos State Employment Trust Fund (LSETF)", sector: "government", officialDomain: "lsetf.ng",
+    emails: [{ address: "info@lsetf.ng", label: "Enquiries and complaints" }],
+    phones: ["02017000945"], complaintPageUrl: null,
+    address: "16 Billings Way, Oregun, Ikeja, Lagos",
+    sourcePageUrl: "https://www.lsetf.ng/content/lsetf-trains-over-1300-beneficiaries", lastCheckedAt: "2026-12-04", verdict: "genuine_verified", corroboratingSource: { label: "LSETF — Eko Hub Model page, lsetf.ng (sponsorship and partnership contact: info@lsetf.ng)", publisher: "Lagos State Employment Trust Fund (LSETF)", url: "https://lsetf.ng/content/eko-hub-model" },
+    matchNames: ["lagos state employment trust fund (lsetf)", "lagos state employment trust fund", "lsetf"],
+    notes: "Added 2026-12-04 (newer-categories round): two pages on lsetf.ng publish info@lsetf.ng with the Billings Way head office, and LSETF pages carry 02017000945 as the call line. LSETF's own newsletters name the same mailbox and address as its official channels and warn that applications are free — anyone demanding a fast-tracking payment is an impersonator. Lagos State only." },
+  { id: "neco", name: "National Examinations Council (NECO)", sector: "government", officialDomain: "neco.gov.ng",
+    emails: [{ address: "info@neco.gov.ng", label: "General enquiries (per NECO's FAQ)" }, { address: "support@neco.gov.ng", label: "Support — registration and results issues (per NECO's FAQ)" }],
+    phones: [], complaintPageUrl: null,
+    address: "Km 8, Bida Road, P.M.B 159, Minna, Niger State",
+    sourcePageUrl: "https://neco.gov.ng/faq", lastCheckedAt: "2026-12-04", verdict: U, corroboratingSource: null,
+    matchNames: ["national examinations council (neco)", "national examinations council", "neco"],
+    notes: "Added 2026-12-04 (newer-categories round): NECO's own FAQ publishes both mailboxes, and NECO's registration-guideline letterheads carry the Minna head-office address. No phone number is listed — the helplines quoted in secondary write-ups could not be read on neco.gov.ng itself. Single official page retrieved for the mailboxes, so the entry stays unverified." },
+  { id: "jamb", name: "Joint Admissions and Matriculation Board (JAMB)", sector: "government", officialDomain: "jamb.gov.ng",
+    emails: [{ address: "fct@jamb.gov.ng", label: "FCT Zonal Office (per JAMB's offices page)" }],
+    phones: ["0700-5262-922 (0700-JAMB-ZAB)"], complaintPageUrl: "https://support.jamb.gov.ng",
+    address: "National Headquarters, Bwari, Abuja",
+    sourcePageUrl: "https://www.jamb.gov.ng/Office", lastCheckedAt: "2026-12-04", verdict: U, corroboratingSource: null,
+    matchNames: ["joint admissions and matriculation board (jamb)", "joint admissions and matriculation board", "jamb"],
+    notes: "Added 2026-12-04 (newer-categories round): JAMB's published support route is its ticketing portal (support.jamb.gov.ng) — JAMB publishes no general headquarters mailbox. Its offices page lists zonal and state office mailboxes on jamb.gov.ng (the FCT office mailbox and line are listed here as the Abuja contact) and the Bwari headquarters address appears in JAMB's own tender notices. Stays unverified: the listed mailbox is a zonal office's, not a headquarters complaints desk." },
 ];
 
 /**

@@ -73,6 +73,10 @@ function InstitutionCard({ contact }: { contact: ComplaintContact }) {
         </div>
       ) : null}
 
+      {usable && contact.address ? (
+        <p className="mt-3 text-sm"><strong>Address:</strong> {contact.address}</p>
+      ) : null}
+
       {usable && contact.complaintPageUrl ? (
         <p className="mt-3">
           <a className="touch inline-flex items-center gap-2 rounded-md border border-pine px-4 font-semibold text-pine" href={contact.complaintPageUrl} target="_blank" rel="noopener noreferrer">

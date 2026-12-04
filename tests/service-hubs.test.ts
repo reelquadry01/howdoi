@@ -12,6 +12,16 @@ describe("panel PR #2 retest — hubs", () => {
     expect(tools("ptad i am alive")).toContain("/tools/service-hubs/retirees");
   });
   it("nonsense still surfaces no hub (honest no-result preserved)", () => {
-    expect(searchSite("how to get a free scholarship to canada with full funding xyz").total).toBe(0);
+    const r = searchSite("how to get a free scholarship to canada with full funding xyz");
+    expect(r.tools).toEqual([]);
+    expect(r.guides).toEqual([]);
+    expect(r.sources).toEqual([]);
+    // 2026-12-04: the word "scholarship" now legitimately matches ONE
+    // directory entry — the Education Ministry's scholarship department
+    // contact added in the newer-categories round. A real registry
+    // contact is not an invented answer; every answer-bearing group
+    // (hubs/tools, guides, sources) must still be empty for this query.
+    expect(r.contacts.map((c) => c.contact.id)).toEqual(["fsb"]);
+    expect(r.total).toBe(1);
   });
 });

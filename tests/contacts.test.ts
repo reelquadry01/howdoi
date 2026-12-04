@@ -61,6 +61,10 @@ describe("complaint contacts registry", () => {
         (c.id === "coronation-registrars" && host.endsWith("coronation.ng")) ||
         // Stanbic IBTC Bank publishes on its stanbicibtcbank.com host.
         (c.id === "stanbic-ibtc-bank" && host.endsWith("stanbicibtcbank.com")) ||
+        // NELFUND's own site is a script-driven app that does not expose its
+        // mailbox to reading tools; the entry is listed (unverified) from
+        // NELFUND's own official statement published by the NUC.
+        (c.id === "nelfund" && host === "nuc.edu.ng") ||
         // BEDC publishes its policy on its policies.* subdomain host.
         host.endsWith("beninelectric.com");
       expect(ok, `${c.id}: source ${host} is not the institution's own site`).toBe(true);
@@ -141,8 +145,13 @@ describe("complaint contacts registry", () => {
     // honestly unverified (single-source, partial, or no-email gaps).
     // 2026-12-04: a 66th entry (NAFDAC phones, from its own homepage) was
     // added unverified — the corroborated count is unchanged.
-    expect(verified).toBe(46);
-    expect(COMPLAINT_CONTACTS.length).toBe(66);
+    // 2026-12-04 (newer-categories round): 15 entries added — PTAD,
+    // SERVICOM, BOI, NDE, NEPC, LSETF, MFA and Lagos State Judiciary
+    // corroborated (+8 verified); NELFUND, the scholarship department,
+    // ITF, OHCSF, OAGF, NECO and JAMB listed unverified from single
+    // official sources. Totals: 81 entries, 54 verified.
+    expect(verified).toBe(54);
+    expect(COMPLAINT_CONTACTS.length).toBe(81);
     for (const id of ["nrs", "cac", "nis", "nimc"]) {
       expect(contactById(id), id).toBeTruthy();
     }

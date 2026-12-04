@@ -54,7 +54,16 @@ describe("B1/M3/M4/M5 — draft guides discoverable, honestly labelled, never mi
     expect(searchDraftGuides(q)).toEqual([]);
     const site = searchSite(q);
     expect(site.draftGuides).toEqual([]);
-    expect(site.total).toBe(0);
+    expect(site.guides).toEqual([]);
+    expect(site.tools).toEqual([]);
+    expect(site.sources).toEqual([]);
+    // 2026-12-04: "scholarship" now matches one real directory contact
+    // (the Education Ministry's scholarship department, added in the
+    // newer-categories round). A registry contact card is data, not an
+    // invented answer — the no-invention pin above still covers every
+    // answer-bearing group, and this pin fails if that contact goes.
+    expect(site.contacts.map((c) => c.contact.id)).toEqual(["fsb"]);
+    expect(site.total).toBe(1);
   });
   it("searchSite carries the draft group separately from verified results", () => {
     const site = searchSite("atm swallow my card");
