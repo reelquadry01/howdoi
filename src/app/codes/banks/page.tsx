@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CODES_CHECKED_AT } from "@/lib/codes";
 import { CodesSubNav, BankCodesSection } from "@/components/codes-sections";
+import { BankCodeSelect } from "@/components/codes-selectors";
 
 export const metadata: Metadata = {
   title: "Bank USSD codes — by bank",
@@ -17,6 +18,7 @@ export default function BankCodesPage() {
         website (last checked {CODES_CHECKED_AT}). Do not trust code lists on blogs.
       </p>
       <CodesSubNav current="banks" />
+      <BankCodeSelect />
       <div className="mt-10">
         <BankCodesSection />
       </div>

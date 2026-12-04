@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { NETWORK_CODES, BANK_USSD_CODES, EMERGENCY_CONTACTS } from "@/lib/codes";
+import { NETWORK_CODES, BANK_USSD_CODES, EMERGENCY_CONTACTS, codesAnchorSlug } from "@/lib/codes";
 import { sourceByCode } from "@/lib/data";
 
 // Codes directory sections (split 2026-12-04, testing panel m6): the
@@ -21,7 +21,7 @@ export function EmergencySection() {
       </p>
       <ul className="mt-4 space-y-2">
         {EMERGENCY_CONTACTS.map((e) => (
-          <li key={e.stateCode} className="border-b border-ink/10 pb-2">
+          <li key={e.stateCode} id={`state-${e.stateCode}`} data-emergency-row={e.stateCode} className="scroll-mt-24 border-b border-ink/10 pb-2">
             <span className="font-medium">{e.stateName}:</span>{" "}
             <span className="font-mono font-bold">112</span>
             {e.stateNumber ? (
@@ -48,7 +48,7 @@ export function NetworkCodesSection() {
         the same on every network since 2023.
       </p>
       {NETWORK_CODES.map((n) => (
-        <section key={n.network} className="mt-8">
+        <section key={n.network} id={`network-${codesAnchorSlug(n.network)}`} data-network-block={codesAnchorSlug(n.network)} className="mt-8 scroll-mt-24">
           <h3 className="font-serif text-xl font-bold">{n.network}</h3>
           <ul className="mt-3 space-y-2">
             {n.entries.map((e) => (
@@ -83,7 +83,7 @@ export function BankCodesSection() {
       </p>
       <ul className="mt-4 space-y-2">
         {BANK_USSD_CODES.map((b) => (
-          <li key={b.bank} className="border-b border-ink/10 pb-2">
+          <li key={b.bank} id={`bank-${codesAnchorSlug(b.bank)}`} data-bank-row={codesAnchorSlug(b.bank)} className="scroll-mt-24 border-b border-ink/10 pb-2">
             <span className="font-medium">{b.bank}:</span>{" "}
             {b.status === "listed" ? (
               <><span className="font-mono font-bold">{b.ussdCode}</span>{" "}

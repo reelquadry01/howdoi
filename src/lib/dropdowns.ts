@@ -10,6 +10,10 @@ import { STATE_REGISTRY, sourceByCode, type Guide, type StateRec } from "@/lib/d
 import { COMPLAINT_CONTACTS, CONTACT_SECTORS, type ComplaintContact, type ContactSector } from "@/lib/contacts";
 import { SECTIONS, CATEGORY_TO_SECTION, type Section } from "@/lib/taxonomy";
 import { TOOL_CATALOG, type ToolEntry } from "@/lib/site";
+import {
+  NETWORK_CODES, BANK_USSD_CODES, EMERGENCY_CONTACTS, codesAnchorSlug,
+  type NetworkCodes, type BankUssdEntry, type EmergencyContact,
+} from "@/lib/codes";
 
 // ── Complaint contacts, grouped by sector ───────────────────────────────────
 export interface ContactSectorGroup { key: ContactSector; label: string; contacts: ComplaintContact[] }
@@ -112,6 +116,40 @@ export function toolsMenu(catalog: ToolEntry[] = TOOL_CATALOG): ToolsMenuGroup[]
   return TOOL_GROUP_HEADINGS
     .map((heading) => ({ heading, tools: catalog.filter((t) => toolGroupOf(t) === heading) }))
     .filter((g) => g.tools.length > 0);
+}
+
+// ── Codes directory selectors ──────────────────────────────────────────────
+// The /codes split (2026-12-04, testing panel m6) keeps the emergency
+// section on /codes and networks/banks on their own subpages. These
+// helpers derive the three selectors from the codes registry — adding a
+// state, network or bank to the data adds it to the selector. Hrefs are
+// fragment URLs (/codes#state-NG-LA etc.): the anchor ids exist in the
+// server-rendered HTML, so a shared link jumps with NO JavaScript, and
+// the selectors below are progressive enhancement on top.
+export interface CodesStateJumpGroup { region: string; states: { code: string; name: string; href: string }[] }
+export function emergencyStateJumpGroups(contacts: EmergencyContact[] = EMERGENCY_CONTACTS): CodesStateJumpGroup[] {
+  const out: CodesStateJumpGroup[] = [];
+  for (const e of contacts) {
+    let g = out.find((x) => x.region === e.region);
+    if (!g) { g = { region: e.region, states: [] }; out.push(g); }
+    g.states.push({ code: e.stateCode, name: e.stateName, href: `/codes#state-${e.stateCode}` });
+  }
+  return out;
+}
+export interface CodesOption { label: string; slug: string; href: string; detail: string }
+/** One option per network in the registry, in registry order. */
+export function networkCodeOptions(networks: NetworkCodes[] = NETWORK_CODES): CodesOption[] {
+  return networks.map((n) => {
+    const slug = codesAnchorSlug(n.network);
+    return { label: n.network, slug, href: `/codes/networks#network-${slug}`, detail: `${n.entries.length} codes` };
+  });
+}
+/** One option per bank in the codes registry (the full bank list), in registry order. */
+export function bankCodeOptions(banks: BankUssdEntry[] = BANK_USSD_CODES): CodesOption[] {
+  return banks.map((b) => {
+    const slug = codesAnchorSlug(b.bank);
+    return { label: b.bank, slug, href: `/codes/banks#bank-${slug}`, detail: b.status === "listed" ? b.ussdCode! : "Under review" };
+  });
 }
 
 // ── Guide "recently checked" ────────────────────────────────────────────────
