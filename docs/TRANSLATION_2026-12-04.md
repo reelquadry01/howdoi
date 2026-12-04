@@ -174,6 +174,85 @@ warning, and the round-1b foreign four the PIN/BVN warning).
   point search engines at URLs that do not exist as translated
   documents — so none are declared, deliberately.
 
+## Owner decision 2026-12-04 — Google Translate element ENABLED
+
+Owner instruction: "Enable google translate." This supersedes the
+no-third-party-JS preference **for translation specifically** (the
+Tier-2 design above was built to avoid embedding Google code; the
+owner has now decided otherwise, and this section + ADR-014 record
+that). Crew: Chidi (build) · Damilola (security/privacy) · Kamsi (QA).
+
+**Integration.** `GoogleTranslateLoader` (root layout, mounted once)
+loads Google's translate element — the site's ONLY third-party
+script, pinned by exact URL in `src/lib/google-translate.ts`
+(`translate.google.com/translate_a/element.js?cb=googleTranslateElementInit`).
+A beforeInteractive inline script defines the init callback first;
+the element script itself loads afterInteractive. Initialisation:
+`pageLanguage: "en"`, `layout: SIMPLE`, `autoDisplay: false`, and
+`includedLanguages` **derived from the site's own LOCALES table**
+(currently yo, ha, ig, fr, ar, pt, es) so the widget can never offer
+a language the site doesn't. Labelled controls ("Translate" + the
+gadget) sit in the header (md+), the mobile menu, and the footer;
+the gadget's own "Powered by Google Translate" attribution is kept
+(Google's terms). CSS hides Google's top banner frame and undoes
+its body offset (the standard fix); the gadget select is recoloured
+on the dark header.
+
+**Conflict behaviour (the two systems never double-translate).**
+The Tier-1 dictionary switcher owns the CHROME; the Google widget
+translates CONTENT. Every dictionary-driven surface carries
+`notranslate` + `translate="no"`: header, mobile bottom nav,
+footer, skip link, facts strip, guide reading controls, search
+furniture, the TranslateLinks section itself — and, on privacy
+grounds, the tools' PrivacyAssurance notice and the generated-
+letter zone (a visitor's letter is their document, written from
+checked templates: it is never machine-translated and never sent
+to Google; form values are not page text in any case). The two
+controls are independent and labelled as what they are: "Language"
+(dictionary) and "Translate" (Google).
+
+**Privacy disclosure (Damilola).** /privacy now states plainly:
+the script loads from Google's servers when a page loads, Google
+may set cookies (including the language-choice cookie), choosing a
+language sends the page's words to Google under Google's Privacy
+Policy (linked), HowDoI receives none of it, tool input is marked
+so the translator skips it, and the English version is the checked
+one. The old privacy line claiming "no third-party trackers on
+letter/tool pages" was amended — it would have become untrue.
+The footer control repeats the short disclaimer beside the widget.
+
+**CSP (Damilola).** Both policy copies (next.config.ts and
+public/_headers — a test pins them identical) now allow ONLY
+Google's Translate hosts beyond 'self': script/style/img/font/
+connect for translate.google.com, translate.googleapis.com and
+www.gstatic.com as the widget needs them, plus
+`frame-src https://translate.google.com`. `frame-ancestors 'none'`
+and everything else are unchanged.
+
+**Verification — honest status.** Full suite 291/291, typecheck
+clean, static export builds with the script referenced exactly
+once. In a REAL RENDER (headless Chromium, production export):
+the script tag is injected, the init callback is defined, both
+always-present slots are in the DOM — **and the request to
+translate.google.com then fails at the TLS boundary of this
+sandbox's network** (`ERR_SSL_PROTOCOL_ERROR`; the same browser
+profile cannot complete TLS to any Google host, while curl via
+the egress proxy can). So: the gadget initialising and a page
+actually translating were **NOT verified here — the sandbox
+cannot reach Google's script in an interactive browser**, and no
+one should claim otherwise. What WAS verified in the same render
+is the degradation path: with the script unreachable the slot
+stays empty and collapses (`display:none`, 0×0), the header keeps
+its normal 57px, and the page is complete in English
+(screenshot: docs/audit-evidence/gt-widget-blocked-degradation-1440.png).
+**Owed:** one live check from a network that reaches Google
+(e.g. the owner's phone on the deployed test site) confirming the
+gadget renders and French/Yoruba selections translate content
+while the chrome stays dictionary-owned. Also observed in the
+render, unattributed and NOT caused by the widget (which never
+loaded): a React hydration warning (#418) exists on the homepage
+of the current build — flagged for the parent crew.
+
 ## Tests
 
 `tests/i18n.test.ts`: dictionary completeness for all twelve

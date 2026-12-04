@@ -155,3 +155,21 @@ header :focus-visible, .bg-pine :focus-visible, .signboard :focus-visible { outl
 .need-item input[type="checkbox"] { transition: transform 120ms ease; }
 .need-item input[type="checkbox"]:active { transform: scale(1.25); }
 @media print { header, footer, .no-print { display: none !important; } body { background: #fff; font-size: 12pt; } a { color: #000; text-decoration: none; } .uli-frame { border-color: #000; } }
+
+/* --- Google Translate element (ADR-014, owner decision 2026-12-04) ---
+   The gadget's own UI is Google's; we only (a) hide the top banner
+   frame Google injects and undo the body offset it adds (the standard
+   fix — the banner duplicates our own labelled control), (b) size
+   the language select so it sits quietly in the header/footer, and
+   (c) recolour it on the dark pine header. Google's "Powered by
+   Google Translate" attribution inside the gadget is NOT hidden —
+   their terms require it. If the script is blocked, the slot div is
+   empty and takes no visible space. */
+.goog-te-banner-frame.skiptranslate { display: none !important; }
+body { top: 0 !important; }
+.howdoi-gt-slot:empty { display: none; }
+.goog-te-gadget { font-family: inherit; font-size: 0.85rem; line-height: 1.3; }
+.goog-te-gadget .goog-te-combo { max-width: 10.5rem; border-radius: 0.375rem; padding: 0.3rem 0.4rem; font-size: 0.9rem; }
+.gt-on-dark .goog-te-gadget { color: #dcefe2; }
+.gt-on-dark .goog-te-gadget .goog-te-combo { background: #0b2c24; color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); }
+.gt-on-dark .goog-te-gadget a, .gt-on-dark .goog-te-gadget span { color: #dcefe2 !important; }

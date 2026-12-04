@@ -93,7 +93,7 @@ export function SearchBox({ id, variant = "page", initialValue = "", shortcut = 
 
   return (
     <form action="/search" role="search" className="relative" onSubmit={() => saveRecent(value)}>
-      <label htmlFor={id} className={variant === "header" ? "sr-only" : "font-medium"}>
+      <label htmlFor={id} translate="no" className={`notranslate ${variant === "header" ? "sr-only" : "font-medium"}`}>
         {variant === "header" ? t("searchLabel") : t("searchDescribe")}
       </label>
       <div className={`mt-0 flex gap-2 ${variant === "page" || variant === "hero" ? "mt-2 flex-col sm:flex-row" : ""}`}>
@@ -102,14 +102,14 @@ export function SearchBox({ id, variant = "page", initialValue = "", shortcut = 
           onFocus={() => setOpen(true)} onBlur={() => window.setTimeout(close, 120)} onKeyDown={onKeyDown}
           role="combobox" aria-expanded={open && (items.length > 0 || showRecent)} aria-controls={listId} aria-activedescendant={active >= 0 ? `${listId}-${active}` : undefined} aria-autocomplete="list"
           placeholder={variant === "hero" ? "My bank debited me but the money didn't arrive" : t("searchPlaceholder")}
-          className={`touch w-full rounded-md px-4 text-ink ${dark ? "border-0 bg-white" : "border border-line bg-white"} ${variant === "hero" ? "text-lg" : ""}`} />
-        <button type="submit" className={`touch inline-flex shrink-0 items-center justify-center gap-2 rounded-md px-5 font-semibold ${variant === "hero" ? "bg-danfo font-bold text-ink hover:bg-white" : "bg-pine text-white hover:bg-pine-dark"}`}>
+          className={`notranslate touch w-full rounded-md px-4 text-ink ${dark ? "border-0 bg-white" : "border border-line bg-white"} ${variant === "hero" ? "text-lg" : ""}`} />
+        <button type="submit" translate="no" className={`notranslate touch inline-flex shrink-0 items-center justify-center gap-2 rounded-md px-5 font-semibold ${variant === "hero" ? "bg-danfo font-bold text-ink hover:bg-white" : "bg-pine text-white hover:bg-pine-dark"}`}>
           <IconSearch className="h-5 w-5" />{t("search")}
         </button>
       </div>
       {open && showRecent ? (
         <div className="absolute inset-x-0 top-full z-40 mt-2 rounded-md border border-line bg-white p-3 text-left shadow-lg">
-          <p className="flex items-center justify-between text-sm font-semibold text-ink">{t("searchRecent")}
+          <p translate="no" className="notranslate flex items-center justify-between text-sm font-semibold text-ink">{t("searchRecent")}
             <button type="button" className="touch inline-flex items-center px-2 font-medium text-pine underline" onClick={() => { clearRecent(); setRecent([]); }}>{t("searchClear")}</button></p>
           <ul className="mt-1">{recent.map((r) => (<li key={r}><Link className="touch flex items-center px-2 text-ink hover:bg-mint-soft" href={`/search?q=${encodeURIComponent(r)}`}>{r}</Link></li>))}</ul>
         </div>
@@ -118,7 +118,7 @@ export function SearchBox({ id, variant = "page", initialValue = "", shortcut = 
         <div id={listId} role="listbox" aria-label="Search suggestions" className="absolute inset-x-0 top-full z-40 mt-2 max-h-[70vh] overflow-auto rounded-md border border-line bg-white p-2 text-left shadow-lg">
           {grouped.map((g) => (
             <div key={g.group}>
-              <p className="px-2 pb-1 pt-2 text-[0.8rem] font-bold uppercase tracking-wider text-ink-soft">{t(GROUP_KEYS[g.group] ?? "groupGuides")}</p>
+              <p translate="no" className="notranslate px-2 pb-1 pt-2 text-[0.8rem] font-bold uppercase tracking-wider text-ink-soft">{t(GROUP_KEYS[g.group] ?? "groupGuides")}</p>
               {g.items.map((it) => { flatIdx++; const idx = flatIdx; return (
                 <Link key={it.key} id={`${listId}-${idx}`} role="option" aria-selected={active === idx} href={it.href}
                   onMouseEnter={() => setActive(idx)} onClick={() => saveRecent(value)}
@@ -138,7 +138,7 @@ export function PopularSearchChips({ dark = false }: { dark?: boolean }) {
   const { t } = useLanguage();
   return (
     <div role="group" aria-labelledby="popular-searches-h">
-      <p id="popular-searches-h" className={`text-sm font-medium ${dark ? "text-mint" : "text-ink-soft"}`}>{t("searchPopular")}</p>
+      <p id="popular-searches-h" translate="no" className={`notranslate text-sm font-medium ${dark ? "text-mint" : "text-ink-soft"}`}>{t("searchPopular")}</p>
       <ul className="mt-2 flex flex-wrap gap-2">
         {POPULAR_SEARCHES.map((p) => (
           <li key={p.q}><Link className={`touch inline-flex items-center rounded-full border px-4 py-2 text-[0.95rem] font-medium ${dark ? "border-mint bg-pine-dark text-white hover:bg-pine" : "border-line bg-white text-pine hover:bg-mint-soft"}`} href={`/search?q=${encodeURIComponent(p.q)}`}>{p.label}</Link></li>

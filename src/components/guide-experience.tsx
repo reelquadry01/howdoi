@@ -151,7 +151,7 @@ export function GuideSteps({
         <h2 id="steps-h" className="flex items-center gap-2 font-serif text-2xl font-bold">
           <IconSteps className="h-6 w-6 text-pine" />Steps
         </h2>
-        <div className="no-print flex gap-2" role="group" aria-label="How to read the steps">
+        <div className="no-print notranslate flex gap-2" translate="no" role="group" aria-label="How to read the steps">
           <button
             type="button" aria-pressed={progress.mode === "all"} onClick={() => setMode("all")}
             className={`touch rounded-md px-4 py-2 font-semibold ${progress.mode === "all" ? "bg-pine text-white" : "border border-pine text-pine hover:bg-mint-soft"}`}
@@ -205,7 +205,7 @@ export function GuideSteps({
               </p>
               <EvidenceLine evidence={s.evidence} />
               {extras?.[i] ?? null}
-              <label className="no-print touch mt-4 flex cursor-pointer items-center gap-3 border-t border-line pt-3 font-medium hover:text-pine">
+              <label className="no-print notranslate touch mt-4 flex cursor-pointer items-center gap-3 border-t border-line pt-3 font-medium hover:text-pine" translate="no">
                 <input type="checkbox" className="h-5 w-5 shrink-0"
                   checked={!!progress.done[s.id]}
                   onChange={(e) => toggleDone(s.id, e.target.checked)} />

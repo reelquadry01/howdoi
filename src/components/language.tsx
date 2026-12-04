@@ -58,7 +58,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 /** Skip link (client so its label follows the Tier-1 choice). */
 export function SkipLink() {
   const { t } = useLanguage();
-  return <a href="#main" className="skip-link">{t("skip")}</a>;
+  return <a href="#main" translate="no" className="skip-link notranslate">{t("skip")}</a>;
 }
 
 /**
@@ -97,12 +97,16 @@ export function LanguageSwitcher({ variant = "header" }: { variant?: "header" | 
 }
 
 /**
- * TIER 2 — machine translation of page CONTENT. Plain links (rendered
- * server-side, so they work without JS) that open Google Translate's
- * view of this page in a NEW TAB. No third-party JS is embedded in
- * our pages. The disclaimer beside the links is part of the component
- * and test-locked: the English version is the checked one, and no
- * verified stamp or wording carries over to the translated view.
+ * TIER 2 — machine translation of page CONTENT: the FALLBACK route.
+ * Plain links (rendered server-side, so they work without JS) that
+ * open Google Translate's view of this page in a NEW TAB. Owner
+ * update 2026-12-04 ("Enable google translate"): the Google
+ * Translate ELEMENT, integrated site-wide by a separate crew, is now
+ * the PRIMARY in-place content-translation route; these links remain
+ * as the no-JS / external fallback and carry the disclaimer. The
+ * disclaimer beside the links is part of the component and
+ * test-locked: the English version is the checked one, and no
+ * verified stamp or wording carries over to any translated view.
  */
 export function TranslateLinks({ path }: { path: string }) {
   const { t, mtPref } = useLanguage();
@@ -118,7 +122,10 @@ export function TranslateLinks({ path }: { path: string }) {
   ];
   if (mtPref) targets.sort((a, b) => (a.code === mtPref ? -1 : b.code === mtPref ? 1 : 0));
   return (
-    <section aria-label={t("mtHeading")} className="mt-10 rounded-md border border-line bg-white p-5">
+    /* notranslate: this section is dictionary chrome ABOUT translation;
+       its language names must stay in their own scripts, never be
+       machine-translated themselves. */
+    <section aria-label={t("mtHeading")} translate="no" className="notranslate mt-10 rounded-md border border-line bg-white p-5">
       <h2 className="font-serif text-xl font-bold">{t("mtHeading")}</h2>
       <ul className="mt-3 flex flex-wrap gap-2">
         {targets.map((l) => (

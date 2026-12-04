@@ -4,6 +4,7 @@ import "./globals.css";
 import { SwRegister } from "@/components/client";
 import { MobileBottomNav, SiteFooter, SiteHeader } from "@/components/chrome";
 import { LanguageProvider, SkipLink } from "@/components/language";
+import { GoogleTranslateLoader } from "@/components/google-translate-loader";
 import { SITE_URL } from "@/lib/site";
 
 /* The product's real faces (Concept B §3) — bound properly, not left to
@@ -19,11 +20,11 @@ const courierPrime = Courier_Prime({ subsets: ["latin"], weight: ["400", "700"],
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "HowDoI — Life doesn't come with a manual. Now it does.", template: "%s · HowDoI" },
+  title: { default: "HowDoI — Life doesn’t come with a manual. Now it does.", template: "%s · HowDoI" },
   description: "Free, plain-language Nigerian guides with sources you can check: what to do, where to go, what to prepare, and what to do if something goes wrong.",
   alternates: { canonical: "/" },
   icons: { icon: [{ url: "/brand/question-path/favicon.svg", type: "image/svg+xml" }] },
-  openGraph: { title: "HowDoI", description: "Free, source-checked guides for everyday tasks in Nigeria.", type: "website", locale: "en_NG", siteName: "HowDoI", url: "/", images: [{ url: "/brand/og.png", width: 1200, height: 630, alt: "HowDoI — Life doesn't come with a manual. Now it does." }] },
+  openGraph: { title: "HowDoI", description: "Free, source-checked guides for everyday tasks in Nigeria.", type: "website", locale: "en_NG", siteName: "HowDoI", url: "/", images: [{ url: "/brand/og.png", width: 1200, height: 630, alt: "HowDoI — Life doesn’t come with a manual. Now it does." }] },
   twitter: { card: "summary_large_image", title: "HowDoI", description: "Free, source-checked guides for everyday tasks in Nigeria.", images: ["/brand/og.png"] },
 };
 
@@ -45,5 +46,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <SiteFooter />
     <MobileBottomNav />
     <SwRegister />
-    </LanguageProvider></body></html>);
+    </LanguageProvider>
+    {/* Google Translate element (owner decision 2026-12-04, ADR-014):
+        the site's ONE third-party script, pinned in
+        src/lib/google-translate.ts. Loads after the page is
+        interactive; if Google is unreachable the site stays English
+        and fully usable. */}
+    <GoogleTranslateLoader />
+    </body></html>);
 }

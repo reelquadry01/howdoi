@@ -25,7 +25,9 @@ export function FactsStrip({ cost, duration, needCount, lastChecked }: {
       <span className="block text-[0.95rem] text-ink-soft">We do not state a {what} we cannot cite — check the official source below.</span></span>
   );
   return (
-    <section aria-label="Key facts" className="mt-6 rounded-md border border-line bg-white p-5">
+    /* notranslate: the strip is Tier-1 dictionary chrome (labels and
+       the "Not confirmed" wording) — Google Translate skips it. */
+    <section aria-label="Key facts" translate="no" className="notranslate mt-6 rounded-md border border-line bg-white p-5">
       <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {fact(t("factCost"), cost ? <span className="text-[1.05rem]">{cost}</span> : unconfirmed("fee"))}
         {fact(t("factDuration"), duration ? <span className="text-[1.05rem]">{duration}</span> : unconfirmed("deadline"))}
