@@ -1,6 +1,6 @@
 # HowDoI — local test build
 
-Life doesn't come with a manual. Now it does. Free, source-checked, plain-language guides for everyday tasks in Nigeria.
+Life doesn’t come with a manual. Now it does. Free, source-checked, plain-language guides for everyday tasks in Nigeria.
 
 **Status: local/staging test build only. NOT deployed, NOT publicly launched.** One published *test* guide (failed bank transfer) + 3 clearly labelled preview fixtures. All registry sources are `needs_review`; no official fee or deadline is stated anywhere, because none has completed human verification.
 

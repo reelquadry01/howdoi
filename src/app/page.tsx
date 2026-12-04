@@ -20,7 +20,12 @@ export default function Home() {
     <section className="signboard -mx-4 px-4 pb-0 pt-8 sm:rounded-b-lg">
       <div className="reading">
         <p className="rise-in font-mono text-sm uppercase tracking-widest text-danfo">Free guides · Checked sources · No sign-up</p>
-        <h1 className="rise-in mt-3 font-serif text-5xl font-bold leading-[1.05] sm:text-6xl" style={{ "--rise-delay": "60ms" } as React.CSSProperties}>Life doesn&apos;t come with a manual. <em className="text-danfo">Now it does.</em></h1>
+        {/* Tagline lockup (owner fix, 2026-12-04): two lines by construction —
+            the problem on line one, the danfo answer on its own line. The fluid
+            clamp sizes the type to the measure (line one measures ~15 units
+            wide per unit of font size in Newsreader 700 with optical sizing;
+            verified by render at 320/360/768/1440) so neither line wraps. */}
+        <h1 className="rise-in mt-3 font-serif text-[clamp(1.25rem,5.9vw,2.875rem)] font-bold leading-[1.08]" style={{ "--rise-delay": "60ms" } as React.CSSProperties}><span className="block">Life doesn&rsquo;t come with a manual.</span><em className="block text-danfo">Now it does.</em></h1>
         <p className="rise-in mt-4 text-lg text-mint-soft" style={{ "--rise-delay": "120ms" } as React.CSSProperties}>What do you need to do today? Free guides for everyday problems in Nigeria — bank transfers, NIN, CAC, electricity bills — with sources you can check yourself. No agent fees, no charge.</p>
         <div className="rise-in mt-6" style={{ "--rise-delay": "180ms" } as React.CSSProperties}>
           <SearchBox id="home-q" variant="hero" dark shortcut />
