@@ -3,7 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { guideBySlug, retiredGuideTarget, sourceByCode, GUIDES, CATEGORIES } from "@/lib/data";
-import { FactsStrip, SourcePanel, StatusLabel, StillStuck, Warning } from "@/components/ui";
+import { FactsStrip, SourcePanel, StatusLabel, StillStuck, Warning, YouWillNeed } from "@/components/ui";
 import { ConfirmYourselfBox, VerificationNote } from "@/components/verification";
 import { getLinkVerification } from "@/lib/verification";
 import { GuideParcel, GuideSteps, NeedChecklist, type StepView } from "@/components/guide-experience";
@@ -32,11 +32,19 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const claimById = new Map(g.claims.map((c) => [c.id, c]));
   if (g.status !== "published-test") return (<div className="reading"><Breadcrumbs items={[{ label: "Home", href: "/" }, { label: CATEGORIES.find((c) => c.slug === g.categorySlug)?.title ?? "Topics", href: `/topics/${g.categorySlug}` }, { label: g.title }]} /><p><StatusLabel status={g.status} /></p>
     <h1 className="mt-3 font-serif text-3xl font-bold">{g.title}</h1><p className="mt-3">{g.summary}</p>
-    <p className="mt-4">This guide is not published yet, so there are no steps to follow here. For the official source, use the <Link className="underline font-semibold" href="/official-links">official links directory</Link>.</p>
+    <p className="mt-4">The full step-by-step guide is still being checked, so it is not published yet. Until then, this page gives you the short answer from the official sources we have already retrieved — and the sources themselves, so you can check everything directly.</p>
+    {g.stubPoints?.length ? (<section aria-labelledby="stub-facts-h" className="mt-6 rounded-md border border-line bg-white p-5">
+      <h2 id="stub-facts-h" className="font-serif text-xl font-bold">What the official sources say</h2>
+      <ul className="mt-3 space-y-3">{g.stubPoints.map((p) => { const claim = claimById.get(p.claimId); const pubs = [...new Set((claim?.sourceCodes ?? []).map((c) => sourceByCode(c)?.publisher).filter(Boolean))]; return (
+        <li key={p.claimId}><p>{p.text}</p>{pubs.length ? <p className="mt-1 text-sm text-ink-soft">Source: {pubs.join("; ")}</p> : null}</li>); })}</ul>
+    </section>) : null}
+    {g.youWillNeed?.length ? <YouWillNeed items={g.youWillNeed} cost={g.costOfficial} duration={g.durationText} /> : null}
     <RequirementsBlock guide={g} />
+    {g.scamWarning ? <div className="mt-8"><Warning>{g.scamWarning}</Warning></div> : null}
+    <SourcePanel sources={sources} />
     {relatedProblemsFor(g).length ? (<section aria-labelledby="rel-stub-h" className="mt-10"><h2 id="rel-stub-h" className="font-serif text-xl font-bold">Related problems</h2>
       <ul className="mt-2 space-y-1">{relatedProblemsFor(g).map((r) => (<li key={r.slug}><Link className="touch inline-flex items-center underline font-semibold" href={`/guides/${r.slug}`}>{r.title}</Link>{r.status !== "published-test" ? <span className="text-ink-soft"> (in preparation)</span> : null}</li>))}</ul></section>) : null}
-    <StillStuck escalationText="Still stuck? This guide is not ready yet, so we cannot give you steps or an escalation route we have not checked. For now, go straight to the official source in the directory — and check the link carefully before you use it." /></div>);
+    <StillStuck escalationText="Still stuck? This guide is not ready yet, so we cannot give you steps or an escalation route we have not checked. For now, go straight to the official sources listed above — and check each link carefully before you use it." /></div>);
   // Interactive experience data: per-step Evidence Lines (Concept B) built
   // from the step's claims — publisher · official domain · checked date ·
   // status in words. Server-rendered into the client component's first
@@ -91,7 +99,11 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: CATEGORIES.find((c) => c.slug === g.categorySlug)?.title ?? "Topics", href: `/topics/${g.categorySlug}` }, { label: g.title }]} />
     {/* Concept B folio line: where this guide sits, in mono, before the title. */}
     <p className="folio">{CATEGORIES.find((c) => c.slug === g.categorySlug)?.title ?? "Guide"} · {g.jurisdiction} · Version {g.version}{lastChecked ? ` · Checked ${lastChecked}` : ""}</p>
-    <p className="mt-3 flex flex-wrap gap-2"><StatusLabel status={g.status} /><StatusLabel status="needs_review" /></p>
+    {/* One status pill only (panel M2 rework): the published-test label now
+        carries both facts — steps checked against official sources, and not
+        yet finally reviewed. The old second "needs review" pill doubled the
+        warning without adding information. */}
+    <p className="mt-3 flex flex-wrap gap-2"><StatusLabel status={g.status} /></p>
     {/* Concept C spot scene (failed-transfer guide): the two-state hanging
         parcel — hangs until every step is marked done, then lands (ADR-012). */}
     {g.slug === "failed-bank-transfer" ? (
@@ -106,7 +118,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     <dl className="mt-4 grid grid-cols-1 gap-3 text-[0.95rem] sm:grid-cols-2">
       <div><dt className="font-semibold">Where this applies</dt><dd>{g.jurisdiction}</dd></div>
       <div><dt className="font-semibold">Who it is for</dt><dd>{g.audience}</dd></div>
-      <div><dt className="font-semibold">Last human review</dt><dd>{g.humanReviewedAt ?? "Not yet human-reviewed (test guide)"}</dd></div>
+      <div><dt className="font-semibold">Last human review</dt><dd>{g.humanReviewedAt ?? "Not yet — this test guide's steps are checked against the official sources listed below"}</dd></div>
       <div><dt className="font-semibold">Guide version</dt><dd>Version {g.version} · <Link className="underline" href={`/guides/${g.slug}/history`}>Change history</Link></dd></div>
     </dl>
     <NeedChecklist slug={g.slug} version={g.version} items={g.youWillNeed} />

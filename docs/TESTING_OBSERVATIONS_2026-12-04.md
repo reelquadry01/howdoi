@@ -278,3 +278,111 @@ tests pass** (18 new, in `tests/testing-panel.test.ts`), typecheck clean.
   Step 2 of 6. 1 of 6 steps marked done — saved on this device only."*,
   and the parcel lands when all steps are done. The feature works as
   designed; no code change.
+
+## 7. Follow-up round — the remaining observations (owner: "Fix the testery observations", 2026-12-04)
+
+§6 left five lines open or deferred. This round works each of them as far
+as the standing rules allow. Verified in a clean worktree at HEAD plus
+this round's changes: **262/262 tests pass** (8 new in
+`tests/testing-panel-followup.test.ts`), typecheck clean, production
+build + static export pass. Retest method: content checks against the
+rebuilt static export (the live Pages site still serves the previous
+build until Osas redeploys).
+
+### M2 (Emeka — "Test guide" banner): FIXED (wording; honesty unchanged)
+
+- **Before:** pill read *"Test guide — published for checking this
+  service"*, and a second pill beside it read *"Needs review — not yet
+  human-reviewed"* — two warnings before a single step.
+- **After:** one pill — *"Steps checked against official sources — test
+  guide, not yet finally reviewed"* — and the guide's facts line now
+  reads *"Last human review: Not yet — this test guide's steps are
+  checked against the official sources listed below."* The status is
+  still stated plainly (test guide; final human review outstanding);
+  nothing was removed, only re-ordered and de-duplicated.
+- **Panel re-read:** Emeka (distress chair): the first screen now gives a
+  reason to trust — steps checked against official sources — inside the
+  first two lines, with the caveat after it; he would continue to the
+  steps instead of bouncing to a branch visit. **PASS.** Mama Ronke
+  (elderly chair): one calm status line instead of two competing
+  warnings; official-looking, no advert language. **PASS.**
+
+### B1 / M4 / M5 publication part: STILL BLOCKED — and the stubs strengthened
+
+- **Publication itself: STILL DEFERRED, unchanged.** Publishing the POS,
+  remittance and SIM-visitor guides requires the named human reviewer
+  (owner-level gate). No testing finding — including this round —
+  overrides it. What still waits on the reviewer: the full step-by-step
+  publication of all ~81 draft guides, these three included.
+- **Stub audit (the fixable part):** the in-preparation pages previously
+  showed only the summary, the Requirements block and a generic
+  still-stuck note. Audit of the three journeys against their own sourced
+  claims found the short answers incomplete for the visitor's first
+  question (POS: "who do I claim from?"; remittance: "which operators
+  are legitimate, and what if it never arrives?"; SIM: "do I need a NIN
+  first?"). **FIXED within the rules:** a new `stubPoints` field carries
+  short-answer points that restate EXISTING sourced claims only (each
+  point is claim-linked and test-pinned to resolve to a claim with
+  registry sources in the same guide), rendered on the stub as **"What
+  the official sources say"** with source attribution. The stubs also now
+  render the guide's "You will need" list (added for POS-customer and
+  remittance from their own step text), the scam warning, and the full
+  Sources panel — safety information no longer waits for publication.
+  No steps were published; the gate's structure is untouched.
+  - POS (customer): bank-first reversal claim + CBN escalation (CBN
+    sources); scam warning about PIN/photographed cards now visible.
+  - POS (agent/merchant): customer's claim is with their own bank;
+    agent's duty is accurate evidence; CBN escalation.
+  - Remittance: CBN-approved IMTO list (with its Feb 2021 date stated),
+    NRBVN for the diaspora sender, bank-first → CBN if money never
+    arrives.
+  - SIM as a visitor: passport route (no NIN first), resident route,
+    status-change rule — all NCC-sourced.
+  *Retest:* all four exported stub pages contain the new section, their
+  key points, and (POS) the scam warning; SIM stub shows the passport
+  requirement list.
+
+### m5 (no `tel:` link on the failed-transfer guide): RECHECKED — still deferred, registry-bound
+
+The complaint-contacts registry was re-checked this round: the CBN entry
+(`id: "cbn"`, verdict `genuine_verified`) still carries **no published
+phone** (`phones: []`) — its verified record publishes two emails and the
+complaint portal only. Per the standing rule the site does not invent
+one, so no tap-to-call was added (a test now pins both facts: CBN phones
+empty, and no `tel:` anywhere in the guide page). If Sule verifies a
+published CBN phone, the registry gains it and Still Stuck picks it up
+automatically. **Disposition: STILL DEFERRED (no published phone exists
+to link).**
+
+### m6 (/codes page weight): FIXED (split; emergency stays one fetch)
+
+The directory was split: **/codes** now carries the overview and the
+FULL emergency-numbers section (112/122 + all 37 state rows — still one
+fetch, unchanged content), with network codes at **/codes/networks** and
+bank USSD at **/codes/banks** (shared section components, same data and
+listing discipline; sitemap updated; nav active-state already matches
+by prefix). Measured on the static export (HTML):
+
+| Page | Before | After |
+|---|---|---|
+| /codes | 157,251 B raw · 13,987 B gzip | **75,394 B raw · 8,931 B gzip** |
+| /codes/networks | — (was inside /codes) | 86,554 B raw · 8,901 B gzip |
+| /codes/banks | — (was inside /codes) | 48,666 B raw · 7,268 B gzip |
+
+*Retest:* exported /codes contains the emergency section, Zamfara and
+Lagos 767; networks page contains *310#; banks page contains *737#.
+
+### m7 (37-state native select): CLOSED — by the panel
+
+No action, as recorded in §6: the panel itself judged the native select
+the most usable and accessible option on cheap phones. **Disposition:
+CLOSED (panel decision).**
+
+### Everything else in §6
+
+All other §6 lines were already FIXED in the first fix phase (B1
+discovery, M1, M3, M6, m1–m4) or closed as method artefacts (A2). No
+§6 line remains without a disposition: fixed — M2, m6, stub
+strengthening under B1/M4/M5; still blocked with reason — B1/M4/M5
+publication (named human reviewer), m5 (no published CBN phone);
+closed by panel — m7.

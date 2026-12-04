@@ -272,6 +272,15 @@ export interface Guide {
    *  UI shows "Requirements not confirmed" instead of a plausible list.
    *  Audit: docs/REQUIREMENTS_AUDIT_2026-12-04.md. */
   requirements?: GuideRequirements;
+  /** Short-answer points for the IN-PREPARATION (draft) page. A draft has no
+   *  published steps, so its stub page shows the summary plus — only where
+   *  this field is set — these points. Each point restates an EXISTING
+   *  sourced claim in this guide's claims[] (referenced by claimId) in
+   *  visitor language; the stub renders it with that claim's source
+   *  attribution. No point may introduce a fact the claim does not carry.
+   *  Set initially for the guides the 2026-12-04 testing panel audited
+   *  (POS ×2, remittance, SIM-as-visitor); see TESTING_OBSERVATIONS §7. */
+  stubPoints?: { text: string; claimId: string }[];
   /** IA sub-section within the guide's category (SECTIONS). Optional: unsectioned guides group under their category alone. */
   sectionSlug?: string;
   /** Audiences this guide genuinely serves (see AudienceTag). Optional: defaults to ["resident"]. */
@@ -1173,7 +1182,12 @@ export const GUIDES: Guide[] = [
     audience: "Customers debited for a failed POS transaction", riskTier: "high",
     author: "Efe (research) / Temi (writing) — HowDoI editorial desk", reviewer: null, humanReviewedAt: null, retrievedAt: "2026-12-03", reviewDueAt: null,
     costOfficial: null, durationText: null,
+    youWillNeed: ["The POS receipt — including any slip that says 'failed' or 'declined'", "The debit alert from your bank (app, SMS or email)", "The merchant's name and location, plus the date, time and amount", "Both receipts, if the merchant ran your card a second time and it succeeded"],
     aliases: ["pos failed debited", "pos transaction failed but debited", "pos chop my money", "card declined but debited", "pos reversal", "double debit pos"],
+    stubPoints: [
+      { text: "Complain to your own bank first — the bank you hold your account with — and get a complaint tracking reference. Your reversal claim is with your bank, not with the merchant or agent.", claimId: "claim-bank-first" },
+      { text: "If your bank does not resolve it, you can take the complaint to the Central Bank of Nigeria (CBN) through its complaint channels, with your tracking reference.", claimId: "claim-cbn-escalation" },
+    ],
     steps: [
       { id: "keep-evidence", text: "Keep the POS receipt (including any 'failed/declined' slip), the debit alert, the merchant's name/location, date and time, and the amount. If the merchant re-ran the card and it succeeded, keep both receipts — you may have been debited twice.", claimIds: [] },
       { id: "tell-merchant", text: "Show the merchant the debit alert and ask them to note the failed transaction on their side. A merchant note helps, but your reversal claim is with your own bank, not the merchant.", claimIds: [] },
@@ -1200,6 +1214,10 @@ export const GUIDES: Guide[] = [
     author: "Efe (research) / Temi (writing) — HowDoI editorial desk", reviewer: null, humanReviewedAt: null, retrievedAt: "2026-12-03", reviewDueAt: null,
     costOfficial: null, durationText: null,
     aliases: ["pos agent dispute", "customer debited failed transaction agent", "pos business complaint", "agent banking dispute", "pos terminal failed transaction merchant"],
+    stubPoints: [
+      { text: "The customer's reversal claim is made to their own bank first — your role is to give them accurate transaction evidence from your terminal and settlement records to support it.", claimId: "claim-bank-first" },
+      { text: "If a complaint about a financial institution stays unresolved, it can be taken to the Central Bank of Nigeria (CBN) through its complaint channels.", claimId: "claim-cbn-escalation" },
+    ],
     steps: [
       { id: "check-terminal-record", text: "Check the transaction on your terminal/app history and your settlement record for that day: did the transaction settle into your account, or did it fail end-to-end? Tell the customer honestly which one it is.", claimIds: [] },
       { id: "give-evidence", text: "Give the customer the transaction details from your side (date, time, amount, terminal ID, status) — they will need them for their claim at their own bank. The customer's reversal claim is made to their bank first.", claimIds: ["claim-bank-first"] },
@@ -1637,7 +1655,13 @@ export const GUIDES: Guide[] = [
     audience: "Nigerians abroad sending money home, and family receiving it", audiences: ["diaspora", "visitor"], riskTier: "high",
     author: "Efe (research) / Temi (writing) — HowDoI editorial desk", reviewer: null, humanReviewedAt: null, retrievedAt: "2026-12-03", reviewDueAt: null,
     costOfficial: null, durationText: null,
+    youWillNeed: ["The transaction reference the sender was given by the operator", "The amount, currency and fee agreed before sending — a screenshot of the quote helps", "The receiver's bank account details, if the money is being collected into an account"],
     aliases: ["receive money from abroad", "diaspora remittance", "send money to nigeria", "imto", "money from uk us canada", "family abroad send money", "western union moneygram remitly nigeria"],
+    stubPoints: [
+      { text: "Send only through an operator on the CBN's published list of approved International Money Transfer Operators (IMTOs). The copy of the list behind this guide is dated 28 February 2021, so confirm the operator's current status on the CBN website before sending.", claimId: "claim-cbn-imto-list" },
+      { text: "Living abroad and need a BVN of your own? The Non-Resident BVN (NRBVN) platform from the CBN and NIBSS lets Nigerians in the diaspora enrol for a BVN without travelling home.", claimId: "claim-nibss-nrbvn" },
+      { text: "If money does not arrive, complain first to the operator or the receiving bank, and keep the transaction reference; unresolved complaints about the Nigerian institution can go to the CBN.", claimId: "claim-cbn-escalation" },
+    ],
     steps: [
       { id: "check-imto", text: "Check the operator is CBN-approved: the CBN publishes a list of approved International Money Transfer Operators. The list retrieved for this guide is dated 28 February 2021, so confirm the operator's current status on CBN's site before relying on it — approval status changes.", claimIds: ["claim-cbn-imto-list"] },
       { id: "agree-terms", text: "Before sending, agree in the operator's official app/site: the exact amount the receiver will get, the currency it will be paid in, the total fee, and the exchange rate applied. Screenshot the quote — rates and fees are the sender-operator's commercial terms, not set by this guide.", claimIds: [] },
@@ -1952,6 +1976,11 @@ export const GUIDES: Guide[] = [
     costOfficial: null, durationText: null,
     youWillNeed: ["Your international passport", "If you live/work in Nigeria: your residence or work permit (for NIN enrolment)", "The name of the network you want (MTN, Airtel, Glo and 9mobile are the main networks)"],
     aliases: ["sim card nigeria visitor", "foreigner sim card nigeria", "do i need nin for sim", "tourist sim nigeria", "buy sim card nigeria passport"],
+    stubPoints: [
+      { text: "On a tourist or visiting visa, you do NOT need a NIN first: the NCC says you show your international passport to acquire a SIM.", claimId: "claim-ncc-visitor-passport-route" },
+      { text: "Living and working in Nigeria legally? The rule is different: you must obtain a NIN, like a citizen, using your valid residence or work permit at a NIMC enrolment centre, then link your SIM.", claimId: "claim-ncc-resident-nin-route" },
+      { text: "If your status changes from visitor to resident or worker, you will then be required to obtain a NIN and link the SIM you already registered.", claimId: "claim-ncc-status-change" },
+    ],
     requirements: {
       eligibility: [
         { text: "A foreigner on a tourist or visiting visa is not required to obtain a NIN first — they tender their international passport to acquire a SIM.", claimId: "claim-ncc-visitor-passport-route" },

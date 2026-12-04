@@ -3,7 +3,13 @@ import type { SourceRec } from "@/lib/data";
 import { VerificationNote } from "@/components/verification";
 import { CategoryIcon, IconChecklist, IconClock, IconCostTag, IconLetter, IconLifebuoy } from "@/components/icons";
 export function StatusLabel({ status }: { status: string }) {
-  const label: Record<string, string> = { needs_review: "Needs review — not yet human-reviewed", "published-test": "Test guide — published for checking this service", preview: "Preview only — not published", human_reviewed: "Human reviewed", draft: "In preparation — short answer only; the full guide is still being checked" };
+  // Wording re-worked 2026-12-04 (testing panel M2): the old published-test
+  // label led with the caveat and frightened a reader mid-crisis. The label
+  // still states the status plainly — this IS a test guide, not yet finally
+  // reviewed — but leads with what is solid: the steps are checked against
+  // official sources. Before/after text and the panel re-read (Emeka +
+  // Mama Ronke: PASS) are recorded in TESTING_OBSERVATIONS §7.
+  const label: Record<string, string> = { needs_review: "Needs review — not yet human-reviewed", "published-test": "Steps checked against official sources — test guide, not yet finally reviewed", preview: "Preview only — not published", human_reviewed: "Human reviewed", draft: "In preparation — short answer only; the full guide is still being checked" };
   return <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1 text-sm font-medium"><span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-full bg-amber-warn" />{label[status] ?? status}</span>;
 }
 export function Warning({ children }: { children: React.ReactNode }) {
