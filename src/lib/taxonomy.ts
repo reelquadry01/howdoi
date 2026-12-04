@@ -39,6 +39,18 @@ export const SECTIONS: Section[] = [
   { slug: "business", title: "Work & business", subSections: [
     { slug: "registration", title: "Registering a business", description: "Business name and company registration with CAC." },
     { slug: "tax", title: "Tax & Tax ID", description: "Tax ID (NRS, formerly FIRS), state tax and filing basics." },
+    { slug: "product-regulation", title: "Product regulation", description: "Registering a product with NAFDAC, and the standards checks imported goods must pass (SON/SONCAP)." },
+    { slug: "trade-export", title: "Trade & export", description: "Registering to export from Nigeria with NEPC, and import basics." },
+    { slug: "business-banking", title: "Business banking", description: "Opening and running a bank account in your business or company name." },
+    { slug: "brand-protection", title: "Brand protection", description: "Registering your name, logo or brand as a trademark." },
+  ] },
+  { slug: "home-and-land", title: "Home & land", subSections: [
+    { slug: "tenancy", title: "Renting & tenancy", description: "Rent disputes, landlord and tenant problems, and free mediation in Lagos." },
+    { slug: "real-estate-complaints", title: "Agents, developers & property complaints", description: "Complaints about real estate practitioners and transactions in Lagos (LASRERA)." },
+    { slug: "land-documents", title: "Land & title documents", description: "Certificates of Occupancy, land searches and Governor's Consent — sources are being verified; no guide yet." },
+  ] },
+  { slug: "insurance", title: "Insurance", subSections: [
+    { slug: "insurance-complaints", title: "Insurance complaints", description: "Refused or delayed claims — complain to your insurer first, then to NAICOM." },
   ] },
   { slug: "utilities", title: "Utilities & electricity", subSections: [
     { slug: "billing-meters", title: "Billing & meters", description: "Estimated billing, prepaid meters and billing disputes." },
@@ -57,6 +69,7 @@ export const SECTIONS: Section[] = [
   { slug: "driving-and-vehicles", title: "Driving & vehicles", subSections: [
     { slug: "drivers-licence", title: "Driver's licence", description: "First licence, renewal and reissue (FRSC)." },
     { slug: "vehicle-documents", title: "Vehicle documents", description: "Vehicle registration and change of ownership." },
+    { slug: "vehicle-registration", title: "Vehicle registration & plates", description: "Registering a vehicle, number plates and checking a plate on NVIS." },
   ] },
   { slug: "voting-and-civic", title: "Voting & civic", subSections: [
     { slug: "voter-registration", title: "Voter registration & PVC", description: "Register, check your status and collect your PVC (INEC)." },
@@ -67,6 +80,7 @@ export const SECTIONS: Section[] = [
     { slug: "getting-around", title: "Getting around", description: "City-by-city transport, starting with Lagos (LAMATA) — other cities are added only when an official source supports them." },
     { slug: "business-as-a-visitor", title: "Doing business as a foreigner", description: "CAC incorporation plus NIPC registration for companies with foreign participation." },
     { slug: "words-and-safety", title: "Words, safety & who to call", description: "Everyday Nigerian words explained, staying safe, and the official desk for common problems." },
+    { slug: "travel-rights", title: "Travel rights", description: "Your rights when a flight is delayed, cancelled or your baggage goes missing (NCAA)." },
   ] },
 ];
 
@@ -77,6 +91,7 @@ export const CATEGORY_TO_SECTION: Record<string, string> = {
   "education-exams": "education-exams", "health": "health", "work-pensions": "work-pensions",
   "driving-and-vehicles": "driving-and-vehicles", "voting-and-civic": "voting-and-civic",
   "visiting-nigeria": "visiting-nigeria",
+  "home-and-land": "home-and-land", "insurance": "insurance",
 };
 
 /** Fallback primary sub-section for guides that do not (yet) carry a
@@ -225,6 +240,20 @@ export const SOURCE_SUBSECTION: Record<string, string> = {
   "NG-NHIA-01": "health-insurance", "NG-PENCOM-01": "pensions", "NG-PENCOM-02": "pensions",
   "NG-NIS-03": "visa-and-arrival", "NG-FAAN-01": "visa-and-arrival", "NG-NCC-03": "money-and-phones",
   "NG-CBN-13": "money-and-phones", "NG-NIPC-01": "business-as-a-visitor", "NG-LAMATA-01": "getting-around",
+  // Populate Guides wave (2026-12-04)
+  "NG-WAEC-01": "exams-registration", "NG-WAEC-02": "exams-registration", "NG-JAMB-03": "exams-registration",
+  "NG-NIMC-05": "nin", "NG-NIMC-06": "nin",
+  "NG-FRSC-03": "vehicle-registration", "NG-FRSC-04": "vehicle-registration", "NG-FRSC-05": "vehicle-registration",
+  "NG-CMB-01": "tenancy", "NG-LASRERA-01": "real-estate-complaints", "NG-LANDS-01": "land-documents",
+  "NG-NAFDAC-01": "product-regulation", "NG-NAFDAC-02": "product-regulation",
+  "NG-SON-01": "product-regulation", "NG-SON-02": "product-regulation",
+  "NG-NEPC-01": "trade-export", "NG-GTB-02": "business-banking", "NG-ACCESS-01": "business-banking", "NG-NIPO-01": "brand-protection",
+  "NG-NIS-04": "visa-and-arrival", "NG-NCAA-01": "travel-rights",
+  "NG-NERC-02": "billing-meters", "NG-NERC-03": "billing-meters", "NG-NERC-04": "billing-meters",
+  "NG-NHIA-02": "health-insurance", "NG-NHIA-03": "health-insurance",
+  "NG-PENCOM-03": "pensions", "NG-PENCOM-04": "pensions",
+  "NG-LWC-01": "billing-meters", "NG-LWC-02": "billing-meters",
+  "NG-NAICOM-01": "insurance-complaints",
 };
 const SOURCE_PREFIX_FALLBACK: [string, string][] = [
   ["NG-CBN", "charges-complaints"], ["NG-NIBSS", "accounts-bvn"], ["NG-FCCPC", "consumer-rights"],
@@ -235,6 +264,10 @@ const SOURCE_PREFIX_FALLBACK: [string, string][] = [
   ["NG-NECO", "exams-registration"], ["NG-NYSC", "nysc"], ["NG-NHIA", "health-insurance"], ["NG-PENCOM", "pensions"],
   ["NG-MTN", "sim-security"], ["NG-SAMSUNG", "sim-security"], ["NG-APPLE", "sim-security"],
   ["NG-LAGOS", "emergency-numbers"], ["NG-GTB", "accounts-bvn"], ["NG-FBN", "accounts-bvn"], ["NG-UBA", "accounts-bvn"],
+  ["NG-WAEC", "exams-registration"], ["NG-NAFDAC", "product-regulation"], ["NG-SON", "product-regulation"],
+  ["NG-NEPC", "trade-export"], ["NG-NIPO", "brand-protection"], ["NG-NCAA", "travel-rights"],
+  ["NG-LWC", "billing-meters"], ["NG-CMB", "tenancy"], ["NG-LASRERA", "real-estate-complaints"],
+  ["NG-LANDS", "land-documents"], ["NG-ACCESS", "business-banking"], ["NG-NAICOM", "insurance-complaints"],
 ];
 export function sourceSubSectionCode(code: string): string | null {
   if (SOURCE_SUBSECTION[code]) return SOURCE_SUBSECTION[code];
