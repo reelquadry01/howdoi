@@ -82,7 +82,7 @@ export function SearchClient() {
   const sourcesSection = r.sources.length ? (<section key="sources" aria-labelledby="sr-sources" className="mt-10">
     <h2 id="sr-sources" className="font-serif text-2xl font-bold">Official links ({r.sources.length})</h2>
     <ul className="mt-3 space-y-3">{r.sources.map((x) => { const v = getLinkVerification(x.source); return (<li key={x.source.registryCode} className="rounded-md border border-line bg-white p-4">
-      <a className="touch inline-flex items-center font-serif text-lg font-bold text-pine underline-offset-4 hover:underline" href={x.source.url} target="_blank" rel="noopener noreferrer">{x.source.publisher} — {x.source.title}</a>
+      {v.verdict === "genuine_verified" ? <a className="touch inline-flex items-center font-serif text-lg font-bold text-pine underline-offset-4 hover:underline" href={x.source.url} target="_blank" rel="noopener noreferrer">{x.source.publisher} — {x.source.title}</a> : <p className="font-serif text-lg font-bold">{x.source.publisher} — {x.source.title} (not confirmed)</p>}
       <p className="mt-1 text-ink-soft"><span className="font-mono">{x.source.domain}</span> · {verdictWords[v.verdict] ?? v.verdict}{v.lastChecked ? ` · checked ${v.lastChecked}` : ""}</p></li>); })}</ul></section>) : null;
 
   const sectionByKey: Record<string, React.ReactNode> = { guides: guidesSection, drafts: draftsSection, tools: toolsSection, contacts: contactsSection, sources: sourcesSection };

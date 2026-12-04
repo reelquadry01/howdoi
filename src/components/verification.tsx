@@ -120,8 +120,7 @@ export function ConfirmYourselfBox({ domain, authority }: { domain: string; auth
       <p className="mt-1 text-[0.95rem]">No need to trust us — check am yourself, e go take one minute:</p>
       <ol className="mt-3 list-decimal space-y-2 pl-6">
         <li>
-          <strong>Check the web address.</strong> Before you tap any link, look at the address carefully. For {authority} it must end with{" "}
-          <strong>{domain}</strong> — letter by letter. Extra words or different spelling na fake.
+          <strong>Check the web address.</strong> Inspect the actual hostname, not the path or query. Compare it with <strong>{domain}</strong> for {authority}. A matching domain alone does not confirm a specific page or subdomain is safe.
         </li>
         <li>
           <strong>Compare am with the authority’s own page.</strong> Open the main {authority} website yourself (type the address, no follow any link wey person send you), find the same link there, and confirm say na the same address.

@@ -1,12 +1,16 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { PrivacyAssurance } from "@/components/letter-engine";
+
 import {
   checkLink, checkMessage, loanCost, savingsGoal, findRegistrar,
   type LinkCheckResult, type ScamCheckResult,
 } from "@/lib/tools";
 import { getContactVerification } from "@/lib/contacts";
+
+function ToolPrivacyNote() {
+  return <div translate="no" className="notranslate rounded-md border border-pine/40 bg-mint-soft p-4 text-[0.95rem]" role="note" aria-label="Privacy assurance"><strong>Private by design</strong><p className="mt-1">This tool processes inputs on your device. HowDoI does not receive or store your entries. Never enter your PIN, OTP, password or full card details.</p></div>;
+}
 
 const inputCls = "mt-1 w-full rounded-md border border-line bg-white p-3";
 const btnCls = "touch mt-4 rounded-md bg-pine px-5 py-3 font-semibold text-white";
@@ -21,7 +25,7 @@ export function CheckLinkTool() {
   const submit = (e: React.FormEvent) => { e.preventDefault(); setResult(checkLink(value)); };
   return (
     <div>
-      <PrivacyAssurance />
+      <ToolPrivacyNote />
       <form className="mt-5" onSubmit={submit}>
         <label htmlFor="cal-input" className="font-medium">Paste the link here</label>
         <p className="text-sm text-ink-soft">From an SMS, WhatsApp message or email. The check happens on this device — the link is not sent anywhere and is not stored.</p>
@@ -32,9 +36,9 @@ export function CheckLinkTool() {
         {result ? (
           <section className={`result-in mt-6 rounded-md border p-5 ${result.kind === "verified_match" ? "border-pine/40 bg-mint-soft" : result.kind === "unknown" || result.kind === "invalid" ? "border-line bg-white" : "border-amber-warn/40 bg-amber-bg"}`}>
             <h2 className="font-serif text-xl font-bold">{result.headline}</h2>
-            {result.host ? <p className="mt-2">Address checked: <strong className="font-mono">{result.host}</strong></p> : null}
+            {result.host ? <p className="mt-2">Address checked: <strong className="font-mono [overflow-wrap:anywhere]">{result.host}</strong></p> : null}
             {result.kind === "verified_match" && result.matchedDomain ? (
-              <p className="mt-2 text-sm">Verified genuine in our registry{result.matchedDomain.lastCheckedAt ? ` — last checked ${result.matchedDomain.lastCheckedAt}` : ""}. A page on this domain can still be imitated in a screenshot, so confirm inside the site too: a real official page never asks for your PIN or OTP.</p>
+              <p className="mt-2 text-sm">Recognised domain in our registry{result.matchedDomain.lastCheckedAt ? ` — last checked ${result.matchedDomain.lastCheckedAt}` : ""}. This does not verify the specific page, redirects or its current safety. Open the institution’s website independently; do not enter banking secrets in a complaint form.</p>
             ) : null}
             {result.flags.length ? (
               <ul className="mt-3 list-disc space-y-2 pl-6">
@@ -48,7 +52,7 @@ export function CheckLinkTool() {
       <section className="mt-8 rounded-md border border-pine/40 bg-mint-soft p-5" aria-labelledby="cal-confirm-h">
         <h2 id="cal-confirm-h" className="font-serif text-xl font-bold">How to confirm a link yourself</h2>
         <ol className="mt-3 list-decimal space-y-2 pl-6">
-          <li><strong>Read the ending.</strong> The real owner is the part just before .com or .ng — e.g. anything ending <span className="font-mono">cbn.gov.ng</span> is CBN; <span className="font-mono">cbn.gov.ng.evil.com</span> is not.</li>
+          <li><strong>Check the hostname, not the whole URL.</strong> For example, <span className="font-mono">www.cbn.gov.ng</span> matches <span className="font-mono">cbn.gov.ng</span> on a dot boundary, but <span className="font-mono">cbn.gov.ng.evil.com</span> does not. Check the address independently, including subdomains, and never trust a name appearing only in the path or query.</li>
           <li><strong>Compare it.</strong> Open the institution&rsquo;s main website yourself (type it, do not follow the message&rsquo;s link) and find the same page there.</li>
           <li><strong>Watch what it asks.</strong> If a page asks for your PIN, OTP or password, close it — it is a scam. Real complaint pages never ask for those.</li>
         </ol>
@@ -65,7 +69,7 @@ export function CheckMessageTool() {
   const submit = (e: React.FormEvent) => { e.preventDefault(); setResult(checkMessage(value)); };
   return (
     <div>
-      <PrivacyAssurance />
+      <ToolPrivacyNote />
       <form className="mt-5" onSubmit={submit}>
         <label htmlFor="cam-input" className="font-medium">Paste the message here</label>
         <p className="text-sm text-ink-soft">The whole SMS, WhatsApp message or email text. The check happens on this device — the message is not sent anywhere and is not stored. You can remove your name or account details first if you prefer; the check still works.</p>
@@ -112,7 +116,7 @@ export function LoanCostTool() {
   };
   return (
     <div>
-      <PrivacyAssurance />
+      <ToolPrivacyNote />
       <p className="mt-3 rounded-md border border-line bg-white p-4 text-[0.95rem]"><strong>Education only.</strong> This calculator does simple maths to help you see what a loan really costs. It is <strong>not loan advice</strong>, and it does not include fees, insurance or penalties — always check your lender&rsquo;s own figures in writing before you agree to any loan.</p>
       <form className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2" onSubmit={submit}>
         <div><label htmlFor="lc-amount" className="font-medium">Amount you want to borrow (₦)</label><input id="lc-amount" className={inputCls} inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="e.g. 100000" autoComplete="off" /></div>
@@ -162,7 +166,7 @@ export function SavingsGoalTool() {
   };
   return (
     <div>
-      <PrivacyAssurance />
+      <ToolPrivacyNote />
       <p className="mt-3 rounded-md border border-line bg-white p-4 text-[0.95rem]"><strong>Simple maths, no promises.</strong> The interest rate is an <strong>assumption you choose</strong> — it is not a prediction and no savings product is being recommended. Leave it at 0 to plan on your own savings alone.</p>
       <form className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2" onSubmit={submit}>
         <div><label htmlFor="sg-target" className="font-medium">What are you saving for? (₦)</label><input id="sg-target" className={inputCls} inputMode="decimal" value={target} onChange={(e) => setTarget(e.target.value)} placeholder="e.g. 250000" autoComplete="off" /></div>
@@ -196,7 +200,7 @@ export function FindRegistrarTool() {
   const submit = (e: React.FormEvent) => { e.preventDefault(); setSearched(query); };
   return (
     <div>
-      <PrivacyAssurance />
+      <ToolPrivacyNote />
       <form className="mt-5" onSubmit={submit}>
         <label htmlFor="fr-input" className="font-medium">Company name</label>
         <p className="text-sm text-ink-soft">The company whose shares or dividends you are asking about. We only name a registrar where an official source (SEC Nigeria or the company&rsquo;s own NGX filing) publishes the mapping — we never guess one.</p>

@@ -303,11 +303,11 @@ export const GUIDES: Guide[] = [
       { id: "get-tracking-ref", text: "Ask for a complaint tracking reference. Write it down and keep it safe — you will need it if you escalate.", claimIds: ["claim-bank-first"] },
       { id: "generate-letter", text: "Want it in writing? Use the free letter tool on this site. The letter is made on your phone only — nothing is sent to us.", claimIds: [] },
       { id: "escalate-cbn", text: "Still not sorted? Escalate to the Central Bank of Nigeria (CBN). We cannot promise a reversal, and there is no confirmed deadline.", claimIds: ["claim-cbn-escalation"] },
-      { id: "open-portal", text: "Open the CBN Complaint Portal from the official link below. Follow the portal's own instructions.", claimIds: ["claim-cbn-escalation"] },
+      { id: "open-portal", text: "Read the CBN's published complaint guidance below and follow the applicable escalation instructions. Do not submit details through an unconfirmed portal.", claimIds: ["claim-cbn-escalation"] },
     ],
     claims: [
       { id: "claim-bank-first", statement: "A customer should first lodge a complaint with their own bank/financial institution.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01"], locator: "CBN 'Lodge a complaint' guidance page" },
-      { id: "claim-cbn-escalation", statement: "Complaints that a bank does not resolve can be taken to the Central Bank of Nigeria through its complaint channels/portal.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01", "NG-CBN-02"], locator: "CBN complaint guidance + CBN Complaint Management Portal" },
+      { id: "claim-cbn-escalation", statement: "Complaints that a bank does not resolve can be taken to the Central Bank of Nigeria through its published complaint channels.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01"], locator: "CBN complaint lodgment guidance" },
     ],
     failureAdvice: [
       "If the money went to the wrong person, that is a different problem (mistaken recipient) — tell your bank immediately; this guide does not cover it.",
@@ -1113,7 +1113,7 @@ export const GUIDES: Guide[] = [
     ],
     claims: [
       { id: "claim-bank-first", statement: "A customer should first lodge a complaint with their own bank/financial institution.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01"], locator: "CBN 'Lodge a complaint' guidance page" },
-      { id: "claim-cbn-escalation", statement: "Complaints that a bank does not resolve can be taken to the Central Bank of Nigeria through its complaint channels/portal.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01", "NG-CBN-02"], locator: "CBN complaint guidance + CBN Complaint Management Portal" },
+      { id: "claim-cbn-escalation", statement: "Complaints that a bank does not resolve can be taken to the Central Bank of Nigeria through its published complaint channels.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01"], locator: "CBN complaint lodgment guidance" },
     ],
     failureAdvice: [
       "If the ATM belonged to a different bank from yours, you may need both banks: the ATM's owner holds the machine and the card; your own bank controls the card and your account. Keep both complaint references.",
@@ -1140,7 +1140,7 @@ export const GUIDES: Guide[] = [
     ],
     claims: [
       { id: "claim-bank-first", statement: "A customer should first lodge a complaint with their own bank/financial institution.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01"], locator: "CBN 'Lodge a complaint' guidance page" },
-      { id: "claim-cbn-escalation", statement: "Complaints that a bank does not resolve can be taken to the Central Bank of Nigeria through its complaint channels/portal.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01", "NG-CBN-02"], locator: "CBN complaint guidance + CBN Complaint Management Portal" },
+      { id: "claim-cbn-escalation", statement: "Complaints that a bank does not resolve can be taken to the Central Bank of Nigeria through its published complaint channels.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01"], locator: "CBN complaint lodgment guidance" },
       { id: "claim-atm-72-hours", statement: "CBN CPD FAQ Q18 (2018 document): 'Banks are required by the CBN to resolve all ATM dispense errors within 72 hours of occurrence'; CBN also intervenes on unresolved ATM issues, and where it establishes genuine claims the bank is compelled to refund affected customers.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-07"], locator: "CBN Consumer Protection Department FAQs, Q18" },
     ],
     failureAdvice: [
@@ -1167,7 +1167,7 @@ export const GUIDES: Guide[] = [
     ],
     claims: [
       { id: "claim-bank-first", statement: "A customer should first lodge a complaint with their own bank/financial institution.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01"], locator: "CBN 'Lodge a complaint' guidance page" },
-      { id: "claim-cbn-escalation", statement: "Complaints that a bank does not resolve can be taken to the Central Bank of Nigeria through its complaint channels/portal.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01", "NG-CBN-02"], locator: "CBN complaint guidance + CBN Complaint Management Portal" },
+      { id: "claim-cbn-escalation", statement: "Complaints that a bank does not resolve can be taken to the Central Bank of Nigeria through its published complaint channels.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01"], locator: "CBN complaint lodgment guidance" },
     ],
     failureAdvice: [
       "This guide is for money YOU sent to the wrong place. If a transfer you did not make left your account, that is an unauthorised debit — treat it as urgent fraud and use the unauthorised-debit route instead.",
@@ -1198,7 +1198,7 @@ export const GUIDES: Guide[] = [
     ],
     claims: [
       { id: "claim-bank-first", statement: "A customer should first lodge a complaint with their own bank/financial institution.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01"], locator: "CBN 'Lodge a complaint' guidance page" },
-      { id: "claim-cbn-escalation", statement: "Complaints that a bank does not resolve can be taken to the Central Bank of Nigeria through its complaint channels/portal.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01", "NG-CBN-02"], locator: "CBN complaint guidance + CBN Complaint Management Portal" },
+      { id: "claim-cbn-escalation", statement: "Complaints that a bank does not resolve can be taken to the Central Bank of Nigeria through its published complaint channels.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01"], locator: "CBN complaint lodgment guidance" },
     ],
     failureAdvice: [
       "Do not pay the merchant a second time in cash 'while waiting' unless you truly must — and if you do, get a signed note of the double payment.",
@@ -1228,7 +1228,7 @@ export const GUIDES: Guide[] = [
     ],
     claims: [
       { id: "claim-bank-first", statement: "A customer should first lodge a complaint with their own bank/financial institution.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01"], locator: "CBN 'Lodge a complaint' guidance page" },
-      { id: "claim-cbn-escalation", statement: "Complaints that a bank does not resolve can be taken to the Central Bank of Nigeria through its complaint channels/portal.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01", "NG-CBN-02"], locator: "CBN complaint guidance + CBN Complaint Management Portal" },
+      { id: "claim-cbn-escalation", statement: "Complaints that a bank does not resolve can be taken to the Central Bank of Nigeria through its published complaint channels.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01"], locator: "CBN complaint lodgment guidance" },
     ],
     failureAdvice: [
       "Never ask for or accept a customer's PIN, and never re-run a card 'to check' without the customer's clear agreement — that creates a second debit risk.",
@@ -1260,7 +1260,7 @@ export const GUIDES: Guide[] = [
     claims: [
       { id: "claim-cbn-bvn-nin-tiers", statement: "CBN's December 2023 circular mandated that all individual Tier 2 and Tier 3 accounts/wallets have BVN and NIN, Tier 1 accounts/wallets have either BVN or NIN, and that account opening commences by electronically retrieving BVN/NIN information from NIBSS/NIMC databases.", kind: "requirement", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-04"], locator: "CBN BVN page, summary of the December 2023 circular" },
       { id: "claim-bank-first", statement: "A customer should first lodge a complaint with their own bank/financial institution.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01"], locator: "CBN 'Lodge a complaint' guidance page" },
-      { id: "claim-cbn-escalation", statement: "Complaints that a bank does not resolve can be taken to the Central Bank of Nigeria through its complaint channels/portal.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01", "NG-CBN-02"], locator: "CBN complaint guidance + CBN Complaint Management Portal" },
+      { id: "claim-cbn-escalation", statement: "Complaints that a bank does not resolve can be taken to the Central Bank of Nigeria through its published complaint channels.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01"], locator: "CBN complaint lodgment guidance" },
     ],
     failureAdvice: [
       "A restriction can also come from a court order, a law-enforcement request or suspected fraud review — your bank may not be able to give full details in those cases. If the bank says it is a legal order, ask what body issued it and consider legal advice; HowDoI cannot lift restrictions.",
@@ -1297,7 +1297,7 @@ export const GUIDES: Guide[] = [
       { id: "claim-cbn-dormant-notify", statement: "Financial institutions must notify account owners in writing (email, text message or letter) immediately an account becomes inactive/dormant and thereafter on a quarterly basis.", kind: "requirement", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-05"], locator: "CBN Dormant Accounts FAQ, notification question" },
       { id: "claim-cbn-reactivation", statement: "To reactivate a dormant account, the account owner completes a reactivation form in person at the financial institution where the account is domiciled and provides evidence of ownership, valid means of identification and proof of residence (FAQ text also references an affidavit).", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-05"], locator: "CBN Dormant Accounts FAQ, Q11 'What is the procedure for reactivating a dormant account?'" },
       { id: "claim-cbn-ten-year", statement: "Eligible accounts are dormant account balances that have remained with the financial institution for ten (10) years or more; the guidelines hold such funds in trust for the beneficial owners and establish a standard procedure for reclaiming warehoused funds.", kind: "fact", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-05"], locator: "CBN Dormant Accounts FAQ, objectives + eligible accounts" },
-      { id: "claim-cbn-escalation", statement: "Complaints that a bank does not resolve can be taken to the Central Bank of Nigeria through its complaint channels/portal.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01", "NG-CBN-02"], locator: "CBN complaint guidance + CBN Complaint Management Portal" },
+      { id: "claim-cbn-escalation", statement: "Complaints that a bank does not resolve can be taken to the Central Bank of Nigeria through its published complaint channels.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01"], locator: "CBN complaint lodgment guidance" },
     ],
     failureAdvice: [
       "If you no longer have account documents, take any old statement, cheque book or the account number itself — evidence of ownership can take several forms; ask the bank what it will accept.",
@@ -1324,7 +1324,7 @@ export const GUIDES: Guide[] = [
     claims: [
       { id: "claim-cbn-guide-charges", statement: "CBN's December 2019 press release announced a revised Guide to Charges (replacing the May 2017 guide) with graduated e-transfer fees (₦10/₦25/₦50 by band), removal of card maintenance on current accounts, ₦50 quarterly card maintenance on savings accounts, and a new sanctions section addressing excess, unapproved and arbitrary charges; Consumer Protection Regulations were issued alongside.", kind: "fact", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-06"], locator: "CBN press release, 20 Dec 2019, 'changes introduced in the revised Guide'" },
       { id: "claim-bank-first", statement: "A customer should first lodge a complaint with their own bank/financial institution.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01"], locator: "CBN 'Lodge a complaint' guidance page" },
-      { id: "claim-cbn-escalation", statement: "Complaints that a bank does not resolve can be taken to the Central Bank of Nigeria through its complaint channels/portal.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01", "NG-CBN-02"], locator: "CBN complaint guidance + CBN Complaint Management Portal" },
+      { id: "claim-cbn-escalation", statement: "Complaints that a bank does not resolve can be taken to the Central Bank of Nigeria through its published complaint channels.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01"], locator: "CBN complaint lodgment guidance" },
     ],
     failureAdvice: [
       "Some narrations are government levies collected by the bank (for example stamp duties) rather than bank charges — ask the bank to identify which charges are its own and which are statutory before escalating.",
@@ -1474,7 +1474,7 @@ export const GUIDES: Guide[] = [
       { id: "claim-tier1-psb-caps", statement: "In the PSB framework only: Tier 1 maximum single deposit ₦50,000, maximum cumulative balance ₦300,000 at any point in time, and no amount required to open the account. No general all-banks CBN page retrieved states Tier 1 caps or a daily transaction limit.", kind: "fact", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-09"], locator: "PSB Framework §6.0, Tier one (f) and (l)" },
       { id: "claim-cbn-tier-progressive", statement: "Under the three-tiered KYC standard, accounts are subject to caps and restrictions, and as the amounts of transactions increase, account opening requirements increase progressively with fewer restrictions on operations.", kind: "fact", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-09"], locator: "PSB Supervisory Framework, section 3.6(1)" },
       { id: "claim-tier1-verification-conflict", statement: "CONFLICT: the July 2021 PSB framework says evidence/verification of Tier 1 information 'is not required', while the December 2023 circular requires BVN or NIN retrieved electronically at onboarding. The guide follows the later (2023) position; the 2021 line must never be presented as the current ID rule.", kind: "conflict", evidenceStatus: "conflict", sourceCodes: ["NG-CBN-09", "NG-CBN-04"], locator: "PSB Framework §6.0 Tier one (c) vs CBN BVN page Dec 2023 circular summary" },
-      { id: "claim-cbn-escalation", statement: "Complaints that a bank does not resolve can be taken to the Central Bank of Nigeria through its complaint channels/portal.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01", "NG-CBN-02"], locator: "CBN complaint guidance + CBN Complaint Management Portal" },
+      { id: "claim-cbn-escalation", statement: "Complaints that a bank does not resolve can be taken to the Central Bank of Nigeria through its published complaint channels.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01"], locator: "CBN complaint lodgment guidance" },
     ],
     failureAdvice: [
       "If a bank refuses to open a Tier 1 account because you have no BVN and no NIN, the fix is to get one of them first (BVN at any bank branch; NIN at a NIMC enrolment centre) — a bank cannot waive the December 2023 requirement for you.",
@@ -1506,7 +1506,7 @@ export const GUIDES: Guide[] = [
     ],
     claims: [
       { id: "claim-bank-first", statement: "A customer should first lodge a complaint with their own bank/financial institution.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01"], locator: "CBN 'Lodge a complaint' guidance page" },
-      { id: "claim-cbn-escalation", statement: "Complaints that a bank does not resolve can be taken to the Central Bank of Nigeria through its complaint channels/portal.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01", "NG-CBN-02"], locator: "CBN complaint guidance + CBN Complaint Management Portal" },
+      { id: "claim-cbn-escalation", statement: "Complaints that a bank does not resolve can be taken to the Central Bank of Nigeria through its published complaint channels.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01"], locator: "CBN complaint lodgment guidance" },
     ],
     failureAdvice: [
       "If the card was blocked because of suspected fraud (not wrong PINs), the bank may need to issue a new card instead of unblocking — ask which one applies to you.",
@@ -1561,7 +1561,7 @@ export const GUIDES: Guide[] = [
     claims: [
       { id: "claim-fccpc-deon", statement: "Under the DEON Consumer Lending Regulations 2025, digital lenders must disclose all interest rates, fees and repayment schedules in clear and simple language and appear on the FCCPC's public register of approved lenders.", kind: "fact", evidenceStatus: "needs_review", sourceCodes: ["NG-FCCPC-03"], locator: "FCCPC FAQs, DEON Regulations questions" },
       { id: "claim-bank-first", statement: "A customer should first lodge a complaint with their own bank/financial institution.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01"], locator: "CBN 'Lodge a complaint' guidance page" },
-      { id: "claim-cbn-escalation", statement: "Complaints that a bank does not resolve can be taken to the Central Bank of Nigeria through its complaint channels/portal.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01", "NG-CBN-02"], locator: "CBN complaint guidance + CBN Complaint Management Portal" },
+      { id: "claim-cbn-escalation", statement: "Complaints that a bank does not resolve can be taken to the Central Bank of Nigeria through its published complaint channels.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01"], locator: "CBN complaint lodgment guidance" },
       { id: "claim-fccpc-complaint", statement: "The FCCPC operates a consumer complaint-handling process for complaints within its jurisdiction.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-FCCPC-01"], locator: "FCCPC 'Complaint handling' page" },
     ],
     failureAdvice: [
@@ -1588,7 +1588,7 @@ export const GUIDES: Guide[] = [
     ],
     claims: [
       { id: "claim-bank-first", statement: "A customer should first lodge a complaint with their own bank/financial institution.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01"], locator: "CBN 'Lodge a complaint' guidance page" },
-      { id: "claim-cbn-escalation", statement: "Complaints that a bank does not resolve can be taken to the Central Bank of Nigeria through its complaint channels/portal.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01", "NG-CBN-02"], locator: "CBN complaint guidance + CBN Complaint Management Portal" },
+      { id: "claim-cbn-escalation", statement: "Complaints that a bank does not resolve can be taken to the Central Bank of Nigeria through its published complaint channels.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01"], locator: "CBN complaint lodgment guidance" },
     ],
     failureAdvice: [
       "A debit during an outage that never delivered value is a failed transaction — use the failed-transfer or POS guides for the reversal claim, with the same bank-first route.",
@@ -1625,7 +1625,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "escalate-complaint-to-cbn", title: "Escalate to the CBN when your bank won't resolve your complaint",
-    summary: "The CBN's own guidance is a ladder: complain to your bank first and get a complaint tracking reference; only if the bank does not resolve it do you escalate to the Central Bank of Nigeria through its complaint channels, including its Complaint Management Portal. This guide walks the ladder for any banking complaint.",
+    summary: "The CBN's own guidance is a ladder: complain to your bank first and get a complaint tracking reference; only if the bank does not resolve it do you escalate to the Central Bank of Nigeria through its published complaint channels. This guide walks the ladder for any banking complaint.",
     categorySlug: "banking-money", sectionSlug: "charges-complaints", status: "draft", version: 1, jurisdiction: "Nigeria — nationwide (federal)", jurisdictionCode: "NG-FED",
     audience: "Anyone whose bank complaint has stalled or been refused", riskTier: "high",
     author: "Efe (research) / Temi (writing) — HowDoI editorial desk", reviewer: null, humanReviewedAt: null, retrievedAt: "2026-12-03", reviewDueAt: null,
@@ -1634,12 +1634,12 @@ export const GUIDES: Guide[] = [
     steps: [
       { id: "bank-first", text: "Step one is always your bank: the CBN's guidance is that a customer should first lodge a complaint with their own bank/financial institution. Do it in a channel that gives you evidence — branch (ask for a stamped copy), official email, or in-app — and get the complaint tracking reference.", claimIds: ["claim-bank-first"] },
       { id: "assemble-evidence", text: "Assemble your file before escalating: transaction details, dates, amounts, your bank's responses, and the tracking reference. An escalation without the bank-stage reference is routinely sent back to the bank stage.", claimIds: [] },
-      { id: "escalate-portal", text: "If the bank does not resolve it, escalate through the CBN's complaint channels — including the CBN Complaint Management Portal (complaintsportal.cbn.gov.ng), linked in the sources below. Note: Sule's genuineness check could not yet corroborate this portal from CBN's own pages, so type the address carefully and confirm it from cbn.gov.ng.", claimIds: ["claim-cbn-escalation"] },
+      { id: "escalate-portal", text: "If the bank does not resolve it, check the applicable escalation requirements and channels in the CBN's published complaint lodgment guidance. Do not submit details through an unconfirmed portal.", claimIds: ["claim-cbn-escalation"] },
       { id: "parallel-routes", text: "Depending on the complaint, the FCCPC's consumer complaint-handling process is a parallel route for consumer-protection issues. Using one regulator does not cancel the other, but tell each body about the other complaint to avoid confusion.", claimIds: ["claim-fccpc-complaint"] },
     ],
     claims: [
       { id: "claim-bank-first", statement: "A customer should first lodge a complaint with their own bank/financial institution.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01"], locator: "CBN 'Lodge a complaint' guidance page" },
-      { id: "claim-cbn-escalation", statement: "Complaints that a bank does not resolve can be taken to the Central Bank of Nigeria through its complaint channels/portal.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01", "NG-CBN-02"], locator: "CBN complaint guidance + CBN Complaint Management Portal" },
+      { id: "claim-cbn-escalation", statement: "Complaints that a bank does not resolve can be taken to the Central Bank of Nigeria through its published complaint channels.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01"], locator: "CBN complaint lodgment guidance" },
       { id: "claim-fccpc-complaint", statement: "The FCCPC operates a consumer complaint-handling process for complaints within its jurisdiction.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-FCCPC-01"], locator: "FCCPC 'Complaint handling' page" },
     ],
     failureAdvice: [
@@ -1675,7 +1675,7 @@ export const GUIDES: Guide[] = [
       { id: "claim-cbn-imto-list", statement: "The CBN publishes a List of Approved International Money Transfer Operators (the copy retrieved is dated 'as at February 28, 2021'), naming licensed operators for inbound remittances to Nigeria.", kind: "fact", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-08"], locator: "CBN TED IMTO List PDF (Feb 2021)" },
       { id: "claim-nibss-nrbvn", statement: "CBN in partnership with NIBSS launched the Non-Resident BVN (NRBVN) platform enabling Nigerians living abroad to enrol for a BVN without physical presence in Nigeria.", kind: "fact", evidenceStatus: "needs_review", sourceCodes: ["NG-NIBSS-03"], locator: "NIBSS NRBVN launch announcement" },
       { id: "claim-bank-first", statement: "A customer should first lodge a complaint with their own bank/financial institution.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01"], locator: "CBN 'Lodge a complaint' guidance page" },
-      { id: "claim-cbn-escalation", statement: "Complaints that a bank does not resolve can be taken to the Central Bank of Nigeria through its complaint channels/portal.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01", "NG-CBN-02"], locator: "CBN complaint guidance + CBN Complaint Management Portal" },
+      { id: "claim-cbn-escalation", statement: "Complaints that a bank does not resolve can be taken to the Central Bank of Nigeria through its published complaint channels.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01"], locator: "CBN complaint lodgment guidance" },
     ],
     failureAdvice: [
       "Exchange rates differ between operators and change constantly — compare the RECEIVED amount, not the headline rate, across two or three approved operators before sending large sums.",
@@ -1703,7 +1703,7 @@ export const GUIDES: Guide[] = [
       { id: "claim-ndic-coverage-scope", statement: "NDIC's deposit guarantee covers depositors of all deposit-taking financial institutions licensed by the CBN, including Deposit Money Banks, Microfinance Banks, Primary Mortgage Banks, Non-Interest Banks, Payment Service Banks and subscribers of Mobile Money Operators.", kind: "fact", evidenceStatus: "needs_review", sourceCodes: ["NG-NDIC-01"], locator: "NDIC MD/CE press address, 2 May 2024, para 2.0" },
       { id: "claim-ndic-limits", statement: "NDIC maximum coverage (revised April 2024): ₦5,000,000 per depositor for DMBs; ₦2,000,000 per depositor for MFBs, PMBs and PSBs; ₦5,000,000 pass-through per mobile money subscriber per MMO.", kind: "fact", evidenceStatus: "needs_review", sourceCodes: ["NG-NDIC-01"], locator: "NDIC MD/CE press address, 2 May 2024, para 6.0" },
       { id: "claim-bank-first", statement: "A customer should first lodge a complaint with their own bank/financial institution.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01"], locator: "CBN 'Lodge a complaint' guidance page" },
-      { id: "claim-cbn-escalation", statement: "Complaints that a bank does not resolve can be taken to the Central Bank of Nigeria through its complaint channels/portal.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01", "NG-CBN-02"], locator: "CBN complaint guidance + CBN Complaint Management Portal" },
+      { id: "claim-cbn-escalation", statement: "Complaints that a bank does not resolve can be taken to the Central Bank of Nigeria through its published complaint channels.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01"], locator: "CBN complaint lodgment guidance" },
     ],
     failureAdvice: [
       "Some popular apps are microfinance banks, some are payment service banks, and some brands are agents of a licensed institution — check which licence stands behind the app before keeping large balances.",
@@ -2341,7 +2341,7 @@ export const GUIDES: Guide[] = [
       { id: "claim-faan-lost-items", statement: "FAAN: if you have lost items within the airport itself, contact the Customer Service Office at the airport; if you have lost baggage, or items while on an aircraft or airline bus, contact your airline directly.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-FAAN-01"], locator: "FAAN FAQs, 'I've lost something at Nigeria airport, how do I get it back?'" },
       { id: "claim-ncc-complaint-route", statement: "The NCC publishes consumer complaint routes for telecom services, including the 622 toll-free complaint line, for problems a network does not resolve.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-NCC-01", "NG-NCC-02"], locator: "NCC consumer complaint guidance (existing registry records NG-NCC-01/02)" },
       { id: "claim-bank-first", statement: "A customer should first lodge a complaint with their own bank/financial institution.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01"], locator: "CBN 'Lodge a complaint' guidance page" },
-      { id: "claim-cbn-escalation", statement: "Complaints that a bank does not resolve can be taken to the Central Bank of Nigeria through its complaint channels/portal.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01", "NG-CBN-02"], locator: "CBN complaint guidance + CBN Complaint Management Portal" },
+      { id: "claim-cbn-escalation", statement: "Complaints that a bank does not resolve can be taken to the Central Bank of Nigeria through its published complaint channels.", kind: "procedure", evidenceStatus: "needs_review", sourceCodes: ["NG-CBN-01"], locator: "CBN complaint lodgment guidance" },
     ],
     failureAdvice: [
       "This guide deliberately does NOT duplicate the Codes, Devices & Security collection's emergency-numbers work — it cross-links it. When that guide passes verification, this page will link straight to it.",

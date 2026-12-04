@@ -23,7 +23,7 @@ export function OfficialLinksClient() {
   const card = (s: typeof list[number]) => (
     <li key={s.registryCode} className="rounded-md border border-line bg-white p-5">
       <h4 className="font-serif text-lg font-bold">{s.publisher}</h4><p>{s.title}</p>
-      <p className="mt-2 break-all text-sm"><a className="underline font-semibold" href={s.url} target="_blank" rel="noopener noreferrer">{s.url}</a></p>
+      <p className="mt-2 break-all text-sm">{getLinkVerification(s).verdict === "genuine_verified" ? <a className="underline font-semibold" href={s.url} target="_blank" rel="noopener noreferrer">{s.url}</a> : <span>{s.url} (not an actionable link)</span>}</p>
       <p className="mt-1 text-sm text-ink-soft">{s.domain} · {s.scope}</p>
       <VerificationNote source={s} />
       {sourcePublicNote(s) ? <p className="mt-1 text-sm text-ink-soft">Note: {sourcePublicNote(s)}</p> : null}
