@@ -1,4 +1,6 @@
-import Link from "next/link"; import type { Metadata } from "next";
+import type { Metadata } from "next";
+import { CALCULATORS } from "@/lib/everyday-calculators";
+import { ToolFinder } from "@/components/tool-finder";
 import { IconBank, IconChart, IconChecklist, IconLetter, IconLifebuoy, IconPiggy, IconShieldCheck, IconWarning } from "@/components/icons";
 export const metadata: Metadata = { title: "Free tools" };
 
@@ -6,10 +8,21 @@ type ToolCard = { href: string; title: string; desc: string; doesNot: string; Ic
 type ToolGroup = { heading: string; blurb: string; tools: ToolCard[] };
 
 const GROUPS: ToolGroup[] = [
+  { heading: "Solve & track", blurb: "Find your next step, check official fees and keep track of your complaint.", tools: [
+    {href:"/tools/affidavit",title:"Affidavit and sworn declaration",desc:"Find the appropriate judiciary service and prepare your facts before applying.",doesNot:"HowDoI does not issue, swear or notarise affidavits.",Icon:IconLetter},
+    {href:"/tools/evidence-checklist",title:"Complaint evidence checklist",desc:"Prepare supporting records before complaining or following up.",doesNot:"No documents are uploaded; requirements vary by case.",Icon:IconChecklist},
+    { href: "/tools/document-checklist", title: "Document & eligibility checklist", desc: "See source-backed requirements and tick what you have ready.", doesNot: "It does not determine eligibility or approve an application.", Icon: IconChecklist },
+    { href: "/tools/deadline-calculator", title: "Date and deadline calculator", desc: "Count or add calendar days for personal planning.", doesNot: "It does not determine legal deadlines, business days or holidays.", Icon: IconChart },
+    { href: "/tools/complaint-centre", title: "Complaint Resolution Centre", desc: "Track complaints, follow-up dates and progress on this device.", doesNot: "It does not submit complaints or notify you automatically.", Icon: IconChecklist },
+    { href: "/tools/smart-assist", title: "Smart Problem Solver", desc: "Find a practical next step for your situation and the right guide or tool.", doesNot: "It does not decide your legal rights or guarantee resolution.", Icon: IconLifebuoy },
+    { href: "/tools/official-fees", title: "Official Fee Checker", desc: "Find published fee evidence, conflicts and unconfirmed costs.", doesNot: "It does not guarantee that a quoted fee is current.", Icon: IconChart },
+    { href: "/tools/institution-finder", title: "Institution Finder", desc: "Find the relevant provider or regulator by issue and sector.", doesNot: "It does not establish jurisdiction or verify every contact live.", Icon: IconBank },
+  ] },
   {
     heading: "Write & complain",
     blurb: "Answer a few questions and get a complete letter, made on your device. You send it yourself, through the institution's own channel — HowDoI never submits anything for you.",
     tools: [
+      {href:"/tools/dynamic-letter-studio",title:"Smart letter and email studio",desc:"Draft complaints, requests and follow-ups across many everyday issues.",doesNot:"Does not send email, determine legal rights or submit complaints.",Icon:IconLetter},
       { href: "/tools/failed-transfer-letter", title: "Failed bank transfer complaint letter", desc: "Create a letter on your device and send it through your bank's own channel.", doesNot: "It does not contact your bank or move any money.", Icon: IconLetter },
       { href: "/tools/electricity-billing-letter", title: "Electricity billing dispute letter", desc: "Draft template — dispute an estimated or wrong bill with your DisCo, on your device.", doesNot: "It does not change your bill or meter reading.", Icon: IconLetter },
       { href: "/tools/telecom-complaint-letter", title: "Telecommunications complaint letter", desc: "Draft template — data deductions, unwanted subscriptions, poor service; provider first, NCC escalation when you already complained.", doesNot: "It does not file the complaint with your network or the NCC.", Icon: IconLetter },
@@ -26,10 +39,12 @@ const GROUPS: ToolGroup[] = [
       { href: "/tools/check-a-message", title: "Check a suspicious message", desc: "Paste a strange message and see its red flags explained in plain words — threats, rushing, OTP requests, fake grants.", doesNot: "It never declares a message safe. No red flags found still means: be careful.", Icon: IconWarning },
     ],
   },
+  { heading: "Household calculators", blurb: "Plan electricity and data usage with your own figures.", tools: CALCULATORS.filter(d=>d.group==="Household").map(d=>({href:"/tools/"+d.slug,title:d.title,desc:d.desc,doesNot:d.note,Icon:IconChart})) },
   {
     heading: "Money calculators",
     blurb: "Simple maths, done on your device. Education only — not financial advice, and no product is recommended.",
     tools: [
+      ...CALCULATORS.filter(d=>d.group==="Money").map(d=>({href:"/tools/"+d.slug,title:d.title,desc:d.desc,doesNot:d.note,Icon:IconChart})),
       { href: "/tools/loan-cost-calculator", title: "Loan cost calculator", desc: "See what a loan really costs — monthly payment, total repaid and total interest — for flat and reducing-balance loans.", doesNot: "It does not include lender fees or penalties. Check your lender's own figures in writing.", Icon: IconChart },
       { href: "/tools/savings-goal-calculator", title: "Savings goal calculator", desc: "Work out what to save every month to reach a target in the time you have.", doesNot: "It does not open a savings account or guarantee any interest.", Icon: IconPiggy },
     ],
@@ -39,33 +54,16 @@ const GROUPS: ToolGroup[] = [
     blurb: "The right place to complain, from our verified registries.",
     tools: [
       { href: "/tools/find-your-registrar", title: "Find your registrar", desc: "Name the company, and where an official source publishes it, we name the registrar that handles its dividends and share certificates.", doesNot: "It never guesses a registrar. If a mapping is not officially published, it shows you how to find out.", Icon: IconChecklist },
-      { href: "/complaint-contacts", title: "Complaint contacts directory", desc: "Official complaint emails, phones and portals for banks, telcos, DisCos, insurers, pension funds, registrars and agencies — grouped by sector.", doesNot: "Contacts not yet verified are labelled as such — confirm on the institution's own site before sending anything sensitive.", Icon: IconBank },
-      { href: "/official-links", title: "Official links directory", desc: "Verified genuine links to official services, grouped by category, with the date each was last checked.", doesNot: "A link we have not verified yet is labelled 'Not yet verified' — check carefully before using it.", Icon: IconLifebuoy },
+      { href: "/complaint-contacts", title: "Complaint contacts directory", desc: "Official complaint emails, phones and portals for banks, telcos, DisCos, insurers, pension funds, registrars and agencies — grouped by sector.", doesNot: "Use the institution’s own channels when direct contact information is unavailable.", Icon: IconBank },
+      { href: "/official-links", title: "Official links directory", desc: "Verified genuine links to official services, grouped by category, with the date each was last checked.", doesNot: "The directory lists corroborated destinations; always check the page before entering information.", Icon: IconLifebuoy },
     ],
   },
 ];
 
 export default function ToolsPage() {
-  return (
-    <div className="reading">
-      <h1 className="font-serif text-3xl font-bold">Free tools</h1>
-      <div className="danfo-rule mt-3 w-24" aria-hidden="true" />
-      <p className="mt-2 text-ink-soft">Every tool runs on your device. Nothing you type is sent to HowDoI or stored anywhere, and HowDoI never submits anything to a bank or agency for you.</p>
-      {GROUPS.map((g) => (
-        <section key={g.heading} className="mt-10" aria-labelledby={`tools-${g.heading.replace(/[^a-z]+/gi, "-").toLowerCase()}`}>
-          <h2 id={`tools-${g.heading.replace(/[^a-z]+/gi, "-").toLowerCase()}`} className="font-serif text-2xl font-bold">{g.heading}</h2>
-          <p className="mt-1 text-ink-soft">{g.blurb}</p>
-          <ul className="mt-4 space-y-3">
-            {g.tools.map(({ href, title, desc, doesNot, Icon }) => (
-              <li key={href} className="rounded-md border border-line bg-white p-5">
-                <h3 className="font-serif text-xl font-bold"><Icon className="mr-2 inline h-6 w-6 align-[-0.25em] text-pine" /><Link className="underline" href={href}>{title}</Link></h3>
-                <p className="mt-1 text-ink-soft">{desc}</p>
-                <p className="mt-2 text-sm font-medium">What it does not do: {doesNot}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-    </div>
-  );
+ return <div className="directory-page">
+   <div className="ui-page-header"><p className="ui-page-kicker">HOWDOI / TOOLS</p><h1 className="ui-page-title">Tools for everyday life</h1><p className="ui-page-description">Solve a problem, prepare a document or work out your costs. Free tools, without an account.</p></div>
+   <ToolFinder entries={GROUPS.flatMap(g=>g.tools.map(t=>({href:t.href,title:t.title,desc:t.desc,group:g.heading,note:t.doesNot})))}/>
+   <p className="mt-6 text-sm text-ink-soft">Tools run on your device. Complaint cases are saved only when you choose to save them. HowDoI does not submit complaints on your behalf.</p>
+ </div>;
 }

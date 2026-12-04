@@ -10,6 +10,7 @@ import { STATE_REGISTRY, sourceByCode, type Guide, type StateRec } from "@/lib/d
 import { COMPLAINT_CONTACTS, CONTACT_SECTORS, type ComplaintContact, type ContactSector } from "@/lib/contacts";
 import { SECTIONS, CATEGORY_TO_SECTION, type Section } from "@/lib/taxonomy";
 import { TOOL_CATALOG, type ToolEntry } from "@/lib/site";
+
 import {
   NETWORK_CODES, BANK_USSD_CODES, EMERGENCY_CONTACTS, codesAnchorSlug,
   type NetworkCodes, type BankUssdEntry, type EmergencyContact,
@@ -103,10 +104,12 @@ export function requestCategoryGroups(sections: Section[] = SECTIONS): { section
 
 // ── Tools menu ──────────────────────────────────────────────────────────────
 export interface ToolsMenuGroup { heading: string; tools: ToolEntry[] }
-const TOOL_GROUP_HEADINGS = ["Write & complain", "Check & stay safe", "Money calculators", "Find contacts & codes"] as const;
+const TOOL_GROUP_HEADINGS = ["Write & complain", "Check & stay safe", "Money calculators", "Find contacts & codes", "Solve & track", "Household calculators"] as const;
 function toolGroupOf(t: ToolEntry): string {
+  if (["/tools/affidavit","/tools/complaint-centre", "/tools/smart-assist", "/tools/official-fees", "/tools/institution-finder", "/tools/document-checklist", "/tools/deadline-calculator","/tools/evidence-checklist"].includes(t.href)) return TOOL_GROUP_HEADINGS[4];
   if (t.href.includes("letter")) return TOOL_GROUP_HEADINGS[0];
   if (t.href.includes("check-a-")) return TOOL_GROUP_HEADINGS[1];
+  if (["/tools/electricity-calculator","/tools/data-usage-calculator"].includes(t.href)) return TOOL_GROUP_HEADINGS[5];
   if (t.href.includes("calculator")) return TOOL_GROUP_HEADINGS[2];
   return TOOL_GROUP_HEADINGS[3];
 }

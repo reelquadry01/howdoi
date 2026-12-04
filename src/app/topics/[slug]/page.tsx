@@ -18,6 +18,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
   const groupsHere = INSTITUTION_GROUPS_TAXONOMY.filter((g) => g.sectionSlug === section?.slug && (slug !== "investing-basics" || g.slug === "registrars"));
   return (<div className="reading"><h1 className="font-serif text-3xl font-bold">{section && slug !== "investing-basics" ? section.title : cat.title}</h1><p className="mt-2 text-ink-soft">{cat.description}</p>
   {slug === "investing-basics" ? <p className="mt-1 text-sm text-ink-soft">Investing is a sub-section of <Link className="underline font-semibold" href="/topics/banking-money">Banking &amp; Money</Link> — this page is a shortcut into it.</p> : null}
+  {slug === "identity-documents" ? <section className="ui-panel mt-5" aria-labelledby="affidavit-topic"><h2 id="affidavit-topic" className="font-serif text-2xl font-bold">Affidavits and sworn declarations</h2><p className="mt-2 text-ink-soft">Change of name, declaration of age, lost documents and other personal declarations.</p><Link className="ui-primary mt-3" href="/tools/affidavit">Find affidavit services</Link></section> : null}
   <TopicGuideFilter subsections={subs.map((s) => ({ slug: s.slug, title: s.title }))} />
   {subs.map((sub) => { const gs = guidesInSubSection(sub.slug); const c = subSectionCounts(sub.slug); return (
     <section key={sub.slug} id={sub.slug} aria-labelledby={`sub-${sub.slug}`} className="mt-8 scroll-mt-24">

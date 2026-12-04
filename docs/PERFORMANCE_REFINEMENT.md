@@ -1,0 +1,11 @@
+# Performance and interface refinement
+- Search suggestions dynamically import the full search engine only after focused input, debounce 100ms, cancel obsolete work, disable suggestion prefetch and skip quick answers/spelling correction in autocomplete. Full search keeps its ranking and answers. Trigram memoisation is bounded to 1024 entries in memory only; no search data is sent to a server by the suggestion feature.
+- Full results avoid duplicate searches for counts when no type filter is active, and memoise query/filter work. Limit search input to 500 characters.
+- Google Translate remains accessible but its external script now loads only after explicit activation. Privacy text updated; no new third-party origins. English remains available if translation fails.
+- Reuse the existing font faces: variable Libre Franklin rather than four requested weights; avoid preloading monospaced fonts. Isolate service worker registration from tool modules and defer it until page load.
+- Service worker handles same-origin guide navigations only and explicit saved-guide cache messages. Static hashed assets get immutable cache headers; service worker gets no-cache. No stale caching of complaint or tool data.
+- White header, restrained light hero, compact grouped actions and fewer card outlines.
+- Added regression assertions. Source-level implementation only: no installed Next.js dependencies, browser, CI or production build available in this connector environment. No measured latency, bundle-size or Core Web Vitals improvement claimed. Validate npm test, npm run typecheck, npm run lint, npm run build:static and before/after mobile Lighthouse before release. Verify translation opt-in and cached guide behavior.
+
+## Further reduction
+Header menus now receive compact server-derived metadata instead of importing the full guide and contacts registry on every client page. Broad navigation, homepage and result-list links disable automatic prefetch so dozens of unrelated routes are not requested on initial view. The tool directory uses a single filtered list and a memoised normalised index rather than duplicating search results plus the complete card catalogue. Calculators use clear input/result workspaces. Mobile and keyboard interaction still require rendered tests.

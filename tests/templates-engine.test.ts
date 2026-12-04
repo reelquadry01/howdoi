@@ -133,8 +133,11 @@ describe("no editorial machinery in the letter (owner instruction 2026-12-04 —
     expect(src).toContain("letter-blank");
     expect(src).toContain("Copy letter");
     // Mailto uses the one letter text directly — no derived second version.
-    expect(src).toContain("body=${encodeURIComponent(letter)}");
-    expect(src).toContain("subject=${encodeURIComponent(subject)}");
+    expect(src).toContain("subject={subject} body={letter}");
+    const recipients = readFileSync("src/components/letter-recipients.tsx", "utf8");
+    expect(recipients).toContain("recipientMailto(to, cc, subject, body)");
+    const routing = readFileSync("src/lib/letter-recipients.ts", "utf8");
+    expect(routing).toContain("encodeURIComponent(body)");
   });
 });
 

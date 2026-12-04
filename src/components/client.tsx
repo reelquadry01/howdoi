@@ -84,11 +84,11 @@ export function LetterForm() {
 
 export function SavedList() {
   const [list, setList] = useState<{ slug: string; title: string; savedAt: string }[]>(() => readStored("howdoi-saved", []));
-  if (!list.length) return <p className="text-ink-soft">Nothing saved yet. Open a guide and tap “Save this guide on this device”.</p>;
-  return (<div><ul className="space-y-3">{list.map((x) => (<li key={x.slug} className="rounded-md border border-line bg-white p-4">
+  const [cleared,setCleared] = useState(false);
+  return (<div>{!list.length?<p className="text-ink-soft">No saved guides. Complaint cases may still be stored separately.</p>:null}<ul className="space-y-3">{list.map((x) => (<li key={x.slug} className="rounded-md border border-line bg-white p-4">
     <a className="font-semibold text-pine underline" href={`/guides/${x.slug}`}>{x.title}</a>
     <p className="text-sm text-ink-soft">Saved {new Date(x.savedAt).toLocaleString("en-GB", { timeZone: "Africa/Lagos" })}. If you saved it for offline use, the copy on this device is from that date — check online for updates. Checklist progress is on the guide page.</p></li>))}</ul>
-    <button type="button" className="touch mt-5 rounded-md border border-pine px-4 py-2 font-semibold text-pine" onClick={() => { localStorage.removeItem("howdoi-saved"); Object.keys(localStorage).filter((k) => k.startsWith("howdoi-checklist-")).forEach((k) => localStorage.removeItem(k)); setList([]); }}>Clear all saved data on this device</button></div>);
+    <button type="button" className="touch mt-5 rounded-md border border-pine px-4 py-2 font-semibold text-pine" onClick={() => { if (!window.confirm("Clear saved guides, checklists and complaint cases on this device?")) return; localStorage.removeItem("howdoi-saved"); localStorage.removeItem("howdoi-complaints-v1"); Object.keys(localStorage).filter((k) => k.startsWith("howdoi-checklist-") || k.startsWith("howdoi-progress-")).forEach((k) => localStorage.removeItem(k)); setList([]); setCleared(true); }}>Clear all saved data on this device</button>{cleared?<p role="status" className="mt-2 text-sm">Saved guides, checklists and complaint cases cleared.</p>:null}</div>);
 }
 
 export function RequestGuideForm() {

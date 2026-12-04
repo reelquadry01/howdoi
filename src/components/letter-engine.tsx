@@ -3,7 +3,8 @@ import { useState } from "react";
 import { renderLetter, missingFields, BLANK, BEFORE_YOU_SEND, BEFORE_YOU_SEND_REPEAT, templateBySlug, type FieldSchema, type Values } from "@/lib/templates";
 import { letterInstitutionGroups } from "@/lib/dropdowns";
 import { useLanguage } from "@/components/language";
-import { contactByInstitutionName, getContactVerification, primaryEmail } from "@/lib/contacts";
+import { LetterRecipients } from "@/components/letter-recipients";
+import { letterRtf } from "@/lib/letter-export";
 
 /** Privacy assurance — shown on EVERY tool, before the form.
  *  Tool-scoped and literally true for these tools: generation is in-browser
@@ -77,6 +78,7 @@ export function TemplateForm({ slug }: { slug: string }) {
   const [note, setNote] = useState(""); const [error, setError] = useState("");
   const [priorOn, setPriorOn] = useState(false);
   const [editing, setEditing] = useState(false);
+  const [recipientContext, setRecipientContext] = useState({ institution: "", priorComplaint: false, generation: 0 });
   /** Free-text names for the institution pick-list's "not in the list"
    *  option, keyed by field id — the select itself carries "__other__". */
   const [instOther, setInstOther] = useState<Record<string, string>>({});
@@ -91,15 +93,13 @@ export function TemplateForm({ slug }: { slug: string }) {
     try {
       const r = renderLetter(template, effective);
       setLetter(r.body); setSubject(r.subject); setEditing(false);
+      setRecipientContext((previous) => ({ institution: effective.institution ?? "", priorComplaint: priorOn && Boolean(effective.priorComplaintDate?.trim() || effective.priorRef?.trim()), generation: previous.generation + 1 }));
       const warn = r.warnings.length ? ` Warning: ${r.warnings.join(" ")}` : "";
       setNote(r.missing.length
         ? `Letter created on this device only. Nothing was sent anywhere. Some blanks are still empty — the “Still to fill in” list shows which.${warn}`
         : `Letter created on this device only. Nothing was sent anywhere.${warn}`);
     } catch (err) { setLetter(""); setError(err instanceof Error ? err.message : "Could not create the letter."); }
   };
-  // Complaint-contacts registry: when the institution the visitor picked has
-  // a registry entry with an email, pre-fill it as the mailto recipient.
-  // Emails come ONLY from src/lib/contacts.ts — never hard-coded here.
   const institutionField = template.fields.find((f) => f.listGroup);
   // The institution pick-list is a drop-down over the FULL complaint
   // contacts registry (lib/dropdowns), grouped by sector with this
@@ -108,20 +108,13 @@ export function TemplateForm({ slug }: { slug: string }) {
     ? (v[institutionField.id] === "__other__" ? (instOther[institutionField.id] ?? "") : (v[institutionField.id] ?? ""))
     : "";
   const displayValues: Values = institutionField ? { ...v, [institutionField.id]: effectiveInstitution } : v;
-  const institutionContact = institutionField ? contactByInstitutionName(effectiveInstitution) : null;
-  const institutionEmail = institutionContact ? primaryEmail(institutionContact) : null;
-  const institutionVerified = institutionContact ? getContactVerification(institutionContact).verdict === "genuine_verified" : false;
-  // ONE version of the letter: the text in the preview/editor is exactly
-  // what copy, download and the email app use. No marked/clean split.
-  const mailto = `mailto:${institutionEmail ?? ""}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(letter)}`;
-
   const renderField = (f: FieldSchema) => (
     <div key={f.id} className={f.kind === "short-text" ? "sm:col-span-2" : ""}>
       <label htmlFor={`tf-${f.id}`} className="font-medium">{f.label}</label>
       {f.hint ? <p id={`tf-${f.id}-hint`} className="text-sm text-ink-soft">{f.hint}</p> : null}
       {f.listGroup ? (
         <>
-          <select id={`tf-${f.id}`} aria-describedby={f.hint ? `tf-${f.id}-hint` : undefined} className="touch mt-1 w-full rounded-md border border-line bg-white p-3" value={v[f.id] ?? ""} onChange={set(f.id)}>
+          <select id={`tf-${f.id}`} aria-describedby={f.hint ? `tf-${f.id}-hint` : undefined} className="touch ui-field" value={v[f.id] ?? ""} onChange={set(f.id)}>
             <option value="">Choose from the list…</option>
             {letterInstitutionGroups(f.listGroup).map((g) => (
               <optgroup key={g.key} label={g.label}>
@@ -136,14 +129,14 @@ export function TemplateForm({ slug }: { slug: string }) {
           <p className="mt-1 text-sm text-ink-soft">The list is our complaint contacts directory — every bank, network, DisCo, insurer, pension fund, registrar and agency we hold, grouped by sector.</p>
         </>
       ) : f.kind === "select" ? (
-        <select id={`tf-${f.id}`} className="touch mt-1 w-full rounded-md border border-line bg-white p-3" value={v[f.id] ?? ""} onChange={set(f.id)}>
+        <select id={`tf-${f.id}`} className="touch ui-field" value={v[f.id] ?? ""} onChange={set(f.id)}>
           {f.options?.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
         </select>
       ) : f.kind === "short-text" ? (
-        <input id={`tf-${f.id}`} aria-describedby={f.hint ? `tf-${f.id}-hint` : undefined} className="mt-1 w-full rounded-md border border-line p-3" value={v[f.id] ?? ""} onChange={set(f.id)} maxLength={f.maxLength ?? 140} autoComplete="off" />
+        <input id={`tf-${f.id}`} aria-describedby={f.hint ? `tf-${f.id}-hint` : undefined} className="ui-field" value={v[f.id] ?? ""} onChange={set(f.id)} maxLength={f.maxLength ?? 140} autoComplete="off" />
       ) : (
         <>
-        <input id={`tf-${f.id}`} aria-describedby={f.hint ? `tf-${f.id}-hint` : undefined} type={f.kind === "date" ? "date" : "text"} inputMode={f.kind === "amount" ? "decimal" : undefined} className="mt-1 w-full rounded-md border border-line p-3" value={v[f.id] ?? ""} onChange={set(f.id)} maxLength={f.maxLength} autoComplete={f.autoComplete ?? "off"} />
+        <input id={`tf-${f.id}`} aria-describedby={f.hint ? `tf-${f.id}-hint` : undefined} type={f.kind === "date" ? "date" : "text"} inputMode={f.kind === "amount" ? "decimal" : undefined} className="ui-field" value={v[f.id] ?? ""} onChange={set(f.id)} maxLength={f.maxLength} autoComplete={f.autoComplete ?? "off"} />
         </>
       )}
     </div>
@@ -155,7 +148,7 @@ export function TemplateForm({ slug }: { slug: string }) {
     <PrivacyAssurance />
     <p className="mt-3 text-sm text-ink-soft">Template status: <strong>Draft</strong> — {template.reviewNote}</p>
     {template.haveReady?.length ? (
-      <div className="mt-4 rounded-md border border-line bg-white p-4">
+      <div className="mt-4 ui-panel">
         <p className="font-semibold">What to have ready</p>
         <ul className="mt-1 list-disc space-y-1 pl-6">{template.haveReady.map((h) => <li key={h}>{h}</li>)}</ul>
       </div>
@@ -175,13 +168,13 @@ export function TemplateForm({ slug }: { slug: string }) {
       ) : null}
       <div>
         <label htmlFor="tf-resolution" className="font-medium">What are you asking for?</label>
-        <select id="tf-resolution" className="touch mt-1 w-full rounded-md border border-line bg-white p-3" value={v.resolution ?? ""} onChange={set("resolution")}>
+        <select id="tf-resolution" className="touch ui-field" value={v.resolution ?? ""} onChange={set("resolution")}>
           {template.resolutions.map((r) => <option key={r.value} value={r.value}>{r.label}</option>)}
         </select>
       </div>
       <div className="flex flex-wrap gap-3 sm:col-span-2">
-        <button type="submit" className="touch rounded-md bg-pine px-5 py-2 font-semibold text-white hover:bg-pine-dark">Create my letter</button>
-        <button type="button" className="touch rounded-md border border-pine px-4 py-2 font-semibold text-pine" onClick={() => { setV(initial); setInstOther({}); setPriorOn(false); setLetter(""); setSubject(""); setEditing(false); setNote("Form cleared."); setError(""); }}>Reset form</button>
+        <button type="submit" className="ui-primary">Create my letter</button>
+        <button type="button" className="ui-secondary" onClick={() => { setV(initial); setInstOther({}); setPriorOn(false); setLetter(""); setSubject(""); setEditing(false); setNote("Form cleared."); setError(""); }}>Reset form</button>
       </div>
     </form>
     {error ? <p role="alert" className="mt-4 rounded-md border border-red-300 bg-red-50 p-4 font-medium">{error}</p> : null}
@@ -195,41 +188,32 @@ export function TemplateForm({ slug }: { slug: string }) {
       <p role="status" className="text-sm text-ink-soft">{note}</p>
       <p className="mt-1 text-sm font-medium">{PRIVACY_REPEAT}</p>
       <BeforeYouSendChecklist />
+      <p className="mt-3 text-sm"><a className="font-semibold underline" href="/tools/complaint-centre" target="_blank" rel="noopener noreferrer">Track this complaint after you submit it (opens in a new tab)</a></p>
       <StillToFillIn slug={slug} values={displayValues} />
+      <LetterRecipients key={recipientContext.generation} slug={slug} institution={recipientContext.institution} priorComplaint={recipientContext.priorComplaint} subject={subject} body={letter} />
       <p className="mt-4 text-sm"><strong>Subject:</strong> <LetterText text={subject} /></p>
       {editing ? (
         <>
           <label htmlFor="letter-body" className="sr-only">Your letter — you can edit it before copying</label>
-          <textarea id="letter-body" className="mt-3 w-full rounded-md border border-line bg-white p-4 font-serif" rows={18} value={letter} onChange={(e) => setLetter(e.target.value)} />
+          <textarea id="letter-body" className="ui-field ui-letter-paper mt-3" rows={18} value={letter} onChange={(e) => setLetter(e.target.value)} />
         </>
       ) : (
-        <div className="mt-3 whitespace-pre-wrap rounded-md border border-line bg-white p-4 font-serif" aria-label="Your letter">
+        <div className="ui-letter-paper mt-3" aria-label="Your letter">
           <LetterText text={letter} />
         </div>
       )}
       <div className="no-print mt-3 flex flex-wrap gap-3">
-        <button type="button" className="touch rounded-md bg-pine px-4 py-2 font-semibold text-white" onClick={async () => { await navigator.clipboard.writeText(`Subject: ${subject}\n\n${letter}`).catch(() => {}); setNote("Letter copied. Read it once before you send it."); }}>Copy letter</button>
-        <button type="button" className="touch rounded-md border border-pine px-4 py-2 font-semibold text-pine" onClick={() => setEditing(!editing)}>{editing ? "Done editing — back to reading view" : "Edit the letter"}</button>
-        <button type="button" className="touch rounded-md border border-pine px-4 py-2 font-semibold text-pine" onClick={() => window.print()}>Print letter</button>
-        <a className="touch inline-flex items-center rounded-md border border-line px-4 py-2 font-semibold" href={`data:text/plain;charset=utf-8,${encodeURIComponent(`Subject: ${subject}\n\n${letter}`)}`} download={`${template.slug}.txt`}>Download letter</a>
-        <a className="touch inline-flex items-center rounded-md bg-pine px-4 py-2 font-semibold text-white" href={mailto}>Open in my email app</a>
+        <button type="button" className="ui-primary" onClick={async () => { await navigator.clipboard.writeText(`Subject: ${subject}\n\n${letter}`).catch(() => {}); setNote("Letter copied. Read it once before you send it."); }}>Copy letter</button>
+        <button type="button" className="ui-secondary" onClick={() => setEditing(!editing)}>{editing ? "Done editing — back to reading view" : "Edit the letter"}</button>
+        <button type="button" className="ui-secondary" onClick={() => window.print()}>Print / Save as PDF</button>
+        <a className="ui-secondary" href={`data:text/plain;charset=utf-8,${encodeURIComponent(`Subject: ${subject}\n\n${letter}`)}`} download={`${template.slug}.txt`}>Download text</a>
+        <a className="ui-secondary" href={`data:application/rtf;charset=utf-8,${encodeURIComponent(letterRtf(letter))}`} download={`${template.slug}.rtf`}>Download for Word (.rtf)</a>
       </div>
       <div className="mt-4 rounded-md border border-pine/40 bg-mint-soft p-4 text-sm" role="note" aria-label="A note for you">
         <p><strong>A note for you</strong> — this is not part of the letter:</p>
         <p className="mt-1">{template.closingNote}</p>
         <p className="mt-1">Before you send, check once more that you have <strong>not</strong> included your PIN, password, OTP, BVN, NIN or full account/card number anywhere in the letter.</p>
       </div>
-      {institutionContact && institutionEmail ? (
-        <p className="mt-3 rounded-md border border-pine/40 bg-mint-soft p-3 text-sm">
-          We found <strong>{institutionContact.name}</strong> in our complaint contacts directory, so “Open in my email app” will address the letter to its official complaint email: <strong>{institutionEmail}</strong> ({institutionContact.officialDomain}).{" "}
-          {institutionVerified
-            ? "This contact is verified genuine."
-            : <><strong>Not yet verified</strong> — we found it on the institution&apos;s own website, but our independent check is not finished. Check the address carefully before you send.</>}
-        </p>
-      ) : (
-        <p className="mt-3 text-sm text-ink-soft">We do not have a confirmed complaint email for the institution you entered, so no address is pre-filled — check the address on the institution&apos;s own official website before you send.</p>
-      )}
-      <p className="mt-3 text-sm text-ink-soft">“Open in my email app” only opens your own email app with the letter filled in — HowDoI never sends mail for you. You choose the address and press send yourself.</p>
     </section>) : null}
   </div>);
 }

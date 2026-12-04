@@ -31,8 +31,9 @@ describe("Google Translate element (owner decision 2026-12-04, ADR-014)", () => 
     expect(layout).toContain("GoogleTranslateLoader");
     const loader = read("src/components/google-translate-loader.tsx");
     expect(loader).toContain("GOOGLE_TRANSLATE_SCRIPT_SRC");
-    expect(loader).toContain('strategy="beforeInteractive"');
-    expect(loader).toContain('strategy="afterInteractive"');
+    expect(loader).toContain("__howdoiRequestTranslate");
+    expect(loader).toContain("script.src=GOOGLE_TRANSLATE_SCRIPT_SRC");
+    expect(loader).toContain('document.head.appendChild(script)');
     expect(loader).not.toContain("translate_a/element.js");
   });
 

@@ -54,7 +54,9 @@ export function extractHost(input: string): string | null {
   if (!raw) return null;
   const candidate = /^[a-z][a-z0-9+.-]*:\/\//i.test(raw) ? raw : `https://${raw}`;
   try {
-    const host = new URL(candidate).hostname.toLowerCase();
+    const url = new URL(candidate);
+    if (!["https:", "http:"].includes(url.protocol) || url.username || url.password || /[\\\s]/.test(raw)) return null;
+    const host = url.hostname.toLowerCase();
     // A real host is dot-separated alphanumeric/hyphen labels with a
     // letters-only ending — anything else is not a link we can check.
     if (!/^[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/.test(host)) return null;
@@ -129,6 +131,24 @@ export function checkLink(input: string): LinkCheckResult {
   }
   const flags: string[] = [];
   const reg = registrableDomain(host);
+  const raw = input.trim();
+  if (/^http:\/\//i.test(raw)) {
+    return { kind: "unknown", host, matchedDomain: null, flags: ["This address uses unencrypted HTTP. Do not enter personal or financial information."], headline: "We cannot confirm this link over an unencrypted connection." };
+  }
+  if (host.split(".").some((label) => label.startsWith("xn--"))) {
+    return { kind: "unknown", host, matchedDomain: null, flags: ["This hostname contains encoded international characters. It may imitate another address."], headline: "We cannot confirm this address. Check the actual hostname independently." };
+  }
+  // A specifically unverified or flagged subdomain must never inherit a
+  // positive verdict from its verified parent. Use the most specific records.
+  const matchingSources = SOURCES.filter((s) => host === s.domain.toLowerCase() || host.endsWith("." + s.domain.toLowerCase()));
+  const specificLength = Math.max(0, ...matchingSources.map((s) => s.domain.length));
+  const specific = matchingSources.filter((s) => s.domain.length === specificLength);
+  if (specific.length && specific.some((s) => ["fake_or_suspicious", "broken"].includes(getLinkVerification(s).verdict)) && !specific.some((s) => getLinkVerification(s).verdict === "genuine_verified")) {
+    return { kind: "unknown", host, matchedDomain: null, flags: ["The most specific registry entry has a broken or suspicious link. Do not use it without independent confirmation."], headline: "We cannot confirm this destination." };
+  }
+  if (specific.length && !specific.some((s) => getLinkVerification(s).verdict === "genuine_verified")) {
+    return { kind: "unknown", host, matchedDomain: null, flags: ["This specific domain has not been verified, even if its parent domain is recognised."], headline: "We cannot confirm this address. Use the institution's published contact channels instead." };
+  }
 
   if (SHORTENER_DOMAINS.has(reg) || SHORTENER_DOMAINS.has(host)) {
     return {
@@ -146,7 +166,7 @@ export function checkLink(input: string): LinkCheckResult {
     if (host === vd.domain || host.endsWith(`.${vd.domain}`)) {
       return {
         kind: "verified_match", host, matchedDomain: vd, flags,
-        headline: `This address is on ${vd.domain} — the verified official domain of ${vd.publisher}.`,
+        headline: `This hostname matches a recognised domain of ${vd.publisher} (${vd.domain}). The page itself has not been checked.`,
       };
     }
   }

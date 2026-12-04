@@ -14,26 +14,7 @@ export function VerificationNote({ source }: { source: SourceRec }) {
   const checked = v.lastChecked ? `Last checked: ${v.lastChecked}.` : "Not checked yet.";
 
   if (v.verdict === "genuine_verified" && v.corroboratingSource) {
-    return (
-      <div className="mt-3 rounded-md border border-pine/40 bg-mint-soft p-3 text-[0.95rem] [overflow-wrap:anywhere]">
-        <p className="mb-2"><span className="verified-stamp"><span className="diamond" aria-hidden="true" />Verified genuine</span></p>
-        <p>
-          <IconShieldCheck className="mr-1 inline h-5 w-5 align-[-0.2em] text-pine" />
-          <strong>Verified genuine.</strong> This link goes to <strong className="[overflow-wrap:anywhere]">{source.domain}</strong>. {checked}
-        </p>
-        <p className="mt-1">
-          Confirmed via {v.corroboratingSource.publisher}:{" "}
-          <a
-            className="touch inline-flex items-center font-semibold text-pine underline"
-            href={v.corroboratingSource.url}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {v.corroboratingSource.label}
-          </a>
-        </p>
-      </div>
-    );
+    return <details className="mt-2 text-sm text-ink-soft"><summary className="cursor-pointer font-medium">Source details</summary><p className="mt-2">Domain corroborated: {source.domain}. {checked}</p><p>Confirmed via <a className="underline" href={v.corroboratingSource.url} target="_blank" rel="noopener noreferrer">{v.corroboratingSource.label}</a>. This does not establish the accuracy or currency of every claim.</p></details>;
   }
 
   if (v.verdict === "fake_or_suspicious") {
@@ -60,15 +41,7 @@ export function VerificationNote({ source }: { source: SourceRec }) {
     );
   }
 
-  return (
-    <div className="mt-3 rounded-md border border-amber-warn/40 bg-amber-bg p-3 text-[0.95rem] [overflow-wrap:anywhere]">
-      <p>
-        <IconWarning className="mr-1 inline h-5 w-5 align-[-0.2em]" />
-        <strong>Not yet verified — check carefully before using.</strong> This link goes to <strong className="[overflow-wrap:anywhere]">{source.domain}</strong>.{" "}
-        We have not finished confirming that it is the real {source.publisher} link. {checked}
-      </p>
-    </div>
-  );
+  return <p className="mt-2 text-sm text-ink-soft">Use the organisation’s independently confirmed website instead.</p>;
 }
 
 /** Compact one-line badge for use beside an inline official link in a step. */
@@ -98,7 +71,7 @@ export function VerificationBadge({ source }: { source: SourceRec }) {
   }
   return (
     <span className="inline-flex items-center gap-1 [overflow-wrap:anywhere] font-medium">
-      <IconWarning className="h-4 w-4" /> Not yet verified — check carefully · {source.domain}
+      <IconWarning className="h-4 w-4" /> Use the organisation’s official website instead · {source.domain}
       {v.lastChecked ? ` · checked ${v.lastChecked}` : ""}
     </span>
   );
@@ -120,8 +93,7 @@ export function ConfirmYourselfBox({ domain, authority }: { domain: string; auth
       <p className="mt-1 text-[0.95rem]">No need to trust us — check am yourself, e go take one minute:</p>
       <ol className="mt-3 list-decimal space-y-2 pl-6">
         <li>
-          <strong>Check the web address.</strong> Before you tap any link, look at the address carefully. For {authority} it must end with{" "}
-          <strong>{domain}</strong> — letter by letter. Extra words or different spelling na fake.
+          <strong>Check the web address.</strong> Inspect the actual hostname, not the path or query. Compare it with <strong>{domain}</strong> for {authority}. A matching domain alone does not confirm a specific page or subdomain is safe.
         </li>
         <li>
           <strong>Compare am with the authority’s own page.</strong> Open the main {authority} website yourself (type the address, no follow any link wey person send you), find the same link there, and confirm say na the same address.

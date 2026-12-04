@@ -2,6 +2,7 @@ import { notFound } from "next/navigation"; import Link from "next/link";
 import type { Metadata } from "next";
 import { INSTITUTION_GROUPS_TAXONOMY, institutionBySlug, sectionBySlug, subSectionBySlug, guidesInSubSection } from "@/lib/taxonomy";
 import { guideBySlug } from "@/lib/data";
+import { contactByInstitutionName } from "@/lib/contacts";
 import { GuideCard, EmptyState } from "@/components/ui";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 export function generateStaticParams() { return INSTITUTION_GROUPS_TAXONOMY.flatMap((g) => g.institutions.map((i) => ({ slug: i.slug }))); }
@@ -11,6 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 export default async function InstitutionPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params; const inst = institutionBySlug(slug); if (!inst) notFound();
+  const contact = contactByInstitutionName(inst.name);
   const group = inst.group; const section = sectionBySlug(group.sectionSlug);
   const specific = inst.guideSlugs.map((s) => guideBySlug(s)!).filter(Boolean);
   const general = group.subSectionSlug ? guidesInSubSection(group.subSectionSlug) : [];
@@ -25,6 +27,6 @@ export default async function InstitutionPage({ params }: { params: Promise<{ sl
   <p className="mt-1 text-sm text-ink-soft">From {section?.title} — {subSectionBySlug(group.subSectionSlug ?? "")?.title}:</p>
   <div className="mt-3 space-y-4">{general.map((g) => <GuideCard key={g.slug} slug={g.slug} title={g.title} summary={g.summary} badge={g.status} headingLevel={3} />)}</div></section>) : null}
   <section aria-labelledby="contact-h" className="mt-8"><h2 id="contact-h" className="font-serif text-xl font-bold">Complaint contacts</h2>
-  <p className="mt-1">Official complaint contacts for {inst.name} are being verified against the institution&apos;s own official site before we publish them — we will not copy emails from blogs. For now, use the <Link className="underline font-semibold" href="/official-links">official links directory</Link>.</p></section>
+  <p className="mt-1"><Link className="underline font-semibold" href={contact?`/complaint-contacts#contact-${contact.id}`:"/complaint-contacts"}>Find complaint contact options for {inst.name}</Link>.</p></section>
   </div>);
 }

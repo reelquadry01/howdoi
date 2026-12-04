@@ -21,7 +21,7 @@ import { requirementsCount } from "@/lib/data";
 export function generateStaticParams() { return GUIDES.map((g) => ({ slug: g.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params; const g = guideBySlug(slug); if (!g) return {};
-  return { title: g.title, description: g.summary.slice(0, 155), alternates: { canonical: `/guides/${g.slug}` }, robots: g.status === "published-test" ? undefined : { index: false },
+  return { title: g.title, description: g.summary.slice(0, 155), alternates: { canonical: `/guides/${g.slug}` }, robots: { index: false },
     openGraph: g.status === "published-test" ? { title: g.title, description: g.summary.slice(0, 200), type: "article", url: `/guides/${g.slug}`, siteName: "HowDoI", locale: "en_NG", images: [{ url: "/brand/og.png", width: 1200, height: 630, alt: `HowDoI — ${g.title}` }] } : undefined,
     twitter: g.status === "published-test" ? { card: "summary_large_image", title: g.title, description: g.summary.slice(0, 200), images: ["/brand/og.png"] } : undefined };
 }
@@ -50,7 +50,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   // status in words. Server-rendered into the client component's first
   // paint, so the full guide (steps + evidence) is complete without JS.
   const verdictWords: Record<string, string> = {
-    genuine_verified: "link verified genuine", unverified: "link not yet verified",
+    genuine_verified: "", unverified: "Use official website directly",
     fake_or_suspicious: "link flagged — do not use", broken: "link broken",
   };
   const stepViews: StepView[] = g.steps.map((s) => {
@@ -62,8 +62,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         const src = sourceByCode(code); if (!src) continue;
         const v = getLinkVerification(src);
         evidence.push({
-          publisher: src.publisher, domain: src.domain, url: src.url,
-          status: `${claim.evidenceStatus.replaceAll("_", " ")} · ${verdictWords[v.verdict] ?? v.verdict}`,
+          publisher: src.publisher, domain: src.domain, url: v.verdict === "genuine_verified" ? src.url : "",
+          status: claim.evidenceStatus === "conflict" ? "Conflicting evidence" : verdictWords[v.verdict] ?? "",
           checked: v.lastChecked,
         });
       }
@@ -72,7 +72,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   });
   const stepExtras: (React.ReactNode | null)[] = g.steps.map((s) => {
     if (s.id === "generate-letter") return <p key={s.id} className="no-print mt-3"><Link className="touch inline-flex items-center rounded-md border border-pine px-4 font-semibold text-pine" href="/tools/failed-transfer-letter">Open the letter generator</Link></p>;
-    if (s.id === "open-portal") return <Fragment key={s.id}><p className="no-print mt-3"><a className="touch inline-flex max-w-full items-center whitespace-normal text-left leading-snug [overflow-wrap:anywhere] rounded-md bg-pine px-4 font-semibold text-white" href="https://complaintsportal.cbn.gov.ng/" target="_blank" rel="noopener noreferrer">Open the CBN Complaint Portal (complaintsportal.cbn.gov.ng)</a></p>{sourceByCode("NG-CBN-02") ? <VerificationNote source={sourceByCode("NG-CBN-02")!} /> : null}</Fragment>;
+    if (s.id === "open-portal") return <Fragment key={s.id}><p className="no-print mt-3"><a className="touch inline-flex max-w-full items-center whitespace-normal text-left leading-snug [overflow-wrap:anywhere] rounded-md bg-pine px-4 font-semibold text-white" href={sourceByCode("NG-CBN-01")!.url} target="_blank" rel="noopener noreferrer">Read CBN complaint guidance</a></p>{sourceByCode("NG-CBN-01") ? <VerificationNote source={sourceByCode("NG-CBN-01")!} /> : null}</Fragment>;
     return null;
   });
   const lastChecked = sources.map((s) => getLinkVerification(s).lastChecked).filter(Boolean).sort().at(-1)
@@ -112,13 +112,13 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     <h1 className="mt-3 font-serif text-4xl font-bold leading-tight">{g.title}</h1>
     <p className="mt-3 text-lg">{g.summary}</p>
     <div className="no-print mt-5 flex flex-wrap gap-3">
-      <a href="#steps" className="touch inline-flex items-center rounded-md bg-pine px-5 font-semibold text-white hover:bg-pine-dark">Start: complain to your bank first</a>
+      <a href="#steps" className="touch inline-flex items-center rounded-md bg-pine px-5 font-semibold text-white hover:bg-pine-dark">Start the step-by-step guide</a>
       <SaveGuideButton slug={g.slug} title={g.title} /></div>
     <FactsStrip cost={g.costOfficial} duration={g.durationText} needCount={g.requirements ? requirementsCount(g) : (g.youWillNeed?.length ?? 0)} lastChecked={lastChecked} />
     <dl className="mt-4 grid grid-cols-1 gap-3 text-[0.95rem] sm:grid-cols-2">
       <div><dt className="font-semibold">Where this applies</dt><dd>{g.jurisdiction}</dd></div>
       <div><dt className="font-semibold">Who it is for</dt><dd>{g.audience}</dd></div>
-      <div><dt className="font-semibold">Last human review</dt><dd>{g.humanReviewedAt ?? "Not yet — this test guide's steps are checked against the official sources listed below"}</dd></div>
+      <div><dt className="font-semibold">Last human review</dt><dd>{g.humanReviewedAt ?? "Independent review pending"}</dd></div>
       <div><dt className="font-semibold">Guide version</dt><dd>Version {g.version} · <Link className="underline" href={`/guides/${g.slug}/history`}>Change history</Link></dd></div>
     </dl>
     <NeedChecklist slug={g.slug} version={g.version} items={g.youWillNeed} />
@@ -132,11 +132,11 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     <div id="still-stuck" className="scroll-mt-6">
     <StillStuck
       escalationText="If your bank still does not sort it out, take your complaint to the Central Bank of Nigeria (CBN). Keep your bank's complaint tracking reference — you will need it."
-      escalationHref="https://complaintsportal.cbn.gov.ng/"
-      escalationLabel="Open the CBN Complaint Portal (complaintsportal.cbn.gov.ng)"
+      escalationHref={sourceByCode("NG-CBN-01")?.url}
+      escalationLabel="Read CBN complaint guidance"
       letterHref={letterToolForGuide(g.slug)?.href}
       letterLabel={letterToolForGuide(g.slug)?.label}
-      officialSource={sourceByCode("NG-CBN-02")}
+      officialSource={sourceByCode("NG-CBN-01")}
     />
     {escalationContact ? <ComplaintContactNote contact={escalationContact} /> : null}
     <EscalationLadder guide={g} />

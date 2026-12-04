@@ -12,14 +12,14 @@ const read = (p: string) => readFileSync(p, "utf8");
 describe("M2 — published-test banner wording", () => {
   it("leads with what is solid and still states the test status plainly", () => {
     const ui = read("src/components/ui.tsx");
-    expect(ui).toContain("Steps checked against official sources — test guide, not yet finally reviewed");
+    expect(ui).toContain("Test guide · independent review pending");
     expect(ui).not.toContain("Test guide — published for checking this service");
   });
 
   it("the guide page shows ONE status pill, not the doubled warning", () => {
     const page = read("src/app/guides/[slug]/page.tsx");
     expect(page).not.toContain('<StatusLabel status="needs_review" />');
-    expect(page).toContain("Not yet — this test guide's steps are checked against the official sources listed below");
+    expect(page).toContain("Independent review pending");
   });
 });
 

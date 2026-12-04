@@ -25,6 +25,15 @@ describe("check a link", () => {
     expect(sub.kind).toBe("verified_match");
   });
 
+  it("rejects unsafe protocols, URL credentials and misleading addresses", () => {
+    for (const input of ["ftp://www.cbn.gov.ng", "https://user@www.cbn.gov.ng", "https://cbn.gov.ng@evil.com", "https://evil.com\\\\@www.cbn.gov.ng"]) {
+      expect(checkLink(input).kind).toBe("invalid");
+    }
+    expect(checkLink("http://www.cbn.gov.ng").kind).not.toBe("verified_match");
+    expect(checkLink("https://complaintsportal.cbn.gov.ng/").kind).not.toBe("verified_match");
+    expect(checkLink("https://xn--example-9d0b.cbn.gov.ng/").kind).not.toBe("verified_match");
+  });
+
   it("flags the subdomain trick (official domain in the middle)", () => {
     const r = checkLink("https://cbn.gov.ng.evil.com/login");
     expect(r.kind).toBe("lookalike");
@@ -177,9 +186,9 @@ describe("tools make no network calls and store nothing", () => {
     expect(fetchSpy).not.toHaveBeenCalled();
     vi.unstubAllGlobals();
   });
-  it("every tool client component renders the shared PrivacyAssurance", () => {
+  it("every tool client component renders the shared ToolPrivacyNote", () => {
     const src = readFileSync("src/components/tools-client.tsx", "utf8");
-    expect(src).toContain("PrivacyAssurance");
-    expect((src.match(/<PrivacyAssurance \/>/g) ?? []).length).toBe(5);
+    expect(src).toContain("ToolPrivacyNote");
+    expect((src.match(/<ToolPrivacyNote \/>/g) ?? []).length).toBe(5);
   });
 });

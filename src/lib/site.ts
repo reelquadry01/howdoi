@@ -1,3 +1,4 @@
+import { CALCULATORS } from "./everyday-calculators";
 /**
  * Site chrome + catalogue data (polish round, 2026-12-04).
  * One source of truth for: the canonical base URL, primary navigation,
@@ -44,6 +45,16 @@ export function isNavActive(item: NavItem, pathname: string): boolean {
 export interface ToolEntry { href: string; title: string; desc: string; keywords: string }
 /** Every public tool, for search grouping + the tools hub cross-checks. */
 export const TOOL_CATALOG: ToolEntry[] = [
+  {href:"/tools/dynamic-letter-studio",title:"Smart letter and email studio",desc:"Prepare issue-specific complaints, formal requests and follow-ups with editable recipients.",keywords:"mail email letter complaint follow up salary leave refund request transcript passport landlord payroll invoice"} ,
+  {"href":"/tools/affidavit","title":"Affidavit and sworn declaration","desc":"Find official affidavit services and prepare for the correct type of declaration.","keywords":"affidavit affidavits e-affidavit sworn affidavit court oath sworn declaration declaration of age age declaration change of name lost documents loss of sim card marriage affidavit commissioner for oaths notarisation notary"},
+  {href:"/tools/evidence-checklist",title:"Complaint evidence checklist",desc:"Prepare receipts, correspondence and supporting evidence for your complaint.",keywords:"evidence receipt proof documents complaint checklist dispute attachments"},
+  ...CALCULATORS.map(c=>({href:"/tools/"+c.slug,title:c.title,desc:c.desc,keywords:c.keywords})),
+  { href: "/tools/document-checklist", title: "Document & eligibility checklist", desc: "Prepare for a service using its recorded requirements and sources.", keywords: "documents requirements eligibility checklist prepare application" },
+  { href: "/tools/deadline-calculator", title: "Date and deadline calculator", desc: "Count calendar days between dates or add days to a date.", keywords: "deadline date calculator days followup calendar" },
+  {"href":"/tools/complaint-centre","title":"Complaint Resolution Centre","desc":"Track complaints, follow-up dates and progress on this device.","keywords":"track complaint case follow up reminder resolution"},
+  {"href":"/tools/smart-assist","title":"Smart Problem Solver","desc":"Find a practical next step for your situation and the right guide or tool.","keywords":"problem solver what to do help action plan checklist"},
+  {"href":"/tools/official-fees","title":"Official Fee Checker","desc":"Find published fee evidence, conflicts and unconfirmed costs.","keywords":"official fee cost price charges passport nin cac payment"},
+  {"href":"/tools/institution-finder","title":"Institution Finder","desc":"Find the relevant provider or regulator by issue and sector.","keywords":"who to contact institution regulator agency complaints authority"},
   { href: "/tools/failed-transfer-letter", title: "Failed bank transfer complaint letter", desc: "Create a complaint letter on your device and send it through your bank's own channel.", keywords: "letter write complain bank transfer failed reversal" },
   { href: "/tools/electricity-billing-letter", title: "Electricity billing dispute letter", desc: "Dispute an estimated or wrong bill with your DisCo.", keywords: "letter nepa disco estimated bill crazy bill" },
   { href: "/tools/telecom-complaint-letter", title: "Telecommunications complaint letter", desc: "Data deductions, unwanted subscriptions, poor service — provider first, NCC after.", keywords: "letter mtn airtel glo 9mobile data deduction network" },
@@ -60,6 +71,7 @@ export const TOOL_CATALOG: ToolEntry[] = [
 
 /** Popular searches — honest editorial picks (no usage data exists yet). */
 export const POPULAR_SEARCHES: { label: string; q: string }[] = [
+  {label:"Get an affidavit",q:"affidavit"},
   { label: "Failed bank transfer", q: "failed bank transfer" },
   { label: "Bank debited me, but the money never arrived", q: "bank debited me but person no see money" },
   { label: "Money hanging in my bank app", q: "money hanging" },

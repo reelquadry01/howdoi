@@ -1,0 +1,15 @@
+// Service navigation only. No generated legal instruments, fabricated fees or guaranteed acceptance.
+export const AFFIDAVIT_ROUTES = [
+ {id:"lagos",label:"Lagos State",name:"Lagos State Judiciary — LagosCoMiS",url:"https://lagoscomis.lagosjudiciary.gov.ng/register.html",source:"https://lagoscomis.lagosjudiciary.gov.ng/user_private_citizen.html",description:"The judiciary platform provides private-citizen accounts and affidavit services. Check the available affidavit type and follow its current instructions."},
+ {id:"fct",label:"Federal Capital Territory (Abuja)",name:"FCT High Court — Virtual Affidavit Registry",url:"https://varms.fcthighcourt.gov.ng/",source:"https://www.fcthighcourt.gov.ng/",description:"Use the FCT High Court affidavit service if it is suitable for your purpose."},
+ {id:"enugu",label:"Enugu State",name:"Enugu State Judiciary — e-Affidavit",url:"https://affidavit.judiciary.en.gov.ng/",source:"https://affidavit.judiciary.en.gov.ng/",description:"The portal lists templates, online submission and payment, appointment selection for deposition, and delivery of the issued affidavit."},
+ {id:"federal",label:"Federal High Court",name:"Federal High Court — E-Affidavit",url:"https://portal.fhc.gov.ng/",source:"https://fhc.gov.ng/e-affidavit-client-portal/",description:"The Federal High Court publishes an online application, payment, review and download process. Check that the receiving organisation accepts this route."}
+] as const;
+export const AFFIDAVIT_TYPES = [
+ {id:"name",label:"Change of name or name discrepancy",facts:["Your previous and current names, spelled exactly as they appear in your records","Reason for the change or discrepancy","Documents that show the relevant names; ask the receiving body which supporting records it accepts"]},
+ {id:"age",label:"Declaration of age",facts:["Accurate date or year of birth, as supported by available records","Who has personal knowledge of the birth facts","Confirm whether the receiving organisation instead requires an NPC birth attestation or certificate"]},
+ {id:"loss",label:"Loss of documents",facts:["Description of the missing document, without sharing its full identification number here","When and where the loss was discovered, to the best of your knowledge","Any police report or other supporting record requested by the issuing authority"]},
+ {id:"sim",label:"Loss of SIM card",facts:["Facts of the loss and the affected network","Proof of ownership requested by your network","Ask the network whether a police report or affidavit is required for its replacement process"]},
+ {id:"marriage",label:"Marriage or marital status",facts:["Accurate facts of your marital status","Relevant marriage records or other supporting evidence where available","Confirm whether the receiving organisation requires an official marriage certificate instead"]},
+ {id:"other",label:"Other declaration of facts",facts:["Purpose and intended recipient","Facts within your own knowledge","Any specific wording or official form requested by the receiving organisation"]}
+] as const;

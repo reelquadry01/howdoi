@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { Newsreader, Libre_Franklin, Courier_Prime } from "next/font/google";
 import "./globals.css";
-import { SwRegister } from "@/components/client";
+import { SwRegister } from "@/components/sw-register";
 import { MobileBottomNav, SiteFooter, SiteHeader } from "@/components/chrome";
 import { LanguageProvider, SkipLink } from "@/components/language";
 import { GoogleTranslateLoader } from "@/components/google-translate-loader";
 import { SITE_URL } from "@/lib/site";
+import {topicsMenu,toolsMenu,contactsMenu,stateJumpGroups} from "@/lib/dropdowns";
 
 /* The product's real faces (Concept B §3) — bound properly, not left to
    Georgia/system fallbacks: Newsreader (display), Libre Franklin (UI/body),
@@ -15,8 +16,8 @@ import { SITE_URL } from "@/lib/site";
    Libre Franklin gains 500 for deliberate label weight. display:"swap"
    everywhere — text is never invisible while a font loads. */
 const newsreader = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"], variable: "--font-newsreader", display: "swap" });
-const libreFranklin = Libre_Franklin({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-libre", display: "swap" });
-const courierPrime = Courier_Prime({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-courier", display: "swap" });
+const libreFranklin = Libre_Franklin({ subsets: ["latin"], variable: "--font-libre", display: "swap" });
+const courierPrime = Courier_Prime({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-courier", display: "swap", preload:false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -37,10 +38,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
      no separate translated URLs — Tier 1 is an on-device chrome choice
      and Tier 2 lives on the translation service's domain, so there is
      nothing valid for hreflang to point at. */
-  return (<html lang="en" className={`${newsreader.variable} ${libreFranklin.variable} ${courierPrime.variable}`}><body className="flex min-h-screen flex-col">
+  return (<html lang="en" className={`${newsreader.variable} ${libreFranklin.variable} ${courierPrime.variable} font-sans`}><body className="flex min-h-screen flex-col">
     <LanguageProvider>
     <SkipLink />
-    <SiteHeader />
+    <SiteHeader menus={{topics:topicsMenu(),tools:toolsMenu().map(g=>({heading:g.heading,tools:g.tools.map(({href,title})=>({href,title}))})),contacts:contactsMenu(),states:stateJumpGroups()}} />
     <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">{children}</main>
     <div className="pine-rule" aria-hidden="true" />
     <SiteFooter />
@@ -49,8 +50,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     </LanguageProvider>
     {/* Google Translate element (owner decision 2026-12-04, ADR-014):
         the site's ONE third-party script, pinned in
-        src/lib/google-translate.ts. Loads after the page is
-        interactive; if Google is unreachable the site stays English
+        src/lib/google-translate.ts. Loads only after a visitor requests translation;
+        if Google is unreachable the site stays English
         and fully usable. */}
     <GoogleTranslateLoader />
     </body></html>);

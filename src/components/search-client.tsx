@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 import { searchSite, type SearchResultType, type SearchSort } from "@/lib/search";
 import type { QuickAnswer } from "@/lib/smart-search";
@@ -42,18 +43,18 @@ export function SearchClient() {
   const audience = (sp.get("audience") || undefined) as AudienceTag | undefined;
   const type = (sp.get("type") || undefined) as SearchResultType | undefined;
   const sort = (sp.get("sort") || undefined) as SearchSort | undefined;
-  const r = searchSite(q, { category, state, audience, type, sort });
+  const r = useMemo(()=>searchSite(q, { category, state, audience, type, sort }),[q,category,state,audience,type,sort]);
   // Counts for the Type drop-down come from the same search WITHOUT the
   // type filter — the numbers beside each option are the real result
   // counts for this query, never estimates.
-  const counts = searchSite(q, { category, state, audience });
+  const counts = useMemo(()=>type ? searchSite(q, { category, state, audience, autocomplete:true }) : r,[q,category,state,audience,type,r]);
   const typeCounts = {
     all: counts.guides.length + counts.draftGuides.length + counts.tools.length + counts.contacts.length + counts.sources.length,
     guides: counts.guides.length + counts.draftGuides.length,
     tools: counts.tools.length, contacts: counts.contacts.length, sources: counts.sources.length,
   };
   const results = r.guides;
-  const verdictWords: Record<string, string> = { genuine_verified: "Verified genuine", unverified: "Not yet verified", fake_or_suspicious: "Flagged — do not use", broken: "Link broken" };
+
 
   const guidesSection = results.length ? <div key="guides" className="mt-4 space-y-8">{[...new Set(results.map((x) => guideSectionLabel(x.guide)))].map((label) => { const group = results.filter((x) => guideSectionLabel(x.guide) === label); const sec = sectionBySlug(group[0].guide.sectionSlug); return (
     <section key={label} aria-label={`Guides — ${label}`}>
@@ -75,15 +76,15 @@ export function SearchClient() {
 
   const contactsSection = r.contacts.length ? (<section key="contacts" aria-labelledby="sr-contacts" className="mt-10">
     <h2 id="sr-contacts" className="font-serif text-2xl font-bold">Contacts ({r.contacts.length})</h2>
-    <ul className="mt-3 space-y-3">{r.contacts.map((x) => { const v = verdictWords[x.contact.verdict] ?? x.contact.verdict; return (<li key={x.contact.id} className="rounded-md border border-line bg-white p-4">
-      <Link className="touch inline-flex items-center font-serif text-lg font-bold text-pine underline-offset-4 hover:underline" href={`/complaint-contacts#${x.contact.id}`}>{x.contact.name} — complaint contact</Link>
-      <p className="mt-1 text-ink-soft">{x.sectorLabel} · {x.contact.officialDomain} · {v}</p></li>); })}</ul></section>) : null;
+    <ul className="mt-3 space-y-3">{r.contacts.map((x) => { return (<li key={x.contact.id} className="rounded-md border border-line bg-white p-4">
+      <Link className="touch inline-flex items-center font-serif text-lg font-bold text-pine underline-offset-4 hover:underline" href={`/complaint-contacts#contact-${x.contact.id}`}>{x.contact.name} — complaint contact</Link>
+      <p className="mt-1 text-ink-soft">{x.sectorLabel} · Contact options</p></li>); })}</ul></section>) : null;
 
   const sourcesSection = r.sources.length ? (<section key="sources" aria-labelledby="sr-sources" className="mt-10">
     <h2 id="sr-sources" className="font-serif text-2xl font-bold">Official links ({r.sources.length})</h2>
     <ul className="mt-3 space-y-3">{r.sources.map((x) => { const v = getLinkVerification(x.source); return (<li key={x.source.registryCode} className="rounded-md border border-line bg-white p-4">
-      <a className="touch inline-flex items-center font-serif text-lg font-bold text-pine underline-offset-4 hover:underline" href={x.source.url} target="_blank" rel="noopener noreferrer">{x.source.publisher} — {x.source.title}</a>
-      <p className="mt-1 text-ink-soft"><span className="font-mono">{x.source.domain}</span> · {verdictWords[v.verdict] ?? v.verdict}{v.lastChecked ? ` · checked ${v.lastChecked}` : ""}</p></li>); })}</ul></section>) : null;
+      {v.verdict === "genuine_verified" ? <a className="touch inline-flex items-center font-serif text-lg font-bold text-pine underline-offset-4 hover:underline" href={x.source.url} target="_blank" rel="noopener noreferrer">{x.source.publisher} — {x.source.title}</a> : <p className="font-serif text-lg font-bold">{x.source.publisher} — {x.source.title} (not confirmed)</p>}
+      <p className="mt-1 text-ink-soft"><span className="font-mono">{x.source.domain}</span>{v.lastChecked ? ` · checked ${v.lastChecked}` : ""}</p></li>); })}</ul></section>) : null;
 
   const sectionByKey: Record<string, React.ReactNode> = { guides: guidesSection, drafts: draftsSection, tools: toolsSection, contacts: contactsSection, sources: sourcesSection };
   const ORDER: Record<string, string[]> = {
@@ -96,7 +97,7 @@ export function SearchClient() {
 
   return (<div className="reading">
     <h1 className="font-serif text-4xl font-bold">Search</h1>
-    <div className="mt-5"><SearchBox id="s-q" variant="page" initialValue={q} shortcut /></div>
+    <div className="mt-5"><SearchBox key={q} id="s-q" variant="page" initialValue={q} shortcut /></div>
     <form action="/search" role="search" aria-label="Refine search" className="mt-4">
       <input type="hidden" name="q" value={q} />
       <div className="grid gap-3 sm:grid-cols-2">
