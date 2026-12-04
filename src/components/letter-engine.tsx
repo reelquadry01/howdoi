@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { renderLetter, missingFields, BLANK, BEFORE_YOU_SEND, BEFORE_YOU_SEND_REPEAT, templateBySlug, type FieldSchema, type Values } from "@/lib/templates";
 import { INSTITUTION_GROUPS } from "@/lib/data";
+import { useLanguage } from "@/components/language";
 import { contactByInstitutionName, getContactVerification, primaryEmail } from "@/lib/contacts";
 
 /** Privacy assurance — shown on EVERY tool, before the form.
@@ -10,11 +11,12 @@ import { contactByInstitutionName, getContactVerification, primaryEmail } from "
  *  against any network or persistence use). It makes no claim about other parts of
  *  the site (e.g. guide checklists, which do save progress on the device). */
 export function PrivacyAssurance() {
+  const { t } = useLanguage();
   return (<div className="rounded-md border border-pine/40 bg-mint-soft p-4 text-[0.95rem]" role="note" aria-label="Privacy assurance">
-    <p><strong>Your information stays on your phone — rest assured.</strong></p>
-    <p className="mt-1">Everything you type in this tool stays on this device. It is <strong>not sent to HowDoI</strong>, <strong>not stored on any server</strong>, and <strong>nothing is saved</strong> — the letter is made right here on your phone, without AI. Close this page and what you typed is gone, unless you copy, print or download the letter yourself.</p>
-    <p className="mt-1 italic">What you type here stays on your phone — it does not go anywhere, and we do not keep it.</p>
-    <p className="mt-1">Never add your PIN, password, OTP, BVN, NIN or full account/card number.</p>
+    <p><strong>{t("privacyTitle")}</strong></p>
+    <p className="mt-1">{t("privacyBody")}</p>
+    <p className="mt-1 italic">{t("privacyRepeat")}</p>
+    <p className="mt-1">{t("privacyNever")}</p>
   </div>);
 }
 export const PRIVACY_REPEAT = "Privacy reminder: this letter was made only on this device. It was not sent to HowDoI and is not stored anywhere — copy, print or download it now if you want to keep it.";

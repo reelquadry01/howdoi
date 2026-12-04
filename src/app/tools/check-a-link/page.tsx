@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ShareRow } from "@/components/share";
+import { TranslateLinks } from "@/components/language";
 import { CheckLinkTool } from "@/components/tools-client";
 export const metadata: Metadata = { title: "Check a link", robots: { index: false } };
 export default function CheckALinkPage() {
@@ -20,6 +21,7 @@ export default function CheckALinkPage() {
         </ol>
       </details>
       <ShareRow title="Check a link" path="/tools/check-a-link" />
+      <TranslateLinks path="/tools/check-a-link" />
     </div>
   );
 }

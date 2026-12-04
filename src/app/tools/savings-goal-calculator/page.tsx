@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ShareRow } from "@/components/share";
+import { TranslateLinks } from "@/components/language";
 import { SavingsGoalTool } from "@/components/tools-client";
 export const metadata: Metadata = { title: "Savings goal calculator", robots: { index: false } };
 export default function SavingsGoalPage() {
@@ -15,6 +16,7 @@ export default function SavingsGoalPage() {
         <p className="mt-2">With no interest: monthly saving = the amount you need ÷ the number of months. If you add an interest assumption, the monthly amount is a little smaller because the interest helps — but interest is never guaranteed, so plan as if it may not come.</p>
       </details>
       <ShareRow title="Savings goal calculator" path="/tools/savings-goal-calculator" />
+      <TranslateLinks path="/tools/savings-goal-calculator" />
     </div>
   );
 }

@@ -5,6 +5,25 @@ import { useState } from "react";
 import { BOTTOM_NAV, PRIMARY_NAV, SECONDARY_NAV, isNavActive } from "@/lib/site";
 import { IconBook, IconCard, IconClose, IconHome, IconLetter, IconMapPin, IconMenu, IconPhone, IconSearch } from "@/components/icons";
 import { SearchBox } from "@/components/search-box";
+import { LanguageSwitcher, useLanguage } from "@/components/language";
+import type { DictKey } from "@/lib/i18n";
+
+/** Tier-1 chrome labels by href (2026-12-04): nav keeps short labels;
+ * the footer uses its fuller labels for the same destinations. */
+const NAV_KEYS: Record<string, DictKey> = {
+  "/": "home", "/topics": "navTopics", "/tools": "navTools", "/codes": "navCodes",
+  "/complaint-contacts": "navContacts", "/new-to-nigeria": "navNewToNigeria",
+  "/states": "navStates", "/life-events": "navLifeEvents", "/official-links": "navOfficialLinks",
+  "/saved": "navSaved", "/search": "search",
+};
+const FOOTER_LINK_KEYS: Record<string, DictKey> = {
+  "/topics": "navTopics", "/tools": "linkFreeTools", "/codes": "linkCodesDirectory",
+  "/complaint-contacts": "linkComplaintContacts", "/states": "navStates", "/new-to-nigeria": "navNewToNigeria",
+  "/search": "search", "/life-events": "navLifeEvents", "/official-links": "navOfficialLinks",
+  "/institutions": "linkInstitutions", "/saved": "linkSavedOnDevice", "/request-guide": "linkRequestGuide",
+  "/methodology": "linkMethodology", "/corrections": "linkCorrections", "/about": "linkAbout",
+  "/support": "linkSupport", "/privacy": "linkPrivacy", "/terms": "linkTerms", "/accessibility": "linkAccessibility",
+};
 
 const BOTTOM_ICONS: Record<string, (p: { className?: string }) => React.ReactNode> = {
   "/": IconHome, "/topics": IconBook, "/tools": IconLetter, "/codes": IconCard, "/complaint-contacts": IconPhone,
@@ -19,6 +38,7 @@ const BOTTOM_ICONS: Record<string, (p: { className?: string }) => React.ReactNod
  */
 export function SiteHeader() {
   const pathname = usePathname() ?? "/";
+  const { t } = useLanguage();
   const [searchOpen, setSearchOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const linkCls = (active: boolean) =>
@@ -33,14 +53,15 @@ export function SiteHeader() {
         </Link>
         <nav aria-label="Main" className="ml-2 hidden items-center gap-0.5 lg:flex">
           {PRIMARY_NAV.map((item) => { const active = isNavActive(item, pathname); return (
-            <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} className={linkCls(active)}>{item.label}</Link>); })}
+            <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} className={linkCls(active)}>{t(NAV_KEYS[item.href] ?? "home")}</Link>); })}
         </nav>
         <div className="ml-auto flex items-center gap-1">
-          <button type="button" aria-label="Search" className="touch inline-flex items-center gap-2 rounded px-2 font-medium hover:bg-pine-dark min-[260px]:px-3" aria-expanded={searchOpen} aria-controls="header-search-panel" onClick={() => { setSearchOpen((v) => !v); setMenuOpen(false); }}>
-            <IconSearch className="h-5 w-5" /><span className="hidden sm:inline">Search</span>
+          <span className="hidden md:inline-flex"><LanguageSwitcher /></span>
+          <button type="button" aria-label={t("search")} className="touch inline-flex items-center gap-2 rounded px-2 font-medium hover:bg-pine-dark min-[260px]:px-3" aria-expanded={searchOpen} aria-controls="header-search-panel" onClick={() => { setSearchOpen((v) => !v); setMenuOpen(false); }}>
+            <IconSearch className="h-5 w-5" /><span className="hidden sm:inline">{t("search")}</span>
           </button>
-          <button type="button" aria-label="Menu" className="touch inline-flex items-center gap-2 rounded px-2 font-medium hover:bg-pine-dark min-[260px]:px-3 lg:hidden" aria-expanded={menuOpen} aria-controls="header-menu-panel" onClick={() => { setMenuOpen((v) => !v); setSearchOpen(false); }}>
-            {menuOpen ? <IconClose className="h-5 w-5" /> : <IconMenu className="h-5 w-5" />}<span className="hidden min-[260px]:inline">Menu</span>
+          <button type="button" aria-label={t("menu")} className="touch inline-flex items-center gap-2 rounded px-2 font-medium hover:bg-pine-dark min-[260px]:px-3 lg:hidden" aria-expanded={menuOpen} aria-controls="header-menu-panel" onClick={() => { setMenuOpen((v) => !v); setSearchOpen(false); }}>
+            {menuOpen ? <IconClose className="h-5 w-5" /> : <IconMenu className="h-5 w-5" />}<span className="hidden min-[260px]:inline">{t("menu")}</span>
           </button>
         </div>
       </div>
@@ -54,8 +75,9 @@ export function SiteHeader() {
           <ul className="mx-auto grid w-full max-w-6xl gap-0.5 sm:grid-cols-2">
             {[...PRIMARY_NAV, ...SECONDARY_NAV].map((item) => { const active = isNavActive(item, pathname); return (
               <li key={item.href}><Link href={item.href} aria-current={active ? "page" : undefined} onClick={() => setMenuOpen(false)}
-                className={`touch flex items-center rounded px-3 font-medium hover:bg-pine-dark ${active ? "bg-pine-dark text-white" : "text-mint-soft"}`}>{item.label}{active ? <span className="ml-2 h-2 w-2 rounded-full bg-danfo" aria-hidden="true" /> : null}</Link></li>); })}
+                className={`touch flex items-center rounded px-3 font-medium hover:bg-pine-dark ${active ? "bg-pine-dark text-white" : "text-mint-soft"}`}>{t(NAV_KEYS[item.href] ?? "home")}{active ? <span className="ml-2 h-2 w-2 rounded-full bg-danfo" aria-hidden="true" /> : null}</Link></li>); })}
           </ul>
+          <p className="mx-auto mt-2 w-full max-w-6xl px-3 pb-1 md:hidden"><LanguageSwitcher /></p>
         </nav>
       ) : null}
     </header>
@@ -75,6 +97,7 @@ export function SiteHeader() {
  */
 export function MobileBottomNav() {
   const pathname = usePathname() ?? "/";
+  const { t } = useLanguage();
   return (
     <nav aria-label="Primary" className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] md:hidden">
       <ul className="grid grid-cols-5">
@@ -83,10 +106,43 @@ export function MobileBottomNav() {
             <Link href={item.href} aria-current={active ? "page" : undefined}
               className={`flex min-h-14 w-full flex-col items-center justify-center gap-0.5 px-0.5 py-1.5 text-[0.78rem] font-semibold ${active ? "text-pine" : "text-ink-soft"}`}>
               <span className={`flex h-7 w-8 items-center justify-center rounded-full min-[360px]:w-10 ${active ? "bg-pine text-white" : ""}`}><Icon className="h-5 w-5" /></span>
-              <span className="max-w-full truncate">{item.label}</span>
+              <span className="max-w-full truncate">{t(NAV_KEYS[item.href] ?? "home")}</span>
             </Link>
           </li>); })}
       </ul>
     </nav>
+  );
+}
+
+const FOOTER_GROUPS: { headingKey: DictKey; links: string[] }[] = [
+  { headingKey: "footerExplore", links: ["/topics", "/tools", "/codes", "/complaint-contacts", "/states", "/new-to-nigeria"] },
+  { headingKey: "footerHelp", links: ["/search", "/life-events", "/official-links", "/institutions", "/saved", "/request-guide"] },
+  { headingKey: "footerHowWeWork", links: ["/methodology", "/corrections", "/about", "/support"] },
+  { headingKey: "footerYourRights", links: ["/privacy", "/terms", "/accessibility"] },
+];
+
+/**
+ * SiteFooter (moved from layout.tsx, 2026-12-04) so headings, link
+ * labels and the blurb follow the Tier-1 language choice. The
+ * language switcher also lives here — reachable on every page,
+ * including mobile (the header switcher is desktop-width only, with
+ * a second copy in the mobile menu).
+ */
+export function SiteFooter() {
+  const { t } = useLanguage();
+  return (
+    <footer className="bg-white pb-20 md:pb-0">
+      <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-8 text-[0.95rem] sm:grid-cols-2 lg:grid-cols-5">
+        <div className="lg:col-span-1"><p className="flex items-center gap-2 font-serif text-lg font-bold">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/question-path/mark.svg" alt="" width="22" height="22" />HowDoI</p>
+          <p className="mt-2 text-ink-soft">{t("footerBlurb")}</p>
+          <p className="mt-4"><LanguageSwitcher variant="footer" /></p></div>
+        {FOOTER_GROUPS.map((g) => (
+          <nav key={g.headingKey} aria-label={t(g.headingKey)}><p className="font-semibold">{t(g.headingKey)}</p>
+            <ul className="mt-2 space-y-0.5">{g.links.map((href) => (
+              <li key={href}><Link className="touch inline-flex items-center text-pine underline-offset-4 hover:underline" href={href}>{t(FOOTER_LINK_KEYS[href] ?? "home")}</Link></li>))}</ul></nav>
+        ))}
+      </div></footer>
   );
 }

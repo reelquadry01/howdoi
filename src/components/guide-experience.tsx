@@ -5,6 +5,7 @@ import {
   type GuideProgress,
 } from "@/lib/guide-progress";
 import { IconChecklist, IconSteps } from "@/components/icons";
+import { useLanguage } from "@/components/language";
 import { SceneTransfer } from "@/components/art";
 
 /**
@@ -123,6 +124,7 @@ export function GuideSteps({
   /** Shown at the final step in step-by-step mode (the "still stuck" offer). */
   finish?: React.ReactNode;
 }) {
+  const { t } = useLanguage();
   const { progress, loaded, versionChanged, save } = useGuideProgress(slug, version);
   const [bannerGone, setBannerGone] = useState(false);
   const stepIds = steps.map((s) => s.id);
@@ -153,11 +155,11 @@ export function GuideSteps({
           <button
             type="button" aria-pressed={progress.mode === "all"} onClick={() => setMode("all")}
             className={`touch rounded-md px-4 py-2 font-semibold ${progress.mode === "all" ? "bg-pine text-white" : "border border-pine text-pine hover:bg-mint-soft"}`}
-          >Read all</button>
+          >{t("guideReadAll")}</button>
           <button
             type="button" aria-pressed={progress.mode === "step"} onClick={() => setMode("step")}
             className={`touch rounded-md px-4 py-2 font-semibold ${progress.mode === "step" ? "bg-pine text-white" : "border border-pine text-pine hover:bg-mint-soft"}`}
-          >Step by step</button>
+          >{t("guideStepByStep")}</button>
         </div>
       </div>
 
@@ -207,7 +209,7 @@ export function GuideSteps({
                 <input type="checkbox" className="h-5 w-5 shrink-0"
                   checked={!!progress.done[s.id]}
                   onChange={(e) => toggleDone(s.id, e.target.checked)} />
-                I have done this step
+                {t("guideDoneThisStep")}
               </label>
             </li>
           );

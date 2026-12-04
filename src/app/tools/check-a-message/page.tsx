@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ShareRow } from "@/components/share";
+import { TranslateLinks } from "@/components/language";
 import { CheckMessageTool } from "@/components/tools-client";
 export const metadata: Metadata = { title: "Check a suspicious message", robots: { index: false } };
 export default function CheckAMessagePage() {
@@ -21,6 +22,7 @@ export default function CheckAMessagePage() {
         </ol>
       </details>
       <ShareRow title="Check a suspicious message" path="/tools/check-a-message" />
+      <TranslateLinks path="/tools/check-a-message" />
     </div>
   );
 }

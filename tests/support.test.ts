@@ -57,8 +57,12 @@ describe("tip link domain honesty", () => {
 
 describe("entry points are quiet and in the agreed places only", () => {
   it("footer links to /support", () => {
-    // Polish round: footer links are data-driven (FOOTER_GROUPS in layout.tsx).
-    expect(read("src/app/layout.tsx")).toContain('["/support", "Support HowDoI"]');
+    // Footer is SiteFooter in chrome.tsx since the Tier-1 language build
+    // (2026-12-04): links are href lists, labels come from the dictionary.
+    const chrome = read("src/components/chrome.tsx");
+    expect(chrome).toContain('"/support"');
+    expect(chrome).toContain('"linkSupport"');
+    expect(read("src/lib/i18n.ts")).toContain('linkSupport: "Support HowDoI"');
   });
   it("about page carries one quiet support line", () => {
     expect(read("src/app/about/page.tsx")).toContain('href="/support"');

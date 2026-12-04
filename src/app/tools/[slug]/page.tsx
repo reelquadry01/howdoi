@@ -3,6 +3,7 @@ import { TemplateForm } from "@/components/letter-engine";
 import { TEMPLATES, blankTemplateText, templateBySlug } from "@/lib/templates";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ShareRow } from "@/components/share";
+import { TranslateLinks } from "@/components/language";
 export function generateStaticParams() { return TEMPLATES.map((t) => ({ slug: t.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params; const t = templateBySlug(slug);
@@ -21,5 +22,6 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
     <p className="mt-2 text-sm text-ink-soft">This blank version is honestly just a form to copy — the automatic letter above needs JavaScript, this one does not.</p>
     <pre className="mt-3 whitespace-pre-wrap font-serif text-[0.95rem]">{blankTemplateText(t)}</pre>
   </details>
-  <ShareRow title={t.title} path={`/tools/${t.slug}`} /></div>);
+  <ShareRow title={t.title} path={`/tools/${t.slug}`} />
+  <TranslateLinks path={`/tools/${t.slug}`} /></div>);
 }

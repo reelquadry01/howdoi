@@ -193,8 +193,14 @@ describe("data-driven pick-lists (updatability)", () => {
 describe("privacy assurance is true for the tool component", () => {
   const src = readFileSync("src/components/letter-engine.tsx", "utf8");
   it("shows the assurance before the form, with the plain-English repeat line, and repeats it at the output", () => {
-    expect(src).toContain("Your information stays on your phone");
-    expect(src).toContain("What you type here stays on your phone");
+    // Since the Tier-1 language build (2026-12-04) the assurance text
+    // lives in the i18n dictionary (English = authoritative) and the
+    // component renders it via t(); the wording itself is unchanged.
+    const dict = readFileSync("src/lib/i18n.ts", "utf8");
+    expect(dict).toContain("Your information stays on your phone");
+    expect(dict).toContain("What you type here stays on your phone");
+    expect(src).toContain('t("privacyTitle")');
+    expect(src).toContain('t("privacyRepeat")');
     expect(src).toContain("PRIVACY_REPEAT");
     expect(src.indexOf("<PrivacyAssurance />")).toBeLessThan(src.indexOf("<form"));
   });

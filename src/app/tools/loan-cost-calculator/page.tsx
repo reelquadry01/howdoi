@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ShareRow } from "@/components/share";
+import { TranslateLinks } from "@/components/language";
 import { LoanCostTool } from "@/components/tools-client";
 export const metadata: Metadata = { title: "Loan cost calculator", robots: { index: false } };
 export default function LoanCostPage() {
@@ -16,6 +17,7 @@ export default function LoanCostPage() {
         <p className="mt-2"><strong>Reducing balance:</strong> each month you pay interest only on what you still owe, so the interest part shrinks as you repay. Ask the lender which one they use — and get the total repayable in writing.</p>
       </details>
       <ShareRow title="Loan cost calculator" path="/tools/loan-cost-calculator" />
+      <TranslateLinks path="/tools/loan-cost-calculator" />
     </div>
   );
 }

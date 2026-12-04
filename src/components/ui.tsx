@@ -67,36 +67,11 @@ export function StillStuck({ escalationText, escalationHref, escalationLabel, le
   </section>);
 }
 /**
- * Facts strip (Concept B "Specimen Panel"): the four facts a visitor needs
- * before starting — Cost / How long / You will need / Last checked — set at
- * full size at the top of every guide. An unconfirmed fact is printed at
- * the same dignity as a confirmed one ("Not confirmed", never hidden,
- * never invented).
+ * Facts strip: moved to components/facts-strip.tsx (2026-12-04) so its
+ * labels can follow the Tier-1 language choice. Re-exported here so
+ * existing imports keep working.
  */
-export function FactsStrip({ cost, duration, needCount, lastChecked }: {
-  cost: string | null; duration: string | null; needCount: number; lastChecked: string | null;
-}) {
-  const fact = (label: string, value: React.ReactNode) => (
-    <div className="border-l-2 border-pine/30 pl-3">
-      <dt className="text-sm font-semibold uppercase tracking-wide text-ink-soft">{label}</dt>
-      <dd className="mt-1">{value}</dd>
-    </div>
-  );
-  const unconfirmed = (what: string) => (
-    <span><span className="font-serif text-xl font-bold">Not confirmed</span>
-      <span className="block text-[0.95rem] text-ink-soft">We do not state a {what} we cannot cite — check the official source below.</span></span>
-  );
-  return (
-    <section aria-label="Key facts" className="mt-6 rounded-md border border-line bg-white p-5">
-      <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {fact("What it costs", cost ? <span className="text-[1.05rem]">{cost}</span> : unconfirmed("fee"))}
-        {fact("How long it takes", duration ? <span className="text-[1.05rem]">{duration}</span> : unconfirmed("deadline"))}
-        {fact("You will need", <span className="text-[1.05rem]">{needCount > 0 ? `${needCount} things — tick them off just below, before you start.` : "Nothing special — just the details of what happened."}</span>)}
-        {fact("Last checked", <span className="text-[1.05rem]">{lastChecked ?? "Not yet checked — treat every link on this page with care."}</span>)}
-      </dl>
-    </section>
-  );
-}
+export { FactsStrip } from "@/components/facts-strip";
 export function GuideCard({ slug, title, summary, badge, categorySlug, headingLevel = 3 }: { slug: string; title: string; summary: string; badge?: string; categorySlug?: string; headingLevel?: 2 | 3 }) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
   return (<article className="rounded-md border border-line bg-white p-5">

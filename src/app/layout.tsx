@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Newsreader, Libre_Franklin, Courier_Prime } from "next/font/google";
 import "./globals.css";
 import { SwRegister } from "@/components/client";
-import { MobileBottomNav, SiteHeader } from "@/components/chrome";
+import { MobileBottomNav, SiteFooter, SiteHeader } from "@/components/chrome";
+import { LanguageProvider, SkipLink } from "@/components/language";
 import { SITE_URL } from "@/lib/site";
 
 /* The product's real faces (Concept B §3) — bound properly, not left to
@@ -27,31 +27,21 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: "HowDoI", description: "Free, source-checked guides for everyday tasks in Nigeria.", images: ["/brand/og.png"] },
 };
 
-const FOOTER_GROUPS: { heading: string; links: [string, string][] }[] = [
-  { heading: "Explore", links: [["/topics", "Topics"], ["/tools", "Free tools"], ["/codes", "Codes directory"], ["/complaint-contacts", "Complaint contacts"], ["/states", "States"], ["/new-to-nigeria", "New to Nigeria"]] },
-  { heading: "Help", links: [["/search", "Search"], ["/life-events", "Life events"], ["/official-links", "Official links"], ["/institutions", "Institutions"], ["/saved", "Saved on this device"], ["/request-guide", "Request a guide"]] },
-  { heading: "How we work", links: [["/methodology", "Methodology & sources"], ["/corrections", "Corrections"], ["/about", "About HowDoI"], ["/support", "Support HowDoI"]] },
-  { heading: "Your rights", links: [["/privacy", "Privacy"], ["/terms", "Terms"], ["/accessibility", "Accessibility"]] },
-];
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  /* <html lang> starts "en" (the authoritative version); the Tier-1
+     LanguageProvider updates it on-device when a visitor picks
+     Yorùbá/Hausa/Igbo. hreflang alternates are NOT declared: there are
+     no separate translated URLs — Tier 1 is an on-device chrome choice
+     and Tier 2 lives on the translation service's domain, so there is
+     nothing valid for hreflang to point at. */
   return (<html lang="en" className={`${newsreader.variable} ${libreFranklin.variable} ${courierPrime.variable}`}><body className="flex min-h-screen flex-col">
-    <a href="#main" className="skip-link">Skip to main content</a>
+    <LanguageProvider>
+    <SkipLink />
     <SiteHeader />
     <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">{children}</main>
     <div className="pine-rule" aria-hidden="true" />
-    <footer className="bg-white pb-20 md:pb-0">
-      <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-8 text-[0.95rem] sm:grid-cols-2 lg:grid-cols-5">
-        <div className="lg:col-span-1"><p className="flex items-center gap-2 font-serif text-lg font-bold">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/question-path/mark.svg" alt="" width="22" height="22" />HowDoI</p>
-          <p className="mt-2 text-ink-soft">An independent guide service, made for Nigerians at home and abroad. Not a bank, not a government agency, and not affiliated with any of them. We never ask for your PIN, OTP, password, NIN or BVN.</p></div>
-        {FOOTER_GROUPS.map((g) => (
-          <nav key={g.heading} aria-label={g.heading}><p className="font-semibold">{g.heading}</p>
-            <ul className="mt-2 space-y-0.5">{g.links.map(([href, label]) => (
-              <li key={href}><Link className="touch inline-flex items-center text-pine underline-offset-4 hover:underline" href={href}>{label}</Link></li>))}</ul></nav>
-        ))}
-      </div></footer>
+    <SiteFooter />
     <MobileBottomNav />
-    <SwRegister /></body></html>);
+    <SwRegister />
+    </LanguageProvider></body></html>);
 }

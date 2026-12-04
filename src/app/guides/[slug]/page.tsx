@@ -13,6 +13,7 @@ import { contactByInstitutionName } from "@/lib/contacts";
 import { Feedback, SaveGuideButton } from "@/components/client";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ShareRow } from "@/components/share";
+import { TranslateLinks } from "@/components/language";
 import { RequirementsBlock } from "@/components/requirements";
 import { EscalationLadder } from "@/components/escalation-ladder";
 import { letterToolForGuide, relatedProblemsFor } from "@/lib/smart-search";
@@ -134,6 +135,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       <li><Link className="touch inline-flex items-center underline font-semibold" href="/topics/banking-money">Topic: Banking &amp; money</Link></li>
       <li><Link className="touch inline-flex items-center underline font-semibold" href="/life-events/dealing-with-a-financial-problem">Life event: Dealing with a financial problem</Link></li></ul></section>
     <ShareRow title={g.title} path={`/guides/${g.slug}`} text={`${g.title} — free, source-checked guide on HowDoI: what to do, step by step.`} />
+    <TranslateLinks path={`/guides/${g.slug}`} />
     {g.slug === "failed-bank-transfer" ? <WhatsAppShareCard /> : null}
     <VerifiedSourcesStrip codes={sources.map((s) => s.registryCode)} />
     <SourcePanel sources={sources} />

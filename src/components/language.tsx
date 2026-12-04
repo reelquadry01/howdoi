@@ -1,0 +1,95 @@
+"use client";
+import { createContext, useContext, useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { canonicalUrl } from "@/lib/site";
+import { LOCALES, LOCALE_STORAGE_KEY, isLocale, machineTranslateUrl, translate, type DictKey, type Locale } from "@/lib/i18n";
+
+/**
+ * Tier-1 language system (2026-12-04). The chosen locale lives ONLY
+ * on the device (localStorage "howdoi-lang") — no network, no account.
+ * Prerendered HTML is English (the authoritative version); on load the
+ * provider reads the saved choice and re-renders the chrome, also
+ * setting <html lang> so screen readers use the right voice.
+ * Without JS the site stays English — stated in the translation doc.
+ */
+interface LangCtx { locale: Locale; setLocale: (l: Locale) => void; t: (k: DictKey) => string }
+const Ctx = createContext<LangCtx>({ locale: "en", setLocale: () => {}, t: (k) => translate("en", k) });
+export const useLanguage = () => useContext(Ctx);
+
+export function LanguageProvider({ children }: { children: React.ReactNode }) {
+  // Lazy init (the guide-progress pattern): prerendered HTML is English;
+  // the client reads the saved choice on first render — no effect
+  // setState, no flash of wrong chrome beyond hydration.
+  const [locale, setLocaleState] = useState<Locale>(() => {
+    if (typeof window === "undefined") return "en";
+    try { const saved = localStorage.getItem(LOCALE_STORAGE_KEY); return isLocale(saved) ? saved : "en"; } catch { return "en"; }
+  });
+  useEffect(() => { document.documentElement.lang = LOCALES.find((l) => l.code === locale)?.htmlLang ?? "en"; }, [locale]);
+  const setLocale = (l: Locale) => {
+    setLocaleState(l);
+    try { localStorage.setItem(LOCALE_STORAGE_KEY, l); } catch { /* ignore */ }
+  };
+  return <Ctx.Provider value={{ locale, setLocale, t: (k) => translate(locale, k) }}>{children}</Ctx.Provider>;
+}
+
+/** Skip link (client so its label follows the Tier-1 choice). */
+export function SkipLink() {
+  const { t } = useLanguage();
+  return <a href="#main" className="skip-link">{t("skip")}</a>;
+}
+
+/**
+ * The switcher: a native <select> — keyboard- and screen-reader-
+ * accessible by default, 44px+ target via the .touch class, works
+ * in the dark header and the light footer (variant prop).
+ */
+export function LanguageSwitcher({ variant = "header" }: { variant?: "header" | "footer" }) {
+  const { locale, setLocale, t } = useLanguage();
+  return (
+    <span className="inline-flex items-center gap-2">
+      <label htmlFor={variant === "header" ? "lang-switch-header" : "lang-switch-footer"} className={variant === "header" ? "sr-only" : "font-medium"}>{t("language")}</label>
+      <select id={variant === "header" ? "lang-switch-header" : "lang-switch-footer"} value={locale}
+        onChange={(e) => { if (isLocale(e.target.value)) setLocale(e.target.value); }}
+        aria-label={t("language")}
+        className={`touch rounded px-2 font-medium ${variant === "header" ? "border border-white/30 bg-pine-dark text-white" : "border border-line bg-white text-ink"}`}>
+        {LOCALES.map((l) => <option key={l.code} value={l.code} lang={l.htmlLang}>{l.label}</option>)}
+      </select>
+    </span>
+  );
+}
+
+/**
+ * TIER 2 — machine translation of page CONTENT. Plain links (rendered
+ * server-side, so they work without JS) that open Google Translate's
+ * view of this page in a NEW TAB. No third-party JS is embedded in
+ * our pages. The disclaimer beside the links is part of the component
+ * and test-locked: the English version is the checked one, and no
+ * verified stamp or wording carries over to the translated view.
+ */
+export function TranslateLinks({ path }: { path: string }) {
+  const { t } = useLanguage();
+  const url = canonicalUrl(path);
+  const targets = LOCALES.filter((l) => l.code !== "en");
+  return (
+    <section aria-label={t("mtHeading")} className="mt-10 rounded-md border border-line bg-white p-5">
+      <h2 className="font-serif text-xl font-bold">{t("mtHeading")}</h2>
+      <ul className="mt-3 flex flex-wrap gap-2">
+        {targets.map((l) => (
+          <li key={l.code}>
+            <a className="touch inline-flex items-center rounded-md border border-pine px-4 font-semibold text-pine hover:bg-mint-soft"
+              href={machineTranslateUrl(url, l.code as Exclude<Locale, "en">)} target="_blank" rel="noopener noreferrer" lang={l.htmlLang}>
+              {l.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-3 text-[0.95rem] text-ink-soft">{t("mtNote")}</p>
+    </section>
+  );
+}
+
+/** Client-path variant for the standalone tool pages. */
+export function TranslateLinksHere() {
+  const pathname = usePathname() ?? "/";
+  return <TranslateLinks path={pathname} />;
+}
