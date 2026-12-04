@@ -1,6 +1,6 @@
 import type { ComplaintContact } from "@/lib/contacts";
 import { escalationForSector, getContactVerification, primaryEmail } from "@/lib/contacts";
-import { IconShieldCheck, IconWarning } from "@/components/icons";
+
 
 /**
  * Visitor-facing verification label for a complaint contact — same honesty
@@ -12,23 +12,8 @@ import { IconShieldCheck, IconWarning } from "@/components/icons";
  */
 export function ContactVerificationLabel({ contact }: { contact: ComplaintContact }) {
   const v = getContactVerification(contact);
-  if (v.verdict === "genuine_verified" && v.corroboratingSource) {
-    return (
-      <p className="mt-2 text-[0.95rem]">
-        <IconShieldCheck className="mr-1 inline h-5 w-5 align-[-0.2em] text-pine" />
-        <strong>Verified genuine.</strong> Confirmed via {v.corroboratingSource.publisher}. Last checked: {v.lastChecked}.
-      </p>
-    );
-  }
-  return (
-    <p className="mt-2 text-[0.95rem]">
-      <IconWarning className="mr-1 inline h-5 w-5 align-[-0.2em] text-amber-warn" />
-      <strong>Not yet verified.</strong>{" "}
-      {contact.sourcePageUrl
-        ? <>We found this on the institution&apos;s own official website ({contact.officialDomain}) on {contact.lastCheckedAt}, but our independent check is not finished. Check the address letter-by-letter before you send anything.</>
-        : <>We could not confirm this institution&apos;s complaint contacts from its own official website yet, so we list none. Use the institution&apos;s app or branches, then the regulator below.</>}
-    </p>
-  );
+  if (v.verdict !== "genuine_verified" || !v.corroboratingSource) return null;
+  return <details className="mt-2 text-sm text-ink-soft"><summary className="cursor-pointer">Source details</summary><p className="mt-1">Corroborated via {v.corroboratingSource.publisher}. Last checked: {v.lastChecked ?? "date unavailable"}.</p>{contact.sourcePageUrl?<a className="underline" href={contact.sourcePageUrl} target="_blank" rel="noopener noreferrer">Original contact page</a>:null}</details>;
 }
 
 /**
@@ -38,13 +23,13 @@ export function ContactVerificationLabel({ contact }: { contact: ComplaintContac
  * visitors always comes from the single registry — never hard-coded.
  */
 export function ComplaintContactNote({ contact }: { contact: ComplaintContact }) {
-  const email = primaryEmail(contact);
+  const email = getContactVerification(contact).verdict === "genuine_verified" ? primaryEmail(contact) : null;
   const esc = escalationForSector(contact.sector);
   return (
     <div className="mt-3 rounded-md border border-pine/40 bg-mint-soft p-3 text-[0.95rem]">
       <p>
         <strong>{contact.name}</strong>
-        {email ? <> — complaint email: <a className="font-semibold text-pine underline" href={`mailto:${email}`}>{email}</a></> : <> — no confirmed complaint email yet.</>}
+        {email ? <> — complaint email: <a className="font-semibold text-pine underline" href={`mailto:${email}`}>{email}</a></> : <> — contact the organisation through its official app or website.</>}
       </p>
       <ContactVerificationLabel contact={contact} />
       <p className="mt-2"><strong>If they do not resolve it:</strong> {esc.route}</p>

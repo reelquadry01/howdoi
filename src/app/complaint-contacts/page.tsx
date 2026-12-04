@@ -6,6 +6,7 @@ import {
   contactById,
   contactsBySector,
   escalationForSector,
+  getContactVerification,
   type ComplaintContact,
   type ContactSector,
 } from "@/lib/contacts";
@@ -32,8 +33,9 @@ const SECTOR_ICONS: Record<ContactSector, typeof IconBank> = {
 
 function InstitutionCard({ contact }: { contact: ComplaintContact }) {
   const esc = escalationForSector(contact.sector);
+  const usable = getContactVerification(contact).verdict === "genuine_verified";
   const regulator = esc.regulatorContactId ? contactById(esc.regulatorContactId) : undefined;
-  const searchText = [contact.name, contact.formerlyCalled ?? "", ...contact.matchNames, ...contact.emails.map((e) => e.address)].join(" ");
+  const searchText = [contact.name, contact.formerlyCalled ?? "", ...contact.matchNames, ...(usable ? contact.emails.map((e) => e.address) : [])].join(" ");
   return (
     <article
       id={`contact-${contact.id}`}
@@ -44,9 +46,9 @@ function InstitutionCard({ contact }: { contact: ComplaintContact }) {
     >
       <h3 className="font-serif text-xl font-bold">{contact.name}</h3>
       {contact.formerlyCalled ? <p className="mt-1 text-sm text-ink-soft">Formerly called: {contact.formerlyCalled}</p> : null}
-      <p className="mt-1 text-sm text-ink-soft">Official website domain: <strong>{contact.officialDomain}</strong> — check any address letter-by-letter against this domain.</p>
+      <p className="mt-1 text-sm text-ink-soft">{usable ? <>Official domain: <strong>{contact.officialDomain}</strong></> : <>Contact options</>}</p>
 
-      {contact.emails.length ? (
+      {usable && contact.emails.length ? (
         <div className="mt-3">
           <h4 className="flex items-center gap-2 font-semibold"><IconLetter className="h-5 w-5 text-pine" /> Complaint email</h4>
           <ul className="mt-1 space-y-1">
@@ -59,10 +61,10 @@ function InstitutionCard({ contact }: { contact: ComplaintContact }) {
           </ul>
         </div>
       ) : (
-        <p className="mt-3"><strong>No confirmed complaint email.</strong> We do not list an email we could not confirm on the institution&apos;s own official website.</p>
+        <p className="mt-3 text-ink-soft">Use the institution’s official app, website or branch for direct assistance.</p>
       )}
 
-      {contact.phones.length ? (
+      {usable && contact.phones.length ? (
         <div className="mt-3">
           <h4 className="flex items-center gap-2 font-semibold"><IconPhone className="h-5 w-5 text-pine" /> Phone</h4>
           <ul className="mt-1 space-y-1">
@@ -71,7 +73,7 @@ function InstitutionCard({ contact }: { contact: ComplaintContact }) {
         </div>
       ) : null}
 
-      {contact.complaintPageUrl ? (
+      {usable && contact.complaintPageUrl ? (
         <p className="mt-3">
           <a className="touch inline-flex items-center gap-2 rounded-md border border-pine px-4 font-semibold text-pine" href={contact.complaintPageUrl} target="_blank" rel="noopener noreferrer">
             <IconLifebuoy className="h-5 w-5" /> Official complaint page / portal ({contact.officialDomain})
@@ -80,12 +82,7 @@ function InstitutionCard({ contact }: { contact: ComplaintContact }) {
       ) : null}
 
       <ContactVerificationLabel contact={contact} />
-      {contact.sourcePageUrl ? (
-        <p className="mt-1 text-sm text-ink-soft">
-          Where we found it: <a className="underline" href={contact.sourcePageUrl} target="_blank" rel="noopener noreferrer">{contact.sourcePageUrl}</a>
-        </p>
-      ) : null}
-      {contactPublicNote(contact) ? <p className="mt-2 text-sm text-ink-soft">{contactPublicNote(contact)}</p> : null}
+      {usable && contactPublicNote(contact) ? <details className="mt-2 text-sm text-ink-soft"><summary className="cursor-pointer">Additional contact information</summary><p className="mt-2">{contactPublicNote(contact)}</p></details> : null}
 
       <p className="mt-3 border-t border-line pt-3 text-[0.95rem]">
         <strong>Still stuck?</strong> {esc.route}
@@ -107,7 +104,7 @@ export default function ComplaintContactsPage() {
       </p>
       <p className="mt-2 max-w-[72ch]">
         <strong>Stay safe:</strong> no genuine bank, registrar or agency will ever ask for your PIN, OTP, password, BVN or
-        card details by email. If an address does not end in the official domain shown on the entry, do not use it.
+        card details by email. Check the actual email domain against the organisation’s published contact information.
       </p>
 
       <nav aria-label="Choose a sector" className="mt-6">
@@ -131,7 +128,7 @@ export default function ComplaintContactsPage() {
       <ComplaintContactsFilter />
 
       {CONTACT_SECTORS.map((s) => {
-        const entries = contactsBySector(s.key);
+        const entries = [...contactsBySector(s.key)].sort((a,b) => Number(getContactVerification(b).verdict === "genuine_verified") - Number(getContactVerification(a).verdict === "genuine_verified"));
         const Icon = SECTOR_ICONS[s.key];
         return (
           <section key={s.key} id={`sector-${s.key}`} data-contact-sector-block="" aria-labelledby={`sector-${s.key}-h`} className="mt-10">
@@ -169,7 +166,7 @@ export default function ComplaintContactsPage() {
         <h2 id="letters-h" className="flex items-center gap-2 font-serif text-xl font-bold"><IconLetter className="h-6 w-6 text-pine" /> Writing your complaint</h2>
         <p className="mt-2 max-w-[72ch]">
           Our free letter tools draft the complaint for you on your own phone — and when the institution you pick is in
-          this directory, the letter opens in your email app already addressed to the official complaint email above.
+          this directory and has a corroborated email, the letter can open in your email app with the recipient filled in.
         </p>
         <p className="mt-3"><Link className="touch inline-flex items-center rounded-md bg-pine px-4 font-semibold text-white" href="/tools">Open the letter tools</Link></p>
       </section>

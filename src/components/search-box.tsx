@@ -42,7 +42,7 @@ function suggestionsFor(q: string): Suggestion[] {
   r.guides.slice(0, 4).forEach((x) => out.push({ key: `g-${x.guide.slug}`, group: "Guides", label: x.guide.title, sub: x.reason, href: `/guides/${x.guide.slug}` }));
   r.draftGuides.slice(0, 2).forEach((x) => out.push({ key: `d-${x.guide.slug}`, group: "Guides in preparation", label: x.guide.title, sub: "Short answer only — full guide still being checked", href: `/guides/${x.guide.slug}` }));
   r.tools.slice(0, 3).forEach((x) => out.push({ key: `t-${x.tool.href}`, group: "Tools", label: x.tool.title, sub: "Free tool", href: x.tool.href }));
-  r.contacts.slice(0, 3).forEach((x) => out.push({ key: `c-${x.contact.id}`, group: "Contacts", label: `${x.contact.name} — complaint contact`, sub: x.sectorLabel, href: `/complaint-contacts#${x.contact.id}` }));
+  r.contacts.slice(0, 3).forEach((x) => out.push({ key: `c-${x.contact.id}`, group: "Contacts", label: `${x.contact.name} — complaint contact`, sub: x.sectorLabel, href: `/complaint-contacts#contact-${x.contact.id}` }));
   r.sources.slice(0, 3).forEach((x) => out.push({ key: `s-${x.source.registryCode}`, group: "Official links", label: `${x.source.publisher} — ${x.source.title}`, sub: x.source.domain, href: "/official-links" }));
   out.push({ key: "all", group: "Guides", label: `See all results for “${q.trim()}”`, sub: "Full search page", href: `/search?q=${encodeURIComponent(q.trim())}` });
   return out;

@@ -1,3 +1,4 @@
+import { getLinkVerification } from "./verification";
 import { draftGuides, publishedGuides, guideAudiences, SOURCES, type AudienceTag, type Guide, type SourceRec } from "./data";
 import { guideCheckedDate } from "./dropdowns";
 import { COMPLAINT_CONTACTS, CONTACT_SECTORS, type ComplaintContact } from "./contacts";
@@ -208,7 +209,7 @@ export function searchSite(rawQuery: string, opts: SiteSearchOptions = {}): Site
     if (intent === "find-contact" && entities.some((e) => e.contact?.id === contact.id)) score += 10;
     return { contact, sectorLabel, score };
   }).filter((r) => r.score >= 22).sort((a, b) => b.score - a.score).slice(0, 5);
-  const sources = SOURCES.map((source) => ({ source, score: scoreText(q, terms, `${source.publisher} ${source.title}`, `${source.domain} ${source.scope}`) }))
+  const sources = SOURCES.filter((source) => getLinkVerification(source).verdict === "genuine_verified").map((source) => ({ source, score: scoreText(q, terms, `${source.publisher} ${source.title}`, `${source.domain} ${source.scope}`) }))
     .filter((r) => r.score >= 22).sort((a, b) => b.score - a.score).slice(0, 5);
   // Entity boost for guides: a guide that actually deals with the named
   // institution (in its title, summary or aliases) outranks a generic one.

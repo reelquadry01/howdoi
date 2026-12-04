@@ -41,7 +41,7 @@ export function VerifiedSourcesStrip({ codes }: { codes?: string[] }) {
       </p>
       <p className="mt-1 text-[0.95rem] text-mint-soft">
         Each one was checked against the organisation&apos;s own site{latest ? <> — latest check <strong className="text-white">{latest}</strong></> : null}.
-        Anything not confirmed says “Not yet verified” beside the link — we never dress a guess up as proof.
+        Browse the <a className="underline" href="/official-links">official resources directory</a> for corroborated links.
       </p>
       <div className="danfo-rule mt-3" aria-hidden="true" />
     </section>
@@ -93,7 +93,7 @@ export function StatesSignboard() {
 
 export function WhatsAppShareCard() {
   const text = encodeURIComponent(
-    "Failed bank transfer? Do this first: 1) Complain to your bank and collect the complaint reference. 2) Keep your evidence (debit alert, date, amount). 3) If the bank does not resolve it, escalate to the CBN Complaint Portal — complaintsportal.cbn.gov.ng. Full checked guide: HowDoI — failed bank transfer.",
+    "Failed bank transfer? Do this first: 1) Complain to your bank and collect the complaint reference. 2) Keep your evidence (debit alert, date, amount). 3) If the bank does not resolve it, check the CBN complaint lodgment guidance on cbn.gov.ng before escalating. Guide: HowDoI — failed bank transfer.",
   );
   return (
     <section aria-labelledby="share-card-h" className="no-print mt-10">
@@ -108,11 +108,11 @@ export function WhatsAppShareCard() {
         <ol className="list-decimal space-y-2 px-8 py-4">
           <li>Complain to your bank first — and collect the complaint reference.</li>
           <li>Keep your evidence: debit alert, date, amount, the name you sent to.</li>
-          <li>If the bank does not resolve it, escalate to the CBN Complaint Portal.</li>
+          <li>If the bank does not resolve it, check the CBN complaint guidance before escalating.</li>
         </ol>
         <p className="px-5 pb-5 text-[0.95rem]">
-          Official portal, printed so you can check it letter by letter:{" "}
-          <span className="font-mono font-bold [overflow-wrap:anywhere]">complaintsportal.cbn.gov.ng</span>
+          Official guidance domain:{" "}
+          <span className="font-mono font-bold [overflow-wrap:anywhere]">cbn.gov.ng</span>
           <span className="mt-1 block text-ink-soft">Free on HowDoI — check the link yourself before you use it.</span>
         </p>
       </div>
