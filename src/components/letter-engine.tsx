@@ -114,7 +114,7 @@ export function TemplateForm({ slug }: { slug: string }) {
       {f.hint ? <p id={`tf-${f.id}-hint`} className="text-sm text-ink-soft">{f.hint}</p> : null}
       {f.listGroup ? (
         <>
-          <select id={`tf-${f.id}`} aria-describedby={f.hint ? `tf-${f.id}-hint` : undefined} className="touch mt-1 w-full rounded-md border border-line bg-white p-3" value={v[f.id] ?? ""} onChange={set(f.id)}>
+          <select id={`tf-${f.id}`} aria-describedby={f.hint ? `tf-${f.id}-hint` : undefined} className="touch ui-field" value={v[f.id] ?? ""} onChange={set(f.id)}>
             <option value="">Choose from the list…</option>
             {letterInstitutionGroups(f.listGroup).map((g) => (
               <optgroup key={g.key} label={g.label}>
@@ -129,14 +129,14 @@ export function TemplateForm({ slug }: { slug: string }) {
           <p className="mt-1 text-sm text-ink-soft">The list is our complaint contacts directory — every bank, network, DisCo, insurer, pension fund, registrar and agency we hold, grouped by sector.</p>
         </>
       ) : f.kind === "select" ? (
-        <select id={`tf-${f.id}`} className="touch mt-1 w-full rounded-md border border-line bg-white p-3" value={v[f.id] ?? ""} onChange={set(f.id)}>
+        <select id={`tf-${f.id}`} className="touch ui-field" value={v[f.id] ?? ""} onChange={set(f.id)}>
           {f.options?.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
         </select>
       ) : f.kind === "short-text" ? (
-        <input id={`tf-${f.id}`} aria-describedby={f.hint ? `tf-${f.id}-hint` : undefined} className="mt-1 w-full rounded-md border border-line p-3" value={v[f.id] ?? ""} onChange={set(f.id)} maxLength={f.maxLength ?? 140} autoComplete="off" />
+        <input id={`tf-${f.id}`} aria-describedby={f.hint ? `tf-${f.id}-hint` : undefined} className="ui-field" value={v[f.id] ?? ""} onChange={set(f.id)} maxLength={f.maxLength ?? 140} autoComplete="off" />
       ) : (
         <>
-        <input id={`tf-${f.id}`} aria-describedby={f.hint ? `tf-${f.id}-hint` : undefined} type={f.kind === "date" ? "date" : "text"} inputMode={f.kind === "amount" ? "decimal" : undefined} className="mt-1 w-full rounded-md border border-line p-3" value={v[f.id] ?? ""} onChange={set(f.id)} maxLength={f.maxLength} autoComplete={f.autoComplete ?? "off"} />
+        <input id={`tf-${f.id}`} aria-describedby={f.hint ? `tf-${f.id}-hint` : undefined} type={f.kind === "date" ? "date" : "text"} inputMode={f.kind === "amount" ? "decimal" : undefined} className="ui-field" value={v[f.id] ?? ""} onChange={set(f.id)} maxLength={f.maxLength} autoComplete={f.autoComplete ?? "off"} />
         </>
       )}
     </div>
@@ -148,7 +148,7 @@ export function TemplateForm({ slug }: { slug: string }) {
     <PrivacyAssurance />
     <p className="mt-3 text-sm text-ink-soft">Template status: <strong>Draft</strong> — {template.reviewNote}</p>
     {template.haveReady?.length ? (
-      <div className="mt-4 rounded-md border border-line bg-white p-4">
+      <div className="mt-4 ui-panel">
         <p className="font-semibold">What to have ready</p>
         <ul className="mt-1 list-disc space-y-1 pl-6">{template.haveReady.map((h) => <li key={h}>{h}</li>)}</ul>
       </div>
@@ -168,13 +168,13 @@ export function TemplateForm({ slug }: { slug: string }) {
       ) : null}
       <div>
         <label htmlFor="tf-resolution" className="font-medium">What are you asking for?</label>
-        <select id="tf-resolution" className="touch mt-1 w-full rounded-md border border-line bg-white p-3" value={v.resolution ?? ""} onChange={set("resolution")}>
+        <select id="tf-resolution" className="touch ui-field" value={v.resolution ?? ""} onChange={set("resolution")}>
           {template.resolutions.map((r) => <option key={r.value} value={r.value}>{r.label}</option>)}
         </select>
       </div>
       <div className="flex flex-wrap gap-3 sm:col-span-2">
-        <button type="submit" className="touch rounded-md bg-pine px-5 py-2 font-semibold text-white hover:bg-pine-dark">Create my letter</button>
-        <button type="button" className="touch rounded-md border border-pine px-4 py-2 font-semibold text-pine" onClick={() => { setV(initial); setInstOther({}); setPriorOn(false); setLetter(""); setSubject(""); setEditing(false); setNote("Form cleared."); setError(""); }}>Reset form</button>
+        <button type="submit" className="ui-primary">Create my letter</button>
+        <button type="button" className="ui-secondary" onClick={() => { setV(initial); setInstOther({}); setPriorOn(false); setLetter(""); setSubject(""); setEditing(false); setNote("Form cleared."); setError(""); }}>Reset form</button>
       </div>
     </form>
     {error ? <p role="alert" className="mt-4 rounded-md border border-red-300 bg-red-50 p-4 font-medium">{error}</p> : null}
@@ -195,19 +195,19 @@ export function TemplateForm({ slug }: { slug: string }) {
       {editing ? (
         <>
           <label htmlFor="letter-body" className="sr-only">Your letter — you can edit it before copying</label>
-          <textarea id="letter-body" className="mt-3 w-full rounded-md border border-line bg-white p-4 font-serif" rows={18} value={letter} onChange={(e) => setLetter(e.target.value)} />
+          <textarea id="letter-body" className="ui-field ui-letter-paper mt-3" rows={18} value={letter} onChange={(e) => setLetter(e.target.value)} />
         </>
       ) : (
-        <div className="mt-3 whitespace-pre-wrap rounded-md border border-line bg-white p-4 font-serif" aria-label="Your letter">
+        <div className="ui-letter-paper mt-3" aria-label="Your letter">
           <LetterText text={letter} />
         </div>
       )}
       <div className="no-print mt-3 flex flex-wrap gap-3">
-        <button type="button" className="touch rounded-md bg-pine px-4 py-2 font-semibold text-white" onClick={async () => { await navigator.clipboard.writeText(`Subject: ${subject}\n\n${letter}`).catch(() => {}); setNote("Letter copied. Read it once before you send it."); }}>Copy letter</button>
-        <button type="button" className="touch rounded-md border border-pine px-4 py-2 font-semibold text-pine" onClick={() => setEditing(!editing)}>{editing ? "Done editing — back to reading view" : "Edit the letter"}</button>
-        <button type="button" className="touch rounded-md border border-pine px-4 py-2 font-semibold text-pine" onClick={() => window.print()}>Print / Save as PDF</button>
-        <a className="touch inline-flex items-center rounded-md border border-line px-4 py-2 font-semibold" href={`data:text/plain;charset=utf-8,${encodeURIComponent(`Subject: ${subject}\n\n${letter}`)}`} download={`${template.slug}.txt`}>Download text</a>
-        <a className="touch inline-flex items-center rounded-md border border-line px-4 py-2 font-semibold" href={`data:application/rtf;charset=utf-8,${encodeURIComponent(letterRtf(letter))}`} download={`${template.slug}.rtf`}>Download for Word (.rtf)</a>
+        <button type="button" className="ui-primary" onClick={async () => { await navigator.clipboard.writeText(`Subject: ${subject}\n\n${letter}`).catch(() => {}); setNote("Letter copied. Read it once before you send it."); }}>Copy letter</button>
+        <button type="button" className="ui-secondary" onClick={() => setEditing(!editing)}>{editing ? "Done editing — back to reading view" : "Edit the letter"}</button>
+        <button type="button" className="ui-secondary" onClick={() => window.print()}>Print / Save as PDF</button>
+        <a className="ui-secondary" href={`data:text/plain;charset=utf-8,${encodeURIComponent(`Subject: ${subject}\n\n${letter}`)}`} download={`${template.slug}.txt`}>Download text</a>
+        <a className="ui-secondary" href={`data:application/rtf;charset=utf-8,${encodeURIComponent(letterRtf(letter))}`} download={`${template.slug}.rtf`}>Download for Word (.rtf)</a>
       </div>
       <div className="mt-4 rounded-md border border-pine/40 bg-mint-soft p-4 text-sm" role="note" aria-label="A note for you">
         <p><strong>A note for you</strong> — this is not part of the letter:</p>

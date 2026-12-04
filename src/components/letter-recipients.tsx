@@ -3,7 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { defaultRecipientIssue, ISSUE_OPTIONS, parseRecipients, recipientMailto, recipientSuggestions, type RecipientIssue, type RecipientSuggestion } from "@/lib/letter-recipients";
 
-const fieldClass = "mt-1 w-full rounded-md border border-line bg-white p-3 [overflow-wrap:anywhere]";
+const fieldClass = "ui-field [overflow-wrap:anywhere]";
 export function LetterRecipients({ slug, institution, priorComplaint, subject, body }: { slug: string; institution: string; priorComplaint: boolean; subject: string; body: string }) {
   const initialIssue = defaultRecipientIssue(slug, institution);
   const [issue, setIssue] = useState<RecipientIssue>(initialIssue);
@@ -39,7 +39,7 @@ export function LetterRecipients({ slug, institution, priorComplaint, subject, b
       <button type="button" className="touch rounded-md border border-pine px-3 text-sm font-semibold text-pine disabled:opacity-50" onClick={() => add(p.address, "cc")} disabled={addresses.includes(p.address.toLowerCase())}>Add to Cc</button>
     </div>
   </li>;
-  return <section className="no-print mt-5 rounded-md border border-line bg-white p-4" aria-labelledby="recipient-h" translate="no">
+  return <section className="no-print mt-5 ui-panel" aria-labelledby="recipient-h" translate="no">
     <h3 id="recipient-h" className="font-serif text-xl font-bold">Who should receive this email?</h3>
     <p className="mt-1 text-sm text-ink-soft">We suggest relevant complaint contacts for your issue. You decide who receives the letter; nothing is sent automatically.</p>
     <label className="mt-3 block font-medium" htmlFor="recipient-issue">Issue category</label>
@@ -63,8 +63,8 @@ export function LetterRecipients({ slug, institution, priorComplaint, subject, b
     {!valid ? <p role="alert" className="mt-2 text-sm text-red-700">Enter valid email addresses (up to ten per field).</p> : null}
     {hasManual || hasRegulator ? <label className="mt-3 flex items-start gap-2 text-sm"><input type="checkbox" className="mt-1 h-5 w-5 shrink-0" checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)} /><span>I independently checked the additional addresses and confirm that each recipient needs to see this information.</span></label> : null}
     <div className="mt-4 flex flex-wrap items-center gap-2">
-      {mailto && (!(hasManual || hasRegulator) || confirmed) ? <a className="touch inline-flex items-center rounded-md bg-pine px-4 py-2 font-semibold text-white" href={mailto}>Open in my email app</a> : <button type="button" className="touch rounded-md bg-pine px-4 py-2 font-semibold text-white opacity-50" disabled>Open in my email app</button>}
-      <button type="button" className="touch rounded-md border border-pine px-4 py-2 font-semibold text-pine" disabled={!valid || !to.trim()} onClick={async () => { try { await navigator.clipboard.writeText("To: " + parseRecipients(to).addresses.join(", ") + "\nCc: " + parseRecipients(cc).addresses.filter((a) => !parseRecipients(to).addresses.includes(a)).join(", ")); setFeedback("Recipients copied."); } catch { setFeedback("Could not copy. Select and copy the addresses manually."); } }}>Copy recipients</button>
+      {mailto && (!(hasManual || hasRegulator) || confirmed) ? <a className="ui-primary" href={mailto}>Open in my email app</a> : <button type="button" className="ui-primary opacity-50" disabled>Open in my email app</button>}
+      <button type="button" className="ui-secondary" disabled={!valid || !to.trim()} onClick={async () => { try { await navigator.clipboard.writeText("To: " + parseRecipients(to).addresses.join(", ") + "\nCc: " + parseRecipients(cc).addresses.filter((a) => !parseRecipients(to).addresses.includes(a)).join(", ")); setFeedback("Recipients copied."); } catch { setFeedback("Could not copy. Select and copy the addresses manually."); } }}>Copy recipients</button>
     </div>
     <p role="status" className="mt-1 text-sm">{feedback}</p>
     <p className="mt-2 text-sm text-ink-soft">Your email app opens with To, Cc, subject and letter filled in. Review all details and remove unnecessary personal information before sending. HowDoI never sends your email.</p>

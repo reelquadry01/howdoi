@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { CASE_KEY, ISSUES, STAGES, parseCases, dateKey, dueForFollowUp, issueById, validDate, type ComplaintCase, type IssueId, type Stage } from "@/lib/problem-tools";
-const input = "mt-1 w-full rounded-md border border-line bg-white p-3";
+const input = "ui-field";
 export function ComplaintCentre({ institutions }: { institutions: { id: string; name: string; sector: string }[] }) {
   const [cases,setCases] = useState<ComplaintCase[]>([]); const [ready,setReady] = useState(false); const [notice,setNotice] = useState("");
   const [issue,setIssue] = useState<IssueId>("transfer"); const [institution,setInstitution] = useState(""); const [followUp,setFollowUp] = useState("");
@@ -13,21 +13,21 @@ export function ComplaintCentre({ institutions }: { institutions: { id: string; 
   const current = issueById(issue)!;
   const visible = cases.filter(c => filter === "all" || (filter === "open" ? c.stage !== "resolved" : filter === "due" ? dueForFollowUp(c,today) : c.stage === "resolved"));
   return <div className="notranslate" translate="no">
-    <p className="mt-3 text-sm text-ink-soft">Optional local storage only. Anyone using this browser can see saved cases. Do not enter account numbers, personal identifiers or complaint contents. This tracker does not contact institutions or send reminders.</p>
-    <div className="mt-5 grid grid-cols-3 gap-2">{[["Open",cases.filter(c=>c.stage!=="resolved").length],["Due",cases.filter(c=>dueForFollowUp(c,today)).length],["Resolved",cases.filter(c=>c.stage==="resolved").length]].map(([label,n])=><div key={label} className="rounded-md border border-line bg-white p-3"><p className="text-sm text-ink-soft">{label}</p><p className="font-mono text-2xl font-bold text-pine">{n}</p></div>)}</div>
-    <form className="mt-5 rounded-md border border-line bg-white p-4 space-y-3" onSubmit={e=>{e.preventDefault();if(!ready||cases.length>=100|| (followUp&&!validDate(followUp)))return;save([{id:crypto.randomUUID(),issue,institution,stage:"preparing",opened:today,updated:today,followUp,hasReference:false},...cases]);setFollowUp("");}}>
+    <p className="ui-note">Optional local storage only. Anyone using this browser can see saved cases. Do not enter account numbers, personal identifiers or complaint contents. This tracker does not contact institutions or send reminders.</p>
+    <div className="mt-5 grid grid-cols-3 gap-2">{[["Open",cases.filter(c=>c.stage!=="resolved").length],["Due",cases.filter(c=>dueForFollowUp(c,today)).length],["Resolved",cases.filter(c=>c.stage==="resolved").length]].map(([label,n])=><div key={label} className="ui-kpi" data-tone={label==="Due"&&Number(n)>0?"warning":"neutral"}><p className="text-sm font-medium text-ink-soft">{label}</p><p className="ui-kpi-value">{n}</p></div>)}</div>
+    <form className="mt-5 ui-panel space-y-3" onSubmit={e=>{e.preventDefault();if(!ready||cases.length>=100|| (followUp&&!validDate(followUp)))return;save([{id:crypto.randomUUID(),issue,institution,stage:"preparing",opened:today,updated:today,followUp,hasReference:false},...cases]);setFollowUp("");}}>
       <h2 className="font-serif text-xl font-bold">Start a complaint case</h2>
       <div><label htmlFor="case-issue">Issue</label><select id="case-issue" className={input} value={issue} onChange={e=>{setIssue(e.target.value as IssueId);setInstitution("");}}>{ISSUES.map(i=><option key={i.id} value={i.id}>{i.label}</option>)}</select></div>
       <div><label htmlFor="case-inst">Institution (optional)</label><select id="case-inst" className={input} value={institution} onChange={e=>setInstitution(e.target.value)}><option value="">Not listed / not yet chosen</option>{institutions.filter(i=>!current.sector||i.sector===current.sector).map(i=><option key={i.id} value={i.id}>{i.name}</option>)}</select></div>
       <div><label htmlFor="case-date">Your chosen follow-up date (optional)</label><input id="case-date" type="date" className={input} value={followUp} onChange={e=>setFollowUp(e.target.value)} /><p className="text-sm text-ink-soft">This is your own reminder date, not a regulatory deadline.</p></div>
-      <button disabled={!ready||cases.length>=100} className="touch rounded-md bg-pine px-4 py-2 font-semibold text-white disabled:opacity-50">Save case</button>
+      <button disabled={!ready||cases.length>=100} className="ui-primary disabled:opacity-50">Save case</button>
       {cases.length>=100?<p>Case limit reached. Remove an old case first.</p>:null}
     </form>
     <p role="status" className="mt-2 text-sm">{notice}</p>
     <div className="mt-6"><label htmlFor="case-filter">Show cases</label><select id="case-filter" className={input} value={filter} onChange={e=>setFilter(e.target.value)}><option value="open">Open</option><option value="due">Follow-up due</option><option value="resolved">Resolved</option><option value="all">All</option></select></div>
-    {!ready?<p className="mt-3">Reading your saved cases…</p>:visible.length===0?<p className="mt-4 text-ink-soft">No cases in this view.</p>:<ul className="mt-4 space-y-4">{visible.map(c=>{const i=issueById(c.issue)!;return <li key={c.id} className="rounded-md border border-line bg-white p-4 space-y-3">
-      <h3 className="font-serif text-xl font-bold">{i.label}</h3><p className="text-sm text-ink-soft">{institutions.find(x=>x.id===c.institution)?.name??"Institution not selected"} · Opened {c.opened}</p>
-      {dueForFollowUp(c,today)?<p className="font-semibold text-amber-warn">Your chosen follow-up date has arrived.</p>:null}
+    {!ready?<p className="mt-3">Reading your saved cases…</p>:visible.length===0?<div className="ui-panel mt-4 text-ink-soft"><p className="font-semibold text-ink">{cases.length?"No cases match this filter":"No complaint cases yet"}</p><p className="mt-1 text-sm">{cases.length?"Choose another filter to view your cases.":"Start a case using the form above to keep track of your next steps."}</p></div>:<ul className="mt-4 space-y-4">{visible.map(c=>{const i=issueById(c.issue)!;return <li key={c.id} className="ui-panel space-y-3">
+      <div className="flex flex-wrap items-start justify-between gap-2"><h3 className="font-serif text-xl font-bold">{i.label}</h3><span className="ui-status" data-tone={c.stage==="resolved"?"checked":dueForFollowUp(c,today)?"warning":"neutral"}>{STAGES.find(s=>s.id===c.stage)?.label}</span></div><p className="text-sm text-ink-soft">{institutions.find(x=>x.id===c.institution)?.name??"Institution not selected"} · Opened {c.opened}</p>
+      {dueForFollowUp(c,today)?<p className="ui-note" data-tone="warning">Your chosen follow-up date has arrived.</p>:null}
       <div><label htmlFor={"stage-"+c.id}>Progress</label><select id={"stage-"+c.id} className={input} value={c.stage} onChange={e=>update(c.id,{stage:e.target.value as Stage})}>{STAGES.map(s=><option key={s.id} value={s.id}>{s.label}</option>)}</select></div>
       <label className="flex items-center gap-2"><input type="checkbox" checked={c.hasReference} onChange={e=>update(c.id,{hasReference:e.target.checked})}/>I have kept the complaint reference privately</label>
       <div><label htmlFor={"follow-"+c.id}>Follow-up date</label><input id={"follow-"+c.id} type="date" className={input} value={c.followUp} onChange={e=>update(c.id,{followUp:e.target.value})}/></div>
