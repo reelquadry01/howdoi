@@ -1,5 +1,22 @@
 # Cloudflare Pages — test deployment
 
+## REPEATABLE DEPLOY PROCESS (current, verified 2026-12-04)
+
+**Manual direct-upload (works today, no GitHub secrets needed):**
+1. Sync: `git fetch origin && git merge --ff-only origin/master` (preserve any uncommitted local edits; never force-push).
+2. Build in a clean worktree **on the home filesystem** (a /tmp worktree once failed on the 512MB tmpfs during `npm ci`): `git worktree add --detach ~/workspace/howdoi-deploy-<sha> <sha>`.
+3. Validate in the worktree: `npm ci` → `npm test` → `npm run typecheck` → `NEXT_PUBLIC_SITE_URL=https://howdoi-b97.pages.dev npm run build:static`. **Run `npm test` again AFTER the build** — the export-scan tests (public-notes, codes-selectors) only execute when `out/` exists; without a build they skip silently and leaks pass unnoticed (learned 2026-12-04: CI's "347 passed, 5 skipped" hid two real failures).
+4. Deploy the existing project (never create a new one): `python3 ~/workspace/custom-connectors/custom.legacy-cloudflare/bin/cf-pages-deploy.py /home/hatch/workspace/howdoi-deploy-<sha>/out howdoi` (absolute path — the helper's legacy cwd makes relative paths fail). Uses the stored Cloudflare connector credential; never print or commit it.
+5. Verify on the **production alias** https://howdoi-b97.pages.dev after it flips (allow ~1 minute): key routes 200 + feature markers; grep served pages for leak patterns (`needs_review`, `re-fetched`, staff names).
+6. Remove the worktree when done.
+
+**CI deploy (`.github/workflows/deploy-pages.yml`):** builds, validates, uploads the build as a run artifact, then deploys via wrangler — but the deploy step **fails until the owner adds these two repository secrets** (Settings → Secrets and variables → Actions), names only — values come from the owner's Cloudflare account:
+- `CLOUDFLARE_API_TOKEN` — a token with Pages: Edit on the account that owns project `howdoi`
+- `CLOUDFLARE_ACCOUNT_ID` — that account's ID
+Until then, every CI run still produces a validated build artifact, and the manual process above is the deploy path. `.github/workflows/validate.yml` (PR validation) needs no secrets.
+
+**Latest deploy (2026-12-04, Osas):** commit `c3cec25` (on top of the redesign wave `471bb3d`), deployment https://7eb5420c.howdoi-b97.pages.dev, production alias verified. Validation: 352/352 tests (0 skipped, export present), typecheck clean, 294 HTML pages. Fixes shipped in this deploy: React hydration error #418 on every page (footer Translate control wrapped a `<div>` in a `<p>`), and purge round 2 (internal evidence enums / process narration leaking via the Fee Checker and Document Checklist payloads). Browser suite (Chromium, 390px + 1440px, 8 routes): all 200, no overflow, zero console errors. Lighthouse (mobile, local uncompressed server — indicative only): home Perf 65 / A11y 100, letter studio Perf 57 / A11y 100, CLS 0 on both; LCP/TBT dominated by the global header-menu + catalogue payload — an optimisation backlog item, not a launch blocker.
+
 ## Setup in repo
 - `wrangler.toml` — project name `howdoi`, OpenNext worker entry `.open-next/worker.js`, `nodejs_compat`, ASSETS binding.
 - `open-next.config.ts` — `@opennextjs/cloudflare` (v1.20.19) config, no KV/R2/D1 bindings.
