@@ -1,9 +1,9 @@
 # HowDoI — Translate Options (2026-12-04)
 
 Owner instructions: "Maybe include translate options" · "Include
-foreign languages" · "Enable google translate". Crew: Adaugo
-(product) · Temi (language) · Chidi (build) · Yewande (accuracy
-review).
+foreign languages" · "Enable google translate" · "Include more".
+Crew: Adaugo (product) · Temi (language) · Chidi (build) · Yewande
+(accuracy review).
 
 ## Design: tiers, visibly distinct
 
@@ -44,28 +44,39 @@ could cost a visitor money or a deadline. This build respects that line:
   is ever described as a verified edition, and no verification wording
   from our pages is claimed for it.
 
-Languages (8): **English (default, authoritative), Yorùbá, Hausa,
-Igbo, Français, العربية (Arabic), Português, Español.** The foreign
-four were added on the owner's instruction: French matters most —
-Nigeria is ringed by francophone neighbours; Arabic serves northern
-Nigeria and Middle-East visitors; Portuguese and Spanish cover
-Lusophone/Hispanophone visitors and diaspora routes. Pidgin is
-deliberately NOT a site language (owner ruling 2026-12-04: the site's
-voice is plain English; these options are visitor-chosen languages).
+Languages: **13 Tier-1 languages** (English default/authoritative +
+Yorùbá, Hausa, Igbo, Français, العربية, Português, Español, 中文
+（简体）, Deutsch, हिन्दी, Italiano, 日本語）, **3 machine-translation-
+only languages** (Fulfulde, Kanuri, Tiv), and **2 recorded as not
+shippable** (Efik, Edo). The full, current table is in "Language
+table (round 2)" below — it is the single source the Google
+Translate widget's `includedLanguages` is drawn from. The foreign
+four of round 1b were added on the owner's instruction: French
+matters most — Nigeria is ringed by francophone neighbours; Arabic
+serves northern Nigeria and Middle-East visitors; Portuguese and
+Spanish cover Lusophone/Hispanophone visitors and diaspora routes.
+Round 2 ("Include more") added five world languages as Tier 1 and
+the next tier of Nigerian languages as MT-only (decisions and basis
+in the round-2 section). Pidgin is deliberately NOT a site language
+(owner ruling 2026-12-04: the site's voice is plain English; these
+options are visitor-chosen languages).
 
 ## Coverage (Tier 1)
 
-55 dictionary keys, **fully translated for all seven non-English
+58 dictionary keys (55 + the three switcher group labels added in
+round 2), **fully translated for all twelve non-English Tier-1
 languages** — the fallback allowlist is empty and a test fails if a
 key is ever added untranslated without being allowlisted here with a
-reason. String counts: 55 keys × 8 languages = 440 strings
-(385 non-English; 220 of them in the four foreign languages,
-55 per language).
+reason. String counts: 58 keys × 13 languages = 754 strings
+(696 non-English).
 
-Four French/Portuguese keys are recorded in `IDENTICAL_TRANSLATIONS`
-because the correct translation is spelled identically to the English
-(French "Menu", "Codes", "Guides"; Portuguese "Menu") — the
-completeness test treats exactly those, and no others, as translated.
+Eight keys across four languages are recorded in
+`IDENTICAL_TRANSLATIONS` because the correct translation is spelled
+identically to the English (French "Menu", "Codes", "Guides";
+Portuguese "Menu"; German "Codes"; Italian "Menu", "Home",
+"Privacy") — the completeness test treats exactly those, and no
+others, as translated, and fails if an entry there ever stops being
+identical.
 
 ## RTL (Arabic)
 
@@ -121,27 +132,41 @@ be recorded.
 
 | Language | Strings | Drafted | In-house review (plain meaning/tone) | Native sign-off |
 |---|---|---|---|---|
-| Yorùbá | 55 | Temi | Yes | **Pending** |
-| Hausa | 55 | Temi | Yes | **Pending** |
-| Igbo | 55 | Temi | Yes | **Pending** |
-| Français | 55 | Temi | Yes | **Pending** |
-| العربية | 55 | Temi (Modern Standard Arabic) | Yes | **Pending** |
-| Português | 55 | Temi (European-leaning) | Yes | **Pending** |
-| Español | 55 | Temi | Yes | **Pending** |
+| Yorùbá | 58 | Temi | Yes | **Pending** |
+| Hausa | 58 | Temi | Yes | **Pending** |
+| Igbo | 58 | Temi | Yes | **Pending** |
+| Français | 58 | Temi | Yes | **Pending** |
+| العربية | 58 | Temi (Modern Standard Arabic) | Yes | **Pending** |
+| Português | 58 | Temi (European-leaning) | Yes | **Pending** |
+| Español | 58 | Temi | Yes | **Pending** |
+| 中文（简体） | 58 | Temi | Yes | **Pending** |
+| Deutsch | 58 | Temi | Yes | **Pending** |
+| हिन्दी | 58 | Temi | Yes | **Pending** |
+| Italiano | 58 | Temi | Yes | **Pending** |
+| 日本語 | 58 | Temi | Yes | **Pending** |
+
+Fulfulde, Kanuri and Tiv have NO dictionary strings (Tier 2 only —
+see the round-2 section); there is nothing to sign off until a
+checked translation is commissioned.
 
 Strings were kept short and simple deliberately. The highest-stakes
 string is the privacy notice; it was translated in full, not
-summarised, in all seven languages (a test asserts the foreign four
-carry the full body, the repeat line, and the PIN/BVN warning).
+summarised, in all twelve Tier-1 languages (tests assert every
+language carries the full body, the repeat line, and the PIN/OTP
+warning, and the round-1b foreign four the PIN/BVN warning).
 
 ## lang / hreflang notes
 
 - `<html lang>` starts as `en` and updates on-device to the chosen
-  language (`yo` / `ha` / `ig` / `fr` / `ar` / `pt` / `es`) so screen
-  readers switch voice; `<html dir>` updates with it (`rtl` only for
-  Arabic). Language names in the switcher and Tier-2 links carry
-  their own `lang` attributes and are shown in their own scripts
-  (Français, العربية, Português, Español).
+  language (`yo` / `ha` / `ig` / `fr` / `ar` / `pt` / `es` /
+  `zh-Hans` / `de` / `hi` / `it` / `ja`) so screen readers switch
+  voice; `<html dir>` updates with it (`rtl` only for Arabic).
+  Language names in the switcher and Tier-2 links carry their own
+  `lang` attributes and are shown in their own scripts (Français,
+  العربية, Português, Español, 中文（简体）, हिन्दी, 日本語…).
+  Choosing an MT-only language (Fulfulde / Kanuri / Tiv) leaves
+  `lang="en"` and `dir="ltr"` — the interface is English; only the
+  Tier-2 link order changes.
 - **hreflang is not applicable**: there are no separate translated
   URLs to point it at. Tier 1 is one URL with an on-device chrome
   choice; machine translation lives in the widget or on the
@@ -151,17 +176,112 @@ carry the full body, the repeat line, and the PIN/BVN warning).
 
 ## Tests
 
-`tests/i18n.test.ts` (14 tests): dictionary completeness for all
-seven non-English locales (or explicit allowlist / recorded identical
-translation), disclaimer present in all eight languages (each naming
-the English version in its own words), full-privacy-notice assertions
-for the foreign four, Arabic as the only RTL locale + the provider
-setting `<html dir>`, switcher persistence is localStorage-only with
-`<html lang>` updates, no network calls and no third-party script in
-the Tier-1/Tier-2 surfaces themselves (the owner-approved widget
-lives in the layout/chrome under its own crew's tests), Tier-2 URL
-builder, rendered Tier-2 section contains all seven target links +
-the disclaimer and never the words "verified genuine", and Tier-2
-placement on every guide/tool page. Full suite: 265 tests at the
-time of this update (including the parallel crews' tests on the
-combined tree).
+`tests/i18n.test.ts`: dictionary completeness for all twelve
+non-English Tier-1 locales (or explicit allowlist / recorded
+identical translation), disclaimer present in all thirteen Tier-1
+languages (each naming the English version in its own words),
+full-privacy-notice assertions for every Tier-1 language, Arabic as
+the only RTL locale + the provider setting `<html dir>`, switcher
+grouping + rendered optgroups, MT-only languages have no dictionary
+and selecting one keeps the interface English, Efik/Edo offered
+nowhere, switcher persistence is localStorage-only with `<html
+lang>` updates, no network calls and no third-party script in the
+Tier-1/Tier-2 surfaces themselves (the owner-approved widget lives
+in the layout/chrome under its own crew's tests), Tier-2 URL builder
+(incl. Google's zh-CN code), rendered Tier-2 section contains all
+fifteen target links + the disclaimer and never the words "verified
+genuine", and Tier-2 placement on every guide/tool page.
+`tests/i18n.test.ts`: 19 tests. Full suite on the merged tree
+(rounds 1b + 2, on top of the drop-downs round): 286 tests, all
+passing; typecheck and lint clean; `next build` and the static
+export both pass.
+
+---
+
+## Language table (round 2) — THE current list
+
+Owner instruction: "Include more." This table is explicit and
+current as of 2026-12-04 (all rows in master) and is the source for
+the Google Translate widget's `includedLanguages`.
+
+**Widget `includedLanguages`** (targets; page language is English):
+`yo, ha, ig, fr, ar, pt, es, zh-CN, de, hi, it, ja, ff, kr, tiv`
+**Explicitly NOT included:** `efi` (Efik) and `bin` (Edo) — Google
+Translate does not support them, so neither the widget nor our
+Tier-2 links can offer them (see below).
+
+| Language | Switcher label | Tier | Interface dictionary | Google MT code | Native sign-off | Status |
+|---|---|---|---|---|---|---|
+| English | English | Source (authoritative) | — (original) | en | — | Live since v1 |
+| Yorùbá | Yorùbá | 1 | Yes — 58 keys, privacy in full | yo | Pending | Round 1 |
+| Hausa | Hausa | 1 | Yes — 58 keys, privacy in full | ha | Pending | Round 1 |
+| Igbo | Igbo | 1 | Yes — 58 keys, privacy in full | ig | Pending | Round 1 |
+| French | Français | 1 | Yes — 58 keys, privacy in full | fr | Pending | Round 1b |
+| Arabic | العربية | 1 | Yes — 58 keys, privacy in full; RTL chrome | ar | Pending | Round 1b |
+| Portuguese | Português | 1 | Yes — 58 keys, privacy in full | pt | Pending | Round 1b |
+| Spanish | Español | 1 | Yes — 58 keys, privacy in full | es | Pending | Round 1b |
+| Chinese (Simplified) | 中文（简体） | 1 | Yes — 58 keys, privacy in full | zh-CN | Pending | Round 2 |
+| German | Deutsch | 1 | Yes — 58 keys, privacy in full | de | Pending | Round 2 |
+| Hindi | हिन्दी | 1 | Yes — 58 keys, privacy in full | hi | Pending | Round 2 |
+| Italian | Italiano | 1 | Yes — 58 keys, privacy in full | it | Pending | Round 2 |
+| Japanese | 日本語 | 1 | Yes — 58 keys, privacy in full | ja | Pending | Round 2 |
+| Fulfulde | Fulfulde | 2 only | **No — interface stays English** | ff | n/a (no dictionary) | Round 2 |
+| Kanuri | Kanuri | 2 only | **No — interface stays English** | kr | n/a (no dictionary) | Round 2 |
+| Tiv | Tiv | 2 only | **No — interface stays English** | tiv | n/a (no dictionary) | Round 2 |
+| Efik | — (not offered) | — | No | — (unsupported) | — | **Not shippable — see below** |
+| Edo | — (not offered) | — | No | — (unsupported) | — | **Not shippable — see below** |
+
+**Switcher grouping** (16 offered options): English stands alone as
+the default; then optgroups *Nigerian languages* (Yorùbá, Hausa,
+Igbo), *World languages* (the other Tier-1 languages), and *More
+languages — machine translation* (Fulfulde, Kanuri, Tiv). Group
+labels are themselves dictionary keys, so they follow the visitor's
+Tier-1 choice. Evidence:
+[docs/audit-evidence/i18n-switcher-grouped.png](audit-evidence/i18n-switcher-grouped.png)
+— an open-listbox render of the production grouping data (a native
+select popup cannot be captured in a page screenshot).
+Selecting an MT-only language stores a separate on-device
+preference (`howdoi-mt-lang`); the interface stays English and the
+Tier-2 section puts that language's link first. For MT-only
+languages the disclaimer beside the links stays in the interface
+language (English, unless a Tier-1 locale is chosen) — the page's
+own machine translation carries the content.
+
+### Per-language tier decisions and basis (round 2)
+
+- **Chinese (Simplified), German, Hindi, Italian, Japanese → Tier 1.**
+  Basis: the crew can produce careful, checked translations of
+  short interface strings in these languages in-house, to the same
+  standard as rounds 1/1b (drafted by Temi, reviewed in-house for
+  plain meaning and tone, privacy notice translated in full, native
+  sign-off still pending — the standing gate before promotion
+  beyond the test site). Chinese uses locale code `zh`, `lang`
+  `zh-Hans`, and Google's MT code `zh-CN`.
+- **Fulfulde, Kanuri, Tiv → Tier 2 only.** Basis: the next tier of
+  Nigerian languages by speaker population, and Google Translate
+  supports all three (added June 2024; codes ff / kr / tiv, verified
+  against Google's supported-language list) — but the crew cannot
+  responsibly produce CHECKED dictionary translations for them
+  in-house, and machine-generated strings are never presented as
+  checked translations. So: no dictionary, English interface,
+  MT links for content, visibly grouped as machine-translation in
+  the switcher. Upgrading any of them to Tier 1 requires a
+  commissioned/native-reviewed translation, not a generation pass.
+- **Efik, Edo → not shippable this round.** Basis: Google Translate
+  does not support either language (checked 2026-12-04: both appear
+  only on Google's old "in development" list, never in the
+  supported list — so the widget cannot offer them either), and the
+  crew cannot produce checked dictionaries for them. Recorded in
+  `UNAVAILABLE_LANGUAGES` in `src/lib/i18n.ts` with reasons, and a
+  test pins that they are offered nowhere. Revisit if Google adds
+  support or a checked translation is commissioned.
+
+### Merge outcome (rounds 1b + 2)
+
+The two rounds were built in parallel and merged by rebase. The
+fr/ar/pt/es dictionaries received round 2's three group keys at
+merge time (strings in the table's languages, reviewed with this
+round), and the two identical-spelling mechanisms were unified into
+`IDENTICAL_TRANSLATIONS` (fr, pt, de, it entries). Arabic's RTL
+handling is unaffected by round 2 (all round-2 Tier-1 languages are
+LTR; MT-only selection forces locale `en`).

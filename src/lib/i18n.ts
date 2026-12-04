@@ -15,11 +15,22 @@
  *   respects why — accuracy risk on official instructions.)
  *
  * Languages: English (default, authoritative) + Yorùbá, Hausa, Igbo
- * (2026-12-04) + French, Arabic, Portuguese, Spanish (foreign
- * languages, owner instruction 2026-12-04: French for the francophone
- * neighbours ringing Nigeria, Arabic for northern Nigeria and
- * Middle-East visitors, Portuguese/Spanish for Lusophone/Hispanophone
- * visitors and diaspora routes).
+ * (round 1) + French, Arabic, Portuguese, Spanish (round 1b, owner
+ * instruction 2026-12-04: French for the francophone neighbours
+ * ringing Nigeria, Arabic for northern Nigeria and Middle-East
+ * visitors, Portuguese/Spanish for Lusophone/Hispanophone visitors
+ * and diaspora routes) + Chinese (Simplified), German, Hindi,
+ * Italian, Japanese (round 2, owner: "Include more"). Fulfulde,
+ * Kanuri and Tiv are offered as MACHINE-TRANSLATION-ONLY (see
+ * MT_ONLY_LANGUAGES): the crew cannot responsibly produce checked
+ * dictionary translations for them in-house, so the interface stays
+ * English and only page content is machine-translated — the
+ * switcher groups them under "More languages — machine
+ * translation" so the difference is visible, never hidden. Efik
+ * and Edo are NOT offered at all: Google Translate does not
+ * support them (checked against Google's supported-language list,
+ * 2026-12-04), so no link is shipped rather than a broken one —
+ * see UNAVAILABLE_LANGUAGES.
  * Pidgin is NOT a site language (owner ruling 2026-12-04: the site's
  * voice is plain English; translations are visitor-chosen languages).
  *
@@ -34,7 +45,7 @@
  * dir="rtl" on <html> so the INTERFACE chrome flips; guide CONTENT
  * stays LTR English (Tier 2 opens externally). See RTL_LOCALES.
  */
-export type Locale = "en" | "yo" | "ha" | "ig" | "fr" | "ar" | "pt" | "es";
+export type Locale = "en" | "yo" | "ha" | "ig" | "fr" | "ar" | "pt" | "es" | "zh" | "de" | "hi" | "it" | "ja";
 export const LOCALES: { code: Locale; label: string; htmlLang: string }[] = [
   { code: "en", label: "English", htmlLang: "en" },
   { code: "yo", label: "Yorùbá", htmlLang: "yo" },
@@ -44,10 +55,16 @@ export const LOCALES: { code: Locale; label: string; htmlLang: string }[] = [
   { code: "ar", label: "العربية", htmlLang: "ar" },
   { code: "pt", label: "Português", htmlLang: "pt" },
   { code: "es", label: "Español", htmlLang: "es" },
+  { code: "zh", label: "中文（简体）", htmlLang: "zh-Hans" },
+  { code: "de", label: "Deutsch", htmlLang: "de" },
+  { code: "hi", label: "हिन्दी", htmlLang: "hi" },
+  { code: "it", label: "Italiano", htmlLang: "it" },
+  { code: "ja", label: "日本語", htmlLang: "ja" },
 ];
 export const LOCALE_STORAGE_KEY = "howdoi-lang";
 export const isLocale = (v: unknown): v is Locale =>
-  v === "en" || v === "yo" || v === "ha" || v === "ig" || v === "fr" || v === "ar" || v === "pt" || v === "es";
+  v === "en" || v === "yo" || v === "ha" || v === "ig" || v === "fr" || v === "ar" || v === "pt" || v === "es" ||
+  v === "zh" || v === "de" || v === "hi" || v === "it" || v === "ja";
 /** Locales whose chrome renders right-to-left when selected. */
 export const RTL_LOCALES: Locale[] = ["ar"];
 export const isRtlLocale = (l: Locale): boolean => RTL_LOCALES.includes(l);
@@ -112,6 +129,9 @@ const en = {
   guideDoneThisStep: "I have done this step",
   mtHeading: "Read this page in another language",
   mtNote: "Machine translation — it can make mistakes. The English version is the checked one; confirm important steps in English.",
+  groupNigerian: "Nigerian languages",
+  groupWorld: "World languages",
+  groupMtOnly: "More languages — machine translation",
 } as const;
 export type DictKey = keyof typeof en;
 export type Dictionary = Record<DictKey, string>;
@@ -176,6 +196,9 @@ const yo: Dictionary = {
   guideDoneThisStep: "Mo ti ṣe ìgbésẹ̀ yìí",
   mtHeading: "Ka ojú-ìwé yìí ní èdè mìíràn",
   mtNote: "Ìtumọ̀ ẹ̀rọ ni — ó lè ṣe àṣìṣe. Ẹ̀yà Gẹ̀ẹ́sì ni a yẹ̀ wò; jẹ́rìí sí àwọn ìgbésẹ̀ pàtàkì ní Gẹ̀ẹ́sì.",
+  groupNigerian: "Àwọn èdè Nàìjíríà",
+  groupWorld: "Àwọn èdè ayé",
+  groupMtOnly: "Àwọn èdè mìíràn — ìtumọ̀ ẹ̀rọ",
 };
 
 const ha: Dictionary = {
@@ -238,6 +261,9 @@ const ha: Dictionary = {
   guideDoneThisStep: "Na yi wannan mataki",
   mtHeading: "Karanta wannan shafi a wani harshe",
   mtNote: "Fassarar inji ce — tana iya yin kuskure. Ta Turanci ce aka duba; tabbatar da matakai masu muhimmanci a Turanci.",
+  groupNigerian: "Harsunan Nijeriya",
+  groupWorld: "Harsunan duniya",
+  groupMtOnly: "Sauran harsuna — fassarar inji",
 };
 
 const ig: Dictionary = {
@@ -300,6 +326,9 @@ const ig: Dictionary = {
   guideDoneThisStep: "Emeworom nzọụkwụ a",
   mtHeading: "Gụọ peeji a n'asụsụ ọzọ",
   mtNote: "Ntụgharị igwe ka ọ bụ — ọ nwere ike imehie. Nke Bekee ka enyochara; kwado nzọụkwụ ndị dị mkpa na Bekee.",
+  groupNigerian: "Asụsụ Naịjirịa",
+  groupWorld: "Asụsụ ụwa",
+  groupMtOnly: "Asụsụ ndị ọzọ — ntụgharị igwe",
 };
 
 const fr: Dictionary = {
@@ -362,6 +391,9 @@ const fr: Dictionary = {
   guideDoneThisStep: "J'ai fait cette étape",
   mtHeading: "Lire cette page dans une autre langue",
   mtNote: "Traduction automatique — elle peut contenir des erreurs. La version anglaise est la version vérifiée ; confirmez les étapes importantes en anglais.",
+  groupNigerian: "Langues nigérianes",
+  groupWorld: "Langues du monde",
+  groupMtOnly: "Autres langues — traduction automatique",
 };
 
 const ar: Dictionary = {
@@ -424,6 +456,9 @@ const ar: Dictionary = {
   guideDoneThisStep: "لقد أنجزت هذه الخطوة",
   mtHeading: "اقرأ هذه الصفحة بلغة أخرى",
   mtNote: "ترجمة آلية — قد تحتوي على أخطاء. النسخة الإنجليزية هي النسخة المُتحقق منها؛ تأكد من الخطوات المهمة بالإنجليزية.",
+  groupNigerian: "لغات نيجيرية",
+  groupWorld: "لغات العالم",
+  groupMtOnly: "لغات أخرى — ترجمة آلية",
 };
 
 const pt: Dictionary = {
@@ -486,6 +521,9 @@ const pt: Dictionary = {
   guideDoneThisStep: "Já fiz este passo",
   mtHeading: "Ler esta página noutra língua",
   mtNote: "Tradução automática — pode conter erros. A versão inglesa é a versão verificada; confirme os passos importantes em inglês.",
+  groupNigerian: "Línguas nigerianas",
+  groupWorld: "Línguas do mundo",
+  groupMtOnly: "Mais línguas — tradução automática",
 };
 
 const es: Dictionary = {
@@ -548,9 +586,337 @@ const es: Dictionary = {
   guideDoneThisStep: "Ya hice este paso",
   mtHeading: "Leer esta página en otro idioma",
   mtNote: "Traducción automática: puede contener errores. La versión en inglés es la versión verificada; confirma los pasos importantes en inglés.",
+  groupNigerian: "Idiomas nigerianos",
+  groupWorld: "Idiomas del mundo",
+  groupMtOnly: "Más idiomas — traducción automática",
 };
 
-export const DICTIONARIES: Record<Locale, Dictionary> = { en, yo, ha, ig, fr, ar, pt, es };
+const zh: Dictionary = {
+  skip: "跳到主要内容",
+  search: "搜索",
+  menu: "菜单",
+  home: "首页",
+  language: "语言",
+  navTopics: "主题",
+  navTools: "工具",
+  navCodes: "代码",
+  navContacts: "联系方式",
+  navNewToNigeria: "初到尼日利亚",
+  navStates: "各州",
+  navLifeEvents: "人生大事",
+  navOfficialLinks: "官方链接",
+  navSaved: "已保存",
+  footerExplore: "浏览",
+  footerHelp: "帮助",
+  footerHowWeWork: "我们的工作方式",
+  footerYourRights: "您的权利",
+  footerBlurb: "一项独立的指南服务，为在本国和海外的尼日利亚人而设。我们不是银行，不是政府机构，也与它们没有任何关联。我们绝不会向您索要 PIN、OTP、密码、NIN 或 BVN。",
+  linkFreeTools: "免费工具",
+  linkCodesDirectory: "代码目录",
+  linkComplaintContacts: "投诉联系方式",
+  linkInstitutions: "机构",
+  linkSavedOnDevice: "保存在此设备上",
+  linkRequestGuide: "申请指南",
+  linkMethodology: "方法与来源",
+  linkCorrections: "更正",
+  linkAbout: "关于 HowDoI",
+  linkSupport: "支持 HowDoI",
+  linkPrivacy: "隐私",
+  linkTerms: "条款",
+  linkAccessibility: "无障碍",
+  searchPlaceholder: "搜索指南、工具、联系方式…",
+  searchLabel: "搜索指南、工具和联系方式",
+  searchDescribe: "用您自己的话描述您的问题",
+  searchPopular: "热门搜索：",
+  searchRecent: "最近搜索",
+  searchClear: "清除",
+  groupGuides: "指南",
+  groupGuidesPrep: "正在准备的指南",
+  groupTools: "工具",
+  groupContacts: "联系方式",
+  groupOfficialLinks: "官方链接",
+  freeTool: "免费工具",
+  seeAllResultsFor: "查看全部结果：",
+  factCost: "费用",
+  factDuration: "所需时间",
+  factNeed: "您需要准备",
+  factChecked: "最后核查",
+  factNotConfirmed: "尚未确认",
+  privacyTitle: "您的信息只留在您的手机上——请放心。",
+  privacyBody: "您在本工具中输入的一切都只留在这台设备上。不会发送给 HowDoI，不会存储在任何服务器上，也不会保存任何内容——信件就在您的手机上生成，不使用 AI。关闭此页面后，您输入的内容就会消失，除非您自己复制、打印或下载这封信。",
+  privacyRepeat: "您在这里输入的内容只留在您的手机上——不会去任何地方，我们也不会保存。",
+  privacyNever: "切勿输入您的 PIN、密码、OTP、BVN、NIN 或完整的账户或卡号。",
+  guideReadAll: "阅读全部",
+  guideStepByStep: "逐步进行",
+  guideDoneThisStep: "我已完成此步骤",
+  mtHeading: "用其他语言阅读此页",
+  mtNote: "机器翻译——可能会出错。英文版本是经过核查的版本；重要步骤请以英文确认。",
+  groupNigerian: "尼日利亚语言",
+  groupWorld: "世界语言",
+  groupMtOnly: "更多语言——机器翻译",
+};
+
+const de: Dictionary = {
+  skip: "Zum Hauptinhalt springen",
+  search: "Suchen",
+  menu: "Menü",
+  home: "Startseite",
+  language: "Sprache",
+  navTopics: "Themen",
+  navTools: "Werkzeuge",
+  navCodes: "Codes",
+  navContacts: "Kontakte",
+  navNewToNigeria: "Neu in Nigeria",
+  navStates: "Bundesstaaten",
+  navLifeEvents: "Lebensereignisse",
+  navOfficialLinks: "Offizielle Links",
+  navSaved: "Gespeichert",
+  footerExplore: "Entdecken",
+  footerHelp: "Hilfe",
+  footerHowWeWork: "So arbeiten wir",
+  footerYourRights: "Ihre Rechte",
+  footerBlurb: "Ein unabhängiger Ratgeberdienst, gemacht für Nigerianerinnen und Nigerianer zu Hause und im Ausland. Wir sind keine Bank, keine Behörde und mit keiner von ihnen verbunden. Wir fragen Sie niemals nach Ihrer PIN, Ihrem OTP, Ihrem Passwort, Ihrer NIN oder Ihrer BVN.",
+  linkFreeTools: "Kostenlose Werkzeuge",
+  linkCodesDirectory: "Code-Verzeichnis",
+  linkComplaintContacts: "Kontakte für Beschwerden",
+  linkInstitutions: "Institutionen",
+  linkSavedOnDevice: "Auf diesem Gerät gespeichert",
+  linkRequestGuide: "Ratgeber anfragen",
+  linkMethodology: "Methodik & Quellen",
+  linkCorrections: "Korrekturen",
+  linkAbout: "Über HowDoI",
+  linkSupport: "HowDoI unterstützen",
+  linkPrivacy: "Datenschutz",
+  linkTerms: "Nutzungsbedingungen",
+  linkAccessibility: "Barrierefreiheit",
+  searchPlaceholder: "Ratgeber, Werkzeuge, Kontakte suchen…",
+  searchLabel: "Ratgeber, Werkzeuge und Kontakte suchen",
+  searchDescribe: "Beschreiben Sie Ihr Problem in Ihren eigenen Worten",
+  searchPopular: "Beliebte Suchanfragen:",
+  searchRecent: "Letzte Suchanfragen",
+  searchClear: "Löschen",
+  groupGuides: "Ratgeber",
+  groupGuidesPrep: "Ratgeber in Vorbereitung",
+  groupTools: "Werkzeuge",
+  groupContacts: "Kontakte",
+  groupOfficialLinks: "Offizielle Links",
+  freeTool: "Kostenloses Werkzeug",
+  seeAllResultsFor: "Alle Ergebnisse ansehen für",
+  factCost: "Was es kostet",
+  factDuration: "Wie lange es dauert",
+  factNeed: "Was Sie brauchen",
+  factChecked: "Zuletzt geprüft",
+  factNotConfirmed: "Nicht bestätigt",
+  privacyTitle: "Ihre Angaben bleiben auf Ihrem Telefon — darauf können Sie sich verlassen.",
+  privacyBody: "Alles, was Sie in dieses Werkzeug eingeben, bleibt auf diesem Gerät. Es wird nicht an HowDoI gesendet, auf keinem Server gespeichert, und nichts wird aufbewahrt — der Brief wird hier auf Ihrem Telefon erstellt, ohne KI. Schließen Sie diese Seite, und Ihre Eingaben sind weg, es sei denn, Sie kopieren, drucken oder laden den Brief selbst herunter.",
+  privacyRepeat: "Was Sie hier eingeben, bleibt auf Ihrem Telefon — es geht nirgendwohin, und wir bewahren es nicht auf.",
+  privacyNever: "Geben Sie niemals Ihre PIN, Ihr Passwort, Ihr OTP, Ihre BVN, Ihre NIN oder Ihre vollständige Konto- oder Kartennummer ein.",
+  guideReadAll: "Alles lesen",
+  guideStepByStep: "Schritt für Schritt",
+  guideDoneThisStep: "Ich habe diesen Schritt erledigt",
+  mtHeading: "Diese Seite in einer anderen Sprache lesen",
+  mtNote: "Maschinelle Übersetzung — sie kann Fehler enthalten. Die englische Version ist die geprüfte; bestätigen Sie wichtige Schritte auf Englisch.",
+  groupNigerian: "Nigerianische Sprachen",
+  groupWorld: "Weltsprachen",
+  groupMtOnly: "Weitere Sprachen — maschinelle Übersetzung",
+};
+
+const hi: Dictionary = {
+  skip: "मुख्य सामग्री पर जाएँ",
+  search: "खोजें",
+  menu: "मेनू",
+  home: "होम",
+  language: "भाषा",
+  navTopics: "विषय",
+  navTools: "उपकरण",
+  navCodes: "कोड",
+  navContacts: "संपर्क",
+  navNewToNigeria: "नाइजीरिया में नए हैं",
+  navStates: "राज्य",
+  navLifeEvents: "जीवन की घटनाएँ",
+  navOfficialLinks: "आधिकारिक लिंक",
+  navSaved: "सहेजे गए",
+  footerExplore: "देखें",
+  footerHelp: "सहायता",
+  footerHowWeWork: "हम कैसे काम करते हैं",
+  footerYourRights: "आपके अधिकार",
+  footerBlurb: "एक स्वतंत्र मार्गदर्शिका सेवा, जो देश और विदेश में रहने वाले नाइजीरियाई लोगों के लिए बनाई गई है। हम न तो बैंक हैं, न कोई सरकारी संस्था, और न ही उनमें से किसी से जुड़े हैं। हम आपसे कभी आपका PIN, OTP, पासवर्ड, NIN या BVN नहीं माँगते।",
+  linkFreeTools: "मुफ़्त उपकरण",
+  linkCodesDirectory: "कोड सूची",
+  linkComplaintContacts: "शिकायत संपर्क",
+  linkInstitutions: "संस्थाएँ",
+  linkSavedOnDevice: "इस डिवाइस पर सहेजा गया",
+  linkRequestGuide: "मार्गदर्शिका का अनुरोध करें",
+  linkMethodology: "कार्यप्रणाली और स्रोत",
+  linkCorrections: "सुधार",
+  linkAbout: "HowDoI के बारे में",
+  linkSupport: "HowDoI का समर्थन करें",
+  linkPrivacy: "गोपनीयता",
+  linkTerms: "शर्तें",
+  linkAccessibility: "सुलभता",
+  searchPlaceholder: "मार्गदर्शिकाएँ, उपकरण, संपर्क खोजें…",
+  searchLabel: "मार्गदर्शिकाएँ, उपकरण और संपर्क खोजें",
+  searchDescribe: "अपनी समस्या अपने शब्दों में बताएँ",
+  searchPopular: "लोकप्रिय खोजें:",
+  searchRecent: "हाल की खोजें",
+  searchClear: "साफ़ करें",
+  groupGuides: "मार्गदर्शिकाएँ",
+  groupGuidesPrep: "तैयारी में मार्गदर्शिकाएँ",
+  groupTools: "उपकरण",
+  groupContacts: "संपर्क",
+  groupOfficialLinks: "आधिकारिक लिंक",
+  freeTool: "मुफ़्त उपकरण",
+  seeAllResultsFor: "सभी परिणाम देखें:",
+  factCost: "इसमें कितना खर्च आता है",
+  factDuration: "इसमें कितना समय लगता है",
+  factNeed: "आपको क्या चाहिए होगा",
+  factChecked: "अंतिम बार जाँचा गया",
+  factNotConfirmed: "पुष्टि नहीं हुई",
+  privacyTitle: "आपकी जानकारी आपके फ़ोन पर ही रहती है — निश्चिंत रहें।",
+  privacyBody: "इस उपकरण में आप जो कुछ भी लिखते हैं, वह इसी डिवाइस पर रहता है। वह HowDoI को नहीं भेजा जाता, किसी सर्वर पर सहेजा नहीं जाता, और कुछ भी रखा नहीं जाता — पत्र यहीं आपके फ़ोन पर बनता है, बिना AI के। इस पृष्ठ को बंद करते ही आपका लिखा हुआ मिट जाएगा, जब तक कि आप स्वयं पत्र की प्रतिलिपि न बनाएँ, उसे छापें या डाउनलोड न करें।",
+  privacyRepeat: "आप यहाँ जो लिखते हैं, वह आपके फ़ोन पर ही रहता है — वह कहीं नहीं जाता, और हम उसे नहीं रखते।",
+  privacyNever: "अपना PIN, पासवर्ड, OTP, BVN, NIN या पूरा खाता या कार्ड नंबर कभी न डालें।",
+  guideReadAll: "सभी पढ़ें",
+  guideStepByStep: "चरण दर चरण",
+  guideDoneThisStep: "मैंने यह चरण पूरा कर लिया है",
+  mtHeading: "यह पृष्ठ दूसरी भाषा में पढ़ें",
+  mtNote: "मशीन अनुवाद — इसमें गलतियाँ हो सकती हैं। अंग्रेज़ी संस्करण ही जाँचा हुआ है; महत्वपूर्ण चरणों की पुष्टि अंग्रेज़ी में करें।",
+  groupNigerian: "नाइजीरियाई भाषाएँ",
+  groupWorld: "विश्व की भाषाएँ",
+  groupMtOnly: "अधिक भाषाएँ — मशीन अनुवाद",
+};
+
+const it: Dictionary = {
+  skip: "Vai al contenuto principale",
+  search: "Cerca",
+  menu: "Menu",
+  home: "Home",
+  language: "Lingua",
+  navTopics: "Argomenti",
+  navTools: "Strumenti",
+  navCodes: "Codici",
+  navContacts: "Contatti",
+  navNewToNigeria: "Nuovo in Nigeria",
+  navStates: "Stati",
+  navLifeEvents: "Eventi della vita",
+  navOfficialLinks: "Link ufficiali",
+  navSaved: "Salvati",
+  footerExplore: "Esplora",
+  footerHelp: "Aiuto",
+  footerHowWeWork: "Come lavoriamo",
+  footerYourRights: "I tuoi diritti",
+  footerBlurb: "Un servizio di guide indipendente, pensato per i nigeriani in patria e all'estero. Non siamo una banca, non siamo un ente governativo e non siamo affiliati a nessuno di essi. Non ti chiederemo mai PIN, OTP, password, NIN o BVN.",
+  linkFreeTools: "Strumenti gratuiti",
+  linkCodesDirectory: "Elenco dei codici",
+  linkComplaintContacts: "Contatti per i reclami",
+  linkInstitutions: "Istituzioni",
+  linkSavedOnDevice: "Salvato su questo dispositivo",
+  linkRequestGuide: "Richiedi una guida",
+  linkMethodology: "Metodologia e fonti",
+  linkCorrections: "Correzioni",
+  linkAbout: "Informazioni su HowDoI",
+  linkSupport: "Sostieni HowDoI",
+  linkPrivacy: "Privacy",
+  linkTerms: "Termini",
+  linkAccessibility: "Accessibilità",
+  searchPlaceholder: "Cerca guide, strumenti, contatti…",
+  searchLabel: "Cerca guide, strumenti e contatti",
+  searchDescribe: "Descrivi il tuo problema con parole tue",
+  searchPopular: "Ricerche popolari:",
+  searchRecent: "Ricerche recenti",
+  searchClear: "Cancella",
+  groupGuides: "Guide",
+  groupGuidesPrep: "Guide in preparazione",
+  groupTools: "Strumenti",
+  groupContacts: "Contatti",
+  groupOfficialLinks: "Link ufficiali",
+  freeTool: "Strumento gratuito",
+  seeAllResultsFor: "Vedi tutti i risultati per",
+  factCost: "Quanto costa",
+  factDuration: "Quanto tempo richiede",
+  factNeed: "Cosa ti servirà",
+  factChecked: "Ultima verifica",
+  factNotConfirmed: "Non confermato",
+  privacyTitle: "Le tue informazioni restano sul tuo telefono — stai tranquillo.",
+  privacyBody: "Tutto ciò che scrivi in questo strumento resta su questo dispositivo. Non viene inviato a HowDoI, non viene memorizzato su alcun server e non viene conservato nulla — la lettera viene creata qui, sul tuo telefono, senza IA. Chiudi questa pagina e ciò che hai scritto sparisce, a meno che tu non copi, stampi o scarichi la lettera di persona.",
+  privacyRepeat: "Ciò che scrivi qui resta sul tuo telefono — non va da nessuna parte e noi non lo conserviamo.",
+  privacyNever: "Non inserire mai PIN, password, OTP, BVN, NIN o il numero completo del conto o della carta.",
+  guideReadAll: "Leggi tutto",
+  guideStepByStep: "Passo dopo passo",
+  guideDoneThisStep: "Ho fatto questo passo",
+  mtHeading: "Leggi questa pagina in un'altra lingua",
+  mtNote: "Traduzione automatica — può contenere errori. La versione inglese è quella verificata; conferma i passaggi importanti in inglese.",
+  groupNigerian: "Lingue nigeriane",
+  groupWorld: "Lingue del mondo",
+  groupMtOnly: "Altre lingue — traduzione automatica",
+};
+
+const ja: Dictionary = {
+  skip: "メインコンテンツへスキップ",
+  search: "検索",
+  menu: "メニュー",
+  home: "ホーム",
+  language: "言語",
+  navTopics: "トピック",
+  navTools: "ツール",
+  navCodes: "コード",
+  navContacts: "連絡先",
+  navNewToNigeria: "ナイジェリアが初めての方へ",
+  navStates: "州",
+  navLifeEvents: "ライフイベント",
+  navOfficialLinks: "公式リンク",
+  navSaved: "保存済み",
+  footerExplore: "探す",
+  footerHelp: "ヘルプ",
+  footerHowWeWork: "私たちの取り組み",
+  footerYourRights: "あなたの権利",
+  footerBlurb: "国内外のナイジェリア人のために作られた、独立したガイドサービスです。私たちは銀行でも政府機関でもなく、それらのいずれとも提携していません。PIN、OTP、パスワード、NIN、BVN をお尋ねすることは決してありません。",
+  linkFreeTools: "無料ツール",
+  linkCodesDirectory: "コード一覧",
+  linkComplaintContacts: "苦情の連絡先",
+  linkInstitutions: "機関",
+  linkSavedOnDevice: "このデバイスに保存済み",
+  linkRequestGuide: "ガイドをリクエスト",
+  linkMethodology: "方法と情報源",
+  linkCorrections: "訂正",
+  linkAbout: "HowDoI について",
+  linkSupport: "HowDoI を支援",
+  linkPrivacy: "プライバシー",
+  linkTerms: "利用規約",
+  linkAccessibility: "アクセシビリティ",
+  searchPlaceholder: "ガイド、ツール、連絡先を検索…",
+  searchLabel: "ガイド、ツール、連絡先を検索",
+  searchDescribe: "お困りの内容をご自身の言葉で入力してください",
+  searchPopular: "よくある検索：",
+  searchRecent: "最近の検索",
+  searchClear: "クリア",
+  groupGuides: "ガイド",
+  groupGuidesPrep: "準備中のガイド",
+  groupTools: "ツール",
+  groupContacts: "連絡先",
+  groupOfficialLinks: "公式リンク",
+  freeTool: "無料ツール",
+  seeAllResultsFor: "すべての結果を見る：",
+  factCost: "費用",
+  factDuration: "所要時間",
+  factNeed: "必要なもの",
+  factChecked: "最終確認日",
+  factNotConfirmed: "未確認",
+  privacyTitle: "あなたの情報はあなたのスマートフォンの中だけに残ります。ご安心ください。",
+  privacyBody: "このツールに入力した内容はすべてこのデバイス内にのみ残ります。HowDoI に送信されることはなく、どのサーバーにも保存されず、何も保持されません。手紙は AI を使わず、このスマートフォン上で作成されます。このページを閉じると、入力した内容は消えます。ただし、ご自身で手紙をコピー、印刷、またはダウンロードした場合は除きます。",
+  privacyRepeat: "ここに入力した内容はあなたのスマートフォンに残ります。どこにも送信されず、私たちが保持することもありません。",
+  privacyNever: "PIN、パスワード、OTP、BVN、NIN、または口座番号やカード番号の全体を決して入力しないでください。",
+  guideReadAll: "すべて読む",
+  guideStepByStep: "ステップごとに進める",
+  guideDoneThisStep: "このステップは完了しました",
+  mtHeading: "このページを別の言語で読む",
+  mtNote: "機械翻訳のため、誤りが含まれる場合があります。英語版が確認済みの版です。重要な手順は英語でご確認ください。",
+  groupNigerian: "ナイジェリアの言語",
+  groupWorld: "世界の言語",
+  groupMtOnly: "その他の言語——機械翻訳",
+};
+
+export const DICTIONARIES: Record<Locale, Dictionary> = { en, yo, ha, ig, fr, ar, pt, es, zh, de, hi, it, ja };
 /**
  * Keys whose correct translation is spelled IDENTICALLY to the
  * English in that language (French "Menu", "Codes", "Guides";
@@ -563,6 +929,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = { en, yo, ha, ig, fr, ar
 export const IDENTICAL_TRANSLATIONS: Partial<Record<Locale, DictKey[]>> = {
   fr: ["menu", "navCodes", "groupGuides"],
   pt: ["menu"],
+  de: ["navCodes"],
+  it: ["menu", "home", "linkPrivacy"],
 };
 /**
  * Keys allowed to fall back to English in a non-English locale.
@@ -578,10 +946,80 @@ export const translate = (locale: Locale, key: DictKey): string =>
   DICTIONARIES[locale][key] ?? DICTIONARIES.en[key];
 
 /**
+ * MACHINE-TRANSLATION-ONLY languages (round 2). Fulfulde, Kanuri and
+ * Tiv matter for reaching ordinary Nigerians, but the crew cannot
+ * responsibly produce CHECKED dictionary translations for them
+ * in-house — and machine-generated strings are never presented as
+ * checked translations. So these languages get NO dictionary: the
+ * interface stays English, and only page CONTENT is offered via the
+ * Tier-2 machine-translation links. In the switcher they sit in
+ * their own group, "More languages — machine translation", so the
+ * difference is visible before a visitor chooses. Selecting one
+ * stores an MT preference (MT_PREF_STORAGE_KEY) and the
+ * TranslateLinks section puts that language's link first; the
+ * disclaimer beside the links stays in the interface language
+ * (English, unless a Tier-1 locale is chosen).
+ */
+export interface MtOnlyLanguage { code: string; label: string; htmlLang: string; mtCode: string }
+export const MT_ONLY_LANGUAGES: MtOnlyLanguage[] = [
+  { code: "ff", label: "Fulfulde", htmlLang: "ff", mtCode: "ff" },
+  { code: "kr", label: "Kanuri", htmlLang: "kr", mtCode: "kr" },
+  { code: "tiv", label: "Tiv", htmlLang: "tiv", mtCode: "tiv" },
+];
+export const MT_PREF_STORAGE_KEY = "howdoi-mt-lang";
+export const isMtOnlyCode = (v: unknown): v is string =>
+  typeof v === "string" && MT_ONLY_LANGUAGES.some((l) => l.code === v);
+
+/**
+ * Requested but NOT shippable (round 2): Efik and Edo. Google
+ * Translate does not support either language (checked against
+ * Google's supported-language list, 2026-12-04 — both appear only
+ * on the old "in development" list, never in the supported list),
+ * so there is no machine translation to link to, and the crew
+ * cannot produce checked dictionaries for them either. They are
+ * recorded here and in the translation doc — NOT offered in the
+ * switcher or the links — rather than shipping a broken link.
+ * Revisit if Google adds support or a checked translation is
+ * commissioned.
+ */
+export const UNAVAILABLE_LANGUAGES: { label: string; iso: string; reason: string }[] = [
+  { label: "Efik", iso: "efi", reason: "Not supported by Google Translate; no checked in-house translation available." },
+  { label: "Edo", iso: "bin", reason: "Not supported by Google Translate; no checked in-house translation available." },
+];
+
+/**
+ * Switcher grouping (round 2). English stands alone at the top as
+ * the default; Tier-1 locales group into Nigerian / World (derived
+ * from LOCALES, so languages added by other rounds join their group
+ * automatically); MT-only languages form the third group. Group
+ * labels are dictionary keys (groupNigerian / groupWorld /
+ * groupMtOnly), so the labels themselves follow the Tier-1 choice.
+ * Round 1b's fr/ar/pt/es dictionaries carry the same three keys
+ * (added at merge time, strings reviewed with that round).
+ */
+export type LanguageOption =
+  | { kind: "locale"; code: Locale; label: string; htmlLang: string }
+  | { kind: "mt"; code: string; label: string; htmlLang: string };
+export interface LanguageGroup { id: "nigerian" | "world" | "mt-only"; labelKey: DictKey; options: LanguageOption[] }
+const NIGERIAN_LOCALE_CODES: Locale[] = ["yo", "ha", "ig"];
+const localeOption = (code: Locale): LanguageOption => {
+  const l = LOCALES.find((x) => x.code === code)!;
+  return { kind: "locale", code: l.code, label: l.label, htmlLang: l.htmlLang };
+};
+export const LANGUAGE_GROUPS: LanguageGroup[] = [
+  { id: "nigerian", labelKey: "groupNigerian", options: NIGERIAN_LOCALE_CODES.map(localeOption) },
+  { id: "world", labelKey: "groupWorld", options: LOCALES.filter((l) => l.code !== "en" && !NIGERIAN_LOCALE_CODES.includes(l.code)).map((l) => localeOption(l.code)) },
+  { id: "mt-only", labelKey: "groupMtOnly", options: MT_ONLY_LANGUAGES.map((l) => ({ kind: "mt" as const, code: l.code, label: l.label, htmlLang: l.htmlLang })) },
+];
+
+/**
  * Tier-2 machine-translation URL (Google Translate's page-translate
  * endpoint). A PLAIN LINK — no third-party JS is embedded in our
  * pages by us, and nothing about the translated view is presented
- * as a verified edition.
+ * as a verified edition. `target` is a locale code or an MT-only
+ * code; Google's own code differs for Chinese (zh-CN), mapped here.
  */
-export const machineTranslateUrl = (pageUrl: string, target: Exclude<Locale, "en">): string =>
-  `https://translate.google.com/translate?sl=en&tl=${target}&u=${encodeURIComponent(pageUrl)}`;
+const MT_CODE_OVERRIDES: Record<string, string> = { zh: "zh-CN" };
+export const mtCodeFor = (code: string): string => MT_CODE_OVERRIDES[code] ?? code;
+export const machineTranslateUrl = (pageUrl: string, target: string): string =>
+  `https://translate.google.com/translate?sl=en&tl=${mtCodeFor(target)}&u=${encodeURIComponent(pageUrl)}`;
