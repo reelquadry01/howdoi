@@ -101,7 +101,7 @@ export function requestCategoryGroups(sections: Section[] = SECTIONS): { section
 export interface ToolsMenuGroup { heading: string; tools: ToolEntry[] }
 const TOOL_GROUP_HEADINGS = ["Write & complain", "Check & stay safe", "Money calculators", "Find contacts & codes", "Solve & track", "Household calculators"] as const;
 function toolGroupOf(t: ToolEntry): string {
-  if (["/tools/complaint-centre", "/tools/smart-assist", "/tools/official-fees", "/tools/institution-finder", "/tools/document-checklist", "/tools/deadline-calculator"].includes(t.href)) return TOOL_GROUP_HEADINGS[4];
+  if (["/tools/complaint-centre", "/tools/smart-assist", "/tools/official-fees", "/tools/institution-finder", "/tools/document-checklist", "/tools/deadline-calculator","/tools/evidence-checklist"].includes(t.href)) return TOOL_GROUP_HEADINGS[4];
   if (t.href.includes("letter")) return TOOL_GROUP_HEADINGS[0];
   if (t.href.includes("check-a-")) return TOOL_GROUP_HEADINGS[1];
   if (["/tools/electricity-calculator","/tools/data-usage-calculator"].includes(t.href)) return TOOL_GROUP_HEADINGS[5];

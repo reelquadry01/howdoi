@@ -44,6 +44,7 @@ export function isNavActive(item: NavItem, pathname: string): boolean {
 export interface ToolEntry { href: string; title: string; desc: string; keywords: string }
 /** Every public tool, for search grouping + the tools hub cross-checks. */
 export const TOOL_CATALOG: ToolEntry[] = [
+  {href:"/tools/evidence-checklist",title:"Complaint evidence checklist",desc:"Prepare receipts, correspondence and supporting evidence for your complaint.",keywords:"evidence receipt proof documents complaint checklist dispute attachments"},
   {"href":"/tools/budget-calculator","title":"Monthly budget planner","desc":"See what remains after expenses and planned savings.","keywords":"salary income budget expenses monthly spending"},
   {"href":"/tools/rent-calculator","title":"Rent and move-in cost calculator","desc":"Calculate total upfront costs and monthly saving needed for rent.","keywords":"rent landlord agency caution deposit moving housing"},
   {"href":"/tools/instalment-calculator","title":"Cash vs instalment comparison","desc":"Compare full instalment cost with the cash price.","keywords":"buy now pay later hire purchase installment cash price"},
