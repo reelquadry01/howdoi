@@ -8,7 +8,7 @@ import { FactsStrip, SourcePanel, StatusLabel, StillStuck, Warning, YouWillNeed 
 import { ConfirmYourselfBox, VerificationNote } from "@/components/verification";
 import { getLinkVerification } from "@/lib/verification";
 import { GuideParcel, GuideSteps, NeedChecklist, type StepView } from "@/components/guide-experience";
-import { VerifiedSourcesStrip, WhatsAppShareCard } from "@/components/blend";
+import { WhatsAppShareCard } from "@/components/blend";
 import { ComplaintContactNote } from "@/components/complaint-contact-note";
 import { contactByInstitutionName } from "@/lib/contacts";
 import { Feedback, SaveGuideButton } from "@/components/client";
@@ -34,7 +34,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const claimById = new Map(g.claims.map((c) => [c.id, c]));
   if (g.status !== "published-test") return (<div className="reading"><Breadcrumbs items={[{ label: "Home", href: "/" }, { label: CATEGORIES.find((c) => c.slug === g.categorySlug)?.title ?? "Topics", href: `/topics/${g.categorySlug}` }, { label: g.title }]} /><p><StatusLabel status={g.status} /></p>
     <h1 className="mt-3 font-serif text-3xl font-bold">{g.title}</h1><p className="mt-3">{g.summary}</p>
-    <p className="mt-4">The full step-by-step guide is still being checked, so it is not published yet. Until then, this page gives you the short answer from the official sources we have already retrieved — and the sources themselves, so you can check everything directly.</p>
+    <p className="mt-4">The full step-by-step guide is still being checked, so it is not published yet. Below is the short answer from official sources we have already retrieved — with the sources, so you can check everything yourself.</p>
     {g.stubPoints?.length ? (<section aria-labelledby="stub-facts-h" className="mt-6 rounded-md border border-line bg-white p-5">
       <h2 id="stub-facts-h" className="font-serif text-xl font-bold">What the official sources say</h2>
       <ul className="mt-3 space-y-3">{g.stubPoints.map((p) => { const claim = claimById.get(p.claimId); const pubs = [...new Set((claim?.sourceCodes ?? []).map((c) => sourceByCode(c)?.publisher).filter(Boolean))]; return (
@@ -117,17 +117,24 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       <a href="#steps" className="touch inline-flex items-center rounded-md bg-pine px-5 font-semibold text-white hover:bg-pine-dark">Start the step-by-step guide</a>
       <SaveGuideButton slug={g.slug} title={g.title} /></div>
     <FactsStrip cost={g.costOfficial} duration={g.durationText} needCount={g.requirements ? requirementsCount(g) : (g.youWillNeed?.length ?? 0)} lastChecked={lastChecked} />
-    <dl className="mt-4 grid grid-cols-1 gap-3 text-[0.95rem] sm:grid-cols-2">
-      <div><dt className="font-semibold">Where this applies</dt><dd>{g.jurisdiction}</dd></div>
-      <div><dt className="font-semibold">Who it is for</dt><dd>{g.audience}</dd></div>
-      <div><dt className="font-semibold">Last human review</dt><dd>{g.humanReviewedAt ?? "Independent review pending"}</dd></div>
-      <div><dt className="font-semibold">Guide version</dt><dd>Version {g.version} · <Link className="underline" href={`/guides/${g.slug}/history`}>Change history</Link></dd></div>
-    </dl>
+    {/* One compact line for the facts not carried elsewhere: who the
+        guide is for, its human-review state, and the change-history
+        link. Jurisdiction, version and checked date live in the folio
+        line above; cost/time in the facts strip. (Clarity pass
+        2026-12-04: the old 4-cell grid restated all of them again.) */}
+    <p className="mt-3 text-[0.95rem] text-ink-soft">Who it is for: {g.audience} · {g.humanReviewedAt ? `Human reviewed ${g.humanReviewedAt}` : "Independent review pending"} · <Link className="underline" href={`/guides/${g.slug}/history`}>Change history</Link></p>
     <NeedChecklist slug={g.slug} version={g.version} items={g.youWillNeed} />
-    <RequirementsBlock guide={g} />
+    {/* Clarity pass 2026-12-04 (Emeka spot-check): when a guide has real
+        sourced requirements they stay here, before the steps. When it
+        has none, the "Requirements not confirmed" panel moves BELOW
+        the steps — a panel whose whole message is "we have nothing to
+        add" should not gate Step 1. The panel itself is unchanged and
+        still on the page. */}
+    {g.requirements ? <RequirementsBlock guide={g} /> : null}
     {sources[0] ? <ConfirmYourselfBox domain={sources[0].domain} authority={sources[0].publisher} /> : null}
     <GuideSteps slug={g.slug} version={g.version} steps={stepViews} extras={stepExtras}
       finish={<p className="mt-1">If it still does not work: <a className="font-semibold text-pine underline" href="#still-stuck">go to Still stuck?</a> below — the CBN escalation route, the complaint contact and the free letter tool are all there.</p>} />
+    {g.requirements ? null : <RequirementsBlock guide={g} />}
     <section aria-labelledby="fail-h" className="mt-10"><h2 id="fail-h" className="font-serif text-2xl font-bold">If the normal path does not work</h2>
       <ul className="mt-3 list-disc space-y-2 pl-6">{g.failureAdvice.map((f) => <li key={f}>{f}</li>)}</ul></section>
     <div className="mt-8"><Warning>{g.scamWarning}</Warning></div>
@@ -151,7 +158,6 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     <ShareRow title={g.title} path={`/guides/${g.slug}`} text={`${g.title} — free, source-checked guide on HowDoI: what to do, step by step.`} />
     <TranslateLinks path={`/guides/${g.slug}`} />
     {g.slug === "failed-bank-transfer" ? <WhatsAppShareCard /> : null}
-    <VerifiedSourcesStrip codes={sources.map((s) => s.registryCode)} />
     <SourcePanel sources={sources} />
     <Feedback slug={g.slug} />
   </article>);

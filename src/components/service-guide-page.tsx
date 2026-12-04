@@ -39,7 +39,7 @@ export function ServiceGuidePage({ guide: g, sources }: { guide: Guide; sources:
               <strong>Service guide.</strong>{" "}
               {source ? <>The steps follow the process published by <strong>{source.publisher}</strong>. </> : null}
               {checked ? <>Information checked {checked}. </> : null}
-              Service guides are published from the institution&rsquo;s own published process; they are not independently reviewed. If anything looks wrong, tell us below.
+              These steps come from the institution&rsquo;s published process; they are not independently reviewed. If anything looks wrong, tell us below.
             </span>
           </p>
           {source ? (
@@ -96,9 +96,6 @@ export function ServiceGuidePage({ guide: g, sources }: { guide: Guide; sources:
                   {verified ? "Open official service" : "Open the service page"} <IconArrow className="h-4 w-4" />
                 </a>
                 <p className="mt-2 text-sm text-ink-soft">{source.domain}</p>
-                {verified
-                  ? <p className="mt-2 text-sm"><span className="inline-flex items-center gap-1 font-medium text-pine"><IconShieldCheck className="h-4 w-4" /> Verified genuine</span></p>
-                  : <p className="mt-2 flex items-start gap-2 text-sm"><IconWarning className="mt-0.5 h-4 w-4 shrink-0" /><span>Not yet independently verified — check the address carefully before entering personal details.</span></p>}
               </>
             ) : <p className="mt-2 text-sm">Contact the issuing organisation directly.</p>}
           </section>
@@ -108,7 +105,6 @@ export function ServiceGuidePage({ guide: g, sources }: { guide: Guide; sources:
               <dt>Location</dt><dd>{g.jurisdiction}</dd>
               <dt>Cost</dt><dd>{g.costOfficial ?? "The institution does not publish this fee online — it is confirmed when you use the service."}</dd>
               <dt>Processing time</dt><dd>{g.durationText ?? "The institution does not publish a processing time for this service."}</dd>
-              <dt>Information checked</dt><dd>{checked ?? "Not recorded"}</dd>
             </dl>
           </section>
           <section className="ui-panel">
@@ -127,7 +123,7 @@ export function ServiceGuidePage({ guide: g, sources }: { guide: Guide; sources:
                 );
               })}
             </ul>
-            <p className="mt-3 text-sm text-ink-soft">Independent HowDoI service navigation based on official information. Not an official application or professional approval. <Link href="/methodology" className="underline">Our methodology</Link>.</p>
+            <p className="mt-3 text-sm text-ink-soft">HowDoI is independent — not the institution. <Link href="/methodology" className="underline">Our methodology</Link>.</p>
           </section>
         </aside>
       </div>

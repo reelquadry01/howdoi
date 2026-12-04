@@ -90,13 +90,13 @@ export function ConfirmYourselfBox({ domain, authority }: { domain: string; auth
       <h2 id="confirm-h" className="font-serif text-xl font-bold">
         <IconSearch className="mr-1 inline h-5 w-5 align-[-0.2em]" />How to confirm this yourself
       </h2>
-      <p className="mt-1 text-[0.95rem]">No need to trust us — check am yourself, e go take one minute:</p>
+      <p className="mt-1 text-[0.95rem]">You do not have to trust us. Check it yourself — it takes a minute:</p>
       <ol className="mt-3 list-decimal space-y-2 pl-6">
         <li>
-          <strong>Check the web address.</strong> Inspect the actual hostname, not the path or query. Compare it with <strong>{domain}</strong> for {authority}. A matching domain alone does not confirm a specific page or subdomain is safe.
+          <strong>Check the web address.</strong> Look at the actual hostname, not the rest of the address. Compare it with <strong>{domain}</strong> for {authority}. A matching domain alone does not confirm a specific page or subdomain is safe.
         </li>
         <li>
-          <strong>Compare am with the authority’s own page.</strong> Open the main {authority} website yourself (type the address, no follow any link wey person send you), find the same link there, and confirm say na the same address.
+          <strong>Compare it with the authority’s own page.</strong> Open the main {authority} website yourself — type the address; do not follow a link anyone sent you — find the same service there, and confirm the address matches.
         </li>
         <li>
           <strong>Never enter PIN or OTP.</strong> A real complaint or government page will never ask for your bank PIN, OTP, or password. If a page asks for them, close it — it is a scam.

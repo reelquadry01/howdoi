@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { SERVICE_HUBS, HUB_SERVICES, type HubService } from "@/lib/service-hubs";
-import { CategoryIcon, IconArrow, IconChecklist, IconLetter } from "@/components/icons";
+import { IconArrow, IconChecklist, IconLetter } from "@/components/icons";
 
 export function generateStaticParams() { return SERVICE_HUBS.map((h) => ({ slug: h.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -42,7 +42,6 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     <article className="service-guide">
       <p className="ui-page-kicker"><Link href="/tools/service-hubs" className="underline">Service hubs</Link> / {h.title}</p>
       <header className="service-guide-hero">
-        <p className="service-guide-kicker"><CategoryIcon slug={h.category} className="h-6 w-6" /> Practical information for Nigeria</p>
         <h1>{h.title}</h1>
         <p className="service-guide-summary">{h.desc}</p>
       </header>
@@ -68,6 +67,13 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           </div>
           <StatusBadge s={s} />
           <p className="mt-3">{s.summary}</p>
+          {/* Clarity pass 2026-12-04, REVISED after the persona
+              spot-check: eligibility + documents were briefly moved
+              behind a disclosure; Mama Ronke (elderly tester) rated
+              hiding the preparation list a Major — "arriving-unprepared
+              information" — so both lists stay visible, like the guide
+              pages' "You will need" blocks. See
+              docs/CLARITY_PASS_2026-12-04.md */}
           <div className="grid gap-4 md:grid-cols-2 mt-5">
             <div><h3 className="font-semibold mb-2">Who can apply or use this service</h3><Items items={s.eligibility} /></div>
             <div><h3 className="font-semibold mb-2 flex gap-2 items-center"><IconChecklist className="h-5 w-5 text-pine" /> Prepare these records</h3><Items items={s.documents} /></div>
@@ -84,7 +90,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             <a href={s.url} target="_blank" rel="noopener noreferrer" className="ui-primary">{primaryLabel(s)} <IconArrow className="h-4 w-4" /></a>
             <Link href={"/tools/dynamic-letter-studio?issue=" + s.mail} className="ui-secondary"><IconLetter className="h-4 w-4" /> Prepare enquiry or application</Link>
           </div>
-          <p className="mt-2 text-sm text-ink-soft">Use the letter when the portal cannot answer your question, or when you need your request in writing.</p>
+          <p className="mt-2 text-sm text-ink-soft">The letter is for when the portal cannot answer your question.</p>
           {s.guides?.length ? (
             <p className="mt-3 text-sm">Related guide: {s.guides.map((g, i) => <span key={g.href}>{i > 0 ? " · " : ""}<Link href={g.href} className="underline font-medium text-pine">{g.label}</Link></span>)}</p>
           ) : null}
