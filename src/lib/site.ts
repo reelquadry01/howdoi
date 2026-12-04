@@ -45,6 +45,7 @@ export function isNavActive(item: NavItem, pathname: string): boolean {
 export interface ToolEntry { href: string; title: string; desc: string; keywords: string }
 /** Every public tool, for search grouping + the tools hub cross-checks. */
 export const TOOL_CATALOG: ToolEntry[] = [
+  {href:"/tools/dynamic-letter-studio",title:"Smart letter and email studio",desc:"Prepare issue-specific complaints, formal requests and follow-ups with editable recipients.",keywords:"mail email letter complaint follow up salary leave refund request transcript passport landlord payroll invoice"} ,
   {"href":"/tools/affidavit","title":"Affidavit and sworn declaration","desc":"Find official affidavit services and prepare for the correct type of declaration.","keywords":"affidavit affidavits e-affidavit sworn affidavit court oath sworn declaration declaration of age age declaration change of name lost documents loss of sim card marriage affidavit commissioner for oaths notarisation notary"},
   {href:"/tools/evidence-checklist",title:"Complaint evidence checklist",desc:"Prepare receipts, correspondence and supporting evidence for your complaint.",keywords:"evidence receipt proof documents complaint checklist dispute attachments"},
   ...CALCULATORS.map(c=>({href:"/tools/"+c.slug,title:c.title,desc:c.desc,keywords:c.keywords})),

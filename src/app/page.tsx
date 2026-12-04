@@ -11,7 +11,7 @@ const QUICK_TASKS = [
 const ACTIONS = [
  {slug:"smart-assist",title:"Solve a problem",desc:"Get a practical action plan for your situation.",Icon:IconLifebuoy},
  {slug:"complaint-centre",title:"Track a complaint",desc:"Manage progress and follow-up dates.",Icon:IconChecklist},
- {slug:"failed-transfer-letter",title:"Write a bank complaint",desc:"Prepare a professional letter and email recipients.",Icon:IconLetter},
+ {slug:"dynamic-letter-studio",title:"Write a letter or email",desc:"Prepare complaints, requests and follow-ups.",Icon:IconLetter},
  {slug:"official-fees",title:"Check official fees",desc:"Find published service costs and their sources.",Icon:IconChart},
  {slug:"institution-finder",title:"Find who to contact",desc:"Identify the relevant provider or complaint channel.",Icon:IconBank},
  {slug:"document-checklist",title:"Prepare documents",desc:"See what to gather before you apply.",Icon:IconSteps}

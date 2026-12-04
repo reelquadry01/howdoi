@@ -18,7 +18,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
   return (<div className="ui-page"><Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Free tools", href: "/tools" }, { label: t.title }]} /><h1 className="ui-page-title">{t.title}</h1>
   <p className="mt-2">A few answers in, a complete letter out — created on your device, without AI. This is a general template, not an official form.</p>
   {t.guideSlug ? <p className="mt-2">Read the steps first in the <Link className="underline font-semibold" href={`/guides/${t.guideSlug}`}>{t.guideLabel}</Link>.</p> : null}
-  <div className="mt-6"><TemplateForm slug={t.slug} /></div>
+  <p className="mt-3 text-sm"><Link href="/tools/dynamic-letter-studio" className="underline">Different issue? Explore the smart letter and email studio.</Link></p><div className="mt-6"><TemplateForm slug={t.slug} /></div>
   <details className="mt-10 rounded-md border border-line bg-white p-5">
     <summary className="touch cursor-pointer font-semibold">No JavaScript? Copy this blank template and fill it in by hand</summary>
     <p className="mt-2 text-sm text-ink-soft">This blank version is honestly just a form to copy — the automatic letter above needs JavaScript, this one does not.</p>

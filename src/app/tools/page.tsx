@@ -22,6 +22,7 @@ const GROUPS: ToolGroup[] = [
     heading: "Write & complain",
     blurb: "Answer a few questions and get a complete letter, made on your device. You send it yourself, through the institution's own channel — HowDoI never submits anything for you.",
     tools: [
+      {href:"/tools/dynamic-letter-studio",title:"Smart letter and email studio",desc:"Draft complaints, requests and follow-ups across many everyday issues.",doesNot:"Does not send email, determine legal rights or submit complaints.",Icon:IconLetter},
       { href: "/tools/failed-transfer-letter", title: "Failed bank transfer complaint letter", desc: "Create a letter on your device and send it through your bank's own channel.", doesNot: "It does not contact your bank or move any money.", Icon: IconLetter },
       { href: "/tools/electricity-billing-letter", title: "Electricity billing dispute letter", desc: "Draft template — dispute an estimated or wrong bill with your DisCo, on your device.", doesNot: "It does not change your bill or meter reading.", Icon: IconLetter },
       { href: "/tools/telecom-complaint-letter", title: "Telecommunications complaint letter", desc: "Draft template — data deductions, unwanted subscriptions, poor service; provider first, NCC escalation when you already complained.", doesNot: "It does not file the complaint with your network or the NCC.", Icon: IconLetter },

@@ -4,8 +4,8 @@ import Link from "next/link";
 import { defaultRecipientIssue, ISSUE_OPTIONS, parseRecipients, recipientMailto, recipientSuggestions, type RecipientIssue, type RecipientSuggestion } from "@/lib/letter-recipients";
 
 const fieldClass = "ui-field [overflow-wrap:anywhere]";
-export function LetterRecipients({ slug, institution, priorComplaint, subject, body }: { slug: string; institution: string; priorComplaint: boolean; subject: string; body: string }) {
-  const initialIssue = defaultRecipientIssue(slug, institution);
+export function LetterRecipients({ slug, institution, priorComplaint, subject, body, initialIssueOverride }: { slug: string; institution: string; priorComplaint: boolean; subject: string; body: string; initialIssueOverride?: RecipientIssue }) {
+  const initialIssue = initialIssueOverride ?? defaultRecipientIssue(slug, institution);
   const [issue, setIssue] = useState<RecipientIssue>(initialIssue);
   const [followUp, setFollowUp] = useState(false);
   const [to, setTo] = useState(recipientSuggestions(institution, initialIssue, false).primary?.address ?? "");
