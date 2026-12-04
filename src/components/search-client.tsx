@@ -39,7 +39,7 @@ export function SearchClient() {
     </form>
 
     {!q ? (<div className="mt-8 space-y-6">
-      <p className="text-ink-soft">Type what you need to do — in English or Pidgin. Suggestions appear as you type, and everything is searched on this device.</p>
+      <p className="text-ink-soft">Type what you need to do, in your own words. Suggestions appear as you type, and everything is searched on this device.</p>
       <PopularSearchChips />
       <p className="text-ink-soft">Or browse <Link className="font-semibold text-pine underline" href="/topics">topics</Link>, <Link className="font-semibold text-pine underline" href="/tools">free tools</Link> and <Link className="font-semibold text-pine underline" href="/complaint-contacts">complaint contacts</Link>.</p>
     </div>) : (<>
@@ -78,7 +78,7 @@ export function SearchClient() {
         <p className="mt-1 text-ink-soft"><span className="font-mono">{x.source.domain}</span> · {verdictWords[v.verdict] ?? v.verdict}{v.lastChecked ? ` · checked ${v.lastChecked}` : ""}</p></li>); })}</ul></section>) : null}
 
     {!r.total && !r.draftGuides.length ? (<div className="mt-6 space-y-5"><EmptyState title="We do not have a verified guide for that yet">
-      <p>No wahala — it does not mean your problem is not real. We will not invent an answer or send you to a random agent. You can <Link className="underline font-semibold" href="/request-guide">request this guide</Link> so we research it properly, or browse <Link className="underline font-semibold" href="/topics">topics</Link>.</p></EmptyState>
+      <p>Do not worry — it does not mean your problem is not real. We will not invent an answer or send you to a random agent. You can <Link className="underline font-semibold" href="/request-guide">request this guide</Link> so we research it properly, or browse <Link className="underline font-semibold" href="/topics">topics</Link>.</p></EmptyState>
       <PopularSearchChips />
     </div>) : null}
     </>)}

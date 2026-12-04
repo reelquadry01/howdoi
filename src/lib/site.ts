@@ -61,7 +61,7 @@ export const TOOL_CATALOG: ToolEntry[] = [
 /** Popular searches — honest editorial picks (no usage data exists yet). */
 export const POPULAR_SEARCHES: { label: string; q: string }[] = [
   { label: "Failed bank transfer", q: "failed bank transfer" },
-  { label: "Bank debited me, person no see money", q: "bank debited me but person no see money" },
+  { label: "Bank debited me, but the money never arrived", q: "bank debited me but person no see money" },
   { label: "Money hanging in my bank app", q: "money hanging" },
   { label: "Complain to the CBN", q: "how to escalate a bank complaint to the CBN" },
   { label: "NEPA estimated bill too high", q: "nepa estimated billing" },

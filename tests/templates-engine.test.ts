@@ -192,9 +192,9 @@ describe("data-driven pick-lists (updatability)", () => {
 });
 describe("privacy assurance is true for the tool component", () => {
   const src = readFileSync("src/components/letter-engine.tsx", "utf8");
-  it("shows the assurance before the form, with the Pidgin line, and repeats it at the output", () => {
+  it("shows the assurance before the form, with the plain-English repeat line, and repeats it at the output", () => {
     expect(src).toContain("Your information stays on your phone");
-    expect(src).toContain("Wetin you type here dey stay for your phone");
+    expect(src).toContain("What you type here stays on your phone");
     expect(src).toContain("PRIVACY_REPEAT");
     expect(src.indexOf("<PrivacyAssurance />")).toBeLessThan(src.indexOf("<form"));
   });

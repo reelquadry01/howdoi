@@ -30,7 +30,9 @@ letter text and into the tool UI, beside the letter.
   wash), so the eye finds what is missing without any instruction text.
 - **Guidance lives in the UI, never in the output:**
   - the **Before you send** checklist (`BeforeYouSendChecklist`, plain
-    language + Pidgin) sits above the letter;
+    language, with the checklist restated in one plain-English line —
+    owner ruling 2026-12-04: site voice is plain English, no Pidgin)
+    sits above the letter;
   - a **Still to fill in** panel lists each still-empty blank-leaving field
     by its friendly label ("Your bank name", "Amount", "Date of
     transfer"…). It is driven by `missingFields()` — fields flagged
@@ -70,12 +72,12 @@ letter text and into the tool UI, beside the letter.
 
 ## Privacy assurance (owner-approved, on every tool)
 Every tool page shows a **Privacy Assurance** notice *before* the form, in plain
-language with a Pidgin line, and repeats it briefly at the draft output:
+language, and repeats it briefly at the draft output:
 
 > Your information stays on your phone — rest assured. Everything you type in
 > this tool stays on this device. It is not sent to HowDoI, not stored on any
-> server, and nothing is saved… *Wetin you type here dey stay for your phone —
-> e no dey go anywhere, and we no dey keep am.*
+> server, and nothing is saved… *What you type here stays on your phone — it
+> does not go anywhere, and we do not keep it.*
 
 The wording is tool-scoped and matches technical reality: the tool component
 (`src/components/letter-engine.tsx`) holds form state in memory only — no

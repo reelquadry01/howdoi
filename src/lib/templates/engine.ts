@@ -55,7 +55,9 @@ export const BEFORE_YOU_SEND: string[] = [
   "Read it once and check that names, dates and amounts are correct.",
   "Never add your PIN, OTP, password or full BVN.",
 ];
-export const BEFORE_YOU_SEND_PIDGIN = "Before you send am: fill every blank space for the letter, check the names, dates and amounts well-well, and no ever add your PIN, OTP, password or full BVN.";
+/** The same checklist restated in one plain-English line (owner ruling
+ *  2026-12-04: the site's voice is plain English — no Pidgin in site copy). */
+export const BEFORE_YOU_SEND_REPEAT = "Before you send it: fill in every blank in the letter, check the names, dates and amounts carefully, and never add your PIN, OTP, password or full BVN.";
 
 /** How an unfilled value appears in plain text (copy / download / mailto):
  *  a clean underscore blank, the way a paper form leaves a line to write on.

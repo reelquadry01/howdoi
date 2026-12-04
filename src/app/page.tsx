@@ -9,9 +9,9 @@ import { SceneDanfo, SceneIdentity, ScenePos, SceneTransfer } from "@/components
 export default function Home() {
   const featured = publishedGuides();
   const scenes = [
-    { Art: SceneTransfer, label: "Bank debited you, money no land?", q: "bank debited me but person no see money" },
-    { Art: SceneIdentity, label: "NIN, passport & ID wahala", q: "nin correction" },
-    { Art: ScenePos, label: "POS don debit you twice?", q: "pos failed but debited" },
+    { Art: SceneTransfer, label: "Bank debited you, but the money never arrived?", q: "bank debited me but person no see money" },
+    { Art: SceneIdentity, label: "NIN, passport and ID problems", q: "nin correction" },
+    { Art: ScenePos, label: "Has a POS debited you twice?", q: "pos failed but debited" },
     { Art: SceneDanfo, label: "Everyday Lagos, everyday Nigeria", q: "drivers licence renewal" },
   ];
   return (<div>
@@ -21,10 +21,10 @@ export default function Home() {
       <div className="reading">
         <p className="rise-in font-mono text-sm uppercase tracking-widest text-danfo">Free guides · Checked sources · No sign-up</p>
         <h1 className="rise-in mt-3 font-serif text-5xl font-bold leading-[1.05] sm:text-6xl" style={{ "--rise-delay": "60ms" } as React.CSSProperties}>Life doesn&apos;t come with a manual. <em className="text-danfo">Now it does.</em></h1>
-        <p className="rise-in mt-4 text-lg text-mint-soft" style={{ "--rise-delay": "120ms" } as React.CSSProperties}>What do you need to do today? Free guides for everyday wahala in Nigeria — bank transfers, NIN, CAC, NEPA bills — with sources you can check yourself. No agent fees, no charge.</p>
+        <p className="rise-in mt-4 text-lg text-mint-soft" style={{ "--rise-delay": "120ms" } as React.CSSProperties}>What do you need to do today? Free guides for everyday problems in Nigeria — bank transfers, NIN, CAC, electricity bills — with sources you can check yourself. No agent fees, no charge.</p>
         <div className="rise-in mt-6" style={{ "--rise-delay": "180ms" } as React.CSSProperties}>
           <SearchBox id="home-q" variant="hero" dark shortcut />
-          <p className="mt-2 text-sm text-mint-soft">Try: “bank debited me but person no see money” — Pidgin and everyday wording work. Describe am as e happen; we go find the guide. Suggestions appear as you type — guides, tools, contacts and official links.</p>
+          <p className="mt-2 text-sm text-mint-soft">Describe your problem in your own words — for example, “my bank debited me but the person did not receive the money”. Suggestions appear as you type — guides, tools, contacts and official links.</p>
         </div>
         <div className="rise-in mt-5 pb-6" role="group" aria-labelledby="examples-h" style={{ "--rise-delay": "240ms" } as React.CSSProperties}>
           <p id="examples-h" className="text-sm font-medium text-white">Common problems right now:</p>

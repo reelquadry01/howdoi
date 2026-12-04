@@ -16,7 +16,7 @@ export default function CheckALinkPage() {
           <li>Press and hold the link (or hover on a computer) to see its full address without opening it.</li>
           <li>Read the ending: the owner is the part just before .com or .ng. An address must END with the institution&rsquo;s real domain — extra words after it mean a different owner.</li>
           <li>Compare the spelling letter by letter with the address on the institution&rsquo;s own app, card or statement.</li>
-          <li>If anything asks for your PIN, OTP or password, close it. That alone settles it: na scam.</li>
+          <li>If anything asks for your PIN, OTP or password, close it. That alone settles it: it is a scam.</li>
         </ol>
       </details>
       <ShareRow title="Check a link" path="/tools/check-a-link" />

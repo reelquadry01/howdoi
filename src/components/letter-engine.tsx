@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { renderLetter, missingFields, BLANK, BEFORE_YOU_SEND, BEFORE_YOU_SEND_PIDGIN, templateBySlug, type FieldSchema, type Values } from "@/lib/templates";
+import { renderLetter, missingFields, BLANK, BEFORE_YOU_SEND, BEFORE_YOU_SEND_REPEAT, templateBySlug, type FieldSchema, type Values } from "@/lib/templates";
 import { INSTITUTION_GROUPS } from "@/lib/data";
 import { contactByInstitutionName, getContactVerification, primaryEmail } from "@/lib/contacts";
 
@@ -13,7 +13,7 @@ export function PrivacyAssurance() {
   return (<div className="rounded-md border border-pine/40 bg-mint-soft p-4 text-[0.95rem]" role="note" aria-label="Privacy assurance">
     <p><strong>Your information stays on your phone — rest assured.</strong></p>
     <p className="mt-1">Everything you type in this tool stays on this device. It is <strong>not sent to HowDoI</strong>, <strong>not stored on any server</strong>, and <strong>nothing is saved</strong> — the letter is made right here on your phone, without AI. Close this page and what you typed is gone, unless you copy, print or download the letter yourself.</p>
-    <p className="mt-1 italic">Wetin you type here dey stay for your phone — e no dey go anywhere, and we no dey keep am.</p>
+    <p className="mt-1 italic">What you type here stays on your phone — it does not go anywhere, and we do not keep it.</p>
     <p className="mt-1">Never add your PIN, password, OTP, BVN, NIN or full account/card number.</p>
   </div>);
 }
@@ -29,7 +29,7 @@ export function BeforeYouSendChecklist() {
     <ol className="mt-1 list-decimal pl-5">
       {BEFORE_YOU_SEND.map((item) => <li key={item}>{item}</li>)}
     </ol>
-    <p className="mt-1 italic">{BEFORE_YOU_SEND_PIDGIN}</p>
+    <p className="mt-1 italic">{BEFORE_YOU_SEND_REPEAT}</p>
     <p className="mt-1 text-sm">Anything you have not filled in yet shows in the letter as a <strong>blank line</strong> — the list below tells you exactly which blanks are still empty.</p>
   </div>);
 }

@@ -16,7 +16,7 @@ export default function SupportPage() {
   return (<div className="reading">
     <h1 className="font-serif text-3xl font-bold">Support HowDoI</h1>
     <div className="mt-4 space-y-4">
-      <p>HowDoI is free — every guide, checklist, letter tool and directory, for everybody, with no sign-up. That will not change. If a guide helped you and you would like to say thank you, you can buy us a coffee. For most Nigerians that simply means a small bank transfer, whatever you can spare. If you cannot, no wahala at all — use the guides freely; that is what they are here for.</p>
+      <p>HowDoI is free — every guide, checklist, letter tool and directory, for everybody, with no sign-up. That will not change. If a guide helped you and you would like to say thank you, you can buy us a coffee. For most Nigerians that simply means a small bank transfer, whatever you can spare. If you cannot, that is completely fine — use the guides freely; that is what they are here for.</p>
 
       <h2 className="font-serif text-xl font-bold">What your support pays for</h2>
       <ul className="list-disc space-y-1 pl-6">

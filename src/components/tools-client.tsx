@@ -50,7 +50,7 @@ export function CheckLinkTool() {
         <ol className="mt-3 list-decimal space-y-2 pl-6">
           <li><strong>Read the ending.</strong> The real owner is the part just before .com or .ng — e.g. anything ending <span className="font-mono">cbn.gov.ng</span> is CBN; <span className="font-mono">cbn.gov.ng.evil.com</span> is not.</li>
           <li><strong>Compare it.</strong> Open the institution&rsquo;s main website yourself (type it, do not follow the message&rsquo;s link) and find the same page there.</li>
-          <li><strong>Watch what it asks.</strong> If a page asks for your PIN, OTP or password, close it — na scam. Real complaint pages never ask for those.</li>
+          <li><strong>Watch what it asks.</strong> If a page asks for your PIN, OTP or password, close it — it is a scam. Real complaint pages never ask for those.</li>
         </ol>
       </section>
     </div>
