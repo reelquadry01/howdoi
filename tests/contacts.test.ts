@@ -139,8 +139,10 @@ describe("complaint contacts registry", () => {
     }
     // Sule pass 2026-12-03: 46 of 65 entries corroborated; the rest stay
     // honestly unverified (single-source, partial, or no-email gaps).
+    // 2026-12-04: a 66th entry (NAFDAC phones, from its own homepage) was
+    // added unverified — the corroborated count is unchanged.
     expect(verified).toBe(46);
-    expect(COMPLAINT_CONTACTS.length).toBe(65);
+    expect(COMPLAINT_CONTACTS.length).toBe(66);
     for (const id of ["nrs", "cac", "nis", "nimc"]) {
       expect(contactById(id), id).toBeTruthy();
     }

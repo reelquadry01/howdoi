@@ -1,4 +1,4 @@
-export type HubService={id:string;title:string;institution:string;mark:string;scope:string;summary:string;eligibility:string[];documents:string[];steps:string[];cost:string;timing:string;problems:string[];mail:string;url:string;source:string;checked:string};
+export type HubService={id:string;title:string;institution:string;mark:string;scope:string;summary:string;eligibility:string[];documents:string[];steps:string[];cost:string;timing:string;problems:string[];mail:string;url:string;source:string;checked:string;status:{kind:"open"|"unconfirmed"|"reference";text:string};guides?:{href:string;label:string}[]};
 export const HUB_SERVICES:HubService[]=[
   {
     "id": "nelfund",
@@ -31,7 +31,17 @@ export const HUB_SERVICES:HubService[]=[
     "mail": "nelfund-enquiry",
     "url": "https://portal.nelf.gov.ng/",
     "source": "https://www.nelf.gov.ng/",
-    "checked": "2026-12-04"
+    "checked": "2026-12-04",
+    "status": {
+      "kind": "open",
+      "text": "Open — applications run through the official portal"
+    },
+    "guides": [
+      {
+        "href": "/guides/print-jamb-admission-letter",
+        "label": "Print your JAMB admission letter"
+      }
+    ]
   },
   {
     "id": "scholarship",
@@ -64,7 +74,11 @@ export const HUB_SERVICES:HubService[]=[
     "mail": "scholarship-enquiry",
     "url": "https://scholarship.education.gov.ng/",
     "source": "https://education.gov.ng/scholarship-award-department/",
-    "checked": "2026-12-04"
+    "checked": "2026-12-04",
+    "status": {
+      "kind": "unconfirmed",
+      "text": "Not confirmed — no current application window was confirmed on the official pages checked on 4 December 2026"
+    }
   },
   {
     "id": "siwes",
@@ -96,7 +110,11 @@ export const HUB_SERVICES:HubService[]=[
     "mail": "siwes-application",
     "url": "https://siwesonline.itf.gov.ng/",
     "source": "https://siwes.itf.gov.ng/Identity/LandingPage/studentmore",
-    "checked": "2026-12-04"
+    "checked": "2026-12-04",
+    "status": {
+      "kind": "open",
+      "text": "Open — registration and placements run through your institution and the ITF portal"
+    }
   },
   {
     "id": "ptad",
@@ -104,7 +122,7 @@ export const HUB_SERVICES:HubService[]=[
     "institution": "Pension Transitional Arrangement Directorate",
     "mark": "PTAD",
     "scope": "Nigeria — federal, PTAD-administered pensions",
-    "summary": "PTAD offers liveness confirmation for already verified pensioners in its system. This is not the contributory RSA pension process run by PFAs.",
+    "summary": "PTAD offers liveness confirmation for already verified pensioners in its system. Missing your confirmation suspends your pension until you complete it. This is not the contributory RSA pension process run by PFAs.",
     "eligibility": [
       "Already verified PTAD pensioners who need to complete the applicable liveness exercise.",
       "If you have never been verified or are unsure which pension arrangement covers you, contact PTAD or your pension administrator first."
@@ -120,16 +138,22 @@ export const HUB_SERVICES:HubService[]=[
       "Follow the available identity confirmation instructions. Ask PTAD for help if facial confirmation is unsuccessful or fingerprint assistance is needed.",
       "Keep the success confirmation and any SMS notification securely."
     ],
-    "cost": "Do not pay an unofficial intermediary for confirmation. The reviewed information did not establish a fee.",
-    "timing": "Check your assigned confirmation schedule directly with PTAD; do not assume a universal deadline.",
+    "cost": "No fee is published for I Am Alive confirmation. Do not pay an unofficial intermediary for it — PTAD never asks pensioners for BVN, card PIN or ATM details for this exercise.",
+    "timing": "PTAD states in its I Am Alive guidance that if you miss your confirmation, you will be suspended from the pension payroll for that month, and for every month you miss afterwards. If you complete the confirmation late, PTAD says the suspension is lifted automatically, you return to the payroll from the next payment cycle, and the missed months are paid as arrears. Check your own assigned confirmation window directly with PTAD — there is no single deadline for everyone.",
     "problems": [
-      "If another person’s record appears, stop and contact PTAD rather than continuing.",
-      "If verification fails, contact PTAD through its official office or support channels; do not give anyone a card PIN or OTP."
+      "Missed your window? Complete the confirmation as soon as you can — PTAD says late completion lifts the suspension automatically and the missed months are paid as arrears.",
+      "Pensioners abroad: PTAD asks for a Certificate of Aliveness from the Nigerian embassy or high commission every six months.",
+      "If another person's record appears, stop and contact PTAD rather than continuing.",
+      "If verification fails, contact PTAD through its official office or the support channels on its website; do not give anyone a card PIN or OTP."
     ],
     "mail": "ptad-enquiry",
     "url": "https://iamalive.ptad.gov.ng/",
     "source": "https://ptad.gov.ng/",
-    "checked": "2026-12-04"
+    "checked": "2026-12-04",
+    "status": {
+      "kind": "open",
+      "text": "Open — confirmation runs on the official portal; PTAD assigns each pensioner a window"
+    }
   },
   {
     "id": "civil",
@@ -162,7 +186,11 @@ export const HUB_SERVICES:HubService[]=[
     "mail": "civil-promotion",
     "url": "https://ohcsf.gov.ng/ohcsf-circular/",
     "source": "https://ohcsf.gov.ng/publication/public-service-rules/",
-    "checked": "2026-12-04"
+    "checked": "2026-12-04",
+    "status": {
+      "kind": "reference",
+      "text": "Reference — rules and circulars to consult; there is no application to submit"
+    }
   },
   {
     "id": "nde",
@@ -193,7 +221,11 @@ export const HUB_SERVICES:HubService[]=[
     "mail": "nde-enquiry",
     "url": "https://nde.gov.ng/",
     "source": "https://nde.gov.ng/flexible-job-initiative/",
-    "checked": "2026-12-04"
+    "checked": "2026-12-04",
+    "status": {
+      "kind": "unconfirmed",
+      "text": "Not confirmed — no open intake was confirmed on the official pages checked on 4 December 2026"
+    }
   },
   {
     "id": "lsetf",
@@ -218,8 +250,8 @@ export const HUB_SERVICES:HubService[]=[
       "Follow the official application link and enter accurate business information.",
       "Submit the required records, retain acknowledgement and monitor the lender’s response. Review the written offer before accepting."
     ],
-    "cost": "The product page lists 9% annual interest and 5% equity for its main startup, micro and SME products; some local-government variants differ. Confirm the current offer and all charges.",
-    "timing": "The application window and approval timeline are not established by the product listing. Confirm directly before relying on them.",
+    "cost": "The product page lists 9% annual interest and a 5% equity contribution for its main startup, micro and SME loan products; some local-government variants differ. Amounts: micro loans of ₦50,000–₦500,000 over 12 months, and SME loans of ₦500,000–₦5,000,000 over 24–36 months. Confirm the current offer and all charges before you accept.",
+    "timing": "Not published — the product listing does not state an application window or approval timeline. Confirm directly with LSETF before relying on any date.",
     "problems": [
       "If you cannot meet the requirements, ask which product is suitable instead of paying someone to bypass screening.",
       "If a loan is offered, compare repayments with business cash flow and confirm the complete terms."
@@ -227,7 +259,17 @@ export const HUB_SERVICES:HubService[]=[
     "mail": "lsetf-enquiry",
     "url": "https://www.lsetf.ng/content/msme-loan-programme",
     "source": "https://www.lsetf.ng/content/msme-loan-programme",
-    "checked": "2026-12-04"
+    "checked": "2026-12-04",
+    "status": {
+      "kind": "open",
+      "text": "Open — products are listed on LSETF's official page; approval is LSETF's decision"
+    },
+    "guides": [
+      {
+        "href": "/guides/verify-a-registered-company",
+        "label": "Check if a business is registered with CAC"
+      }
+    ]
   },
   {
     "id": "boi",
@@ -251,8 +293,8 @@ export const HUB_SERVICES:HubService[]=[
       "Choose the financing product and complete the request with the relevant documents.",
       "Track the credit assessment and respond to any clarification requests; review any offer and repayment obligations before accepting."
     ],
-    "cost": "Rates, fees and security obligations depend on the product and offer. No universal rate is assumed.",
-    "timing": "BOI states that processing depends on the programme and completeness of documents.",
+    "cost": "BOI's own homepage describes single-digit-interest loans, but it publishes no amount or rate that applies to every business, so no figure is stated here. Amounts, rates, fees and security depend on the product and your written offer — check them inside MyBOI before you apply.",
+    "timing": "Not published as a single timeline — BOI states that processing depends on the programme and how complete your documents are.",
     "problems": [
       "If documents are missing, review the product checklist before submitting again.",
       "If the portal has an issue, use official support and keep the application reference."
@@ -260,7 +302,17 @@ export const HUB_SERVICES:HubService[]=[
     "mail": "boi-enquiry",
     "url": "https://onlineportal.boi.ng/",
     "source": "https://www.boi.ng/myboi-portal-launch/",
-    "checked": "2026-12-04"
+    "checked": "2026-12-04",
+    "status": {
+      "kind": "open",
+      "text": "Open — applications run through the MyBOI portal; each product has its own criteria"
+    },
+    "guides": [
+      {
+        "href": "/guides/verify-a-registered-company",
+        "label": "Check if a business is registered with CAC"
+      }
+    ]
   }
 ];
 export { SERVICE_HUBS,HUB_ENTRIES } from "./hub-catalogue";

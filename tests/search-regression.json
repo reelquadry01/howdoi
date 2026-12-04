@@ -1,5 +1,5 @@
 {
- "description": "HowDoI search regression set (Chinedu, spec section 7). expect = slug that must appear in top 3, or null = must return no guide (honest no-result). Only one guide is published (failed-bank-transfer); every query about unpublished topics must return null today — when a guide for a topic is published, flip its rows to that slug. state is passed to the state filter when present.",
+ "description": "HowDoI search regression set (Chinedu, spec section 7). expect = slug that must appear in top 3, or null = must return no guide (honest no-result). Published today: the failed-bank-transfer guide plus the nine ADR-015 service guides; every query about unpublished topics must return null — when a guide for a topic is published, flip its rows to that slug. The service-guide rows were added 2026-12-04 from the PR #2 testing panel's failing queries (blocker B1/B3). state is passed to the state filter when present.",
  "queries": [
   {
    "cat": "formal",
@@ -210,13 +210,13 @@
    "q": "change NIN name"
   },
   {
-   "cat": "unpublished-topic",
-   "expect": null,
+   "cat": "service-guide",
+   "expect": "verify-a-registered-company",
    "q": "register a business name with CAC"
   },
   {
-   "cat": "unpublished-topic",
-   "expect": null,
+   "cat": "service-guide",
+   "expect": "verify-a-registered-company",
    "q": "CAC company registration"
   },
   {
@@ -564,6 +564,66 @@
    "q": "atm swallow my card what do i do",
    "expect": null,
    "cat": "distinct-problem"
+  },
+  {
+   "cat": "service-guide",
+   "expect": "find-lagos-probate-services",
+   "q": "probate"
+  },
+  {
+   "cat": "service-guide",
+   "expect": "find-lagos-probate-services",
+   "q": "letters of administration"
+  },
+  {
+   "cat": "service-guide",
+   "expect": "authenticate-documents-for-use-abroad",
+   "q": "authenticate documents abroad"
+  },
+  {
+   "cat": "service-guide",
+   "expect": "authenticate-documents-for-use-abroad",
+   "q": "document authentication"
+  },
+  {
+   "cat": "service-guide",
+   "expect": "validate-police-character-certificate",
+   "q": "police certificate check"
+  },
+  {
+   "cat": "service-guide",
+   "expect": "validate-police-character-certificate",
+   "q": "check police certificate"
+  },
+  {
+   "cat": "service-guide",
+   "expect": "verify-a-nafdac-registration",
+   "q": "check nafdac number"
+  },
+  {
+   "cat": "service-guide",
+   "expect": "verify-a-registered-company",
+   "q": "cac search"
+  },
+  {
+   "cat": "service-guide",
+   "expect": "renew-nepc-exporter-certificate",
+   "q": "renew nepc certificate"
+  },
+  {
+   "cat": "service-guide",
+   "expect": "print-jamb-admission-letter",
+   "q": "print jamb admission letter"
+  },
+  {
+   "cat": "service-guide",
+   "expect": "get-an-affidavit",
+   "q": "affidavit"
+  },
+  {
+   "cat": "service-guide",
+   "expect": "verify-nepc-exporter-certificate",
+   "q": "verify exporter certificate"
   }
  ]
 }

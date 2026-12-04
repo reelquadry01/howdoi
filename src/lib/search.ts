@@ -39,6 +39,11 @@ export const SYNONYMS: Record<string, string[]> = {
   "fg grant": ["government", "loan", "business", "support"], "fg loan": ["government", "loan", "business"],
   "government money": ["loan", "business", "support"], "boi loan": ["bank of industry", "loan", "business"],
   "money for my business": ["loan", "business", "support"], "business loan": ["loan", "business", "lsetf"],
+  // Panel PR #2 (2026-12-04): how traders actually phrase the business-loan need.
+  "expand my shop": ["loan", "business", "lsetf", "boi"], "expand my business": ["loan", "business", "lsetf", "boi"],
+  "money to expand": ["loan", "business"], "restock my shop": ["loan", "business", "stock"],
+  "grow my business": ["loan", "business"], "loan for my business": ["loan", "business", "lsetf", "boi"],
+  "lsetf loan": ["lsetf", "loan", "business"], "boi financing": ["boi", "bank of industry", "financing", "loan"],
   "get tin": ["tax id", "nrs", "lirs"], "tin number": ["tax id"], "i need tin": ["tax id"],
   "nin card": ["nin", "id card", "enrolment"], "id card": ["nin", "card"], "plastic nin": ["nin", "card"],
   "collect my nin card": ["nin", "card"],
@@ -67,6 +72,10 @@ export const SYNONYMS: Record<string, string[]> = {
   "never see am": ["failed transfer", "not received"], "dem never": ["failed transfer"],
 };
 export function normalize(q: string): string { return q.toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim(); }
+/** Words too generic to anchor a service-guide result on their own (verbs,
+ *  document nouns, jurisdiction words). A service-guide anchor needs a
+ *  phrase match or at least one matched term outside this set. */
+export const GENERIC_ANCHOR_TERMS = new Set(["check", "verify", "number", "certificate", "registration", "register", "registered", "service", "services", "online", "portal", "form", "application", "nigeria", "nigerian", "lagos", "federal", "government", "national", "state", "official", "apply", "renew", "renewal", "print", "printing", "letter", "document", "documents", "information", "process", "status", "details", "record", "records", "account", "business", "company", "name", "card", "fee", "fees", "cost", "payment", "payments", "amount", "general", "public", "people", "person", "centre", "center", "office", "agency", "commission", "authority", "today", "flight", "flights"]);
 export function expandQuery(q: string): string[] {
   const n = normalize(q); const terms = new Set<string>([n, ...n.split(" ").filter(Boolean)]);
   for (const [k, vals] of Object.entries(SYNONYMS)) if (n.includes(k)) vals.forEach((v) => { terms.add(v); v.split(" ").forEach((w) => terms.add(w)); });
@@ -112,19 +121,33 @@ function searchInGuides(list: Guide[], rawQuery: string, opts: { category?: stri
     if (opts.state && opts.state !== "Nationwide (federal)" && !guide.jurisdiction.includes("nationwide") && !guide.jurisdiction.includes(opts.state)) continue;
     let score = 0; const reasons: string[] = [];
     const title = normalize(guide.title);
-    if (guide.status === "service-guide" && !((" "+title+" ").includes(" "+q+" ") && q.length>=8) && !guide.aliases.some(alias=>{const a=normalize(alias);return a.length>=4&&(" "+q+" ").includes(" "+a+" ");})) continue;
-    if (title.includes(q)) { score += 50; reasons.push("Title match"); }
+    // Service guides (panel PR #2 blocker B1/B3, ADR-015): the branch's
+    // exact-phrase gate meant "probate" or "police certificate check" never
+    // surfaced them at all. They now score like other published guides, BUT
+    // a service guide must also earn a lexical anchor from its title or
+    // aliases: a phrase match, or >=30 anchor points that include at least
+    // one DISTINCTIVE term (title terms capped at +20, one alias-term bonus
+    // of +12; generic words — check, number, lagos, nigeria… — never anchor
+    // alone). Body text and trigram fuzz can rank a service guide, never
+    // create its relevance: without the anchor, "weather in lagos today"
+    // matched the probate guide and "check my bvn number" matched NAFDAC's.
+    let anchorScore = 0; let anchorPhrase = false; let anchorDistinctive = false; let aliasTermBonus = false; let titleTermPoints = 0;
+    if (title.includes(q)) { score += 50; anchorScore += 50; anchorPhrase = true; reasons.push("Title match"); }
     for (const alias of guide.aliases) {
       const a = normalize(alias);
-      if (a === q || q.includes(a) || a.includes(q)) { score += 45; reasons.push(`Matches “${alias}”`); }
-      else if (terms.some((t) => t.length > 2 && a.includes(t))) score += 12;
+      if (a === q || q.includes(a) || a.includes(q)) { score += 45; anchorScore += 45; anchorPhrase = true; reasons.push(`Matches “${alias}”`); }
+      else if (!aliasTermBonus && terms.some((t) => t.length >= 4 && a.includes(t))) { score += 12; anchorScore += 12; aliasTermBonus = true; }
       score += trigramSimilarity(q, a) * 20;
     }
-    for (const t of terms) { if (t.length > 2 && title.includes(t)) score += 10; }
+    for (const t of terms) {
+      if (t.length > 2 && title.includes(t)) { score += 10; if (titleTermPoints < 20) { anchorScore += 10; titleTermPoints += 10; } }
+      if (t.length >= 4 && !GENERIC_ANCHOR_TERMS.has(t) && (title.includes(t) || guide.aliases.some((al) => normalize(al).includes(t)))) anchorDistinctive = true;
+    }
     const body = normalize([guide.summary, ...guide.steps.map((s) => s.text), guide.categorySlug].join(" "));
     for (const t of terms) if (t.length > 3 && body.includes(t)) score += bodyWeight;
     score += trigramSimilarity(q, title) * 15;
-    if (score >= 18) results.push({ guide, score: Math.round(score * 10) / 10, reason: reasons[0] ?? "Related wording in this guide" });
+    const anchored = anchorPhrase || (anchorScore >= 30 && anchorDistinctive);
+    if (score >= 18 && (guide.status !== "service-guide" || anchored)) results.push({ guide, score: Math.round(score * 10) / 10, reason: reasons[0] ?? "Related wording in this guide" });
   }
   return results.sort((a, b) => b.score - a.score || a.guide.title.localeCompare(b.guide.title)).slice(0, 10);
 }
@@ -175,11 +198,14 @@ export function searchDraftGuides(rawQuery: string, opts: { category?: string; s
    group via searchDraftGuides (testing panel fix, 2026-12-04); the other
    groups use the same synonym/trigram machinery with a plain
    title-weighted score. */
-function scoreText(q: string, terms: string[], title: string, body: string, aliases: string[] = []): number {
+function scoreText(q: string, terms: string[], title: string, body: string, aliases: string[] = [], strictAlias = false): number {
   const t = normalize(title); const b = normalize(body);
   let score = 0;
   if (t.includes(q)) score += 50;
-  for (const a of aliases) { const an = normalize(a); if (an === q || q.includes(an) || an.includes(q)) score += 45; score += trigramSimilarity(q, an) * 20; }
+  // strictAlias (hub entries): a one-word alias earns the phrase bonus only
+  // when it IS the whole query — otherwise one generic word ("scholarship")
+  // inside a long nonsense query would surface the hub on its own.
+  for (const a of aliases) { const an = normalize(a); if (an === q || (!strictAlias || an.includes(" ")) && (q.includes(an) || an.includes(q))) score += 45; score += trigramSimilarity(q, an) * 20; }
   for (const term of terms) { if (term.length > 2 && t.includes(term)) score += 10; if (term.length > 3 && b.includes(term)) score += 3; }
   score += trigramSimilarity(q, t) * 15;
   return score;
@@ -206,7 +232,7 @@ export function searchSite(rawQuery: string, opts: SiteSearchOptions = {}): Site
   const entities = detectEntities(rawQuery);
   if (!q) return { guides, draftGuides, tools: [], contacts: [], sources: [], total: guides.length, intent, entities, quickAnswer: null, suggestion: null };
   const terms = expandQuery(rawQuery);
-  const tools = TOOL_CATALOG.map((tool) => ({ tool, score: scoreText(q, terms, tool.title, `${tool.desc} ${tool.keywords}`) + (tool.href === "/tools/affidavit" && /\b(?:affidavits?|affidvit|affadavit|sworn declaration|declaration of age|age declaration|commissioner for oaths)\b/i.test(q) ? 85 : 0) }))
+  const tools = TOOL_CATALOG.map((tool) => ({ tool, score: scoreText(q, terms, tool.title, `${tool.desc} ${tool.keywords}`, tool.aliases ?? [], true) + (tool.href === "/tools/affidavit" && /\b(?:affidavits?|affidvit|affadavit|sworn declaration|declaration of age|age declaration|commissioner for oaths)\b/i.test(q) ? 85 : 0) }))
     .filter((r) => r.score >= 18).sort((a, b) => b.score - a.score).slice(0, 5);
   const contacts = COMPLAINT_CONTACTS.map((contact) => {
     const sectorLabel = CONTACT_SECTORS.find((s) => s.key === contact.sector)?.label ?? contact.sector;

@@ -43,7 +43,7 @@ export function isNavActive(item: NavItem, pathname: string): boolean {
   return item.match.some((m) => pathname === m || pathname.startsWith(`${m}/`));
 }
 
-export interface ToolEntry { href: string; title: string; desc: string; keywords: string }
+export interface ToolEntry { href: string; title: string; desc: string; keywords: string; aliases?: string[] }
 /** Every public tool, for search grouping + the tools hub cross-checks. */
 export const TOOL_CATALOG: ToolEntry[] = [
   ...HUB_ENTRIES,

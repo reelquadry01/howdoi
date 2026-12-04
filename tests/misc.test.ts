@@ -26,5 +26,6 @@ describe("source monitor SSRF guard", () => {
 describe("seed integrity", () => {
   it("registry contains all spec §6.5 sources (12 rows) plus the 2026-12-03 editorial batch, and no source claims human review without a review date", () => { const codes = SOURCES.map((s) => s.registryCode); for (const c of ["NG-CBN-01", "NG-CBN-02", "NG-FCCPC-01", "NG-NCC-01", "NG-NCC-02", "NG-NIMC-01", "NG-NIMC-02", "NG-NIMC-03", "NG-NIS-01", "NG-CAC-01", "NG-CAC-02", "NG-NDPA-01"]) expect(codes).toContain(c); expect(SOURCES.length).toBeGreaterThanOrEqual(17); expect(SOURCES.every((s) => s.verificationStatus !== "human_reviewed" || s.humanReviewedAt !== null)).toBe(true); });
   it("draft guides are never in the published set", () => { expect(publishedGuides().every((g) => (g.status === "published-test" || g.status === "service-guide"))).toBe(true); });
-  it("published test guide states no fee and no duration", () => { const g = publishedGuides()[0]; expect(g.costOfficial).toBeNull(); expect(g.durationText).toBeNull(); });
+  it("published test guide states no fee and no duration", () => { // Was publishedGuides()[0] until the ADR-015 service-guide tier joined the published set and changed the ordering; the assertion now names its guide — same check, no weaker.
+    const g = publishedGuides().find((x) => x.slug === "failed-bank-transfer")!; expect(g.costOfficial).toBeNull(); expect(g.durationText).toBeNull(); });
 });

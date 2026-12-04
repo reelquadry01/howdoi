@@ -102,3 +102,54 @@ The Retirement Hub's only timing line is "Check your assigned confirmation sched
 - Sule's verification pass on the 9 sources (owner's Option A condition) — the panel's POSSAP finding (B2) is the user-facing face of the same issue.
 
 *Panel coordinator: Kamsi. Production untouched; PR #2 not merged; this report is the panel's only change.*
+
+---
+
+# Addendum — Fix round and spot-retest, 2026-12-04 (Kamsi, coordinating; fixes by Sule, Temi, Chidi, Chinedu)
+
+**Basis:** the owner adopted Option A (service-guide tier as recorded policy, ADR-015) and ordered the 4 blockers + 13 majors fixed before merge. Retest ran against the fixed branch build (357/357 tests post-build, 319 HTML pages). Every item below was re-checked against the fixed build or its exported HTML — not against intentions.
+
+## Blockers
+
+| # | Item | Verdict | Evidence |
+|---|---|---|---|
+| B1 | Search gate — service-guides/hubs invisible to plain queries | **PASS** | The exact-phrase gate in `searchInGuides` is removed. Service guides score like other published guides but must earn a lexical anchor (phrase match, or ≥30 title/alias points including a distinctive term; generic words like "check", "number", "lagos" never anchor alone). The panel's failing queries are now permanent regression rows (`tests/search-regression.json`, 124 queries): "probate", "letters of administration", "authenticate documents abroad", "document authentication", "police certificate check", "check police certificate", "check nafdac number", "cac search", "renew nepc certificate" all find their guide in the top 3. Hub queries are pinned in `tests/service-hubs.test.ts`: "LSETF loan", "BOI financing", "money to expand my shop" → Business Support Hub; "nelfund" → Student Hub; "ptad i am alive" → Retirement Hub. The honest-no-result set still returns nothing for nonsense ("free scholarship to canada with full funding xyz" → total 0 across all groups). Two pre-existing no-result rows were flipped with reason: "register a business name with CAC" and "CAC company registration" now expect the CAC public-search guide — registration and search live in the same CAC iCRP portal, and the actual registration guide still surfaces in the labelled draft group. |
+| B2 | POSSAP contradiction | **PASS** | Sule pass 5: the NPF's own validation notice at npf.gov.ng/news/details/528 names possap.gov.ng and publishes the validation procedure. NG-NPF-01 and NG-HDI-SERVICE-8 now carry the SAME verdict (genuine_verified) and the SAME corroboration — one story in the registry, the older guide and the validation guide. The validation guide is rebuilt on the NPF procedure (select "Validate Document" → enter the unique document number → "Proceed" → compare the displayed details), opens by explaining what a PCC and POSSAP are, restores the older guide's scam warning verbatim, and its no-record advice separates "check the number and retry" from "no result is a warning sign, not proof of forgery — only the Police can confirm". |
+| B3 | Cost/time non-answers | **PASS** | Every service guide now states a position in its At-a-glance (rendered from the guide's own cost/duration fields, not placeholders): NEPC renewal carries NEPC's real fees (₦7,500 renewal / ₦12,500 late / ₦13,500 new) and one-working-day issuance; JAMB carries ₦1,000 + ₦100 from JAMB's own Payment & Services page; NEPC verify, CAC and NAFDAC (Greenbook) checks are stated as free public checks; the FHC, the MFA and the Lagos Probate Registry guides state plainly that the institution does not publish the fee online. No figure was invented anywhere — the MFA's third-party fee figures were explicitly not used. |
+| B4 | PTAD consequence missing | **PASS** | The PTAD module's Timing now leads with PTAD's own stated consequence — miss your I Am Alive confirmation and you are suspended from the pension payroll for that month and every month missed; complete it late and the suspension lifts automatically with arrears paid — and the summary says it in one line. Recovery and diaspora (Certificate of Aliveness) routes are in "If you need help". |
+
+## Majors
+
+| # | Item | Verdict | Evidence |
+|---|---|---|---|
+| 1 | No visible trust signal | **PASS** | Every service guide now opens with a trust strip directly under the summary (≥15px): what a service guide is, whose published process it follows, the checked date, that the tier is not independently reviewed, and the link's verification state — "Link verified genuine" for 7 guides, an amber "Link not yet independently verified" caution for MFA and Lagos probate. Verified in exported HTML for both states. |
+| 2 | Synthetic per-step sources | **PASS** | Steps no longer carry evidence lines. The aside panel is now a single honest "Source for this guide" block with the source's public note. |
+| 3 | POSSAP steps thin/unsupported | **PASS** | See B2 — steps now rest on the NPF-published procedure with its exact menu label and comparison step. |
+| 4 | Schemes hub status | **PASS** | Every hub module carries a sourced status (Open / Not confirmed / Reference) shown as a badge on the card and beside the hub's service index. Unconfirmed schemes (FSB, NDE) get a "Read official information" button instead of a portal call-to-action. |
+| 5 | Studio's flat 68-list | **PASS** | The picker is grouped into category `<optgroup>`s derived from the registry, led by "Most used" and "Popular for business" groups when unfiltered, with the purpose filter kept and a "Not sure where to start?" pointer. Verified in exported HTML (15 category groups + 2 curated groups). |
+| 6 | PTAD missing from Studio | **PASS** | The PTAD issue now quick-fills the organisation ("Pension Transitional Arrangement Directorate (PTAD)"), and the look-alike pension issues carry one-line hints (RSA/PFA vs PTAD defined-benefit). Honest limit: PTAD has no entry in the complaint-contacts registry — ptad.gov.ng refuses automated checks (403), so no PTAD email met the registry's own-site listing bar and no email is suggested; the sender still types it. |
+| 7 | LSETF/BOI filed under Schemes only | **PASS** | Dual-listed in the picker's "Popular for business" group as well as Schemes & opportunities. |
+| 8 | Authentication guide gaps | **PASS** | Categories named from the MFA's own page (business, educational, legal); authentication-vs-legalisation and the Hague/apostille position explained; the circular step is gone; the from-abroad route states what the sources support — the Abuja page publishes no postal/online route from abroad, and MFA missions abroad handle legalisation in their host countries. |
+| 9 | Probate's silent Lagos assumption | **PASS** | Lagos scope leads the summary and step 1 (other states run their own registries); Ikeja and Lagos divisions named; re-sealing explained in "If you need help"; the documents step honestly says the portal lists requirements per application type instead of inventing a list; filing yourself or through a lawyer is addressed. |
+| 10 | Hub amounts/timelines | **PASS** | LSETF states amounts per category (micro ₦50,000–₦500,000/12 months; SME ₦500,000–₦5,000,000/24–36 months) and names the products the 9% covers; BOI states plainly that it publishes no universal amount or rate; LSETF and BOI timing lines lead with "Not published". |
+| 11 | Human/phone routes | **PARTIAL** | NAFDAC: the guide now deep-links the Greenbook (the registry record was repointed from the iRIMS stakeholder portal — Sule pass 5), gives mismatch advice (do not buy/sell, quarantine, keep the invoice) and NAFDAC's phone lines, which were captured from NAFDAC's own homepage and added to the complaint-contacts registry (66 entries; entry starts unverified per registry rules). PTAD: no phone could be added — see major 6's honest limit. The module routes readers to PTAD's official channels in words. |
+| 12 | Circular openers; no sender block | **PASS** | Openers derive a clean topic from the title (kind nouns stripped, acronyms preserved): "I am writing to enquire about NELFUND student loan." Pinned by test. The Studio form gains optional business name, address, email and phone fields, appended to the letter only when provided; a labelled secret in them still blocks generation. |
+| 13 | Two competing hub buttons | **PASS** | Primary is now "Step 1: Go to the official portal" (or "Read official information" / "Read the official rules and circulars" by status); the letter link follows with a when-to-use line. |
+
+## Minors — riders fixed on touched files
+
+Affidavit "which court" explainer (now step 1) · hub modules link related guides (NELFUND→JAMB letter, LSETF/BOI→CAC check) · PTAD's lawyer-talk cost line replaced with plain words · probate and authentication audiences named properly · Studio privacy warning repeated at the send step · NAFDAC guide explains the number comparison instead of showing an invented example number · hub institution lines and service-guide small print raised to ≥14px.
+
+## Minors — deferred, stated plainly
+
+Studio letter date is generated in Africa/Lagos regardless of the writer's timezone (a deliberate choice for a Nigerian service; revisit if diaspora writers complain) · the latent `text-danfo`/`text-gold` utilities still ship unused in CSS (untouched files) · the MFA logo hotlink now renders only for verified sources, so it no longer appears on the (unverified) MFA guide — the permission question is moot until that source verifies · a real screen-reader session has still never been run on this project · live-browser rendering checks remain the Phase 6 live verification's job.
+
+## Test amendments made in this round (each with its reason)
+
+- `tests/verification.test.ts` — the branch's self-inserted SULE_GENUINE block replaced by Sule pass 5's earned set (7 service codes + NG-NPF-01). MFA and probate are NOT in the set; the equality assertion now proves it.
+- `tests/service-guides.test.ts` — the blanket "every service source has a corroboratingSource" assertion (which forced the generic self-certification) replaced by the ADR-015 rule: corroboration required exactly where `genuine_verified` is claimed, null where it is not.
+- `tests/misc.test.ts` — "published test guide states no fee and no duration" now finds its guide by slug; the old `publishedGuides()[0]` index assumption broke when the service-guide tier joined the published set. Same assertion, named target.
+- `tests/contacts.test.ts` — registry count 65 → 66 for the NAFDAC phone entry; the corroborated count (46) is unchanged.
+- New pins: hub statuses, PTAD consequence, LSETF/BOI cost honesty, hub search surfacing, Studio grouping/openers/sender block/PTAD (in `tests/service-hubs.test.ts` and `tests/dynamic-letters.test.ts`).
+
+**Retest verdict: no blocker outstanding. Majors 12 of 13 PASS, 1 PARTIAL (PTAD phone — source-capture limit, not a code defect). Cleared for the ADR-015 merge.**

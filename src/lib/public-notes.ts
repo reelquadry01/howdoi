@@ -52,7 +52,11 @@ export const SOURCE_PUBLIC_NOTES: Record<string, string> = {
   "NG-FRSC-01": "The driver's licence portal sets out the process: first-time applicants must be 18+ and have completed driving school; renewals can start 30 days before expiry; the steps run online form → driving test → payment → confirmation at the State Board of Internal Revenue → biometric capture at a licence centre → collect the card. The page states no fee amounts.",
   "NG-INEC-01": "INEC's portal states that the Continuous Voter Registration exercise has ended. Registered voters can still check their PVC status and collection centre there; new registration windows are announced by INEC when an exercise opens.",
   "NG-NPC-01": "The NPC's FAQ explains birth registration (ages 0–17) and birth attestation (18+), including that registering a child needs the child's NIN or a parent's or guardian's valid NIN, and that attestation needs a NIN and a court affidavit. The FAQ states no fee amounts.",
-  "NG-NPF-01": "POSSAP lists the Police Character Certificate among the services you can request online: create an account with a recognised ID, fill the form and pay to submit. The page states no fee, validity period or timeline — figures quoted on blogs (₦30,000, 3 months, 72 hours) are not confirmed. The Police Force's own website does not link to this portal, so it carries no Verified badge.",
+  "NG-NPF-01": "POSSAP lists the Police Character Certificate among the services you can request online: create an account with a recognised ID, fill the form and pay to submit. The page states no fee, validity period or timeline — figures quoted on blogs (₦30,000, 3 months, 72 hours) are not confirmed. The Police Force's own website (npf.gov.ng) publishes this portal's address and the steps for checking whether a certificate is genuine, which is why this link carries a Verified badge.",
+  "NG-HDI-SERVICE-1": "This page is live on the Ministry of Foreign Affairs' own website, but we have not yet been able to confirm it from a second official page, so it carries no Verified badge yet. The Ministry does not publish a fee for document authentication on this page — prices quoted by agents or blogs are not confirmed.",
+  "NG-HDI-SERVICE-5": "This portal sits on the Lagos State Judiciary's own web domain and its About page says the Probate Registry is part of the High Court of Lagos State (Ikeja and Lagos divisions), but we have not yet confirmed it from a second official page, so it carries no Verified badge yet. It covers the estates of people who lived in Lagos State.",
+  "NG-HDI-SERVICE-7": "The Greenbook is NAFDAC's public database of registered products. Search by the product name or the NAFDAC registration number printed on the pack. If a product does not appear, treat that as a warning sign and contact NAFDAC before you buy or sell it.",
+  "NG-HDI-SERVICE-8": "The Nigeria Police Force's own website (npf.gov.ng) publishes this portal's address and the steps for checking a Police Character Certificate: choose 'Validate Document', type in the document number printed on the certificate, and compare the details that appear.",
   "NG-CBN-05": "CBN's FAQ explains dormant accounts: inactive means no customer transaction for 6–12 months; dormant means inactive for a year or more; after 10 years dormant, balances become eligible for the Unclaimed Funds Trust Fund. Banks must tell you when your account becomes inactive or dormant, and every quarter after.",
   "NG-CBN-06": "This 2019 announcement introduced a revised Guide to Charges (transfer fees capped by band, card maintenance removed from current accounts, and more). The Guide may have been revised again since — check the current charges before relying on these figures.",
   "NG-CBN-07": "This is a CBN FAQ from 2018 — an old document. It says banks must resolve complaints within 2 weeks (30 days for excess charges and loans) and ATM dispense errors within 72 hours, and that the CBN charges no fee to use its complaint process.",
@@ -135,6 +139,7 @@ export const SOURCE_PUBLIC_NOTES: Record<string, string> = {
 };
 
 export const CONTACT_PUBLIC_NOTES: Record<string, string> = {
+  "nafdac": "NAFDAC publishes two phone lines on its own website: 0700-1-NAFDAC (0700-1-623322) for enquiries and 0800-1-NAFDAC (0800-1-623322) for complaints. No email is listed here because none was confirmed on NAFDAC's site.",
   "access-bank": "Some articles elsewhere cite complaintunit@accessbankplc.com, but that address does not appear on Access Bank's own site, so it is not listed here.",
   "zenith-bank": "Addresses like customerservice@zenithbank.com appear in third-party articles but are not confirmed on Zenith Bank's own site, so they are not listed here.",
   "first-bank": "FirstBank's current group site uses @firstbankgroup.com mailboxes; the @firstbanknigeria.com addresses listed here are the ones in the bank's own published complaint policy. The bank's pages do not yet agree with each other, so this entry is not marked verified.",
@@ -279,8 +284,10 @@ export const HISTORY_PUBLIC_NOTES: Record<string, string> = {
 };
 
 export function sourcePublicNote(source: SourceRec): string | null {
+  const explicit = SOURCE_PUBLIC_NOTES[source.registryCode];
+  if (explicit) return explicit;
   if (/^NG-HDI-SERVICE-\d+$/.test(source.registryCode)) return "Official service information checked on "+source.retrievedAt+". Confirm current instructions with the institution.";
-  return SOURCE_PUBLIC_NOTES[source.registryCode] ?? null;
+  return null;
 }
 
 export function contactPublicNote(contact: ComplaintContact): string | null {
