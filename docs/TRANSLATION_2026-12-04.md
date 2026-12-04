@@ -189,9 +189,11 @@ script, pinned by exact URL in `src/lib/google-translate.ts`
 A beforeInteractive inline script defines the init callback first;
 the element script itself loads afterInteractive. Initialisation:
 `pageLanguage: "en"`, `layout: SIMPLE`, `autoDisplay: false`, and
-`includedLanguages` **derived from the site's own LOCALES table**
-(currently yo, ha, ig, fr, ar, pt, es) so the widget can never offer
-a language the site doesn't. Labelled controls ("Translate" + the
+`includedLanguages` **derived from the site's own language tables**
+— the Tier-1 LOCALES plus the MT-only list, each under its Google
+code: yo, ha, ig, fr, ar, pt, es, zh-CN, de, hi, it, ja, ff, kr,
+tiv — so the widget offers exactly the languages the site offers,
+and never Efik/Edo, which Google does not support. Labelled controls ("Translate" + the
 gadget) sit in the header (md+), the mobile menu, and the footer;
 the gadget's own "Powered by Google Translate" attribution is kept
 (Google's terms). CSS hides Google's top banner frame and undoes

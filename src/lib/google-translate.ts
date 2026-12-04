@@ -20,7 +20,7 @@
  * types into the tools is NEVER part of this: the letter/checker
  * output zones are `notranslate`, and form values are not page text.
  */
-import { LOCALES } from "@/lib/i18n";
+import { LOCALES, MT_ONLY_LANGUAGES } from "@/lib/i18n";
 
 /** The one approved third-party script URL, callback included. */
 export const GOOGLE_TRANSLATE_SCRIPT_SRC =
@@ -35,12 +35,20 @@ const GOOGLE_CODE_OVERRIDES: Record<string, string> = { zh: "zh-CN" };
 
 /**
  * The widget's language list, derived from the site's own language
- * table (src/lib/i18n.ts LOCALES) so the two never drift apart:
- * every non-English site locale is offered, pageLanguage stays "en"
- * (the authoritative, checked version).
+ * tables (src/lib/i18n.ts) so the two never drift apart: every
+ * non-English Tier-1 locale (LOCALES), followed by the machine-
+ * translation-only languages (MT_ONLY_LANGUAGES — Fulfulde, Kanuri,
+ * Tiv — which Google supports even though we have no checked
+ * dictionary for them), each under its Google code. pageLanguage
+ * stays "en" (the authoritative, checked version). Efik and Edo
+ * are absent on purpose: Google Translate does not support them
+ * (see UNAVAILABLE_LANGUAGES in i18n.ts) — the widget must not
+ * offer a language it cannot translate.
  */
 export const googleTranslateIncludedLanguages = (): string =>
-  LOCALES.map((l) => l.code)
-    .filter((c) => c !== "en")
-    .map((c) => GOOGLE_CODE_OVERRIDES[c] ?? c)
-    .join(",");
+  [
+    ...LOCALES.map((l) => l.code)
+      .filter((c) => c !== "en")
+      .map((c) => GOOGLE_CODE_OVERRIDES[c] ?? c),
+    ...MT_ONLY_LANGUAGES.map((l) => l.mtCode),
+  ].join(",");

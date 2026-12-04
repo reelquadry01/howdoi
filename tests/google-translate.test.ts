@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { GOOGLE_TRANSLATE_SCRIPT_SRC, googleTranslateIncludedLanguages } from "@/lib/google-translate";
-import { LOCALES } from "@/lib/i18n";
+import { LOCALES, MT_ONLY_LANGUAGES } from "@/lib/i18n";
 import { GoogleTranslateSlot } from "@/components/google-translate";
 
 const read = (p: string) => readFileSync(p, "utf8");
@@ -36,12 +36,17 @@ describe("Google Translate element (owner decision 2026-12-04, ADR-014)", () => 
     expect(loader).not.toContain("translate_a/element.js");
   });
 
-  it("offers exactly the site's own language table (derived, never hand-listed twice)", () => {
+  it("offers exactly the site's own language tables (derived, never hand-listed twice)", () => {
     const included = googleTranslateIncludedLanguages().split(",");
-    const siteCodes = LOCALES.map((l) => l.code).filter((c) => c !== "en");
-    expect(included).toEqual(siteCodes);
-    expect(included).toEqual(["yo", "ha", "ig", "fr", "ar", "pt", "es"]);
+    // Tier-1 locales (zh under Google's zh-CN code), then the
+    // MT-only languages under their recorded Google codes.
+    const tier1 = LOCALES.map((l) => l.code).filter((c) => c !== "en").map((c) => (c === "zh" ? "zh-CN" : c));
+    expect(included).toEqual([...tier1, ...MT_ONLY_LANGUAGES.map((l) => l.mtCode)]);
+    expect(included).toEqual(["yo", "ha", "ig", "fr", "ar", "pt", "es", "zh-CN", "de", "hi", "it", "ja", "ff", "kr", "tiv"]);
     expect(included).not.toContain("en");
+    // Efik/Edo are NOT offered — Google Translate does not support them.
+    expect(included).not.toContain("efi");
+    expect(included).not.toContain("bin");
   });
 
   it("CSP allows only Google's Translate hosts beyond 'self' — identical in next.config.ts and public/_headers", () => {
