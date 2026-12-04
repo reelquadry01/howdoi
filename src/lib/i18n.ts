@@ -14,25 +14,43 @@
  *   translated "verified" editions under NOT-to-build; this design
  *   respects why — accuracy risk on official instructions.)
  *
- * Languages: English (default, authoritative) + Yorùbá, Hausa, Igbo.
+ * Languages: English (default, authoritative) + Yorùbá, Hausa, Igbo
+ * (2026-12-04) + French, Arabic, Portuguese, Spanish (foreign
+ * languages, owner instruction 2026-12-04: French for the francophone
+ * neighbours ringing Nigeria, Arabic for northern Nigeria and
+ * Middle-East visitors, Portuguese/Spanish for Lusophone/Hispanophone
+ * visitors and diaspora routes).
  * Pidgin is NOT a site language (owner ruling 2026-12-04: the site's
  * voice is plain English; translations are visitor-chosen languages).
  *
- * Accuracy note (Yewande): the Yorùbá/Hausa/Igbo strings below were
- * drafted by the crew (Temi) and reviewed in-house for tone and plain
- * meaning. They have NOT yet had a native-speaker human sign-off —
+ * Accuracy note (Yewande): ALL non-English strings below were drafted
+ * by the crew (Temi) and reviewed in-house for tone and plain
+ * meaning. NONE has yet had a native-speaker human sign-off — that
+ * review is the gate before this is promoted beyond the test site;
  * see docs/TRANSLATION_2026-12-04.md. Strings are kept short and
  * simple deliberately to reduce error risk.
+ *
+ * RTL: Arabic is the one right-to-left locale. Selecting it sets
+ * dir="rtl" on <html> so the INTERFACE chrome flips; guide CONTENT
+ * stays LTR English (Tier 2 opens externally). See RTL_LOCALES.
  */
-export type Locale = "en" | "yo" | "ha" | "ig";
+export type Locale = "en" | "yo" | "ha" | "ig" | "fr" | "ar" | "pt" | "es";
 export const LOCALES: { code: Locale; label: string; htmlLang: string }[] = [
   { code: "en", label: "English", htmlLang: "en" },
   { code: "yo", label: "Yorùbá", htmlLang: "yo" },
   { code: "ha", label: "Hausa", htmlLang: "ha" },
   { code: "ig", label: "Igbo", htmlLang: "ig" },
+  { code: "fr", label: "Français", htmlLang: "fr" },
+  { code: "ar", label: "العربية", htmlLang: "ar" },
+  { code: "pt", label: "Português", htmlLang: "pt" },
+  { code: "es", label: "Español", htmlLang: "es" },
 ];
 export const LOCALE_STORAGE_KEY = "howdoi-lang";
-export const isLocale = (v: unknown): v is Locale => v === "en" || v === "yo" || v === "ha" || v === "ig";
+export const isLocale = (v: unknown): v is Locale =>
+  v === "en" || v === "yo" || v === "ha" || v === "ig" || v === "fr" || v === "ar" || v === "pt" || v === "es";
+/** Locales whose chrome renders right-to-left when selected. */
+export const RTL_LOCALES: Locale[] = ["ar"];
+export const isRtlLocale = (l: Locale): boolean => RTL_LOCALES.includes(l);
 
 const en = {
   skip: "Skip to main content",
@@ -284,13 +302,276 @@ const ig: Dictionary = {
   mtNote: "Ntụgharị igwe ka ọ bụ — ọ nwere ike imehie. Nke Bekee ka enyochara; kwado nzọụkwụ ndị dị mkpa na Bekee.",
 };
 
-export const DICTIONARIES: Record<Locale, Dictionary> = { en, yo, ha, ig };
+const fr: Dictionary = {
+  skip: "Aller au contenu principal",
+  search: "Rechercher",
+  menu: "Menu",
+  home: "Accueil",
+  language: "Langue",
+  navTopics: "Sujets",
+  navTools: "Outils",
+  navCodes: "Codes",
+  navContacts: "Coordonnées",
+  navNewToNigeria: "Nouveau au Nigeria",
+  navStates: "États",
+  navLifeEvents: "Événements de vie",
+  navOfficialLinks: "Liens officiels",
+  navSaved: "Enregistrés",
+  footerExplore: "Explorer",
+  footerHelp: "Aide",
+  footerHowWeWork: "Notre façon de travailler",
+  footerYourRights: "Vos droits",
+  footerBlurb: "Un service de guides indépendant, fait pour les Nigérians au pays et à l'étranger. Nous ne sommes ni une banque, ni un organisme public, et nous ne sommes affiliés à aucun d'eux. Nous ne vous demanderons jamais votre code PIN, votre OTP, votre mot de passe, votre NIN ou votre BVN.",
+  linkFreeTools: "Outils gratuits",
+  linkCodesDirectory: "Répertoire des codes",
+  linkComplaintContacts: "Contacts pour les réclamations",
+  linkInstitutions: "Organismes",
+  linkSavedOnDevice: "Enregistré sur cet appareil",
+  linkRequestGuide: "Demander un guide",
+  linkMethodology: "Méthodologie et sources",
+  linkCorrections: "Rectifications",
+  linkAbout: "À propos de HowDoI",
+  linkSupport: "Soutenir HowDoI",
+  linkPrivacy: "Confidentialité",
+  linkTerms: "Conditions",
+  linkAccessibility: "Accessibilité",
+  searchPlaceholder: "Rechercher des guides, des outils, des contacts…",
+  searchLabel: "Rechercher des guides, des outils et des contacts",
+  searchDescribe: "Décrivez votre problème avec vos propres mots",
+  searchPopular: "Recherches populaires :",
+  searchRecent: "Recherches récentes",
+  searchClear: "Effacer",
+  groupGuides: "Guides",
+  groupGuidesPrep: "Guides en préparation",
+  groupTools: "Outils",
+  groupContacts: "Coordonnées",
+  groupOfficialLinks: "Liens officiels",
+  freeTool: "Outil gratuit",
+  seeAllResultsFor: "Voir tous les résultats pour",
+  factCost: "Ce que cela coûte",
+  factDuration: "Combien de temps cela prend",
+  factNeed: "Ce qu'il vous faudra",
+  factChecked: "Dernière vérification",
+  factNotConfirmed: "Non confirmé",
+  privacyTitle: "Vos informations restent sur votre téléphone — soyez tranquille.",
+  privacyBody: "Tout ce que vous saisissez dans cet outil reste sur cet appareil. Ce n'est pas envoyé à HowDoI, ce n'est stocké sur aucun serveur, et rien n'est conservé — la lettre est créée ici même, sur votre téléphone, sans IA. Fermez cette page et ce que vous avez saisi disparaît, sauf si vous copiez, imprimez ou téléchargez la lettre vous-même.",
+  privacyRepeat: "Ce que vous saisissez ici reste sur votre téléphone — cela ne va nulle part, et nous ne le conservons pas.",
+  privacyNever: "N'ajoutez jamais votre code PIN, votre mot de passe, votre OTP, votre BVN, votre NIN ni votre numéro complet de compte ou de carte.",
+  guideReadAll: "Tout lire",
+  guideStepByStep: "Étape par étape",
+  guideDoneThisStep: "J'ai fait cette étape",
+  mtHeading: "Lire cette page dans une autre langue",
+  mtNote: "Traduction automatique — elle peut contenir des erreurs. La version anglaise est la version vérifiée ; confirmez les étapes importantes en anglais.",
+};
+
+const ar: Dictionary = {
+  skip: "تخطَّ إلى المحتوى الرئيسي",
+  search: "بحث",
+  menu: "القائمة",
+  home: "الرئيسية",
+  language: "اللغة",
+  navTopics: "الموضوعات",
+  navTools: "الأدوات",
+  navCodes: "الرموز",
+  navContacts: "جهات الاتصال",
+  navNewToNigeria: "جديد في نيجيريا",
+  navStates: "الولايات",
+  navLifeEvents: "أحداث الحياة",
+  navOfficialLinks: "الروابط الرسمية",
+  navSaved: "المحفوظة",
+  footerExplore: "استكشف",
+  footerHelp: "المساعدة",
+  footerHowWeWork: "كيف نعمل",
+  footerYourRights: "حقوقك",
+  footerBlurb: "خدمة أدلة مستقلة، صُنعت للنيجيريين في الوطن والخارج. لسنا بنكًا ولا جهة حكومية ولسنا تابعين لأيٍّ منهما. لا نطلب منك أبدًا الرقم السري PIN أو OTP أو كلمة المرور أو NIN أو BVN.",
+  linkFreeTools: "أدوات مجانية",
+  linkCodesDirectory: "دليل الرموز",
+  linkComplaintContacts: "جهات اتصال الشكاوى",
+  linkInstitutions: "المؤسسات",
+  linkSavedOnDevice: "المحفوظة على هذا الجهاز",
+  linkRequestGuide: "اطلب دليلًا",
+  linkMethodology: "المنهجية والمصادر",
+  linkCorrections: "التصحيحات",
+  linkAbout: "حول HowDoI",
+  linkSupport: "ادعم HowDoI",
+  linkPrivacy: "الخصوصية",
+  linkTerms: "الشروط",
+  linkAccessibility: "إمكانية الوصول",
+  searchPlaceholder: "ابحث في الأدلة والأدوات وجهات الاتصال…",
+  searchLabel: "ابحث في الأدلة والأدوات وجهات الاتصال",
+  searchDescribe: "صِف مشكلتك بكلماتك الخاصة",
+  searchPopular: "عمليات البحث الشائعة:",
+  searchRecent: "عمليات البحث الأخيرة",
+  searchClear: "مسح",
+  groupGuides: "الأدلة",
+  groupGuidesPrep: "أدلة قيد الإعداد",
+  groupTools: "الأدوات",
+  groupContacts: "جهات الاتصال",
+  groupOfficialLinks: "الروابط الرسمية",
+  freeTool: "أداة مجانية",
+  seeAllResultsFor: "عرض كل النتائج عن",
+  factCost: "كم يكلف",
+  factDuration: "كم يستغرق من الوقت",
+  factNeed: "ما ستحتاج إليه",
+  factChecked: "آخر تحقق",
+  factNotConfirmed: "غير مؤكد",
+  privacyTitle: "معلوماتك تبقى على هاتفك — كن مطمئنًا.",
+  privacyBody: "كل ما تكتبه في هذه الأداة يبقى على هذا الجهاز. لا يُرسَل إلى HowDoI، ولا يُخزَّن على أي خادم، ولا يُحفَظ أي شيء — تُكتب الرسالة هنا على هاتفك، دون ذكاء اصطناعي. إذا أغلقت هذه الصفحة، يختفي ما كتبته، إلا إذا نسخت الرسالة أو طبعتها أو نزّلتها بنفسك.",
+  privacyRepeat: "ما تكتبه هنا يبقى على هاتفك — لا يذهب إلى أي مكان، ولا نحتفظ به.",
+  privacyNever: "لا تضف أبدًا الرقم السري PIN أو كلمة المرور أو OTP أو BVN أو NIN أو رقم حسابك أو بطاقتك الكامل.",
+  guideReadAll: "اقرأ الكل",
+  guideStepByStep: "خطوة بخطوة",
+  guideDoneThisStep: "لقد أنجزت هذه الخطوة",
+  mtHeading: "اقرأ هذه الصفحة بلغة أخرى",
+  mtNote: "ترجمة آلية — قد تحتوي على أخطاء. النسخة الإنجليزية هي النسخة المُتحقق منها؛ تأكد من الخطوات المهمة بالإنجليزية.",
+};
+
+const pt: Dictionary = {
+  skip: "Saltar para o conteúdo principal",
+  search: "Pesquisar",
+  menu: "Menu",
+  home: "Início",
+  language: "Idioma",
+  navTopics: "Temas",
+  navTools: "Ferramentas",
+  navCodes: "Códigos",
+  navContacts: "Contactos",
+  navNewToNigeria: "Novo na Nigéria",
+  navStates: "Estados",
+  navLifeEvents: "Acontecimentos da vida",
+  navOfficialLinks: "Ligações oficiais",
+  navSaved: "Guardados",
+  footerExplore: "Explorar",
+  footerHelp: "Ajuda",
+  footerHowWeWork: "Como trabalhamos",
+  footerYourRights: "Os seus direitos",
+  footerBlurb: "Um serviço de guias independente, feito para os nigerianos em casa e no estrangeiro. Não somos um banco, nem um organismo público, e não temos ligação a nenhum deles. Nunca lhe pediremos o seu PIN, OTP, palavra-passe, NIN ou BVN.",
+  linkFreeTools: "Ferramentas gratuitas",
+  linkCodesDirectory: "Diretório de códigos",
+  linkComplaintContacts: "Contactos para reclamações",
+  linkInstitutions: "Instituições",
+  linkSavedOnDevice: "Guardado neste dispositivo",
+  linkRequestGuide: "Pedir um guia",
+  linkMethodology: "Metodologia e fontes",
+  linkCorrections: "Correções",
+  linkAbout: "Sobre o HowDoI",
+  linkSupport: "Apoiar o HowDoI",
+  linkPrivacy: "Privacidade",
+  linkTerms: "Termos",
+  linkAccessibility: "Acessibilidade",
+  searchPlaceholder: "Pesquisar guias, ferramentas, contactos…",
+  searchLabel: "Pesquisar guias, ferramentas e contactos",
+  searchDescribe: "Descreva o seu problema com as suas palavras",
+  searchPopular: "Pesquisas populares:",
+  searchRecent: "Pesquisas recentes",
+  searchClear: "Limpar",
+  groupGuides: "Guias",
+  groupGuidesPrep: "Guias em preparação",
+  groupTools: "Ferramentas",
+  groupContacts: "Contactos",
+  groupOfficialLinks: "Ligações oficiais",
+  freeTool: "Ferramenta gratuita",
+  seeAllResultsFor: "Ver todos os resultados de",
+  factCost: "Quanto custa",
+  factDuration: "Quanto tempo demora",
+  factNeed: "O que vai precisar",
+  factChecked: "Última verificação",
+  factNotConfirmed: "Não confirmado",
+  privacyTitle: "As suas informações ficam no seu telemóvel — fique descansado.",
+  privacyBody: "Tudo o que escrever nesta ferramenta fica neste dispositivo. Não é enviado para o HowDoI, não é guardado em nenhum servidor e nada é conservado — a carta é criada aqui mesmo, no seu telemóvel, sem IA. Feche esta página e o que escreveu desaparece, a menos que copie, imprima ou descarregue a carta por si próprio.",
+  privacyRepeat: "O que escrever aqui fica no seu telemóvel — não vai para lado nenhum, e nós não o guardamos.",
+  privacyNever: "Nunca adicione o seu PIN, palavra-passe, OTP, BVN, NIN nem o número completo da sua conta ou cartão.",
+  guideReadAll: "Ler tudo",
+  guideStepByStep: "Passo a passo",
+  guideDoneThisStep: "Já fiz este passo",
+  mtHeading: "Ler esta página noutra língua",
+  mtNote: "Tradução automática — pode conter erros. A versão inglesa é a versão verificada; confirme os passos importantes em inglês.",
+};
+
+const es: Dictionary = {
+  skip: "Saltar al contenido principal",
+  search: "Buscar",
+  menu: "Menú",
+  home: "Inicio",
+  language: "Idioma",
+  navTopics: "Temas",
+  navTools: "Herramientas",
+  navCodes: "Códigos",
+  navContacts: "Contactos",
+  navNewToNigeria: "Nuevo en Nigeria",
+  navStates: "Estados",
+  navLifeEvents: "Acontecimientos de la vida",
+  navOfficialLinks: "Enlaces oficiales",
+  navSaved: "Guardados",
+  footerExplore: "Explorar",
+  footerHelp: "Ayuda",
+  footerHowWeWork: "Cómo trabajamos",
+  footerYourRights: "Tus derechos",
+  footerBlurb: "Un servicio de guías independiente, hecho para los nigerianos en casa y en el extranjero. No somos un banco ni un organismo público, y no estamos afiliados a ninguno de ellos. Nunca te pediremos tu PIN, OTP, contraseña, NIN o BVN.",
+  linkFreeTools: "Herramientas gratuitas",
+  linkCodesDirectory: "Directorio de códigos",
+  linkComplaintContacts: "Contactos para reclamaciones",
+  linkInstitutions: "Instituciones",
+  linkSavedOnDevice: "Guardado en este dispositivo",
+  linkRequestGuide: "Solicitar una guía",
+  linkMethodology: "Metodología y fuentes",
+  linkCorrections: "Correcciones",
+  linkAbout: "Acerca de HowDoI",
+  linkSupport: "Apoyar a HowDoI",
+  linkPrivacy: "Privacidad",
+  linkTerms: "Términos",
+  linkAccessibility: "Accesibilidad",
+  searchPlaceholder: "Buscar guías, herramientas, contactos…",
+  searchLabel: "Buscar guías, herramientas y contactos",
+  searchDescribe: "Describe tu problema con tus propias palabras",
+  searchPopular: "Búsquedas populares:",
+  searchRecent: "Búsquedas recientes",
+  searchClear: "Borrar",
+  groupGuides: "Guías",
+  groupGuidesPrep: "Guías en preparación",
+  groupTools: "Herramientas",
+  groupContacts: "Contactos",
+  groupOfficialLinks: "Enlaces oficiales",
+  freeTool: "Herramienta gratuita",
+  seeAllResultsFor: "Ver todos los resultados de",
+  factCost: "Cuánto cuesta",
+  factDuration: "Cuánto tiempo tarda",
+  factNeed: "Qué necesitarás",
+  factChecked: "Última comprobación",
+  factNotConfirmed: "No confirmado",
+  privacyTitle: "Tu información se queda en tu teléfono — quédate tranquilo.",
+  privacyBody: "Todo lo que escribas en esta herramienta se queda en este dispositivo. No se envía a HowDoI, no se guarda en ningún servidor y no se conserva nada: la carta se crea aquí mismo, en tu teléfono, sin IA. Cierra esta página y lo que escribiste desaparece, a menos que copies, imprimas o descargues la carta tú mismo.",
+  privacyRepeat: "Lo que escribas aquí se queda en tu teléfono: no va a ninguna parte y no lo guardamos.",
+  privacyNever: "Nunca añadas tu PIN, contraseña, OTP, BVN, NIN ni el número completo de tu cuenta o tarjeta.",
+  guideReadAll: "Leer todo",
+  guideStepByStep: "Paso a paso",
+  guideDoneThisStep: "Ya hice este paso",
+  mtHeading: "Leer esta página en otro idioma",
+  mtNote: "Traducción automática: puede contener errores. La versión en inglés es la versión verificada; confirma los pasos importantes en inglés.",
+};
+
+export const DICTIONARIES: Record<Locale, Dictionary> = { en, yo, ha, ig, fr, ar, pt, es };
+/**
+ * Keys whose correct translation is spelled IDENTICALLY to the
+ * English in that language (French "Menu", "Codes", "Guides";
+ * Portuguese "Menu"). Recorded openly so the completeness test can
+ * tell a genuine identical translation from an untranslated key:
+ * these keys are translated — the word simply is the same word.
+ * Any OTHER key equal to the English string in a non-English locale
+ * fails the completeness test.
+ */
+export const IDENTICAL_TRANSLATIONS: Partial<Record<Locale, DictKey[]>> = {
+  fr: ["menu", "navCodes", "groupGuides"],
+  pt: ["menu"],
+};
 /**
  * Keys allowed to fall back to English in a non-English locale.
- * EMPTY by design: Tier-1 chrome is fully translated for yo/ha/ig.
- * If a future key ships English-only, it must be listed here with a
- * reason in docs/TRANSLATION_2026-12-04.md — the completeness test
- * fails otherwise.
+ * EMPTY by design: Tier-1 chrome is fully translated for all seven
+ * non-English locales (yo/ha/ig/fr/ar/pt/es). If a future key ships
+ * English-only, it must be listed here with a reason in
+ * docs/TRANSLATION_2026-12-04.md — the completeness test fails
+ * otherwise. (Keys whose translation is genuinely spelled the same
+ * as English live in IDENTICAL_TRANSLATIONS above, not here.)
  */
 export const FALLBACK_ALLOWLIST: DictKey[] = [];
 export const translate = (locale: Locale, key: DictKey): string =>

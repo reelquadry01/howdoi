@@ -30,7 +30,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   /* <html lang> starts "en" (the authoritative version); the Tier-1
      LanguageProvider updates it on-device when a visitor picks
-     Yorùbá/Hausa/Igbo. hreflang alternates are NOT declared: there are
+     Yorùbá/Hausa/Igbo/Français/العربية/Português/Español — and sets
+     dir="rtl" for Arabic (chrome only; content stays LTR English).
+     hreflang alternates are NOT declared: there are
      no separate translated URLs — Tier 1 is an on-device chrome choice
      and Tier 2 lives on the translation service's domain, so there is
      nothing valid for hreflang to point at. */

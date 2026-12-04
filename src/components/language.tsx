@@ -2,7 +2,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { canonicalUrl } from "@/lib/site";
-import { LOCALES, LOCALE_STORAGE_KEY, isLocale, machineTranslateUrl, translate, type DictKey, type Locale } from "@/lib/i18n";
+import { LOCALES, LOCALE_STORAGE_KEY, isLocale, isRtlLocale, machineTranslateUrl, translate, type DictKey, type Locale } from "@/lib/i18n";
 
 /**
  * Tier-1 language system (2026-12-04). The chosen locale lives ONLY
@@ -24,7 +24,14 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     if (typeof window === "undefined") return "en";
     try { const saved = localStorage.getItem(LOCALE_STORAGE_KEY); return isLocale(saved) ? saved : "en"; } catch { return "en"; }
   });
-  useEffect(() => { document.documentElement.lang = LOCALES.find((l) => l.code === locale)?.htmlLang ?? "en"; }, [locale]);
+  useEffect(() => {
+    document.documentElement.lang = LOCALES.find((l) => l.code === locale)?.htmlLang ?? "en";
+    // RTL (2026-12-04): Arabic flips the INTERFACE chrome only —
+    // dir="rtl" makes the header, nav, footer and switcher lay out
+    // right-to-left. Guide CONTENT stays LTR English (Tier 2 opens
+    // externally), which is stated plainly in the translation doc.
+    document.documentElement.dir = isRtlLocale(locale) ? "rtl" : "ltr";
+  }, [locale]);
   const setLocale = (l: Locale) => {
     setLocaleState(l);
     try { localStorage.setItem(LOCALE_STORAGE_KEY, l); } catch { /* ignore */ }

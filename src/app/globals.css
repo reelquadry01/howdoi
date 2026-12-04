@@ -50,8 +50,13 @@ main > div > section + section, main > article > section + section { margin-top:
    blue managed only 2.36:1 on pine and clashed with the palette — removed
    2026-12-04; pine-dark on paper is 14.24:1, far above the 3:1 minimum.) */
 header :focus-visible, .bg-pine :focus-visible, .signboard :focus-visible { outline-color: var(--color-mint); }
-.skip-link { position: absolute; left: -9999px; top: 0; background: var(--color-pine); color: #fff; padding: 0.75rem 1rem; z-index: 50; min-height: 44px; }
-.skip-link:focus-visible { left: 0.5rem; top: 0.5rem; }
+/* inset-inline-start (not left): the off-screen hide must sit on the
+   inline-START side — in RTL that is the right, the non-scrollable
+   overflow side. Physical left:-9999px becomes ~10,000px of scrollable
+   area under dir=rtl and displaces the whole page (found 2026-12-04,
+   Arabic chrome screenshots). */
+.skip-link { position: absolute; inset-inline-start: -9999px; top: 0; background: var(--color-pine); color: #fff; padding: 0.75rem 1rem; z-index: 50; min-height: 44px; }
+.skip-link:focus-visible { inset-inline-start: 0.5rem; top: 0.5rem; }
 .touch { min-height: 44px; min-width: 44px; }
 .reading { max-width: 44rem; }
 .pine-rule { height: 4px; background: var(--color-pine); }
