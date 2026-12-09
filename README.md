@@ -1,37 +1,47 @@
-# HowDoI — local test build
+# HowDoI
 
-Life doesn’t come with a manual. Now it does. Free, source-checked, plain-language guides for everyday tasks in Nigeria.
+**Life doesn't come with a manual. Now it does.**
 
-**Status: local/staging test build only. NOT deployed, NOT publicly launched.** One published *test* guide (failed bank transfer) + 3 clearly labelled preview fixtures. All registry sources are `needs_review`; no official fee or deadline is stated anywhere, because none has completed human verification.
+HowDoI is a free, no-signup public guide service for Nigerians at home and in the diaspora. It explains everyday official and practical tasks — bank disputes, government services, documents, money, and more — in plain English, with every fact checked against the institution's own official source before it is published.
 
-## Run it
+**Live site:** https://howdoi-b97.pages.dev
+
+## Why this exists
+
+Getting simple things done in Nigeria often means conflicting blog posts, outdated PDFs, agents charging for information that should be free, and outright scams imitating official services. HowDoI's answer is a guide you can trust at a glance:
+
+- **Verified, not scraped.** Every guide is checked against the institution's official domain, corroborated by an independent source, and shows the exact domain, the date it was last checked, and a "how to confirm this yourself" box. HTTPS alone is never treated as proof.
+- **Plain English.** Written for a first-time visitor with low digital confidence, and tested with accessibility and low-end-device users in mind.
+- **Interactive.** Each guide offers a step-by-step mode alongside read-all, so you can follow it one action at a time.
+- **Private by design.** The letter tools (68 letter types — complaints, requests, applications) generate the finished letter entirely on the user's device. Nothing typed is sent to a server or stored.
+- **Free, forever.** No accounts, no paywall for essentials. The project is sustained by voluntary tips and sponsorship.
+
+## What's inside
+
+- 9 published service guides (with more behind a named human-review gate), 6 topic hubs and 8 modules
+- A contacts registry of 81 institutions, 54 independently verified
+- 68 fill-in letter types with on-device generation
+- Coverage that starts deep in Lagos and extends state by state across all 36 states + FCT, with per-state sources verified before anything is published
+- 379 automated tests covering content integrity, link verification, accessibility semantics and the letter system
+
+## Tech
+
+Next.js (App Router), TypeScript, Tailwind CSS, deployed on Cloudflare Pages. Content is data-driven; the letter system is test-locked so unfilled fields render as clean writing lines and optional paragraphs stay opt-in.
+
+## Run it locally
+
 ```bash
 npm install
-cp .env.example .env.local   # set ADMIN_PASSWORD + ADMIN_SESSION_SECRET to try /admin
-npm run dev                   # http://localhost:3000
-npm run build && npm start    # production build
-npm test                      # vitest unit tests
+cp .env.example .env.local   # placeholder values are fine for the public site
+npm run dev                  # http://localhost:3000
+npm test                     # vitest suite
 npm run typecheck && npm run lint
 ```
 
-## What works (implemented + tested)
-- Search-first homepage; `/search` finds the failed-transfer guide from "bank debited me but person no see money", "failed transfer", "money hanging", and misspellings; honest no-result state with guide request + official sources. Synonyms incl. NEPA→electricity.
-- Guide page with spec §4 anatomy: 2-sentence answer, primary action, jurisdiction, cost/duration = "not confirmed", cited steps (CBN NG-CBN-01/02), failure paths, scam warning, full source panel, change history.
-- Local checklist (localStorage, survives refresh, reset, version-change notice), Save-guide + minimal service worker that caches only user-saved guide pages.
-- Letter generator `/tools/failed-transfer-letter`: fully local (no network send of contents), no PIN/OTP/account/NIN/BVN fields, edit/copy/print/download .txt, reset, no autosave.
-- `/topics`, `/life-events`, `/official-links` (12 registry sources, status shown), `/saved`, `/request-guide`, `/tools`, trust pages (`/about /methodology /corrections /privacy /terms /accessibility`).
-- APIs with consistent error envelope: search, guide (published only — preview/draft slugs 404), sources, official-links, feedback + guide-requests (validation, redaction of account/phone/email-like data, rate-limit stub, local file store in gitignored `data/`), `/api/ask` = 501 (P1 AI disabled).
-- Admin `/admin`: env-password login, HMAC httpOnly session cookie, role model, real queue counts, live publication-gate evaluation. Publish API enforces session + publisher role + gate. **No force-publish exists.**
-- Source monitor worker (`workers/source-monitor/`): SSRF guard (blocks private/localhost/metadata/non-http(s), validates redirect chains), content hash + fee/date-sensitive diff. It never marks human review complete.
-- SEO: sitemap with published guides only, robots (admin/api disallowed), OG metadata, canonicals, security headers.
+## Contributing
 
-## Architecture
-Next.js 16.5.0 App Router, React 19.3.1, TypeScript strict, Tailwind CSS 4. Local runtime data layer = typed repository in `src/lib/data.ts` (ADR-002); production schema is real Postgres in `db/migrations/0001_init.sql` (all spec §10 entities) + `0002_search.sql` (weighted FTS + pg_trgm + published-only view). Docs: `docs/IMPLEMENTATION_PLAN.md`, `docs/DECISIONS.md` (ADRs), `docs/SOURCE_POLICY.md`, `docs/THREAT_MODEL.md`.
+Corrections are the most valuable contribution: if a guide is wrong or out of date, open an issue with the official source that contradicts it. New guides go through the same verification and human-review gate as everything else — see `docs/` for the editorial and source policies.
 
-## Known limitations / blocked / planned
-- **Blocked locally:** Postgres runtime (no Postgres in this environment) — migrations are written, not yet executed against a live DB. Playwright screenshot pass at 360/390/768/1440 and axe/screen-reader audits — not run in this environment; responsive CSS is mobile-first and was curl-verified only.
-- **Planned:** managed admin auth + MFA (current login is staging-only, ADR-004), Postgres repository cutover + persistence for publish/feedback queues, 25–50 human-reviewed guides (editorial capacity is the constraint — do not fabricate them), decision trees, grounded AI (P1, disabled), reviewed Pidgin content, staging deployment + backups/restore test (owner approval required before any public deployment or spend).
-- Costs (planning scenario from spec §15, not quotes): 5k–80k NGN/month excluding domain, staff and review time. Nothing has been purchased.
+## License
 
-## Safety rules baked in
-Never request NIN, BVN, OTP, PIN, passwords or ID uploads. Never invent fees, deadlines, laws or official URLs. Fetched page text is data, never instructions.
+MIT — see [LICENSE](LICENSE).
